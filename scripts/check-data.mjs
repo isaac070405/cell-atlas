@@ -33,16 +33,6 @@ for (const t of tis.tissues) {
 }
 for (const e of links.edges) for (const k of [e.from, ...e.to]) if (k.startsWith('tis:') && !tis.tissues.some(t => t.id === k.slice(4) || t.aliases?.[k.slice(4)])) bad(`link ${k}: no tissue model`);
 
-// Pathway diagrams: node ids unique, citations resolve, link keys use a known site prefix, edges stay inside the viewBox
-const dgs = read('diagrams.json');
-for (const d of dgs.diagrams) {
-  const ids = d.nodes.map(n => n.id);
-  if (new Set(ids).size !== ids.length) bad(`diagram ${d.id}: duplicate node id`);
-  for (const c of [...(d.cite ?? []), ...d.nodes.flatMap(n => n.cite ?? [])]) if (!citations[c]) bad(`diagram ${d.id}: cite ${c} missing`);
-  for (const n of d.nodes) for (const l of n.links ?? (n.link ? [n.link] : [])) if (!links.targets[l.split(':')[0]]) bad(`diagram ${d.id} ${n.id}: link ${l}`);
-  for (const e of d.edges) for (const [x, y] of e.pts) if (x < 0 || y < 0 || x > d.viewBox[0] || y > d.viewBox[1]) bad(`diagram ${d.id}: edge point ${x},${y} outside the viewBox`);
-}
-// A diagram link pdb:ID#tour must name a tour point of that structure
 const tp = read('tour-points.json').structures;
 // Domain ranges: known citation, ordered ranges, hex colours, no overlap within a chain
 for (const [id, st] of Object.entries(tp)) {
@@ -55,12 +45,7 @@ for (const [id, st] of Object.entries(tp)) {
     for (const o of it) if (o !== d && (o.chains ?? [o.chain]).some(c => chs.includes(c)) && d.first <= o.last && o.first <= d.last) bad(`${id}: domains ${d.id} and ${o.id} overlap`);
   }
 }
-for (const d of dgs.diagrams) for (const n of d.nodes) for (const l of n.links ?? (n.link ? [n.link] : [])) {
-  const m = l.match(/^pdb:([^#]+)#(.+)$/);
-  if (m && !tp[m[1]]?.points.some(p => p.id === m[2])) bad(`diagram ${d.id} ${n.id}: ${l} has no such tour point`);
-}
-for (const e of links.edges) for (const k of [e.from, ...e.to]) if (k.startsWith('diag:') && !dgs.diagrams.some(d => d.id === k.slice(5))) bad(`link ${k}: no diagram`);
-console.log(`diagrams: ${dgs.diagrams.length}`);
+for (const e of links.edges) for (const k of [e.from, ...e.to]) if (k.startsWith('diag:') && !/^[a-z0-9-]+$/.test(k.slice(5))) bad(`link ${k}: bad diagram id`);
 const loc = read('protein-location.json');
 if (!citations[loc.cite]) bad(`protein-location: cite ${loc.cite} missing`);
 for (const [g, e] of Object.entries(loc.genes)) if (!citations[loc.citeUniprot]) bad(`protein-location: cite ${loc.citeUniprot} missing`);

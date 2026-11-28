@@ -27,8 +27,8 @@
       "deepLink": false
     },
     "diag": {
-      "label": "Diagram Workspace",
-      "url": "./?diagram={id}",
+      "label": "Pathway Diagrams",
+      "url": "https://isaac070405.github.io/Diagrams/pathways/?diagram={id}",
       "deepLink": true
     },
     "ent": {
