@@ -403,52 +403,15 @@
             "color": "#43A047"
           },
           {
-            "id": "rrna-18s-5p",
+            "id": "rrna-18s",
             "label": {
-              "en": "18S 5′ domain (h1–h18, about 1–600, estimate)",
-              "zh-Hant": "18S 5′ 結構域（h1–h18，約 1–600，估計值）"
+              "en": "18S rRNA (40S subunit)",
+              "zh-Hant": "18S rRNA（40S 亞基）"
             },
             "chain": "S2",
             "first": 1,
-            "last": 600,
-            "color": "#F9A825",
-            "basis": "estimate"
-          },
-          {
-            "id": "rrna-18s-central",
-            "label": {
-              "en": "18S central domain (h19–h27, about 601–1150, estimate)",
-              "zh-Hant": "18S 中央結構域（h19–h27，約 601–1150，估計值）"
-            },
-            "chain": "S2",
-            "first": 601,
-            "last": 1150,
-            "color": "#8D6E63",
-            "basis": "estimate"
-          },
-          {
-            "id": "rrna-18s-3pm",
-            "label": {
-              "en": "18S 3′ major domain (h28–h43, about 1151–1690, estimate)",
-              "zh-Hant": "18S 3′ 主要結構域（h28–h43，約 1151–1690，估計值）"
-            },
-            "chain": "S2",
-            "first": 1151,
-            "last": 1690,
-            "color": "#FF7043",
-            "basis": "estimate"
-          },
-          {
-            "id": "rrna-18s-3pn",
-            "label": {
-              "en": "18S 3′ minor domain (h44–h45, about 1691–1869, estimate)",
-              "zh-Hant": "18S 3′ 次要結構域（h44–h45，約 1691–1869，估計值）"
-            },
-            "chain": "S2",
-            "first": 1691,
-            "last": 1869,
-            "color": "#FDD835",
-            "basis": "estimate"
+            "last": 99999,
+            "color": "#F9A825"
           },
           {
             "id": "trna-e",
@@ -559,8 +522,7 @@
             "last": 99999,
             "color": "#FFE082"
           }
-        ],
-        "note": "18S sub-domain boundaries are estimates from the standard small-subunit domain helices (5′ h1–h18, central h19–h27, 3′ major h28–h43, 3′ minor h44–h45) and human 18S length (1869 nt). Not read from the deposited file or a paper; each is marked basis estimate."
+        ]
       }
     },
     "1TQN": {
