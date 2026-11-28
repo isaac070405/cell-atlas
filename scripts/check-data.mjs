@@ -44,6 +44,17 @@ for (const d of dgs.diagrams) {
 }
 // A diagram link pdb:ID#tour must name a tour point of that structure
 const tp = read('tour-points.json').structures;
+// Domain ranges: known citation, ordered ranges, hex colours, no overlap within a chain
+for (const [id, st] of Object.entries(tp)) {
+  if (!st.domains) continue;
+  for (const k of [].concat(st.domains.cite)) if (!citations[k]) bad(`${id}: domains cite ${k} missing`);
+  const it = st.domains.items;
+  for (const d of it) {
+    const chs = d.chains ?? [d.chain];
+    if (!(d.first <= d.last) || !/^#[0-9A-Fa-f]{6}$/.test(d.color) || !chs.length || chs.some(c => !c)) bad(`${id}: domain ${d.id} range, colour or chain`);
+    for (const o of it) if (o !== d && (o.chains ?? [o.chain]).some(c => chs.includes(c)) && d.first <= o.last && o.first <= d.last) bad(`${id}: domains ${d.id} and ${o.id} overlap`);
+  }
+}
 for (const d of dgs.diagrams) for (const n of d.nodes) for (const l of n.links ?? (n.link ? [n.link] : [])) {
   const m = l.match(/^pdb:([^#]+)#(.+)$/);
   if (m && !tp[m[1]]?.points.some(p => p.id === m[2])) bad(`diagram ${d.id} ${n.id}: ${l} has no such tour point`);
