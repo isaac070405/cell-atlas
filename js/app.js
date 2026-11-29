@@ -200,10 +200,10 @@ function atlasOrganelle(id) {
   return `<h4 class="card-sub">${html('atlas.org.title')}</h4><dl class="kv">${rows}</dl><p class="muted" style="font-size:12.5px">${html('atlas.org.note').replace('{n}', atlas.organelle.genes.toLocaleString('en'))}</p>`;
 }
 // Tissue model: highest RNA-specificity genes of a Human Protein Atlas tissue category, 12 open and the rest behind a button
-const atlasTable = (t, kind = 'tissue') => atlas.tissue.find(x => x.kind === kind && x.model === t.id);
-function atlasTissue(t, kind = 'tissue') {
-  const a = atlasTable(t, kind);
-  if (!a) return '';
+const atlasTables = (t, kind = 'tissue') => atlas.tissue.filter(x => x.cards.some(c => c.kind === kind && c.id === t.id));
+const atlasTable = (t, kind = 'tissue') => atlasTables(t, kind)[0];
+const atlasTissue = (t, kind = 'tissue') => atlasTables(t, kind).map(atlasOne).join('');
+function atlasOne(a) {
   const head = `<thead><tr><th>${html('atlas.tis.gene')}</th><th>${html('card.info.chr')}</th><th>${html('card.info.class')}</th><th>${html('card.info.fn')}</th><th>${html('atlas.tis.cells')}</th></tr></thead>`;
   const row = g => `<tr><th scope="row"><a href="${hpaHost}/search/${encodeURIComponent(g.gene)}" target="_blank" rel="noopener">${esc(g.gene)}</a><br><span class="muted">${esc(g.description)}</span></th>
     <td>${esc(g.chromosome)}: ${esc(g.position)}</td><td>${g.proteinClass.slice(0, 3).map(esc).join(', ')}</td><td>${g.function.map(esc).join(', ') || '–'}</td><td>${g.cells.map(esc).join(', ') || '–'}</td></tr>`;
@@ -368,7 +368,7 @@ function render(s) {
   if (O || M) (sm ? modelCites(sm, s.level) : []).forEach(id => ids.add(id));
   if (sm && !s.selection && ((s.level === 'organelle' && atlas.organelle.map[sm.id]) || (T && atlasTable(sm)))) ids.add(T ? atlas.citeTissue : atlas.cite);
   const partCites = sm && !(O || M) ? sm.parts?.find(p => p.id === s.selection)?.cite ?? [] : [];
-  $('sources-body').innerHTML = partCites.length ? partCites.map(id => source(citations[id])).join('') : sm && !(O || M) ? `<li class="muted" style="list-style:none;margin-left:-1.4em">${html('tissue.source')}</li>` : ids.size
+  $('sources-body').innerHTML = partCites.length ? partCites.map(id => source(citations[id])).join('') : sm && !(O || M) ? `<li class="muted" style="list-style:none;margin-left:-1.4em">${html('tissue.source')}</li>${T && !s.selection && atlasTable(sm) ? source(citations[atlas.citeTissue]) : ''}` : ids.size
     ? [...ids].map(id => source(citations[id])).join('')
     : `<li class="muted" style="list-style:none;margin-left:-1.4em">${html('status.nodata')}</li>`;
 }

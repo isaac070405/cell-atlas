@@ -672,10 +672,10 @@
       "note": "Read from a 13,603-gene export. Atlas version 26.0 (released 2026-11-11, Ensembl 109); gene links use v26.proteinatlas.org. Licence CC BY-SA 4.0 (Thul 2017 Science; Uhlen 2015 Science)."
     },
     "hpa-tissue": {
-      "source": "The Human Protein Atlas, tissue categories (intestine, liver)",
+      "source": "The Human Protein Atlas, tissue categories (intestine, liver, skeletal, heart and smooth muscle, adipose tissue, brain)",
       "detail": {
-        "en": "Genes of the intestine and liver categories with chromosome position, protein class, molecular function, RNA tissue specificity and immunohistochemistry by tissue and cell type",
-        "zh-Hant": "腸道與肝臟類別基因的染色體位置、蛋白質類別、分子功能、RNA 組織特異性，以及按組織與細胞類型的免疫組化結果"
+        "en": "Genes of seven tissue categories with chromosome position, protein class, molecular function, RNA tissue specificity and immunohistochemistry by tissue and cell type",
+        "zh-Hant": "七個組織類別基因的染色體位置、蛋白質類別、分子功能、RNA 組織特異性，以及按組織與細胞類型的免疫組化結果"
       },
       "species": "Human",
       "cellType": "Tissues and tissue cell types",
@@ -683,7 +683,7 @@
       "year": 2026,
       "url": "https://v26.proteinatlas.org/humanproteome/tissue",
       "status": "verified",
-      "note": "Atlas version 26.0, released 2026-11-11, Ensembl 109. 745 intestine genes (export file) and 845 liver genes (downloaded from www.proteinatlas.org on 2026-11-29, still version 26.0). Licence CC BY-SA 4.0 (Uhlen 2015 Science)."
+      "note": "Atlas version 26.0, released 2026-11-11, Ensembl 109. 745 intestine genes (export file); liver (845), skeletal muscle (721), heart muscle (331), smooth muscle (21), adipose tissue (125) and brain (1,913) downloaded from www.proteinatlas.org on 2026-11-29, version 26.0, with the search tissue_category_rna:<tissue>;Tissue enriched,Group enriched,Tissue enhanced. Brown adipose tissue returned no genes. Licence CC BY-SA 4.0 (Uhlen 2015 Science)."
     },
     "uniprot-subcellular": {
       "source": "UniProtKB/Swiss-Prot, subcellular location",

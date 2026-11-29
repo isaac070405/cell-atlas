@@ -529,6 +529,26 @@
       "en": "liver",
       "zh-Hant": "肝臟"
     },
+    "atlas.cat.skeletal muscle": {
+      "en": "skeletal muscle",
+      "zh-Hant": "骨骼肌"
+    },
+    "atlas.cat.heart muscle": {
+      "en": "heart muscle",
+      "zh-Hant": "心肌"
+    },
+    "atlas.cat.smooth muscle": {
+      "en": "smooth muscle",
+      "zh-Hant": "平滑肌"
+    },
+    "atlas.cat.adipose tissue": {
+      "en": "adipose tissue",
+      "zh-Hant": "脂肪組織"
+    },
+    "atlas.cat.brain": {
+      "en": "brain",
+      "zh-Hant": "腦"
+    },
     "atlas.tis.gene": {
       "en": "Gene",
       "zh-Hant": "基因"
