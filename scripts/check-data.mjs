@@ -20,8 +20,65 @@ for (const c of cat.cells.filter(c => !c.schematic || c.fractions)) {
   const sum = (c.fractions ?? []).filter(f => !f.negligible && !f.text).reduce((s, f) => s + target(f), 0);
   if (sum > 100.5) bad(`${c.id}: fractions sum to ${sum.toFixed(1)}%`);
 }
-for (const s of cat.structures) if (!citations[s.cite]) bad(`${s.id}: cite ${s.cite} missing`);
+for (const s of cat.structures) for (const k of [].concat(s.cite)) if (!citations[k]) bad(`${s.id}: cite ${k} missing`);
 for (const e of links.edges) for (const k of [e.from, ...e.to]) if (!links.targets[k.split(':')[0]]) bad(`link key ${k}`);
+
+// Organelle and atom models: citations resolve, parts unique, bond indices valid, bond length matches the covalent-radius sum
+const tis = read('tissues.json');
+for (const t of tis.tissues) {
+  if (!t.category) bad(`tissue ${t.id}: no category`);
+  if (new Set(t.parts.map(p => p.id)).size !== t.parts.length) bad(`tissue ${t.id}: duplicate part id`);
+  for (const p of t.parts) for (const c of p.cite ?? []) if (!citations[c]) bad(`tissue ${t.id} ${p.id}: cite ${c} missing`);
+  for (const [k, v] of Object.entries(t.aliases ?? {})) if (!t.parts.some(p => p.id === v)) bad(`tissue ${t.id}: alias ${k} -> ${v} not a part`);
+}
+for (const e of links.edges) for (const k of [e.from, ...e.to]) if (k.startsWith('tis:') && !tis.tissues.some(t => t.id === k.slice(4) || t.aliases?.[k.slice(4)])) bad(`link ${k}: no tissue model`);
+
+const tp = read('tour-points.json').structures;
+// Domain ranges: known citation, ordered ranges, hex colours, no overlap within a chain
+for (const [id, st] of Object.entries(tp)) {
+  if (!st.domains) continue;
+  for (const k of [].concat(st.domains.cite)) if (!citations[k]) bad(`${id}: domains cite ${k} missing`);
+  const it = st.domains.items;
+  for (const d of it) {
+    const chs = d.chains ?? [d.chain];
+    if (!(d.first <= d.last) || !/^#[0-9A-Fa-f]{6}$/.test(d.color) || !chs.length || chs.some(c => !c)) bad(`${id}: domain ${d.id} range, colour or chain`);
+    for (const o of it) if (o !== d && (o.chains ?? [o.chain]).some(c => chs.includes(c)) && d.first <= o.last && o.first <= d.last) bad(`${id}: domains ${d.id} and ${o.id} overlap`);
+  }
+}
+for (const e of links.edges) for (const k of [e.from, ...e.to]) if (k.startsWith('diag:') && !/^[a-z0-9-]+$/.test(k.slice(5))) bad(`link ${k}: bad diagram id`);
+const loc = read('protein-location.json');
+if (!citations[loc.cite]) bad(`protein-location: cite ${loc.cite} missing`);
+for (const [g, e] of Object.entries(loc.genes)) if (!citations[loc.citeUniprot]) bad(`protein-location: cite ${loc.citeUniprot} missing`);
+for (const [g, e] of Object.entries(loc.genes)) if (!['Enhanced', 'Supported', 'Approved', 'Uncertain', 'Experimental', 'Annotated'].includes(e.reliability) || !e.main.length && !e.additional.length) bad(`protein-location ${g}: reliability or location`);
+console.log(`protein locations: ${Object.keys(loc.genes).length}`);
+const fam = read('bcl2-compare.json');
+if (!citations[fam.cite]) bad(`bcl2-compare: cite ${fam.cite} missing`);
+for (const m of fam.members) {
+  if (m.structure && !cat.structures.some(s => s.id === m.structure)) bad(`bcl2-compare ${m.id}: structure ${m.structure} not in catalog`);
+  if (m.peptideOnly > m.entries) bad(`bcl2-compare ${m.id}: peptideOnly above entries`);
+  if (m.xray + m.nmr + m.cryoem !== m.entries) bad(`bcl2-compare ${m.id}: methods ${m.xray + m.nmr + m.cryoem} vs entries ${m.entries}`);
+  if (m.firstRelease > m.lastRelease) bad(`bcl2-compare ${m.id}: release years`);
+}
+console.log(`bcl2 compare members: ${fam.members.length}`);
+console.log(`tissue models: ${tis.tissues.length}`);
+const orgs = read('organelles.json'), atoms = read('atoms.json');
+for (const m of orgs.models) {
+  if (m.compartment && !cat.compartments.some(c => c.id === m.compartment)) bad(`organelle ${m.id}: compartment ${m.compartment} missing`);
+  if (new Set(m.parts.map(p => p.id)).size !== m.parts.length) bad(`organelle ${m.id}: duplicate part id`);
+}
+for (const m of atoms.models) {
+  for (const c of m.cites) if (!citations[c]) bad(`atom ${m.id}: cite ${c} missing`);
+  const ids = new Set(m.parts.map(p => p.id));
+  m.atoms.forEach(a => { if (!ids.has(a.part ?? a.el) || !atoms.elements[a.el]) bad(`atom ${m.id}: ${a.part ?? a.el} has no part or element`); });
+  for (const [i, j] of m.bonds) {
+    const a = m.atoms[i], b = m.atoms[j];
+    if (!a || !b) { bad(`atom ${m.id}: bond ${i}-${j}`); continue; }
+    if (m.geometry === 'computed') continue;   // computed conformers are not radius sums
+    const len = Math.hypot(...a.xyz.map((v, k) => v - b.xyz[k])), want = atoms.elements[a.el].covalent + atoms.elements[b.el].covalent;
+    if (Math.abs(len - want) > 0.01) bad(`atom ${m.id}: bond ${a.el}-${b.el} ${len.toFixed(3)} vs ${want.toFixed(3)}`);
+  }
+}
+console.log(`organelle models: ${orgs.models.length}, atom models: ${atoms.models.length}`);
 
 console.log('\nstage 3: model volume vs data (percentage points)');
 for (const cell of cat.cells.filter(c => !c.schematic)) {  // schematic cells draw their own model

@@ -1,5 +1,5 @@
 {
-  "_schema": "Preset views for Module B. Coordinates are Å in the deposited PDB frame (model 1, label_asym_id = mmCIF chain used by Mol*). cite points to data/citations.json. basis: computed = centroid or atom position read from the deposited coordinates; literature = stated in the cited paper. names: standard = usual Complex I cluster nomenclature, not named in Guo 2017. select = Mol* loci schema (label_asym_id, optional auth_seq_id) used to select and focus the point.",
+  "_schema": "Preset views for Module B. Coordinates are Å in the deposited PDB frame (model 1, label_asym_id = mmCIF chain used by Mol*). cite points to data/citations.json. basis: computed = centroid or atom position read from the deposited coordinates; literature = stated in the cited paper. names: standard = usual Complex I cluster nomenclature, not named in Guo 2017. select = Mol* loci schema (label_asym_id, optional auth_seq_id) used to select and focus the point. domains = optional residue ranges for the Module B domain map: items give chain (auth_asym_id), first and last auth_seq_id and a colour; residues outside every range stay grey.",
   "structures": {
     "5XTD": {
       "cite": "guo-2017",
