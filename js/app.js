@@ -425,12 +425,21 @@ const hasStructure = (e, id) => e.structure === id || (e.also ?? []).includes(id
 const locName = n => html(ploc.locations[n] ?? { en: n, 'zh-Hant': n });
 // Gene page on the Atlas. A versioned host (v23.proteinatlas.org) keeps the link on the release the data came from
 const hpaUrl = (g, e) => `https://${ploc.hpaVersion ? `v${ploc.hpaVersion}` : 'www'}.proteinatlas.org/${e.ensembl}-${g}/subcellular`;
+// Gene details from the Atlas tissue export: description, chromosome, protein class, function, immunohistochemistry
+const levels = o => Object.entries(o).map(([k, v]) => `${esc(k)} (${esc(v)})`).join(', ');
+function infoRows(i) {
+  if (!i) return '';
+  const row = (k, v) => v ? `<dt>${html('card.info.' + k)}</dt><dd>${v}</dd>` : '';
+  return row('gene', esc(i.description)) + row('chr', `${esc(i.chromosome)}: ${esc(i.position)}`) + row('class', (i.proteinClass ?? []).map(esc).join(', ')) +
+    row('fn', (i.function ?? []).map(esc).join(', ')) + row('tissue', levels(i.tissue ?? {})) + row('cell', levels(i.cellType ?? {}));
+}
 function locRows(g) {
   const e = ploc.genes[g];
   if (!e) return '';
   return `<dt>${html('card.loc.main')}</dt><dd>${e.main.map(locName).join(', ') || '–'}</dd>
     ${e.additional.length ? `<dt>${html('card.loc.extra')}</dt><dd>${e.additional.map(locName).join(', ')}</dd>` : ''}
     <dt>${html('card.loc.grade')}</dt><dd>${esc(e.reliability)}${e.source === 'uniprot' ? ` (UniProt ${esc(e.accession)})` : ''}</dd>
+    ${infoRows(e.info)}
     ${e.source === 'hpa' ? `<dt>${html('card.loc.src')}</dt><dd><a href="${hpaUrl(g, e)}" target="_blank" rel="noopener">${esc(g)}, Human Protein Atlas${ploc.hpaVersion ? ` v${esc(ploc.hpaVersion)}` : ''}</a></dd>` : ''}`;
 }
 function locCard(rows, note = true) {

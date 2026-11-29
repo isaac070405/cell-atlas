@@ -481,6 +481,30 @@
       "en": "Image and data credit: Human Protein Atlas (CC BY-SA 4.0); immunofluorescence in human cell lines. UniProt (where the Atlas has no entry): curated annotation. The cell compartment is where the gene product is found, not where this structure was isolated.",
       "zh-Hant": "資料來源：Human Protein Atlas（CC BY-SA 4.0），為人類細胞株免疫螢光測定；Atlas 無資料者用 UniProt 人工註解。此為基因產物所在之細胞區室，並非此結構之分離來源。"
     },
+    "card.info.gene": {
+      "en": "Gene",
+      "zh-Hant": "基因"
+    },
+    "card.info.chr": {
+      "en": "Chromosome: position",
+      "zh-Hant": "染色體：位置"
+    },
+    "card.info.class": {
+      "en": "Protein class",
+      "zh-Hant": "蛋白質類別"
+    },
+    "card.info.fn": {
+      "en": "Molecular function",
+      "zh-Hant": "分子功能"
+    },
+    "card.info.tissue": {
+      "en": "Tissue (IHC)",
+      "zh-Hant": "組織（免疫組化）"
+    },
+    "card.info.cell": {
+      "en": "Cell type (IHC)",
+      "zh-Hant": "細胞類型（免疫組化）"
+    },
     "card.loc.src": {
       "en": "Data source",
       "zh-Hant": "資料來源"

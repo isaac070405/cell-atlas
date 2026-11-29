@@ -548,7 +548,8 @@
    "reliability": "Experimental",
    "main": ["Apical cell membrane"],
    "additional": [],
-   "go": []
+   "go": [],
+   "info": {"description": "Lactase", "chromosome": "2", "position": "135787850-135837184", "proteinClass": ["Disease related genes", "Enzymes", "Human disease related genes", "Metabolic proteins", "Plasma proteins", "Potential drug targets", "Predicted membrane proteins"], "function": ["Glycosidase", "Hydrolase", "Multifunctional enzyme"], "evidence": "Evidence at protein level"}
   },
   "MCL1": {
    "ensembl": "ENSG00000143384",
@@ -1691,7 +1692,8 @@
    "main": ["Golgi apparatus", "Plasma membrane"],
    "additional": ["Nuclear membrane"],
    "go": ["Golgi apparatus (GO:0005794)", "Nuclear membrane (GO:0031965)", "Plasma membrane (GO:0005886)"],
-   "source": "hpa"
+   "source": "hpa",
+   "info": {"description": "Solute carrier family 5 member 1", "chromosome": "22", "position": "32043261-32113029", "proteinClass": ["Disease related genes", "FDA approved drug targets", "Human disease related genes", "Metabolic proteins", "Plasma proteins", "Predicted membrane proteins", "Transporters"], "evidence": "Evidence at protein level", "tissue": {"duodenum": "high", "kidney": "medium", "small intestine": "high"}, "cellType": {"duodenum - enterocytes - Microvilli": "high", "kidney - proximal tubules (microvilli)": "medium", "small intestine - enterocytes - Microvilli": "high"}}
   },
   "UCP1": {
    "source": "uniprot",
