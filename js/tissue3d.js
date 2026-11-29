@@ -1,6 +1,9 @@
 // Three.js view of one schematic tissue: orbit, click a part to pick it.
 // Shapes are drawn from textbook-style reference figures, not measured data. Three.js loads from vendor/three on first use.
 
+// Schematic model colours for tissue figures. Documented in DESIGN.md as model material colours.
+const TUBULIN_BETA = '#E8A33D', RIBOSOME = '#2F5FA8', TUBULIN_ALPHA = '#2E7D9A', SURFACE_LAYER = '#E8A33D', BASAL_LAYER = '#D98E2B', MIDDLE_LAYER = '#E0B15C', RIBOSOME_NEURON = '#60a5fa';
+
 export async function createTissueView(host, { onPick, elements }) {
   const THREE = await import('three');
   const { OrbitControls } = await import('three/addons/OrbitControls.js');
@@ -17,6 +20,21 @@ export async function createTissueView(host, { onPick, elements }) {
   scene.add(sun);
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.addEventListener('change', draw);
+
+  // Keyboard orbit for people without a pointer: arrows rotate 10 degrees, + and - zoom
+  if (!host.hasAttribute('tabindex')) host.tabIndex = 0;
+  host.setAttribute('aria-keyshortcuts', 'ArrowLeft ArrowRight ArrowUp ArrowDown + -');
+  host.addEventListener('keydown', e => {
+    const step = Math.PI / 18, turn = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] }[e.key];
+    const zoom = { '+': 0.9, '=': 0.9, '-': 1.1 }[e.key];
+    if (!turn && !zoom) return;
+    e.preventDefault();
+    const off = camera.position.clone().sub(controls.target), sph = new THREE.Spherical().setFromVector3(off);
+    if (turn) { sph.theta += turn[0]; sph.phi = Math.min(Math.PI - 0.05, Math.max(0.05, sph.phi + turn[1])); }
+    if (zoom) sph.radius = Math.min(controls.maxDistance, Math.max(controls.minDistance, sph.radius * zoom));
+    camera.position.copy(controls.target).add(off.setFromSpherical(sph));
+    controls.update();
+  });
   const group = new THREE.Group();
   scene.add(group);
   const ray = new THREE.Raycaster();
@@ -58,24 +76,71 @@ export async function createTissueView(host, { onPick, elements }) {
     }
   }
 
+  // Multilocular fat cells (brown and beige): cytoplasm shell, central nucleus, small lipid droplets, mitochondria, capillary and nerve
+  function fatCells(r, o) {
+    const R = 0.72, up = V(0, 1, 0);
+    const inside = (rad) => { for (;;) { const p = V(r() * 2 - 1, r() * 2 - 1, r() * 2 - 1); if (p.length() <= 1) return p.multiplyScalar(rad); } };
+    for (const [x, y, z] of [[-1.5, 0.7, 0], [0, 0.7, 0.2], [1.5, 0.7, -0.1], [0, -0.9, 0.3]]) {
+      const c = V(x, y, z);
+      ball([x, y, z], R, '#D9A66C', 'cytoplasm', [1, 1, 1], { opacity: 0.3 });
+      const nuc = inside(R * 0.25);
+      ball(c.clone().add(nuc).toArray(), 0.2, '#8E5DB0', 'nucleus');
+      const used = [[nuc, 0.24]];
+      const place = (n, rad, col, part, scale) => {
+        for (let k = 0, t = 0; k < n && t < 300; t++) {
+          const p = inside(R * 0.8 - rad);
+          if (!used.every(([q, qr]) => q.distanceTo(p) > qr + rad * 0.9)) continue;
+          used.push([p, rad]); k++;
+          const m = ball(c.clone().add(p).toArray(), rad, col, part, scale ?? [1, 1, 1], part === 'droplets' ? { opacity: 0.9 } : {});
+          if (scale) m.rotation.set(r() * 3, r() * 3, r() * 3);
+        }
+      };
+      place(o.nDrop, o.dropR, '#F3D34A', 'droplets');
+      place(o.nMito, 0.08, o.mito, 'mitochondria', [2, 0.8, 0.8]);
+    }
+    tube([[-2.5, -0.1, 0], [-0.8, -0.1, 0.1], [0.8, -0.1, 0.1], [2.5, -0.1, 0]], 0.09, '#C8312E', 'capillary');
+    tube([[2.3, -1.3, 0.6], [1.7, -0.6, 0.7], [1.0, -0.1, 0.55], [0.5, 0.15, 0.55]], 0.035, '#E8C93C', 'nerve');
+  }
+
   const BUILD = {
     // Simple columnar epithelium on a basal lamina, over connective tissue with a capillary and a nerve ending
     epithelial() {
       const cols = 5, rows = 3, pitch = 0.95, r = rng(3);
       put(new THREE.BoxGeometry(5.2, 1.5, 3.2), '#E7A99E', 'connective').position.set(0, -0.45, 0);
-      put(new THREE.BoxGeometry(5.2, 0.1, 3.2), '#B7A7C9', 'basal').position.set(0, 0.35, 0);
+      // Basal lamina in two layers: dark lamina densa on the connective tissue, pale lamina lucida under the cells
+      put(new THREE.BoxGeometry(5.2, 0.07, 3.2), '#6F5A92', 'densa').position.set(0, 0.33, 0);
+      put(new THREE.BoxGeometry(5.2, 0.05, 3.2), '#D8CCEA', 'lucida').position.set(0, 0.385, 0);
       tube([[-2.6, -0.55, 0.3], [-1.2, -0.45, 0.2], [0.3, -0.6, 0.35], [1.6, -0.5, 0.25], [2.6, -0.55, 0.3]], 0.17, '#B23A3A', 'capillary');
       tube([[-1.9, -1.1, -0.8], [-1.6, -0.4, -0.7], [-1.45, 0.3, -0.6], [-1.3, 0.9, -0.55]], 0.035, '#E6C34A', 'nerve');
       tube([[-0.4, -1.1, 0.9], [-0.2, -0.3, 0.8], [0.0, 0.3, 0.7], [0.1, 0.8, 0.6]], 0.035, '#E6C34A', 'nerve');
       for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) {
-        const x = (i - (cols - 1) / 2) * pitch + (j % 2) * 0.25 - 0.12, z = (j - (rows - 1) / 2) * pitch;
-        put(new THREE.CylinderGeometry(0.44, 0.4, 1.5, 6), '#E8A33D', 'cell').position.set(x, 1.15, z);
+        const x = (i - (cols - 1) / 2) * pitch + (j % 2) * 0.25 - 0.12, z = (j - (rows - 1) / 2) * pitch, role = (i * rows + j) % 5;
+        put(new THREE.CylinderGeometry(0.44, 0.4, 1.5, 6), SURFACE_LAYER, 'cell').position.set(x, 1.15, z);
         ball([x, 0.78, z], 0.3, '#8E5DB0', 'nucleus', [0.9, 1.15, 0.9]);
-        const ring = put(new THREE.TorusGeometry(0.42, 0.03, 8, 24), '#3FA7A7', 'junction'); ring.rotation.x = Math.PI / 2; ring.position.set(x, 1.72, z);
-        for (let k = 0; k < 12; k++) {
+        // Junctions: tight belt at the apex, adherens belt below it, then desmosome spots and gap junction dots on the sides
+        const belt = (y, rad, color, part) => { const m = put(new THREE.TorusGeometry(rad, 0.03, 8, 24), color, part); m.rotation.x = Math.PI / 2; m.position.set(x, y, z); };
+        belt(1.8, 0.42, '#3FA7A7', 'tight'); belt(1.66, 0.43, '#E86C5D', 'adherens');
+        const side = (a, y, geom, color, part, rad = 0.43) => { const m = put(geom, color, part); m.position.set(x + Math.cos(a) * rad, y, z + Math.sin(a) * rad); m.rotation.set(0, -a, Math.PI / 2); return m; };
+        for (const a of [0.4, 2.5, 4.4]) side(a, 1.28, new THREE.CylinderGeometry(0.09, 0.09, 0.04, 14), '#D9A441', 'desmosome');
+        for (const a of [1.4, 3.5, 5.4]) for (const [dy, da] of [[0.9, 0], [1.0, 0.1], [0.9, 0.2]]) side(a + da, dy, new THREE.SphereGeometry(0.035, 10, 8), '#8BC34A', 'gap', 0.44);
+        // Hemidesmosomes: half-discs on the basal surface, anchoring the cell to the lamina lucida
+        for (const a of [0.3, 2.4, 4.5]) { const m = ball([x + Math.cos(a) * 0.27, 0.42, z + Math.sin(a) * 0.27], 0.085, '#C2569B', 'hemidesmosome', [1, 0.4, 1]); m.position.y = 0.41; }
+        // Apical surface: stereocilia, cilia (with an inner microtubule core) or microvilli, by cell
+        const top = 1.9;
+        if (role === 0) for (let k = 0; k < 9; k++) {
+          const a = r() * Math.PI * 2, d = Math.sqrt(r()) * 0.32, h = 0.55 - 0.18 * (d / 0.32);
+          put(new THREE.CylinderGeometry(0.03, 0.03, h, 6), '#4A8FD6', 'stereocilia').position.set(x + Math.cos(a) * d, top + h / 2, z + Math.sin(a) * d);
+        } else if (role === 2) for (let k = 0; k < 6; k++) {
+          const a = (k / 6) * Math.PI * 2 + 0.3, d = 0.26 * (k % 2 ? 1 : 0.5), tx = x + Math.cos(a) * d, tz = z + Math.sin(a) * d, lean = 0.12;
+          const pts = [[tx, top, tz], [tx + Math.cos(a) * lean * 0.4, top + 0.35, tz + Math.sin(a) * lean * 0.4], [tx + Math.cos(a) * lean, top + 0.7, tz + Math.sin(a) * lean]];
+          tube(pts, 0.04, '#8EC5F0', 'cilia', { opacity: 0.55 });
+          for (const [ox, oz] of [[0, 0], [0.015, 0.012], [-0.015, 0.012], [0, -0.018]]) tube(pts.map(q => [q[0] + ox, q[1], q[2] + oz]), 0.008, '#E8A33D', 'microtubule');
+        } else for (let k = 0; k < 12; k++) {
           const a = r() * Math.PI * 2, d = Math.sqrt(r()) * 0.34;
-          put(new THREE.CylinderGeometry(0.018, 0.018, 0.24, 5), '#7C8FB0', 'apical').position.set(x + Math.cos(a) * d, 1.99, z + Math.sin(a) * d);
+          put(new THREE.CylinderGeometry(0.018, 0.018, 0.24, 5), '#8EC5F0', 'apical').position.set(x + Math.cos(a) * d, 1.99, z + Math.sin(a) * d);
         }
+        // Microtubules running apex to base inside the cell: drawn on the cell wall so they show through the cell
+        for (const a of [1.0, 3.2]) tube([[x + Math.cos(a) * 0.2, 0.5, z + Math.sin(a) * 0.2], [x + Math.cos(a) * 0.3, 1.2, z + Math.sin(a) * 0.3], [x + Math.cos(a) * 0.2, 1.85, z + Math.sin(a) * 0.2]], 0.012, '#E8A33D', 'microtubule', { opacity: 0.9 });
       }
     },
 
@@ -102,9 +167,106 @@ export async function createTissueView(host, { onPick, elements }) {
       }
       ball([-1.9, 0.4, 0.9], 0.3, '#C96F5A', 'macrophage', [1, 1, 1], { opacity: 0.85 }); ball([-1.9, 0.4, 0.9], 0.11, '#E59AB8', 'macrophage');
       ball([1.8, 0.9, 0.9], 0.22, '#7B5FB5', 'plasma'); ball([1.84, 0.93, 1.0], 0.1, '#D7A8E8', 'plasma');
+      // Mast cell: round, granule-filled, beside the capillary
+      ball([1.2, 0.0, -0.6], 0.3, '#2F8F9D', 'mast', [1, 1, 1], { opacity: 0.6 }); ball([1.2, 0.0, -0.6], 0.12, '#1F5E73', 'mast');
+      for (let k = 0; k < 14; k++) { const a = r() * Math.PI * 2, b = Math.acos(2 * r() - 1), d = 0.2 + r() * 0.08; ball([1.2 + Math.sin(b) * Math.cos(a) * d, Math.cos(b) * d, -0.6 + Math.sin(b) * Math.sin(a) * d], 0.04, '#0F3F52', 'mast'); }
+      // Mesenchymal stem cell: small spindle with a few short processes
+      { const m = ball([-0.2, -0.1, -0.4], 0.32, '#C9A0DC', 'msc', [1, 0.3, 0.45]); m.rotation.y = -0.5; const n = ball([-0.2, -0.1, -0.4], 0.12, '#7E4FA0', 'msc', [1.1, 0.8, 1]); n.rotation.y = -0.5;
+        tube([[-0.5, -0.1, -0.25], [-0.75, -0.05, -0.1]], 0.025, '#C9A0DC', 'msc'); tube([[0.1, -0.1, -0.55], [0.3, -0.05, -0.7]], 0.025, '#C9A0DC', 'msc'); }
       for (const [x, y, z, rr] of [[0.2, -1.0, 0.8, 0.36], [0.7, -0.85, 0.5, 0.3], [0.1, -0.7, 1.15, 0.28], [0.7, -1.1, 1.05, 0.3]]) ball([x, y, z], rr, '#F3E27A', 'fat', [1, 1, 1], { opacity: 0.75 });
       tube([[-2.5, -0.2, -1.0], [-1.0, -0.1, -0.9], [0.2, 0.3, -1.1], [1.4, 0.1, -1.0]], 0.15, '#C8312E', 'capillary');
       tube([[0.6, -1.3, -0.2], [1.2, -0.8, 0.1], [1.7, -0.6, 0.0], [2.3, -0.4, 0.3]], 0.1, '#E8C93C', 'nerve');
+    },
+
+    // Blood: plasma with red cells, five white cell types and platelets
+    blood() {
+      const r = rng(31), taken = [];
+      put(new THREE.BoxGeometry(5.2, 3, 3.2), '#E8C77A', 'plasma', { opacity: 0.14 });
+      const lobes = (c, pts, rad, col, part) => { pts.forEach(p => ball([c[0] + p[0], c[1] + p[1], c[2] + p[2]], rad, col, part)); for (let i = 1; i < pts.length; i++) tube([pts[i - 1], pts[i]].map(p => [c[0] + p[0], c[1] + p[1], c[2] + p[2]]), rad * 0.3, col, part); };
+      const granules = (c, R, n, rad, col, part, seed) => { const g = rng(seed); for (let k = 0; k < n; k++) { const a = g() * Math.PI * 2, b = Math.acos(2 * g() - 1), d = R * (0.55 + g() * 0.4); ball([c[0] + Math.sin(b) * Math.cos(a) * d, c[1] + Math.cos(b) * d, c[2] + Math.sin(b) * Math.sin(a) * d], rad, col, part); } };
+      const wbc = (c, R, col, part) => { ball(c, R, col, part, [1, 1, 1], { opacity: 0.55 }); taken.push([...c, R]); };
+      let c = [-1.7, 0.35, 0.2];
+      wbc(c, 0.42, '#C9B6E0', 'neutrophil'); lobes(c, [[-0.17, 0.05, 0], [0.02, -0.12, 0.06], [0.2, 0.05, -0.04]], 0.1, '#6B4C9A', 'neutrophil');
+      c = [1.3, -0.35, 0.6];
+      wbc(c, 0.42, '#F29B7A', 'eosinophil'); lobes(c, [[-0.1, 0.02, 0], [0.12, 0, 0.03]], 0.13, '#6B4C9A', 'eosinophil'); granules(c, 0.42, 16, 0.045, '#D8412B', 'eosinophil', 7);
+      c = [0.2, 0.75, -0.9];
+      wbc(c, 0.4, '#8FA0E0', 'basophil'); ball(c, 0.22, '#3D3A8C', 'basophil', [1.2, 1, 0.9]); granules(c, 0.4, 12, 0.07, '#2E2A70', 'basophil', 9);
+      c = [-0.5, -0.65, 0.9];
+      wbc(c, 0.32, '#7FA8E0', 'lymphocyte'); ball(c, 0.27, '#4B3A8C', 'lymphocyte');
+      c = [1.9, 0.65, -0.5];
+      wbc(c, 0.52, '#B59AD6', 'monocyte'); { const k = put(new THREE.TorusGeometry(0.19, 0.1, 10, 20, Math.PI * 1.4), '#6B4C9A', 'monocyte'); k.position.set(...c); k.rotation.set(0.3, 0.4, 0.5); }
+      const prof = [], hh = t => 0.5 * Math.sqrt(1 - t * t) * (0.2 + 0.5 * t * t);
+      for (let i = 0; i <= 10; i++) prof.push(new THREE.Vector2(i / 10 * 0.5, -hh(i / 10)));
+      for (let i = 10; i >= 0; i--) prof.push(new THREE.Vector2(i / 10 * 0.5, hh(i / 10)));
+      const disc = new THREE.LatheGeometry(prof, 22);
+      const clear = (p, d) => taken.every(q => Math.hypot(q[0] - p[0], q[1] - p[1], q[2] - p[2]) > d + q[3]);
+      for (let n = 0, tries = 0; n < 11 && tries < 600; tries++) {
+        const p = [(r() - 0.5) * 4.5, (r() - 0.5) * 2.5, (r() - 0.5) * 2.7];
+        if (!clear(p, 0.55)) continue;
+        taken.push([...p, 0.5]); n++;
+        const m = put(disc, '#D8352F', 'rbc'); m.position.set(...p); m.rotation.set(r() * Math.PI, r() * Math.PI, r() * Math.PI);
+      }
+      for (let n = 0, tries = 0; n < 7 && tries < 400; tries++) {
+        const p = [(r() - 0.5) * 4.6, (r() - 0.5) * 2.6, (r() - 0.5) * 2.8];
+        if (!clear(p, 0.2)) continue;
+        taken.push([...p, 0.12]); n++;
+        const m = ball(p, 0.12, '#E48AB5', 'platelet', [1.3, 0.4, 1]); m.rotation.set(r() * 3, r() * 3, r() * 3);
+      }
+    },
+
+    // White adipose tissue: unilocular cells, one lipid droplet and a flattened nucleus pushed to the rim
+    'adipose-white'() {
+      const r = rng(41), up = V(0, 1, 0), R = 0.72;
+      for (const [x, y, z] of [[-1.55, 0.7, 0], [0, 0.7, 0.2], [1.55, 0.7, -0.1], [-0.8, -0.9, 0.5], [0.8, -0.9, 0.3]]) {
+        ball([x, y, z], R, '#F6E7A8', 'cytoplasm', [1, 1, 1], { opacity: 0.3 });
+        ball([x, y, z], R * 0.92, '#F3D34A', 'lipid', [1, 1, 1], { opacity: 0.85 });
+        const n = V(r() - 0.5, r() * 0.8 + 0.2, r() - 0.2).normalize();
+        const nu = ball(V(x, y, z).addScaledVector(n, R * 0.96).toArray(), 0.2, '#8E5DB0', 'nucleus', [1, 0.35, 1]); nu.quaternion.setFromUnitVectors(up, n);
+      }
+      tube([[-2.5, -0.1, 0], [-0.8, -0.1, 0.1], [0.8, -0.1, 0.1], [2.5, -0.1, 0]], 0.09, '#C8312E', 'capillary');
+    },
+
+    // Brown and beige adipocytes share one builder: droplet count and size, mitochondria count and colour differ
+    'adipose-brown'() { fatCells(rng(43), { nDrop: 11, dropR: 0.12, nMito: 16, mito: '#6E3516' }); },
+    'adipose-beige'() { fatCells(rng(47), { nDrop: 4, dropR: 0.2, nMito: 9, mito: '#A8683C' }); },
+
+    // Fibroblast: spindle cell with branching processes, secretory vesicles and the collagen it releases
+    fibroblast() {
+      const r = rng(51);
+      put(new THREE.BoxGeometry(5.2, 3, 3.2), '#6B5B8C', 'matrix', { opacity: 0.1 });
+      ball([0, 0, 0], 0.5, '#E4A15C', 'body', [2.4, 0.32, 0.7]);
+      ball([0.15, 0.04, 0], 0.22, '#8E5DB0', 'nucleus', [1.6, 0.75, 1]);
+      for (const s of [-1, 1]) {
+        tube([[s * 1.15, 0, 0], [s * 1.9, 0.12, 0.2 * s], [s * 2.5, 0.3, 0.1 * s]], 0.07, '#F0C070', 'processes');
+        tube([[s * 1.9, 0.12, 0.2 * s], [s * 2.3, -0.1, 0.55], [s * 2.5, -0.2, 0.9]], 0.04, '#F0C070', 'processes');
+        tube([[s * 0.6, 0.05, 0.3], [s * 0.7, 0.15, 0.8], [s * 0.9, 0.3, 1.1]], 0.04, '#F0C070', 'processes');
+      }
+      for (let k = 0; k < 9; k++) ball([(r() - 0.5) * 1.6, 0.14 + (r() - 0.5) * 0.1, (r() - 0.5) * 0.5 + (k % 2 ? 0.28 : -0.28)], 0.045, '#F5E56B', 'vesicles');
+      const lay = (z, y, dy) => { const pts = [[-2.5, y, z], [-1, y + dy, z + 0.1], [0.6, y - dy, z - 0.1], [2.5, y, z]]; for (const o of [0, 0.1, -0.1]) tube(pts.map(p => [p[0], p[1] + o, p[2]]), 0.045, '#8C9BE8', 'collagen'); };
+      lay(0.65, 0.5, 0.15); lay(-0.7, 0.35, -0.12); lay(0.2, -0.65, 0.1); lay(-0.3, 1.0, 0.1); lay(1.15, -0.3, -0.1);
+    },
+
+    // Osteocyte: cells in lacunae within concentric bone lamellae, linked by canaliculi to a central (Haversian) canal
+    osteocyte() {
+      const r = rng(61);
+      put(new THREE.BoxGeometry(5.2, 3, 3.2), '#E9DDC3', 'matrix', { opacity: 0.18 });
+      for (const rad of [0.75, 1.05, 1.35]) { const l = put(new THREE.CylinderGeometry(rad, rad, 5.2, 36, 1, true), '#D9C7A0', 'lamellae', { opacity: 0.22 }); l.rotation.z = Math.PI / 2; }
+      const cn = put(new THREE.CylinderGeometry(0.42, 0.42, 5.2, 24, 1, true), '#F2B8A0', 'canal', { opacity: 0.3 }); cn.rotation.z = Math.PI / 2;
+      tube([[-2.6, 0, 0.05], [0, 0.05, -0.05], [2.6, 0, 0.05]], 0.17, '#C8312E', 'canal');
+      const cells = [];
+      for (let k = 0; k < 9; k++) {
+        const rad = k % 3 === 2 ? 1.2 : 0.9, a = k * 2.4 + 0.3, x = -2 + (k % 5) * 1 + r() * 0.4;
+        const p = [x, Math.cos(a) * rad, Math.sin(a) * rad], rot = V(0, Math.cos(a), Math.sin(a)).normalize();
+        cells.push(p);
+        const lac = ball(p, 0.19, '#8A6F4A', 'lacuna', [1.6, 1, 1], { opacity: 0.4 });
+        const oc = ball(p, 0.13, '#5B9FC4', 'osteocyte', [1.6, 0.9, 0.9]);
+        for (const m of [lac, oc]) m.quaternion.setFromUnitVectors(V(0, 1, 0), rot).multiply(new THREE.Quaternion().setFromAxisAngle(V(1, 0, 0), Math.PI / 2));
+        tube([p, [p[0] + 0.05, p[1] * 0.7, p[2] * 0.7], [p[0] + 0.1, p[1] * 0.46, p[2] * 0.46]], 0.025, '#3F7F9E', 'canaliculi');
+      }
+      for (let i = 0; i < cells.length; i++) for (let j = i + 1; j < cells.length; j++) {
+        const a = cells[i], b = cells[j];
+        if (Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]) < 1.3) tube([a, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2 * 1.05, (a[2] + b[2]) / 2 * 1.05], b], 0.02, '#3F7F9E', 'canaliculi');
+      }
     },
 
     // Three muscle types: skeletal, cardiac and smooth, fibres along x
@@ -220,7 +382,7 @@ export async function createTissueView(host, { onPick, elements }) {
         g.computeVertexNormals();
         const m = put(g, '#6C7F3A', 'cisternae'); m.rotation.x = -Math.PI / 2; m.position.y = k * 0.38 - 0.76;
         if (k < 4) { const l = put(new THREE.BoxGeometry(3.3, 0.22, 2.1), '#D6DEB0', 'lumen', { opacity: 0.18 }); l.position.y = k * 0.38 - 0.57; }
-        const ribo = new THREE.InstancedMesh(new THREE.SphereGeometry(0.055, 8, 6), new THREE.MeshStandardMaterial({ color: '#2F5FA8', roughness: 0.5 }), 90), d = new THREE.Object3D();
+        const ribo = new THREE.InstancedMesh(new THREE.SphereGeometry(0.055, 8, 6), new THREE.MeshStandardMaterial({ color: RIBOSOME, roughness: 0.5 }), 90), d = new THREE.Object3D();
         for (let i = 0; i < 90; i++) { d.position.set((r() - 0.5) * 3.2, k * 0.38 - 0.76 + 0.09, (r() - 0.5) * 2.0); d.updateMatrix(); ribo.setMatrixAt(i, d.matrix); }
         ribo.userData.part = 'ribosome'; ribo.userData.base = 1; group.add(ribo); meshes.push(ribo);
       }
@@ -235,7 +397,7 @@ export async function createTissueView(host, { onPick, elements }) {
       const r = rng(15);
       for (let i = 0; i < 14; i++) {
         const low = i < 7, a = r() * Math.PI * 2, d = 0.8 + r() * 0.5;
-        ball([Math.cos(a) * d, low ? -0.95 + r() * 0.2 : 0.75 + r() * 0.5, Math.sin(a) * d * 0.7], 0.08, '#E8A33D', 'vesicles');
+        ball([Math.cos(a) * d, low ? -0.95 + r() * 0.2 : 0.75 + r() * 0.5, Math.sin(a) * d * 0.7], 0.08, SURFACE_LAYER, 'vesicles');
       }
     },
 
@@ -243,7 +405,7 @@ export async function createTissueView(host, { onPick, elements }) {
       put(new THREE.SphereGeometry(1.4, 36, 24), '#7A4A8C', 'membrane', { opacity: 0.3 });
       put(new THREE.SphereGeometry(1.32, 32, 20), '#C9B0D6', 'lumen', { opacity: 0.18 });
       const r = rng(31);
-      for (let i = 0; i < 70; i++) { const v = V(r() - 0.5, r() - 0.5, r() - 0.5).normalize().multiplyScalar(Math.cbrt(r()) * 1.1); ball(v.toArray(), 0.07, '#E8A33D', 'enzymes'); }
+      for (let i = 0; i < 70; i++) { const v = V(r() - 0.5, r() - 0.5, r() - 0.5).normalize().multiplyScalar(Math.cbrt(r()) * 1.1); ball(v.toArray(), 0.07, SURFACE_LAYER, 'enzymes'); }
     },
 
     perox() {
@@ -272,7 +434,7 @@ export async function createTissueView(host, { onPick, elements }) {
 
     microtubule() {     // 13 protofilaments of alternating alpha and beta tubulin
       const N = 13, rows = 14, R = 0.9, dim = 0.26, geo = new THREE.SphereGeometry(0.13, 12, 8);
-      const mats = { alpha: new THREE.MeshStandardMaterial({ color: '#2E7D9A', roughness: 0.5 }), beta: new THREE.MeshStandardMaterial({ color: '#E8A33D', roughness: 0.5 }) };
+      const mats = { alpha: new THREE.MeshStandardMaterial({ color: TUBULIN_ALPHA, roughness: 0.5 }), beta: new THREE.MeshStandardMaterial({ color: TUBULIN_BETA, roughness: 0.5 }) };
       const inst = { alpha: new THREE.InstancedMesh(geo, mats.alpha, N * rows), beta: new THREE.InstancedMesh(geo, mats.beta, N * rows) }, d = new THREE.Object3D();
       let ia = 0, ib = 0;
       for (let p = 0; p < N; p++) for (let k = 0; k < rows * 2; k++) {
@@ -299,32 +461,32 @@ export async function createTissueView(host, { onPick, elements }) {
       for (let i = 0; i < 60; i++) { const v = V(r() - 0.5, r() - 0.5, r() - 0.5).normalize().multiplyScalar(1.15 + r() * 0.3); ball(v.toArray(), 0.05, '#E8A8A0', 'pcm'); }
       for (let k = 0; k < 9; k++) {
         const v = V(r() - 0.5, r() - 0.5, r() - 0.5).normalize(), w = v.clone().multiplyScalar(1.4), e = v.clone().multiplyScalar(3.2 + r() * 0.8);
-        tube([w.toArray(), w.clone().lerp(e, 0.5).add(V(0, 0.1, 0)).toArray(), e.toArray()], 0.04, '#2E7D9A', 'mt');
+        tube([w.toArray(), w.clone().lerp(e, 0.5).add(V(0, 0.1, 0)).toArray(), e.toArray()], 0.04, TUBULIN_ALPHA, 'mt');
       }
     },
 
     // ── Epithelial subtypes: one sheet of cells on a basement membrane, built from per-layer specs ──
-    'simple-squamous'() { epi([{ part: 'cell', color: '#E8A33D', r: 0.5, h: 0.1, y: 0 }]); },
-    'simple-cuboidal'() { epi([{ part: 'cell', color: '#E8A33D', r: 0.4, h: 0.7, y: 0 }]); },
+    'simple-squamous'() { epi([{ part: 'cell', color: SURFACE_LAYER, r: 0.5, h: 0.1, y: 0 }]); },
+    'simple-cuboidal'() { epi([{ part: 'cell', color: SURFACE_LAYER, r: 0.4, h: 0.7, y: 0 }]); },
     'simple-columnar'() {
-      epi([{ part: 'cell', color: '#E8A33D', r: 0.38, h: 1.5, y: 0, nuc: 0.22, skip: [5, 12] }]);
+      epi([{ part: 'cell', color: SURFACE_LAYER, r: 0.38, h: 1.5, y: 0, nuc: 0.22, skip: [5, 12] }]);
       const cols = 6, rows = 3, pitch = 0.85;
       for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) {
         const x = (i - (cols - 1) / 2) * pitch + (j % 2) * 0.25 - 0.12, z = (j - (rows - 1) / 2) * pitch, k = i * rows + j;
         if (k === 5 || k === 12) { const g = ball([x, 1.0, z], 0.36, '#6FC3DF', 'goblet', [1, 1.5, 1]); ball([x, 0.35, z], 0.2, '#8E5DB0', 'nucleus'); continue; }
-        for (let m = 0; m < 6; m++) { const a = m / 6 * Math.PI * 2; put(new THREE.CylinderGeometry(0.014, 0.014, 0.2, 5), '#7C8FB0', 'apical').position.set(x + Math.cos(a) * 0.17, 1.6, z + Math.sin(a) * 0.17); }
-        put(new THREE.CylinderGeometry(0.014, 0.014, 0.2, 5), '#7C8FB0', 'apical').position.set(x, 1.6, z);
+        for (let m = 0; m < 6; m++) { const a = m / 6 * Math.PI * 2; put(new THREE.CylinderGeometry(0.014, 0.014, 0.2, 5), '#8EC5F0', 'apical').position.set(x + Math.cos(a) * 0.17, 1.6, z + Math.sin(a) * 0.17); }
+        put(new THREE.CylinderGeometry(0.014, 0.014, 0.2, 5), '#8EC5F0', 'apical').position.set(x, 1.6, z);
       }
     },
     'stratified-squamous'() {
-      epi([{ part: 'basal', color: '#D98E2B', r: 0.4, h: 0.5, y: 0 }, { part: 'intermediate', color: '#E0B15C', r: 0.44, h: 0.4, y: 0.5 }, { part: 'intermediate', color: '#E0B15C', r: 0.46, h: 0.3, y: 0.9 },
-        { part: 'surface', color: '#E8A33D', r: 0.5, h: 0.1, y: 1.2 }, { part: 'surface', color: '#E8A33D', r: 0.5, h: 0.1, y: 1.32, shift: 0.3 }]);
+      epi([{ part: 'basal', color: BASAL_LAYER, r: 0.4, h: 0.5, y: 0 }, { part: 'intermediate', color: MIDDLE_LAYER, r: 0.44, h: 0.4, y: 0.5 }, { part: 'intermediate', color: MIDDLE_LAYER, r: 0.46, h: 0.3, y: 0.9 },
+        { part: 'surface', color: SURFACE_LAYER, r: 0.5, h: 0.1, y: 1.2 }, { part: 'surface', color: SURFACE_LAYER, r: 0.5, h: 0.1, y: 1.32, shift: 0.3 }]);
     },
     'stratified-cuboidal'() {
-      epi([{ part: 'basal', color: '#D98E2B', r: 0.4, h: 0.55, y: 0 }, { part: 'surface', color: '#E8A33D', r: 0.4, h: 0.55, y: 0.55, shift: 0.2 }]);
+      epi([{ part: 'basal', color: BASAL_LAYER, r: 0.4, h: 0.55, y: 0 }, { part: 'surface', color: SURFACE_LAYER, r: 0.4, h: 0.55, y: 0.55, shift: 0.2 }]);
     },
     'stratified-columnar'() {
-      epi([{ part: 'basal', color: '#D98E2B', r: 0.4, h: 0.5, y: 0 }, { part: 'surface', color: '#E8A33D', r: 0.38, h: 1.1, y: 0.5, every: 1, shift: 0.2 }]);
+      epi([{ part: 'basal', color: BASAL_LAYER, r: 0.4, h: 0.5, y: 0 }, { part: 'surface', color: SURFACE_LAYER, r: 0.38, h: 1.1, y: 0.5, every: 1, shift: 0.2 }]);
     },
     pseudostratified() {
       const r = rng(8), cols = 6, rows = 3, pitch = 0.85;
@@ -333,9 +495,9 @@ export async function createTissueView(host, { onPick, elements }) {
         const x = (i - (cols - 1) / 2) * pitch + (j % 2) * 0.25 - 0.12, z = (j - (rows - 1) / 2) * pitch, k = i * rows + j, short = k % 3 === 1, goblet = k === 5 || k === 14;
         const h = short ? 0.55 : 1.7;
         if (goblet) { ball([x, 1.15, z], 0.34, '#6FC3DF', 'goblet', [1, 1.7, 1]); ball([x, 0.4, z], 0.18, '#8E5DB0', 'nucleus'); continue; }
-        const c = put(new THREE.CylinderGeometry(short ? 0.32 : 0.28, 0.3, h, 6), short ? '#D98E2B' : '#E8A33D', short ? 'basal-cell' : 'ciliated'); c.position.set(x, 0.05 + h / 2, z);
+        const c = put(new THREE.CylinderGeometry(short ? 0.32 : 0.28, 0.3, h, 6), short ? BASAL_LAYER : SURFACE_LAYER, short ? 'basal-cell' : 'ciliated'); c.position.set(x, 0.05 + h / 2, z);
         ball([x, 0.25 + r() * (short ? 0.2 : 0.95), z], 0.17, '#8E5DB0', 'nucleus', [0.9, 1.3, 0.9]);
-        if (!short) for (let m = 0; m < 7; m++) { const a = m / 7 * Math.PI * 2, d = m ? 0.17 : 0; put(new THREE.CylinderGeometry(0.012, 0.012, 0.26, 5), '#7C8FB0', 'cilia').position.set(x + Math.cos(a) * d, 1.9, z + Math.sin(a) * d); }
+        if (!short) for (let m = 0; m < 7; m++) { const a = m / 7 * Math.PI * 2, d = m ? 0.17 : 0; put(new THREE.CylinderGeometry(0.012, 0.012, 0.26, 5), '#8EC5F0', 'cilia').position.set(x + Math.cos(a) * d, 1.9, z + Math.sin(a) * d); }
       }
     },
     transitional() {
@@ -344,13 +506,13 @@ export async function createTissueView(host, { onPick, elements }) {
       const cols = 6, rows = 3, pitch = 0.85;
       for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) {
         const x = (i - (cols - 1) / 2) * pitch + (j % 2) * 0.25 - 0.12, z = (j - (rows - 1) / 2) * pitch;
-        const b = put(new THREE.CylinderGeometry(0.3, 0.3, 0.4, 6), '#D98E2B', 'basal'); b.position.set(x, 0.3, z);
+        const b = put(new THREE.CylinderGeometry(0.3, 0.3, 0.4, 6), BASAL_LAYER, 'basal'); b.position.set(x, 0.3, z);
         ball([x, 0.3, z], 0.14, '#8E5DB0', 'nucleus');
-        const m = put(new THREE.ConeGeometry(0.36, 0.7, 6), '#E0B15C', 'intermediate'); m.position.set(x, 0.85, z);
+        const m = put(new THREE.ConeGeometry(0.36, 0.7, 6), MIDDLE_LAYER, 'intermediate'); m.position.set(x, 0.85, z);
         ball([x, 0.8, z], 0.13, '#8E5DB0', 'nucleus');
       }
       for (const [x, z] of [[-1.6, -0.6], [-0.1, -0.6], [1.4, -0.6], [-0.9, 0.7], [0.6, 0.7], [2.0, 0.7]]) {
-        const d = ball([x, 1.15, z], 0.68, '#E8A33D', 'umbrella', [1, 0.55, 1]);
+        const d = ball([x, 1.15, z], 0.68, SURFACE_LAYER, 'umbrella', [1, 0.55, 1]);
         ball([x, 1.2, z], 0.17, '#8E5DB0', 'nucleus');
       }
     },
@@ -386,9 +548,9 @@ export async function createTissueView(host, { onPick, elements }) {
       const cols = 6, rows = 3, pitch = 0.85;
       for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) {
         const x = (i - (cols - 1) / 2) * pitch, z = (j - 1) * 0.85;
-        const c = put(new THREE.CylinderGeometry(0.38, 0.36, 0.9, 6), '#E8A33D', 'cells'); c.position.set(x, -0.1, z);
+        const c = put(new THREE.CylinderGeometry(0.38, 0.36, 0.9, 6), SURFACE_LAYER, 'cells'); c.position.set(x, -0.1, z);
         ball([x, -0.3, z], 0.17, '#8E5DB0', 'nucleus');
-        for (let m = 0; m < 6; m++) { const a = m / 6 * Math.PI * 2, d = m ? 0.17 : 0; put(new THREE.CylinderGeometry(0.014, 0.014, 0.5, 5), '#7C8FB0', 'cilia').position.set(x + Math.cos(a) * d, 0.6, z + Math.sin(a) * d); }
+        for (let m = 0; m < 6; m++) { const a = m / 6 * Math.PI * 2, d = m ? 0.17 : 0; put(new THREE.CylinderGeometry(0.014, 0.014, 0.5, 5), '#8EC5F0', 'cilia').position.set(x + Math.cos(a) * d, 0.6, z + Math.sin(a) * d); }
       }
     },
     oligodendrocyte() {
@@ -455,6 +617,56 @@ export async function createTissueView(host, { onPick, elements }) {
       for (const d of [V(1, 0.5, 0.3), V(1, -0.4, 0.4), V(1, 0.1, -0.6)]) branch(V(0.9, 0.1, 0), d.normalize(), 0.7, 0.045, 1, 'axon', '#E8B04A');
     },
 
+    // General eukaryotic cell: generalised animal cell after a textbook figure. Shapes and positions are illustrative, not to scale.
+    'eukaryote-general'() {
+      const r = rng(11), CX = 5, CY = 3, CZ = 4, NUC = V(1.7, 0.4, -0.4), NR = 1.5;
+      ball([0, 0, 0], 1, '#E8B04A', 'membrane', [CX, CY, CZ], { opacity: 0.16 });
+      ball([0, 0, 0], 1, '#F2D27A', 'cytoplasm', [CX * 0.97, CY * 0.97, CZ * 0.97], { opacity: 0.08 });
+      // nucleus: envelope, chromatin, nucleolus
+      ball(NUC.toArray(), NR, '#8E7BC4', 'envelope', [1, 1, 1], { opacity: 0.3 });
+      ball(NUC.toArray(), NR * 0.8, '#B9A8E0', 'chromatin', [1, 1, 1], { opacity: 0.55 });
+      ball(NUC.clone().add(V(0.15, 0.1, 0.2)).toArray(), 0.4, '#5B4B9A', 'nucleolus');
+      const inside = (p, pad = 0) => (p.x / (CX - pad)) ** 2 + (p.y / (CY - pad)) ** 2 + (p.z / (CZ - pad)) ** 2 < 1 && p.distanceTo(NUC) > NR + 0.15;
+      const spot = (pad = 0.5) => { for (;;) { const p = V((r() * 2 - 1) * CX, (r() * 2 - 1) * CY, (r() * 2 - 1) * CZ); if (inside(p, pad)) return p; } };
+      const dots = (n, rad, color, part, at) => {
+        const im = new THREE.InstancedMesh(new THREE.SphereGeometry(rad, 8, 6), new THREE.MeshStandardMaterial({ color, roughness: 0.5 }), n), d = new THREE.Object3D();
+        for (let k = 0; k < n; k++) { d.position.copy(at()); d.updateMatrix(); im.setMatrixAt(k, d.matrix); }
+        im.userData.part = part; im.userData.base = 1; group.add(im); meshes.push(im);
+      };
+      // rough ER: flattened sheets wrapped on the near side of the nucleus, ribosomes on the faces
+      const sheetPts = [];
+      for (let i = 0; i < 7; i++) {
+        const rad = NR + 0.25 + i * 0.22, sh = ball(NUC.toArray(), rad, '#E27C9B', 'er-rough', [0.55, 1, 1.05], { opacity: 0.45 });
+        sh.geometry.dispose(); sh.geometry = new THREE.SphereGeometry(rad, 28, 16, -Math.PI * 0.55, Math.PI * 0.65, Math.PI * 0.2, Math.PI * 0.6);
+        sheetPts.push(rad);
+      }
+      dots(160, 0.045, '#8B1E2D', 'ribosome', () => { const rad = sheetPts[Math.floor(r() * sheetPts.length)], a = Math.PI * (-0.55 + r() * 0.65), b = Math.PI * (0.2 + r() * 0.6); return V(NUC.x - rad * Math.sin(b) * Math.cos(a) * 0.55 - 0.03, NUC.y + rad * Math.cos(b), NUC.z + rad * Math.sin(b) * Math.sin(a) * 1.05); });
+      dots(70, 0.045, '#8B1E2D', 'ribosome', () => spot());
+      // smooth ER: branching tubules
+      for (let k = 0; k < 7; k++) { const a = V(-1.6 + r() * 0.6, -1.4 + r() * 0.5, -1.6 + r() * 2.6), b = a.clone().add(V((r() - 0.5) * 1.6, (r() - 0.5) * 1.0, (r() - 0.5) * 1.6)), c = b.clone().add(V((r() - 0.5) * 1.2, (r() - 0.5) * 0.8, (r() - 0.5) * 1.2)); tube([a.toArray(), b.toArray(), c.toArray()], 0.11, '#C2417F', 'er-smooth'); ball(c.toArray(), 0.16, '#C2417F', 'er-smooth'); }
+      // Golgi: curved stack with vesicles
+      const G = V(2.2, -1.7, 1.7);
+      for (let i = 0; i < 5; i++) ball(G.clone().add(V(0, i * 0.17, 0)).toArray(), 0.9 - Math.abs(i - 2) * 0.1, '#E8923A', 'golgi', [1, 0.09, 0.55]);
+      for (let k = 0; k < 6; k++) ball(G.clone().add(V(-1.0 + r() * 2, r() * 0.9 - 0.2, 0.7 + r() * 0.3)).toArray(), 0.1, '#F2B36B', 'golgi');
+      // mitochondria: outer membrane with an inner capsule for the cristae
+      for (const [pos, rot] of [[V(-3, 1.1, 1.4), 0.5], [V(-3.2, -1.2, -1.4), -0.4]]) {
+        const o = put(new THREE.CapsuleGeometry(0.42, 1.1, 8, 16), '#D9534F', 'mito', { opacity: 0.55 }), i = put(new THREE.CapsuleGeometry(0.26, 0.9, 8, 16), '#F2B8A0', 'mito');
+        for (const m of [o, i]) { m.position.copy(pos); m.rotation.set(0.3, 0, Math.PI / 2 + rot); }
+      }
+      // lysosomes, vacuole
+      for (const p of [V(0.5, 2.2, 1.6), V(-1.4, 0.2, 2.7), V(3.4, 1.6, 2.0)]) ball(p.toArray(), 0.28, '#8A8F98', 'lysosome');
+      ball([-0.4, 2.4, -1.6], 0.6, '#B6BCC6', 'vacuole', [1, 0.7, 1], { opacity: 0.55 });
+      // centrioles: two barrels at right angles, microtubules radiating from them
+      const Cn = V(-0.9, 1.4, 0.8);
+      for (const rotz of [0, Math.PI / 2]) { const c = put(new THREE.CylinderGeometry(0.13, 0.13, 0.55, 12), '#E8D84A', 'centriole'); c.position.copy(Cn).add(V(rotz ? 0.18 : 0, rotz ? 0 : 0.18, 0)); c.rotation.z = rotz; }
+      for (let k = 0; k < 14; k++) { const d = V(r() * 2 - 1, r() * 2 - 1, r() * 2 - 1).normalize(), end = Cn.clone().addScaledVector(d, 1.5 + r() * 2.2); if (!inside(end, 0.2)) continue; tube([Cn.toArray(), Cn.clone().lerp(end, 0.5).add(V((r() - 0.5) * 0.3, (r() - 0.5) * 0.3, (r() - 0.5) * 0.3)).toArray(), end.toArray()], 0.03, '#B8793A', 'microtubule'); }
+      // microfilaments under the membrane, intermediate filaments around the nucleus
+      for (let k = 0; k < 20; k++) { const a = r() * Math.PI * 2, b = (r() - 0.5) * Math.PI * 0.8, q = (t) => V(Math.cos(a + t) * Math.cos(b) * (CX - 0.25), Math.sin(b + t * 0.4) * (CY - 0.25), Math.sin(a + t) * Math.cos(b) * (CZ - 0.25)); tube([q(0).toArray(), q(0.18).toArray(), q(0.36).toArray()], 0.025, '#4F8FD6', 'microfilament'); }
+      for (let k = 0; k < 10; k++) { const d = V(r() * 2 - 1, r() * 2 - 1, r() * 2 - 1).normalize(), a = NUC.clone().addScaledVector(d, NR + 0.2), e = NUC.clone().addScaledVector(d, NR + 1.6 + r()); if (!inside(e, 0.3)) continue; tube([a.toArray(), a.clone().lerp(e, 0.5).add(V((r() - 0.5) * 0.4, (r() - 0.5) * 0.4, (r() - 0.5) * 0.4)).toArray(), e.toArray()], 0.04, '#6F9E6A', 'intermediate'); }
+      // glycogen granules in clusters
+      for (let c = 0; c < 4; c++) { const ctr = spot(1), n = 14; dots(n, 0.06, '#D4A017', 'glycogen', () => ctr.clone().add(V((r() - 0.5) * 0.7, (r() - 0.5) * 0.7, (r() - 0.5) * 0.7))); }
+    },
+
     // Bacterial cell (E. coli): capsule envelope, nucleoid, plasmids, ribosomes, pili and flagella. Adapted from the supplied procedural model.
     ecoli() {
       const r = rng(7), R = 2, L = 4;
@@ -469,7 +681,7 @@ export async function createTissueView(host, { onPick, elements }) {
         const p = put(new THREE.TorusGeometry(0.3, 0.03, 8, 24), '#facc15', 'plasmid');
         p.position.set((r() - 0.5) * 3.0, (r() - 0.5) * 1.2, (r() - 0.5) * 1.2); p.rotation.set(r() * Math.PI, r() * Math.PI, 0);
       }
-      const ribo = new THREE.InstancedMesh(new THREE.SphereGeometry(0.06, 8, 6), new THREE.MeshStandardMaterial({ color: '#60a5fa', roughness: 0.5 }), 150), d = new THREE.Object3D();
+      const ribo = new THREE.InstancedMesh(new THREE.SphereGeometry(0.06, 8, 6), new THREE.MeshStandardMaterial({ color: RIBOSOME_NEURON, roughness: 0.5 }), 150), d = new THREE.Object3D();
       for (let k = 0; k < 150; k++) { d.position.set((r() - 0.5) * 3.4, (r() - 0.5) * 1.5, (r() - 0.5) * 1.5); d.updateMatrix(); ribo.setMatrixAt(k, d.matrix); }
       ribo.userData.part = 'ribosome'; ribo.userData.base = 1; group.add(ribo); meshes.push(ribo);
       const pos = body.attributes.position, nor = body.attributes.normal, up = V(0, 1, 0), n = V(0, 0, 0);

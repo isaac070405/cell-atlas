@@ -3,21 +3,40 @@ import { loadStrings, setLang, getLang, applyStatic, html, text, esc } from './i
 import { buildRuler, renderRuler } from './ruler.js';
 import { initCompare, renderCompare, renderChart, columnCells, resolve, valueText, comp } from './compare.js';
 import { buildModel, crowded } from './cellmodel.js';
-import { showStructure } from './molview.js';
+import { showStructure, setDomainMap } from './molview.js';
 
-const load = p => fetch(p).then(r => r.json());
-const [catalog, { citations }, links, tours, anatomy, tissues, organelles, atoms, ploc] = await Promise.all([
-  load('data/catalog.json'), load('data/citations.json'), load('data/links.json'), load('data/tour-points.json'), load('data/anatomy.json'), load('data/tissues.json'), load('data/organelles.json'), load('data/atoms.json'), load('data/protein-location.json'),
-]);
+// The pathway diagrams moved to Pathway Diagrams; an old ?diagram=<id>&sel=<part> link goes there
+const oldDiagram = new URLSearchParams(location.search);
+if (/^[a-z0-9-]+$/.test(oldDiagram.get('diagram') ?? '')) {
+  location.replace(`https://isaac070405.github.io/Diagrams/pathways/?diagram=${oldDiagram.get('diagram')}${/^[a-z0-9-]+$/.test(oldDiagram.get('sel') ?? '') ? `&sel=${oldDiagram.get('sel')}` : ''}`);
+  await new Promise(() => {});
+}
+
+const load = p => fetch(p).then(r => { if (!r.ok) throw new Error(`${p}: HTTP ${r.status}`); return r.json(); });
+// Data files come from one origin; a failed one leaves nothing to draw, so say so instead of showing a blank page
+function bootFailed(err) {
+  console.error('Cell Atlas data failed to load', err);
+  const el = document.getElementById('vp-empty');
+  if (!el) return;
+  el.setAttribute('role', 'alert');
+  el.innerHTML = 'Cell Atlas could not load its data. Check your connection and reload the page.<br>細胞圖譜無法載入資料。請檢查網絡連線後重新載入頁面。';
+}
+let data;
+try {
+  data = await Promise.all([
+    load('data/catalog.json'), load('data/citations.json'), load('data/links.json'), load('data/tour-points.json'), load('data/anatomy.json'), load('data/tissues.json'), load('data/organelles.json'), load('data/atoms.json'), load('data/protein-location.json'), load('data/bcl2-compare.json'),
+  ]);
+} catch (err) { bootFailed(err); throw err; }
+const [catalog, { citations }, links, tours, anatomy, tissues, organelles, atoms, ploc, bcl2] = data;
 const $ = id => document.getElementById(id);
 // Cell types: colour is the --kind-* token, group is the domain-level class
 const KINDS = [
   { id: 'animal', hex: '#C62828', group: 'eukaryote' }, { id: 'plant', hex: '#2E7D32', group: 'eukaryote' }, { id: 'fungal', hex: '#795548', group: 'eukaryote' }, { id: 'protist', hex: '#FFB300', group: 'eukaryote' },
-  { id: 'bacterial', hex: '#00ACC1', group: 'prokaryote' }, { id: 'archaeal', hex: '#E64A19', group: 'prokaryote' }, { id: 'virus', hex: '#8E24AA', group: 'noncellular' },
+  { id: 'bacterial', hex: '#00ACC1', group: 'prokaryote' }, { id: 'archaeal', hex: '#E96035', group: 'prokaryote' }, { id: 'virus', hex: '#8E24AA', group: 'noncellular' },
 ];
 const GROUPS = ['noncellular', 'prokaryote', 'eukaryote'];
-const kindLegend = () => `<h4>${html('legend.title')}</h4>` + GROUPS.map(g => `<div class="kl-group"><span>${html('group.' + g)}</span>${KINDS.filter(k => k.group === g).map(k => `<span class="kl-item" style="--k:var(--kind-${k.id})"><span class="sw"></span>${html('kind.' + k.id)}</span>`).join('')}</div>`).join('');
-initCompare(catalog);
+const kindLegend = () => `<h3>${html('legend.title')}</h3>` + GROUPS.map(g => `<div class="kl-group"><span>${html('group.' + g)}</span>${KINDS.filter(k => k.group === g).map(k => `<span class="kl-item" style="--k:var(--kind-${k.id})"><span class="sw"></span>${html('kind.' + k.id)}</span>`).join('')}</div>`).join('');
+initCompare(catalog, bcl2);
 
 // Theme: follows the system until the person picks one
 const THEME = 'hb.theme';
@@ -30,7 +49,7 @@ $('theme-btn').addEventListener('click', () => {
 });
 
 // Language
-setLang(await loadStrings());
+try { setLang(await loadStrings()); } catch (err) { bootFailed(err); throw err; }
 // the embedded 3D Anatomy Model follows the language switch (anatomy/zh-hant.js reads it)
 const sendLang = () => { const f = $('vp-anatomy'); if (f && f.contentWindow) f.contentWindow.postMessage({ type: 'lang', lang: getLang() }, location.origin); };
 document.querySelectorAll('[data-lang-set]').forEach(b => b.addEventListener('click', () => {
@@ -42,6 +61,7 @@ document.querySelectorAll('[data-lang-set]').forEach(b => b.addEventListener('cl
 buildRuler();
 onChange(render);
 
+$('mol-domain').addEventListener('change', e => setDomainMap($('mol'), e.target.checked).catch(err => console.warn('Mol* look failed', err)));
 $('tour-bar').addEventListener('click', e => {
   const b = e.target.closest('button[data-tour]');
   if (b) setState({ tour: b.dataset.tour || null });
@@ -63,6 +83,8 @@ $('vp-switch').addEventListener('click', e => {
   if (b) setState({ view: b.dataset.view });
 });
 $('vp-compare').addEventListener('click', e => {
+  const k = e.target.closest('button[data-cmp]');
+  if (k) return setState({ cmp: k.dataset.cmp });
   const m = e.target.closest('button[data-muscle]');
   if (m) {
     const s = getState();
@@ -166,7 +188,7 @@ function renderDirections(sm) {
   const d = sm?.directions, el = $('tissue-dir');
   el.hidden = !d;
   if (!d) return;
-  el.innerHTML = `<h4>${html(d.title)}</h4>${d.items.map(i => `<div class="dir-row"><span class="dir-arrow" aria-hidden="true">${i.arrow}</span><div><strong>${html(i.name)}</strong><br><span class="muted">${html(i.text)}</span></div></div>`).join('')}<p class="muted dir-note">${html(d.note)}</p>`;
+  el.innerHTML = `<h3>${html(d.title)}</h3>${d.items.map(i => `<div class="dir-row"><span class="dir-arrow" aria-hidden="true">${i.arrow}</span><div><strong>${html(i.name)}</strong><br><span class="muted">${html(i.text)}</span></div></div>`).join('')}<p class="muted dir-note">${html(d.note)}</p>`;
 }
 // Organelle and atom models: part card plus sizes and function from the catalog compartment, links to structures
 const modelCites = (m, level) => level === 'atom' ? m.cites : (() => { const k = comp(m.compartment); return [...(k?.sizes ?? []).map(z => z.cite), k?.function?.cite].filter(Boolean); })();
@@ -250,13 +272,14 @@ function render(s) {
   $('ro-view').innerHTML = P ? (tissueOf(s) ? html(tissueOf(s).name) : html('hud.nothing')) : C ? (partsFor(s.level).find(p => p.id === s.anat) ? html(partsFor(s.level).find(p => p.id === s.anat).name) : html('hud.anatomy')) : !A && pdb ? `PDB ${esc(pdb.id)}` : compare ? html('view.compare') : cell && A ? html(cell.name) : html('hud.nothing');
 
   // Viewport: queue or comparison for module A, queue for module B
-  $('vp-title').innerHTML = html(compare ? 'compare.title' : A ? 'moduleA.title' : C ? 'moduleC.title' : T ? 'moduleT.title' : O ? 'moduleO.title' : M ? 'moduleM.title' : 'moduleB.title');
+  $('vp-title').innerHTML = html(compare ? (s.cmp === 'bcl2' ? 'compare.bcl2.title' : 'compare.title') : A ? 'moduleA.title' : C ? 'moduleC.title' : T ? 'moduleT.title' : O ? 'moduleO.title' : M ? 'moduleM.title' : 'moduleB.title');
   $('vp-switch').hidden = !A;
   $('vp-switch').querySelectorAll('button').forEach(b => b.setAttribute('aria-checked', b.dataset.view === (compare ? 'compare' : 'cells')));
   const points = B && pdb ? tours.structures[pdb.id]?.points ?? [] : [];
   const point = points.find(p => p.id === s.tour);
   const showMol = B && !!pdb;
   $('vp-empty').hidden = compare || showMol || C;
+  $('onboard-try').hidden = !(A && !s.cell && !compare);
   document.body.classList.toggle('level-c', C);
   const fr = $('vp-anatomy');
   fr.hidden = !C;
@@ -284,7 +307,9 @@ function render(s) {
   if (showMol) {
     $('tour-bar').innerHTML = [{ id: '', label: { en: text('tour.whole') } }, ...points].map(p =>
       `<li><button data-tour="${esc(p.id)}" aria-pressed="${(p.id || null) === (s.tour || null) || (!p.id && !point)}">${p.id ? html(p.label) : html('tour.whole')}</button></li>`).join('');
-    sync3dMol(pdb.id, point);
+    const large = pdb.domainMap !== false;
+    $('mol-domain').closest('label').hidden = !large;
+    sync3dMol(pdb.id, point, tours.structures[pdb.id]?.domains?.items, large);
   }
   if (compare) {
     $('vp-compare').innerHTML = renderCompare(s);
@@ -310,13 +335,15 @@ function render(s) {
 
   // Panel 3: every source behind a number on screen
   const ids = new Set();
-  if (compare) columnCells(s.muscle).forEach(c => c.data && ids.add(c.data));
+  if (compare && s.cmp === 'bcl2') ids.add(bcl2.cite);
+  else if (compare) columnCells(s.muscle).forEach(c => c.data && ids.add(c.data));
   if (A && cell?.data) ids.add(cell.data);
-  if (B && pdb?.cite) ids.add(pdb.cite);
-  if (B && pdb) Object.values(ploc.genes).filter(e => e.structure === pdb.id || (point && ploc.genes[point.subunit] === e)).forEach(e => ids.add(e.source === 'uniprot' ? ploc.citeUniprot : ploc.cite));
+  if (B && pdb?.cite) [].concat(pdb.cite).forEach(id => ids.add(id));
+  if (B && pdb) Object.values(ploc.genes).filter(e => hasStructure(e, pdb.id) || (point && ploc.genes[point.subunit] === e)).forEach(e => ids.add(e.source === 'uniprot' ? ploc.citeUniprot : ploc.cite));
   if (A && !compare && cell?.id === 'hepatocyte') ids.add('bnid-105782');
   if (O || M) (sm ? modelCites(sm, s.level) : []).forEach(id => ids.add(id));
-  $('sources-body').innerHTML = sm && !(O || M) ? `<li class="muted" style="list-style:none;margin-left:-1.4em">${html('tissue.source')}</li>` : ids.size
+  const partCites = sm && !(O || M) ? sm.parts?.find(p => p.id === s.selection)?.cite ?? [] : [];
+  $('sources-body').innerHTML = partCites.length ? partCites.map(id => source(citations[id])).join('') : sm && !(O || M) ? `<li class="muted" style="list-style:none;margin-left:-1.4em">${html('tissue.source')}</li>` : ids.size
     ? [...ids].map(id => source(citations[id])).join('')
     : `<li class="muted" style="list-style:none;margin-left:-1.4em">${html('status.nodata')}</li>`;
 }
@@ -339,7 +366,7 @@ function linkChip(k) {
   const t = links.targets[p];
   const url = t?.deepLink && t.url ? t.url.replace('{id}', encodeURIComponent(id)) : null;
   return url
-    ? `<a class="chip" href="${esc(url)}">${esc(k)}</a>`
+    ? `<a class="chip" href="${esc(url)}"${/^https?:/.test(url) ? ' target="_blank" rel="noopener"' : ''}>${esc(k)}</a>`
     : `<span class="chip" aria-disabled="true" title="${esc(text('link.soon'))}">${esc(k)}</span>`;
 }
 const HIDDEN_LINKS = ['ent', 'spec'];  // Human Biology entries and the Specimen Room are not linked yet
@@ -378,13 +405,13 @@ function orgCard(cell, orgId) {
 
 // Preset view: show the structure in Mol* and select and focus the point, once per change
 let molKey = null;
-async function sync3dMol(id, point) {
+async function sync3dMol(id, point, domains, large) {
   const key = `${id}|${point?.id ?? ''}`;
   if (key === molKey) return;
   molKey = key;
   $('mol-note').innerHTML = html('mol.loading');
   try {
-    if (await showStructure($('mol'), id, point)) $('mol-note').textContent = '';
+    if (await showStructure($('mol'), id, point, domains, large)) $('mol-note').textContent = '';
   } catch (err) {
     molKey = null;
     console.warn('Mol* unavailable', err);
@@ -393,6 +420,8 @@ async function sync3dMol(id, point) {
 }
 
 // Human Protein Atlas location for one gene, or a count and the commonest locations for a whole structure
+// A gene may have more than one structure: `structure` is the main one and `also` lists the others
+const hasStructure = (e, id) => e.structure === id || (e.also ?? []).includes(id);
 const locName = n => html(ploc.locations[n] ?? { en: n, 'zh-Hant': n });
 function locRows(g) {
   const e = ploc.genes[g];
@@ -405,9 +434,9 @@ function locCard(rows, note = true) {
   return rows ? `<h4 class="card-sub">${html('card.loc')}</h4><dl class="kv">${rows}</dl>${note ? `<p class="muted" style="font-size:12.5px">${html('card.loc.note')}</p>` : ''}` : '';
 }
 function structureLoc(id) {
-  const gs = Object.values(ploc.genes).filter(e => e.structure === id);
+  const gs = Object.values(ploc.genes).filter(e => hasStructure(e, id));
   if (!gs.length) return '';
-  if (gs.length === 1) return getState().tour ? '' : locCard(locRows(Object.keys(ploc.genes).find(g => ploc.genes[g].structure === id)));
+  if (gs.length === 1) return getState().tour ? '' : locCard(locRows(Object.keys(ploc.genes).find(g => hasStructure(ploc.genes[g], id))));
   const n = {};
   gs.forEach(e => e.main.forEach(m => { n[m] = (n[m] ?? 0) + 1; }));
   const top = Object.entries(n).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([m, c]) => `${locName(m)} ${c}`).join(', ');
@@ -448,7 +477,8 @@ function card(item, kind) {
 
 function source(c) {
   if (!c) return '';
-  return `<li><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.source)}</a>
+  const title = c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.source)}</a>` : esc(c.source);   // a source with no DOI or link is plain text
+  return `<li>${title}
     <span class="badge ${c.status}">${esc(text(`status.${c.status}`))}</span><br>
     <span>${html(c.detail)}</span><br>
     <span class="muted">${esc([c.species === 'n/a' ? '' : c.species, c.method].filter(Boolean).join(', '))}</span></li>`;

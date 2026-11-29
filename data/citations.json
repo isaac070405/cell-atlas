@@ -379,15 +379,15 @@
       "status": "verified"
     },
     "wang-2013": {
-      "source": "Wang, Smith & Davis (2013) The cytosol and cytoskeleton, Oxford University Press",
+      "source": "Wang, Liu & Portincasa (2013) Eur J Clin Invest 43:1203–1223",
       "detail": {
-        "en": "The cytosol is the gel-like, semifluid material around the organelles, where many metabolic reactions, protein synthesis and signal transduction take place and metabolites are transported",
-        "zh-Hant": "胞質溶膠是圍繞細胞器的凝膠狀半流體物質，許多代謝反應、蛋白質合成和訊號傳遞在此進行，代謝物也在此運輸"
+        "en": "Review of intestinal fatty acid absorption: fatty acid uptake across the brush border depends largely on membrane-associated fatty acid transporters on the apical membrane of enterocytes",
+        "zh-Hant": "腸道脂肪酸吸收綜述：脂肪酸經刷狀緣吸收，主要依賴腸細胞頂端膜上與膜結合的脂肪酸轉運蛋白"
       },
-      "species": "Eukaryotic cells (textbook chapter)",
-      "method": "Book chapter",
+      "species": "Mammals",
+      "method": "Review",
       "year": 2013,
-      "url": "https://doi.org/10.1093/hesc/9780199697328.003.0007",
+      "url": "https://doi.org/10.1111/eci.12161",
       "status": "verified"
     },
     "fahrenkrog-2023": {
@@ -538,6 +538,126 @@
       "url": "https://www.rcsb.org/structure/1ZUM",
       "status": "verified"
     },
+    "muchmore-1996": {
+      "source": "Muchmore et al. (1996) Nature 381:335–341",
+      "detail": {
+        "en": "Human BCL-XL, an inhibitor of programmed cell death, PDB 1MAZ, 2.2 Å; the paper also reports the solution structure",
+        "zh-Hant": "人類 BCL-XL（細胞程序性死亡抑制蛋白），PDB 1MAZ，2.2 Å；論文亦報告溶液結構"
+      },
+      "species": "Human",
+      "method": "X-ray crystallography, 2.2 Å",
+      "year": 1996,
+      "url": "https://www.rcsb.org/structure/1MAZ",
+      "status": "verified"
+    },
+    "petros-2001": {
+      "source": "Petros et al. (2001) Proc Natl Acad Sci USA 98:3012–3017",
+      "detail": {
+        "en": "Human BCL-2, a Bcl-2/Bcl-xL chimera with part of the loop replaced because wild-type BCL-2 behaved poorly in solution, PDB 1G5M",
+        "zh-Hant": "人類 BCL-2；野生型 BCL-2 在溶液中表現不佳，故用部分環區換成 BCL-XL 序列的嵌合體，PDB 1G5M"
+      },
+      "species": "Human",
+      "method": "Solution NMR",
+      "year": 2001,
+      "url": "https://www.rcsb.org/structure/1G5M",
+      "status": "verified"
+    },
+    "moldoveanu-2006": {
+      "source": "Moldoveanu et al. (2006) Mol Cell 24:677–688",
+      "detail": {
+        "en": "Human BAK homodimer (calpain-cleaved BAK, cBAK) with an inhibitory zinc binding site, PDB 2IMS, 1.5 Å",
+        "zh-Hant": "人類 BAK 同源二聚體（鈣蛋白酶切割的 BAK，cBAK），含抑制性鋅結合位點，PDB 2IMS，1.5 Å"
+      },
+      "species": "Human",
+      "method": "X-ray crystallography, 1.48 Å",
+      "year": 2006,
+      "url": "https://www.rcsb.org/structure/2IMS",
+      "status": "verified"
+    },
+    "suzuki-2000": {
+      "source": "Suzuki, Youle & Tjandra (2000) Cell 103:645–654",
+      "detail": {
+        "en": "Human BAX including the C-terminal transmembrane helix α9, nine α-helices, PDB 1F16",
+        "zh-Hant": "人類 BAX（含 C 端跨膜螺旋 α9，共九段 α 螺旋），PDB 1F16"
+      },
+      "species": "Human",
+      "method": "Solution NMR",
+      "year": 2000,
+      "url": "https://www.rcsb.org/structure/1F16",
+      "status": "verified"
+    },
+    "fire-2010": {
+      "source": "Fire et al. (2010) Protein Sci 19:507–519",
+      "detail": {
+        "en": "Human MCL-1 bound to a BH3 peptide from human Bim, PDB 2PQK, 2.0 Å",
+        "zh-Hant": "人類 MCL-1 與人類 Bim 的 BH3 肽複合體，PDB 2PQK，2.0 Å"
+      },
+      "species": "Human",
+      "method": "X-ray crystallography, 2.0 Å",
+      "year": 2010,
+      "url": "https://www.rcsb.org/structure/2PQK",
+      "status": "verified"
+    },
+    "shoulders-2009": {
+      "source": "Shoulders & Raines (2009) Annu Rev Biochem 78:929–958",
+      "detail": {
+        "en": "Review of collagen structure and stability: triple helix, amino acid composition, share of body protein, fibril assembly",
+        "zh-Hant": "膠原蛋白結構與穩定性綜述：三股螺旋、胺基酸組成、佔身體蛋白質的比例、纖維組裝"
+      },
+      "species": "Animals, mainly human",
+      "method": "Review",
+      "year": 2009,
+      "url": "https://doi.org/10.1146/annurev.biochem.77.032207.120833",
+      "status": "verified"
+    },
+    "sikarwar-2016": {
+      "source": "Samad & Sikarwar (2016) Int J Biochem Res Rev 14(3):1–8",
+      "detail": {
+        "en": "Review of collagen in cosmetics and healthcare, with a table of collagen classes, types and tissue distribution",
+        "zh-Hant": "膠原蛋白在美容與保健中的應用綜述，內含膠原蛋白分類、類型及組織分佈表"
+      },
+      "species": "Human, bovine, porcine, marine",
+      "method": "Review",
+      "year": 2016,
+      "url": "https://doi.org/10.9734/IJBCRR/2016/27271",
+      "status": "verified"
+    },
+    "moroy-2005": {
+      "source": "Moroy, Alix & Héry-Huynh (2005) Biopolymers 78:206–220",
+      "detail": {
+        "en": "Human elastin-derived peptides containing the GXXP motif, from the 724-residue tropoelastin sequence (UniProt P15502); molecular dynamics of 128 peptides",
+        "zh-Hant": "含 GXXP 基序的人類彈性蛋白衍生肽，源自 724 個殘基的原彈性蛋白序列（UniProt P15502）；128 條肽的分子動力學模擬"
+      },
+      "species": "Human",
+      "method": "Molecular dynamics (computed)",
+      "year": 2005,
+      "url": "https://doi.org/10.1002/bip.20276",
+      "status": "verified"
+    },
+    "bella-1994": {
+      "source": "Bella et al. (1994) Science 266:75–81",
+      "detail": {
+        "en": "Collagen-like peptide (ProHypGly)4(ProHypAla)(ProHypGly)5, PDB 1CAG, 1.85 Å (title: 1.9 Å); triple helix with a single Gly to Ala substitution",
+        "zh-Hant": "類膠原肽 (ProHypGly)4(ProHypAla)(ProHypGly)5，PDB 1CAG，1.85 Å（標題 1.9 Å）；含單一 Gly→Ala 取代的三股螺旋"
+      },
+      "species": "Synthetic peptide",
+      "method": "X-ray crystallography, 1.85 Å",
+      "year": 1994,
+      "url": "https://www.rcsb.org/structure/1CAG",
+      "status": "verified"
+    },
+    "bcl2-pdb-catalogue": {
+      "source": "Bcl-2 family PDB catalogue compiled for this atlas (data/bcl2-family/)",
+      "detail": {
+        "en": "Unique PDB IDs per family member from UniProt accession searches of the RCSB PDB, with method, best resolution and release years. Counts were recomputed from the catalogue CSV; the catalogue was not re-queried against RCSB.",
+        "zh-Hant": "依 UniProt 登錄號在 RCSB PDB 搜尋所得，按家族成員統計不重複 PDB 編號，並列出方法、最佳解析度與發佈年份。數字由目錄 CSV 重新計算，未再向 RCSB 查詢。"
+      },
+      "species": "Human, with mouse and rat orthologs",
+      "method": "PDB entry counts (X-ray, NMR, cryo-EM)",
+      "year": 2026,
+      "url": "https://github.com/isaac070405/cell-atlas/tree/main/data/bcl2-family",
+      "status": "verified"
+    },
     "hpa-subcellular": {
       "source": "The Human Protein Atlas, subcellular location",
       "detail": {
@@ -563,6 +683,514 @@
       "url": "https://www.uniprot.org/",
       "status": "verified",
       "note": "Fetched from rest.uniprot.org on 2026-11-22 (release not recorded). Licence CC BY 4.0."
+    },
+    "mohandas-2008": {
+      "source": "Mohandas & Gallagher (2008) Blood 112:3939–3948",
+      "detail": {
+        "en": "Review of the red cell membrane: the non-nucleated red cell, its membrane and skeleton, and how they set its mechanical properties",
+        "zh-Hant": "紅血球膜綜述：無核紅血球、其細胞膜與膜骨架，以及它們如何決定紅血球嘅力學特性"
+      },
+      "species": "Mammals, mainly human",
+      "method": "Review",
+      "year": 2008,
+      "url": "https://doi.org/10.1182/blood-2008-07-161166",
+      "status": "verified"
+    },
+    "kolaczkowska-2013": {
+      "source": "Kolaczkowska & Kubes (2013) Nat Rev Immunol 13:159–175",
+      "detail": {
+        "en": "Review of neutrophil life, recruitment to infected or injured tissue and role in acute inflammation",
+        "zh-Hant": "嗜中性粒細胞嘅生命週期、被招募至感染或受傷組織，以及喺急性炎症中嘅角色綜述"
+      },
+      "species": "Mammals, mainly human",
+      "method": "Review",
+      "year": 2013,
+      "url": "https://doi.org/10.1038/nri3399",
+      "status": "verified"
+    },
+    "rothenberg-2006": {
+      "source": "Rothenberg & Hogan (2006) Annu Rev Immunol 24:147–174",
+      "detail": {
+        "en": "Review of eosinophil biology: granule products, host protection against parasites, and roles in asthma and other inflammation",
+        "zh-Hant": "嗜酸性粒細胞生物學綜述：顆粒產物、抵禦寄生蟲，以及喺哮喘同其他炎症中嘅角色"
+      },
+      "species": "Mammals, mainly human",
+      "method": "Review",
+      "year": 2006,
+      "url": "https://doi.org/10.1146/annurev.immunol.24.021605.090720",
+      "status": "verified"
+    },
+    "voehringer-2013": {
+      "source": "Voehringer (2013) Nat Rev Immunol 13:362–375",
+      "detail": {
+        "en": "Review of mast cells and basophils as innate effector cells in allergic responses and defence against pathogens",
+        "zh-Hant": "肥大細胞同嗜鹼性粒細胞作為先天免疫效應細胞，喺過敏反應同抵禦病原體中嘅角色綜述"
+      },
+      "species": "Mammals, mainly human",
+      "method": "Review",
+      "year": 2013,
+      "url": "https://doi.org/10.1038/nri3427",
+      "status": "verified"
+    },
+    "cooper-2006": {
+      "source": "Cooper & Alder (2006) Cell 124:815–822",
+      "detail": {
+        "en": "Review of the adaptive immune system: each lymphocyte bears a unique antigen receptor",
+        "zh-Hant": "適應性免疫系統綜述：每個淋巴細胞帶有獨特嘅抗原受體"
+      },
+      "species": "Mammals, mainly human",
+      "method": "Review",
+      "year": 2006,
+      "url": "https://doi.org/10.1016/j.cell.2006.02.001",
+      "status": "verified"
+    },
+    "vivier-2008": {
+      "source": "Vivier et al. (2008) Nat Immunol 9:503–510",
+      "detail": {
+        "en": "Review of natural killer cells as effector lymphocytes of the innate immune system that limit tumours and infections",
+        "zh-Hant": "自然殺手細胞作為先天免疫效應淋巴細胞，限制腫瘤同感染嘅綜述"
+      },
+      "species": "Mammals, mainly human",
+      "method": "Review",
+      "year": 2008,
+      "url": "https://doi.org/10.1038/ni1582",
+      "status": "verified"
+    },
+    "guilliams-2018": {
+      "source": "Guilliams, Mildner & Yona (2018) Immunity 49:595–613",
+      "detail": {
+        "en": "Review of monocyte subsets, their fates in tissue and how recruited monocytes differ from resident macrophages and dendritic cells",
+        "zh-Hant": "單核球亞群、其喺組織中嘅去向，以及被招募嘅單核球同常駐巨噬細胞、樹突細胞嘅分別綜述"
+      },
+      "species": "Mammals, mainly human",
+      "method": "Review",
+      "year": 2018,
+      "url": "https://doi.org/10.1016/j.immuni.2018.10.005",
+      "status": "verified"
+    },
+    "machlus-2013": {
+      "source": "Machlus & Italiano (2013) J Cell Biol 201:785–796",
+      "detail": {
+        "en": "Review of platelet formation: megakaryocytes in bone marrow release platelets through proplatelets",
+        "zh-Hant": "血小板形成綜述：骨髓巨核細胞透過前血小板釋出血小板"
+      },
+      "species": "Mammals, mainly human",
+      "method": "Review",
+      "year": 2013,
+      "url": "https://doi.org/10.1083/jcb.201304054",
+      "status": "verified"
+    },
+    "rosen-2014": {
+      "source": "Rosen & Spiegelman (2014) Cell 156:20–44",
+      "detail": {
+        "en": "Review of adipocyte classification, lipid metabolism and communication with other tissues",
+        "zh-Hant": "脂肪細胞分類、脂質代謝及與其他組織溝通嘅綜述"
+      },
+      "species": "Mammals, mainly human",
+      "method": "Review",
+      "year": 2014,
+      "url": "https://doi.org/10.1016/j.cell.2013.12.012",
+      "status": "verified"
+    },
+    "cannon-2004": {
+      "source": "Cannon & Nedergaard (2004) Physiol Rev 84:277–359",
+      "detail": {
+        "en": "Review of brown adipose tissue: heat production by UCP1, combustion of lipids and glucose, and control by norepinephrine from sympathetic nerves",
+        "zh-Hant": "棕色脂肪組織綜述：UCP1 產熱、燃燒脂質同葡萄糖，以及交感神經釋出嘅去甲腎上腺素嘅控制"
+      },
+      "species": "Mammals, mainly human",
+      "method": "Review",
+      "year": 2004,
+      "url": "https://doi.org/10.1152/physrev.00015.2003",
+      "status": "verified"
+    },
+    "wu-2012": {
+      "source": "Wu et al. (2012) Cell 150:366–376",
+      "detail": {
+        "en": "Isolation of beige adipocytes from mouse white fat: low basal UCP1, high UCP1 and respiration after cAMP stimulation; human brown fat deposits resemble beige cells",
+        "zh-Hant": "由小鼠白色脂肪分離米色脂肪細胞：基礎 UCP1 低，cAMP 刺激後 UCP1 同呼吸率上升；人類棕色脂肪沉積與米色細胞相似"
+      },
+      "species": "Mouse and human",
+      "method": "Cell isolation and gene expression",
+      "year": 2012,
+      "url": "https://doi.org/10.1016/j.cell.2012.05.016",
+      "status": "verified"
+    },
+    "harms-2013": {
+      "source": "Harms & Seale (2013) Nat Med 19:1252–1263",
+      "detail": {
+        "en": "Review of brown and beige fat: beige cells develop in white fat in response to various activators",
+        "zh-Hant": "棕色同米色脂肪綜述：米色細胞喺多種活化因子作用下於白色脂肪中形成"
+      },
+      "species": "Mammals, mainly human",
+      "method": "Review",
+      "year": 2013,
+      "url": "https://doi.org/10.1038/nm.3361",
+      "status": "verified"
+    },
+    "canty-2005": {
+      "source": "Canty & Kadler (2005) J Cell Sci 118:1341–1353",
+      "detail": {
+        "en": "Review of procollagen trafficking through the secretory pathway, conversion to collagen by procollagen metalloproteinases and fibril formation",
+        "zh-Hant": "前膠原經分泌途徑運輸、由前膠原金屬蛋白酶轉變為膠原，以及纖維形成嘅綜述"
+      },
+      "species": "Mammals, mainly human",
+      "method": "Review",
+      "year": 2005,
+      "url": "https://doi.org/10.1242/jcs.01731",
+      "status": "verified"
+    },
+    "kendall-2014": {
+      "source": "Kendall & Feghali-Bostwick (2014) Front Pharmacol 5:123",
+      "detail": {
+        "en": "Review of fibroblasts as the most common connective tissue cell and principal source of extracellular matrix; contractile myofibroblasts",
+        "zh-Hant": "纖維母細胞係最常見嘅結締組織細胞同細胞外基質嘅主要來源；收縮性肌纖維母細胞綜述"
+      },
+      "species": "Mammals, mainly human",
+      "method": "Review",
+      "year": 2014,
+      "url": "https://doi.org/10.3389/fphar.2014.00123",
+      "status": "verified"
+    },
+    "bonewald-2011": {
+      "source": "Bonewald (2011) J Bone Miner Res 26:229–238",
+      "detail": {
+        "en": "Review of osteocyte functions: orchestrating bone remodelling through osteoblasts and osteoclasts, endocrine signalling, long life within mineralised matrix",
+        "zh-Hant": "骨細胞功能綜述：透過成骨細胞同破骨細胞調控骨重塑、內分泌訊號，以及喺礦化基質內長壽"
+      },
+      "species": "Mammals, mainly human",
+      "method": "Review",
+      "year": 2011,
+      "url": "https://doi.org/10.1002/jbmr.320",
+      "status": "verified"
+    },
+    "schaffler-2014": {
+      "source": "Schaffler et al. (2014) Calcif Tissue Int 94:5–24",
+      "detail": {
+        "en": "Review of osteocytes entombed in mineralised matrix, networked through gap junctions and the lacunar-canalicular system, sensing mechanical signals",
+        "zh-Hant": "困於礦化基質中嘅骨細胞，透過間隙連接同骨陷窩-骨小管系統組成網絡並感測機械訊號嘅綜述"
+      },
+      "species": "Mammals, mainly human",
+      "method": "Review",
+      "year": 2014,
+      "url": "https://doi.org/10.1007/s00223-013-9790-y",
+      "status": "verified"
+    },
+    "winkler-2003": {
+      "source": "Winkler et al. (2003) EMBO J 22:6267–6276",
+      "detail": {
+        "en": "Sclerostin, expressed in osteocytes, is a BMP antagonist that suppresses osteoblast activity and bone formation",
+        "zh-Hant": "骨細胞表達嘅硬化蛋白係 BMP 拮抗劑，抑制成骨細胞活性同骨形成"
+      },
+      "species": "Mouse and human",
+      "method": "Gene expression and transgenic mice",
+      "year": 2003,
+      "url": "https://doi.org/10.1093/emboj/cdg599",
+      "status": "verified"
+    },
+    "clarke-2008": {
+      "source": "Clarke (2008) Clin J Am Soc Nephrol 3:S131–S139",
+      "detail": {
+        "en": "Review of normal bone anatomy and physiology: collagenous and non-collagenous matrix proteins, mineralisation, and the canalicular network",
+        "zh-Hant": "正常骨骼解剖同生理綜述：膠原同非膠原基質蛋白、礦化，以及骨小管網絡"
+      },
+      "species": "Mammals, mainly human",
+      "method": "Review",
+      "year": 2008,
+      "url": "https://doi.org/10.2215/CJN.04151206",
+      "status": "verified"
+    },
+    "schneeberger-2004": {
+      "source": "Schneeberger & Lynch (2004) Am J Physiol Cell Physiol 286:C1213–C1228",
+      "detail": {
+        "en": "Review of the tight junction: occludin, claudins and junction adhesion molecules, plaque proteins, paracellular barrier and cell polarity",
+        "zh-Hant": "緊密連接綜述：occludin、claudin 與連接黏附分子、斑塊蛋白、細胞旁屏障與細胞極性"
+      },
+      "species": "Animals, mainly mammals",
+      "method": "Review",
+      "year": 2004,
+      "url": "https://doi.org/10.1152/ajpcell.00558.2003",
+      "status": "verified"
+    },
+    "niessen-2008": {
+      "source": "Niessen & Gottardi (2008) Biochim Biophys Acta 1778:562–571",
+      "detail": {
+        "en": "Review of adherens junction components: transmembrane adhesion receptors and their actin-binding and regulatory partners",
+        "zh-Hant": "黏著連接組成綜述：跨膜黏附受體及其肌動蛋白結合與調節蛋白"
+      },
+      "species": "Animals, mainly mammals",
+      "method": "Review",
+      "year": 2008,
+      "url": "https://doi.org/10.1016/j.bbamem.2007.12.015",
+      "status": "verified"
+    },
+    "simpson-2011": {
+      "source": "Simpson, Patel & Green (2011) Nat Rev Mol Cell Biol 12:565–580",
+      "detail": {
+        "en": "Review of cell junctions and the cytoskeleton in the epidermis, and how keratinocytes reorganise them while moving toward the cornified layers",
+        "zh-Hant": "表皮細胞連接與細胞骨架綜述，及角質形成細胞向角質層移動時如何重組"
+      },
+      "species": "Mammals, mainly human and mouse",
+      "method": "Review",
+      "year": 2011,
+      "url": "https://doi.org/10.1038/nrm3175",
+      "status": "verified"
+    },
+    "laird-2006": {
+      "source": "Laird (2006) Biochem J 394:527–543",
+      "detail": {
+        "en": "Review of connexins, the gap junction proteins: channel assembly, short half-lives, turnover and disease-linked mutations",
+        "zh-Hant": "連接蛋白（間隙連接蛋白）綜述：通道組裝、半衰期短、更新及與疾病相關的突變"
+      },
+      "species": "Animals, mainly human",
+      "method": "Review",
+      "year": 2006,
+      "url": "https://doi.org/10.1042/bj20051922",
+      "status": "verified"
+    },
+    "borradori-1999": {
+      "source": "Borradori & Sonnenberg (1999) J Invest Dermatol 112:411–418",
+      "detail": {
+        "en": "Review of hemidesmosomes: α6β4 integrin, attachment of epithelial cells to the basement membrane, assembly and blistering diseases",
+        "zh-Hant": "半橋粒綜述：α6β4 整合素、上皮細胞與基底膜的附著、組裝及水皰病"
+      },
+      "species": "Human",
+      "method": "Review",
+      "year": 1999,
+      "url": "https://doi.org/10.1046/j.1523-1747.1999.00546.x",
+      "status": "verified"
+    },
+    "leblond-1989": {
+      "source": "Leblond & Inoué (1989) Am J Anat 185:367–390",
+      "detail": {
+        "en": "Basement membrane cords contain collagen IV, laminin, heparan sulfate proteoglycan, entactin and fibronectin. Mixing collagen IV, laminin and proteoglycan in vitro forms sheets like the lamina densa",
+        "zh-Hant": "基底膜的索狀結構含 IV 型膠原蛋白、層黏連蛋白、硫酸肝素蛋白聚醣、entactin 與纖連蛋白。體外混合 IV 型膠原蛋白、層黏連蛋白與蛋白聚醣可形成類似緻密層的薄片"
+      },
+      "species": "Mammals",
+      "method": "Electron microscopy and in vitro assembly",
+      "year": 1989,
+      "url": "https://doi.org/10.1002/aja.1001850403",
+      "status": "verified"
+    },
+    "torricelli-2013": {
+      "source": "Torricelli et al. (2013) Invest Ophthalmol Vis Sci 54:6390",
+      "detail": {
+        "en": "Review of the corneal epithelial basement membrane between basal epithelial cells and stroma: collagens, laminins, heparan sulfate proteoglycans and nidogens",
+        "zh-Hant": "角膜上皮基底膜綜述：位於基底上皮細胞與基質之間，由膠原蛋白、層黏連蛋白、硫酸肝素蛋白聚醣與 nidogen 組成"
+      },
+      "species": "Mammals, mainly human",
+      "method": "Review",
+      "year": 2013,
+      "url": "https://doi.org/10.1167/iovs.13-12547",
+      "status": "verified"
+    },
+    "satir-2008": {
+      "source": "Satir & Christensen (2008) Histochem Cell Biol 129:687–693",
+      "detail": {
+        "en": "Review of 9+2 motile and 9+0 primary cilia: structure from electron microscopy, sensory and signalling roles",
+        "zh-Hant": "9+2 運動纖毛與 9+0 初級纖毛綜述：電子顯微鏡所見結構、感覺與訊號傳遞功能"
+      },
+      "species": "Mammals",
+      "method": "Review",
+      "year": 2008,
+      "url": "https://doi.org/10.1007/s00418-008-0416-9",
+      "status": "verified"
+    },
+    "schwander-2010": {
+      "source": "Schwander, Kachar & Müller (2010) J Cell Biol 190:9–20",
+      "detail": {
+        "en": "Review of inner-ear hair cells, which convert sound-induced vibrations into electrical signals, and deafness genes that control their development",
+        "zh-Hant": "內耳毛細胞綜述：毛細胞把聲音振動轉成電訊號，及控制其發育的失聰基因"
+      },
+      "species": "Mammals",
+      "method": "Review",
+      "year": 2010,
+      "url": "https://doi.org/10.1083/jcb.201001138",
+      "status": "verified"
+    },
+    "karttunen-1989": {
+      "source": "Karttunen, Sormunen & Risteli (1989) J Histochem Cytochem 37:279–286",
+      "detail": {
+        "en": "Reticular fibres of normal human lymph nodes contain type III collagen with its amino terminal pro-peptide, plus laminin and type IV collagen",
+        "zh-Hant": "正常人類淋巴結的網狀纖維含保留胺基端前肽的 III 型膠原蛋白，以及層黏連蛋白與 IV 型膠原蛋白"
+      },
+      "species": "Human",
+      "method": "Immunoelectron microscopy",
+      "year": 1989,
+      "url": "https://doi.org/10.1177/37.3.2918219",
+      "status": "verified"
+    },
+    "yanagishita-1993": {
+      "source": "Yanagishita (1993) Acta Pathol Jpn 43:283–293",
+      "detail": {
+        "en": "Review of proteoglycans in connective tissue matrices: glycosaminoglycans give hydration and swelling pressure, and proteoglycans regulate collagen fibril formation",
+        "zh-Hant": "結締組織基質中蛋白聚醣綜述：糖胺聚醣提供水合與膨壓，蛋白聚醣調節膠原纖維形成"
+      },
+      "species": "Animals",
+      "method": "Review",
+      "year": 1993,
+      "url": "https://doi.org/10.1111/j.1440-1827.1993.tb02569.x",
+      "status": "verified"
+    },
+    "dasilva-2014": {
+      "source": "da Silva et al. (2014) J Histochem Cytochem 62:698–738",
+      "detail": {
+        "en": "Review of mast cell function: first responders at the host-environment interface that release biologically active mediators in allergy and in innate and adaptive immunity",
+        "zh-Hant": "肥大細胞功能綜述：位於宿主與外界界面的第一線反應細胞，在過敏及先天與適應性免疫中釋出生物活性介質"
+      },
+      "species": "Mammals",
+      "method": "Review",
+      "year": 2014,
+      "url": "https://doi.org/10.1369/0022155414545334",
+      "status": "verified"
+    },
+    "lv-2014": {
+      "source": "Lv, Tuan & Cheung (2014) Stem Cells 32:1408–1419",
+      "detail": {
+        "en": "Review of surface markers of human mesenchymal stem cells (Stro-1, SSEA-4, CD271, CD146) and their possible fibroblast or pericyte origin",
+        "zh-Hant": "人類間質幹細胞表面標記（Stro-1、SSEA-4、CD271、CD146）及其可能的纖維母細胞或周細胞來源綜述"
+      },
+      "species": "Human",
+      "method": "Review",
+      "year": 2014,
+      "url": "https://doi.org/10.1002/stem.1681",
+      "status": "verified"
+    },
+    "williams-2004": {
+      "source": "Williams et al. (2004) Science 305:683–686",
+      "detail": {
+        "en": "Three crystal structures of human CYP3A4: unliganded (PDB 1W0E, 2.80 Å), with the inhibitor metyrapone and with the substrate progesterone. The active site is surprisingly small, and a peripheral binding site sits above a phenylalanine cluster",
+        "zh-Hant": "人類 CYP3A4 的三個晶體結構：無配體（PDB 1W0E，2.80 Å）、與抑制劑 metyrapone 結合，及與底物黃體酮結合。活性位點出乎意料地小，苯丙胺酸簇上方有一個外周結合位點"
+      },
+      "species": "Human",
+      "method": "X-ray crystallography, 2.80 Å",
+      "year": 2004,
+      "url": "https://doi.org/10.1126/science.1099736",
+      "status": "verified"
+    },
+    "sevrioukova-2013": {
+      "source": "Sevrioukova & Poulos (2013) Dalton Trans 42:3116–3126",
+      "detail": {
+        "en": "Review of CYP3A4: the most abundant human P450 and the one that metabolises the majority of administered drugs, with extreme substrate promiscuity and cooperative binding that cause drug-drug interactions",
+        "zh-Hant": "CYP3A4 綜述：人類含量最多的 P450，代謝大部分藥物，底物極為混雜且有協同結合，因而引致藥物相互作用"
+      },
+      "species": "Human",
+      "method": "Review",
+      "year": 2013,
+      "url": "https://doi.org/10.1039/c2dt31833d",
+      "status": "verified"
+    },
+    "rasmussen-2011": {
+      "source": "Rasmussen et al. (2011) Nature 477:549–555",
+      "detail": {
+        "en": "Crystal structure of the agonist-bound β2 adrenergic receptor with nucleotide-free Gs, the stimulatory G protein for adenylyl cyclase",
+        "zh-Hant": "激動劑結合的 β2 腎上腺素受體與無核苷酸 Gs（腺苷酸環化酶的刺激型 G 蛋白）複合體的晶體結構"
+      },
+      "species": "Human",
+      "method": "X-ray crystallography",
+      "year": 2011,
+      "url": "https://doi.org/10.1038/nature10361",
+      "status": "verified"
+    },
+    "friedrich-1995": {
+      "source": "Friedrich, Steinmüller & Weiss (1995) FEBS Lett 367:107–111",
+      "detail": {
+        "en": "Review of complex I: the minimal 14-subunit form has one FMN and six to eight iron-sulfur clusters as prosthetic groups",
+        "zh-Hant": "複合體 I 綜述：由 14 個次單位組成的基本形式含一個 FMN 與六至八個鐵硫簇作為輔基"
+      },
+      "species": "Bacteria and mitochondria",
+      "method": "Review",
+      "year": 1995,
+      "status": "verified",
+      "url": "https://doi.org/10.1016/0014-5793(95)00548-n"
+    },
+    "sun-2005": {
+      "source": "Sun et al. (2005) Cell 121:1043–1057",
+      "detail": {
+        "en": "Crystal structure of porcine complex II (2.4 Å): flavoprotein, iron-sulfur protein and two membrane proteins, with the prosthetic groups that carry electrons from succinate to ubiquinone",
+        "zh-Hant": "豬心複合體 II 的晶體結構（2.4 Å）：黃素蛋白、鐵硫蛋白及兩個膜蛋白，其輔基把電子由琥珀酸傳給泛醌"
+      },
+      "species": "Pig",
+      "method": "X-ray crystallography, 2.4 Å",
+      "year": 2005,
+      "status": "verified",
+      "url": "https://doi.org/10.1016/j.cell.2005.05.025"
+    },
+    "iwata-1998": {
+      "source": "Iwata et al. (1998) Science 281:64–71",
+      "detail": {
+        "en": "Crystal structures of the 11-subunit bovine bc1 complex (PDB 1BE3 is the 3.0 Å one). The Rieske iron-sulfur protein shows significant conformational changes in different crystal forms, which suggests a new electron transport mechanism",
+        "zh-Hant": "11 個次單位的牛 bc1 複合體晶體結構（PDB 1BE3 為 3.0 Å 的一個）。Rieske 鐵硫蛋白在不同晶型中有顯著的構象變化，提示一種新的電子傳遞機制"
+      },
+      "species": "Cattle",
+      "method": "X-ray crystallography, 3.0 Å",
+      "year": 1998,
+      "url": "https://doi.org/10.1126/science.281.5373.64",
+      "status": "verified"
+    },
+    "tsukihara-1996": {
+      "source": "Tsukihara et al. (1996) Science 272:1136–1144",
+      "detail": {
+        "en": "Structure of bovine heart cytochrome c oxidase at 2.8 Å (PDB 1OCC): two hemes A, three copper, with a hydrogen-bonded path including a heme a propionate and a CuA ligand that could carry electrons from CuA to heme a",
+        "zh-Hant": "牛心細胞色素 c 氧化酶 2.8 Å 結構（PDB 1OCC）：兩個血基質 A 與三個銅，其中由血基質 a 的丙酸基與 CuA 配位體組成的氫鍵系統，可能是 CuA 到血基質 a 的電子傳遞路徑"
+      },
+      "species": "Cattle",
+      "method": "X-ray crystallography, 2.8 Å",
+      "year": 1996,
+      "url": "https://doi.org/10.1126/science.272.5265.1136",
+      "status": "verified"
+    },
+    "uniprot-adrb2-topology": {
+      "source": "UniProtKB/Swiss-Prot P07550 (ADRB2) topology; chain roles of PDB 3SN6 from Rasmussen et al. (2011)",
+      "detail": {
+        "en": "Transmembrane helix 1 to 7 range of the β2 adrenergic receptor (residues 30 to 326), with Gαs, Gβ1, Gγ2 and Nb35 coloured as whole chains, for the domain map",
+        "zh-Hant": "β2 腎上腺素受體跨膜螺旋 1 至 7 的範圍（殘基 30 至 326），Gαs、Gβ1、Gγ2 與 Nb35 以整條鏈上色，用於結構域圖"
+      },
+      "species": "Human",
+      "cellType": "n/a",
+      "method": "Curated annotation (UniProt feature table) and X-ray crystallography",
+      "url": "https://www.uniprot.org/uniprotkb/P07550",
+      "status": "verified",
+      "note": "Fetched from rest.uniprot.org on 2026-11-28 (release not recorded). Licence CC BY 4.0. UniProt numbers equal the auth_seq_id numbers of chain R (Asp113 tour point). Chains A, B, G, N and R are Gαs, Gβ1, Gγ2, Nb35 and the receptor with T4L as deposited; letters A and R are confirmed by the existing tour points, B, G and N come from the PDB entry and are unchecked here."
+    },
+    "uniprot-cyp3a4-motifs": {
+      "source": "UniProtKB/Swiss-Prot P08684 (CYP3A4), helix and heme-binding annotation",
+      "detail": {
+        "en": "Ranges of the I helix (292–323, holding the conserved A305 to T309 motif), the heme-binding Cys442 loop (435–444, motif F-x-x-G-x-R-x-C-x-G) and the L helix (445–462) of cytochrome P450 3A4, used for the domain map",
+        "zh-Hant": "細胞色素 P450 3A4 的 I 螺旋（292–323，含保守的 A305 至 T309 模體）、結合血基質的 Cys442 環（435–444，F-x-x-G-x-R-x-C-x-G 模體）與 L 螺旋（445–462）範圍，用於結構域圖"
+      },
+      "species": "Human",
+      "cellType": "n/a",
+      "method": "Curated annotation (UniProt feature table, helices taken from PDB entries)",
+      "url": "https://www.uniprot.org/uniprotkb/P08684",
+      "status": "verified",
+      "note": "Fetched from rest.uniprot.org on 2026-11-28 (release not recorded). Licence CC BY 4.0. The helix letters I and L are assigned from the conserved AGxxT motif and the Cys-ligand loop, not from UniProt. UniProt numbers equal the auth_seq_id numbers of chain A (Cys442 tour points of 1TQN and 1W0E)."
+    },
+    "uniprot-aldh2-sites": {
+      "source": "UniProtKB/Swiss-Prot P05091 (ALDH2), active-site and variant annotation",
+      "detail": {
+        "en": "Catalytic nucleophile Cys302, general base Glu268 and the ALDH2*2 variant site Lys487 of mitochondrial aldehyde dehydrogenase, used for the domain map (functional sites only, no domain boundaries)",
+        "zh-Hant": "粒線體乙醛脫氫酶的催化親核基 Cys302、一般鹼 Glu268 與 ALDH2*2 變異位點 Lys487，用於結構域圖（只標示功能位點，不含結構域邊界）"
+      },
+      "species": "Human",
+      "cellType": "n/a",
+      "method": "Curated annotation (UniProt feature table)",
+      "url": "https://www.uniprot.org/uniprotkb/P05091",
+      "status": "verified",
+      "note": "Fetched from rest.uniprot.org on 2026-11-28 (release not recorded). Licence CC BY 4.0. UniProt numbers include the 17-residue transit peptide, so PDB number = UniProt number minus 17: nucleophile 319 gives 302, proton acceptor 285 gives 268, variant E504K (allele ALDH2*2) gives 487. Each site is drawn with two flanking residues each side. Domain boundaries were not found in any source reachable here."
+    },
+    "uniprot-4ug0-chains": {
+      "source": "UniProtKB cross-references to PDB 4UG0 (chain assignment of the ribosomal proteins)",
+      "detail": {
+        "en": "Author chain IDs of 42 60S and 32 40S ribosomal proteins in PDB 4UG0, read from the UniProt PDB cross-references and sorted by the chain-ID prefix L or S used in the entry, used for the domain map",
+        "zh-Hant": "PDB 4UG0 內 42 條 60S 與 32 條 40S 核糖體蛋白的作者鏈編號，取自 UniProt 的 PDB 交叉參照，按條目所用的鏈編號首字母 L 或 S 分類，用於結構域圖"
+      },
+      "species": "Human",
+      "cellType": "n/a",
+      "method": "Curated cross-reference (UniProt)",
+      "url": "https://www.uniprot.org/uniprotkb?query=xref:pdb-4UG0",
+      "status": "verified",
+      "note": "Fetched from rest.uniprot.org on 2026-11-28 (release not recorded). Licence CC BY 4.0. 75 proteins are listed for 4UG0. RPL41 (chain Ln, named eS32 in the current nomenclature but lettered L in the entry) is left grey because the two conventions disagree. Proteins UniProt does not link to 4UG0 also stay grey."
     }
   }
 }
