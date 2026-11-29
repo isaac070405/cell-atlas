@@ -64,7 +64,7 @@ This repo holds the site shell (roadmap stage 0), the data views (stages 2 and 3
 | `data/tour-points.json` | Module B preset views for 5XTD, 1ZOY, 1BE3, 1OCC, 4UG0, 1TQN, 1W0E, 1ZUM, 1MAZ, 1G5M, 2IMS, 1F16, 2PQK, 1CAG and 3SN6, with citations |
 | `data/anatomy.json`, `data/tissues.json` | System, organ and tissue lists for the anatomy levels |
 | `data/bcl2-compare.json` | Bcl-2 family table in Compare, built by `scripts/build-bcl2-compare.py` |
-| `data/atlas-tables.json` | Human Protein Atlas 26.0 gene counts per organelle location and intestine and liver genes with chromosome position, protein class, function and tissue and cell type |
+| `data/atlas-tables.json` | Human Protein Atlas 26.0 gene counts per organelle location and 12 intestine genes with chromosome position, protein class, function and tissue and cell type |
 | `data/protein-location.json` | HPA and UniProt subcellular location for 167 genes |
 | `data/organelles.json`, `data/atoms.json` | Organelle and atom models for the Organelle and Atom levels |
 | `data/links.json` | Shared link keys `anat:` `tis:` `cell:` `pdb:` `spec:` `diag:` `ent:` |

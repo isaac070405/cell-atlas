@@ -514,20 +514,12 @@
       "zh-Hant": "Atlas 共 {n} 個基因，按此位置計算。來源：Human Protein Atlas（CC BY-SA 4.0）。Atlas 沒有粗糙內質網類別，故粗糙內質網採用內質網類別。"
     },
     "atlas.tis.title": {
-      "en": "Expressed proteins: {c} (Human Protein Atlas)",
-      "zh-Hant": "表達的蛋白質：{c}（Human Protein Atlas）"
+      "en": "Expressed proteins: intestine (Human Protein Atlas)",
+      "zh-Hant": "表達的蛋白質：腸道（Human Protein Atlas）"
     },
     "atlas.tis.more": {
       "en": "Show {n} more genes",
       "zh-Hant": "顯示另外 {n} 個基因"
-    },
-    "atlas.cat.intestine": {
-      "en": "intestine",
-      "zh-Hant": "腸道"
-    },
-    "atlas.cat.liver": {
-      "en": "liver",
-      "zh-Hant": "肝臟"
     },
     "atlas.tis.gene": {
       "en": "Gene",
@@ -538,8 +530,8 @@
       "zh-Hant": "組織與細胞類型（免疫組化）"
     },
     "atlas.tis.note": {
-      "en": "The {k} genes with the highest RNA tissue specificity score, of {n} in the {c} category. Gene names link to the Atlas. Image and data credit: Human Protein Atlas (CC BY-SA 4.0).",
-      "zh-Hant": "在{c}類別 {n} 個基因中，RNA 組織特異性分數最高的 {k} 個。基因名稱連結至 Atlas。來源：Human Protein Atlas（CC BY-SA 4.0）。"
+      "en": "The {k} genes with the highest RNA tissue specificity score, of {n} in the intestine category. Gene names link to the Atlas. Image and data credit: Human Protein Atlas (CC BY-SA 4.0).",
+      "zh-Hant": "在腸道類別 {n} 個基因中，RNA 組織特異性分數最高的 {k} 個。基因名稱連結至 Atlas。來源：Human Protein Atlas（CC BY-SA 4.0）。"
     },
     "card.loc.src": {
       "en": "Data source",

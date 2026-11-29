@@ -9,8 +9,8 @@ from pathlib import Path
 
 VERSION = '26'
 TOP = 100   # genes kept per tissue category
-# Atlas tissue category (title row of the export) -> (kind, id) of the card that shows it: a tissue model in tissues.json or a cell in catalog.json
-TISSUE_MODEL = {'intestine': ('tissue', 'simple-columnar'), 'liver': ('cell', 'hepatocyte')}
+# Atlas tissue category (title row of the export) -> tissue model in tissues.json that shows it
+TISSUE_MODEL = {'intestine': 'simple-columnar'}
 LEVEL = {'high': 3, 'medium': 2, 'low': 1}
 # Site organelle model -> Atlas location names counted for it. The Atlas has no rough ER class, so rough ER uses the ER class.
 MAP = {'mito': ['Mitochondria'], 'nucleus': ['Nucleoplasm', 'Nuclear membrane', 'Nucleoli', 'Nuclear speckles'], 'er-rough': ['Endoplasmic reticulum'],
@@ -48,10 +48,10 @@ for path in sys.argv[2:]:
     top = sorted(tis, key=lambda r: -int(r['RNA tissue specificity score'] or 0))[:TOP]
     genes = [{'gene': r['Gene'], 'description': r['Gene description'], 'chromosome': r['Chromosome'], 'position': r['Position'], 'rna': r['RNA tissue specificity'],
               'score': int(r['RNA tissue specificity score'] or 0), 'proteinClass': split(r['Protein class']), 'function': split(r['Molecular function']), 'cells': cells(r)} for r in top]
-    tables.append({'kind': TISSUE_MODEL[cat][0], 'model': TISSUE_MODEL[cat][1], 'category': cat, 'total': len(tis), 'genes': genes})
+    tables.append({'model': TISSUE_MODEL[cat], 'category': cat, 'total': len(tis), 'genes': genes})
     print(f'{cat}: {len(tis)} genes, {len(genes)} kept')
 
-doc = {'_schema': 'Human Protein Atlas tables. organelle.locations counts genes by Atlas location (main and additional) over `genes` genes; organelle.map lists which locations each model in organelles.json shows. tissue is a list of tables, each the 100 highest RNA-specificity genes of one tissue category export, shown on the card of the `kind` (tissue or cell) with id `model` (the first 12 open, the rest under a button); cells are the highest immunohistochemistry levels. Rebuild with scripts/build-atlas-tables.py.',
+doc = {'_schema': 'Human Protein Atlas tables. organelle.locations counts genes by Atlas location (main and additional) over `genes` genes; organelle.map lists which locations each model in organelles.json shows. tissue is a list of tables, each the 100 highest RNA-specificity genes of one tissue category export, shown on the tissue model `model` (the first 12 open, the rest under a button); cells are the highest immunohistochemistry levels. Rebuild with scripts/build-atlas-tables.py.',
        'version': VERSION, 'cite': 'hpa-subcellular', 'citeTissue': 'hpa-tissue',
        'organelle': {'genes': len(loc), 'map': MAP, 'locations': locations},
        'tissue': tables}
