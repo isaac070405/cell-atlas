@@ -57,6 +57,6 @@ for g, sid in {'BCL2': '1G5M', 'BCL2L1': '1MAZ', 'BAX': '1F16', 'MCL1': '2PQK', 
     if g in out: out[g]['structure'] = sid
 for e in out.values(): e.setdefault('source', 'hpa')
 doc = {'_schema': 'Subcellular location for genes of the structures in catalog.json. source is hpa (Human Protein Atlas, reliability Enhanced, Supported, Approved or Uncertain) or uniprot (genes missing from the HPA export, reliability Experimental when UniProt cites experimental evidence, else Annotated). main and additional are HPA location names; go lists "name (GO:id)". Rebuild with scripts/build-protein-location.py. cite is in citations.json.',
-       'cite': 'hpa-subcellular', 'citeUniprot': 'uniprot-subcellular', 'hpaVersion': None, 'locations': {k: {'en': k, 'zh-Hant': v} for k, v in ZH.items()}, 'genes': dict(sorted(out.items()))}
+       'cite': 'hpa-subcellular', 'citeUniprot': 'uniprot-subcellular', 'hpaVersion': '26', 'locations': {k: {'en': k, 'zh-Hant': v} for k, v in ZH.items()}, 'genes': dict(sorted(out.items()))}
 Path(__file__).parent.parent.joinpath('data/protein-location.json').write_text(json.dumps(doc, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
 print(n, len(out))

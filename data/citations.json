@@ -669,7 +669,7 @@
       "method": "Immunofluorescence confocal microscopy",
       "url": "https://www.proteinatlas.org/humanproteome/subcellular",
       "status": "verified",
-      "note": "Read from a 13,603-gene export. Set hpaVersion in protein-location.json once the Atlas version is known; gene links then use v##.proteinatlas.org. Licence CC BY-SA 4.0 (Thul 2017 Science; Uhlen 2015 Science)."
+      "note": "Read from a 13,603-gene export. Atlas version 26.0 (released 2026-11-11, Ensembl 109); gene links use v26.proteinatlas.org. Licence CC BY-SA 4.0 (Thul 2017 Science; Uhlen 2015 Science)."
     },
     "uniprot-subcellular": {
       "source": "UniProtKB/Swiss-Prot, subcellular location",
