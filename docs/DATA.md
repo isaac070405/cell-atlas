@@ -38,7 +38,7 @@ Human Protein Atlas subcellular location for the genes of the Module B structure
 
 ## `atlas-tables.json`
 
-Two Human Protein Atlas tables (version 26.0), built by `scripts/build-atlas-tables.py` from the subcellular location export and a tissue category export. `organelle.locations` counts genes by Atlas location (main and additional) over 13,658 genes, and `organelle.map` lists the locations shown for each model in `organelles.json`. `tissue.genes` holds the 12 genes with the highest RNA tissue specificity score of the 745 in the intestine category, with chromosome position, protein class, molecular function and the highest immunohistochemistry tissue and cell type levels. They appear on the card of the tissue model `tissue.model` (simple columnar epithelium). Cites: `hpa-subcellular`, `hpa-tissue`.
+Two Human Protein Atlas tables (version 26.0), built by `scripts/build-atlas-tables.py` from the subcellular location export and a tissue category export. `organelle.locations` counts genes by Atlas location (main and additional) over 13,658 genes, and `organelle.map` lists the locations shown for each model in `organelles.json`. `tissue` is a list of tables, each holding the 100 genes with the highest RNA tissue specificity score of one tissue category export (intestine: 745 genes), with chromosome position, protein class, molecular function and the highest immunohistochemistry tissue and cell type levels. They appear on the card of the tissue model named in `model` (intestine: simple columnar epithelium), the first 12 open and the rest under a button. To add a category, export it from the Atlas, add its name to `TISSUE_MODEL` in the script and pass the CSV as a further argument. Cites: `hpa-subcellular`, `hpa-tissue`.
 
 ## `tour-points.json`
 

@@ -1,5 +1,5 @@
 {
- "_schema": "Human Protein Atlas tables. organelle.locations counts genes by Atlas location (main and additional) over `genes` genes; organelle.map lists which locations each model in organelles.json shows. tissue.genes are the 12 highest RNA-specificity genes of a tissue category export, shown on the tissue model `tissue.model`; cells are the highest immunohistochemistry levels. Rebuild with scripts/build-atlas-tables.py.",
+ "_schema": "Human Protein Atlas tables. organelle.locations counts genes by Atlas location (main and additional) over `genes` genes; organelle.map lists which locations each model in organelles.json shows. tissue is a list of tables, each the 100 highest RNA-specificity genes of one tissue category export, shown on the tissue model `model` (the first 12 open, the rest under a button); cells are the highest immunohistochemistry levels. Rebuild with scripts/build-atlas-tables.py.",
  "version": "26",
  "cite": "hpa-subcellular",
  "citeTissue": "hpa-tissue",
@@ -240,266 +240,1923 @@
    }
   }
  },
- "tissue": {
-  "model": "simple-columnar",
-  "category": "intestine",
-  "total": 745,
-  "genes": [
-   {
-    "gene": "CCL25",
-    "description": "C-C motif chemokine ligand 25",
-    "chromosome": "19",
-    "position": "8052318-8062660",
-    "rna": "Group enriched",
-    "score": 997,
-    "proteinClass": [
-     "Predicted secreted proteins"
-    ],
-    "function": [
-     "Cytokine"
-    ],
-    "cells": [
-     "small intestine (medium)",
-     "small intestine - glandular cells (medium)",
-     "duodenum (low)"
-    ]
-   },
-   {
-    "gene": "TMPRSS15",
-    "description": "Transmembrane serine protease 15",
-    "chromosome": "21",
-    "position": "18269116-18485879",
-    "rna": "Tissue enriched",
-    "score": 932,
-    "proteinClass": [
-     "Disease related genes",
-     "Enzymes",
-     "Human disease related genes",
-     "Potential drug targets",
-     "Predicted intracellular proteins"
-    ],
-    "function": [
-     "Hydrolase",
-     "Protease",
-     "Serine protease"
-    ],
-    "cells": [
-     "duodenum (high)",
-     "small intestine (high)",
-     "duodenum - enterocytes - Microvilli (high)"
-    ]
-   },
-   {
-    "gene": "DEFA6",
-    "description": "Defensin alpha 6",
-    "chromosome": "8",
-    "position": "6924697-6926076",
-    "rna": "Tissue enriched",
-    "score": 861,
-    "proteinClass": [
-     "Plasma proteins",
-     "Predicted secreted proteins"
-    ],
-    "function": [
-     "Antibiotic",
-     "Antimicrobial",
-     "Defensin",
-     "Fungicide"
-    ],
-    "cells": [
-     "duodenum (high)",
-     "small intestine (high)",
-     "duodenum - paneth cells (high)"
-    ]
-   },
-   {
-    "gene": "DEFA5",
-    "description": "Defensin alpha 5",
-    "chromosome": "8",
-    "position": "7055304-7056739",
-    "rna": "Tissue enriched",
-    "score": 754,
-    "proteinClass": [
-     "Plasma proteins",
-     "Predicted secreted proteins"
-    ],
-    "function": [
-     "Antibiotic",
-     "Antimicrobial",
-     "Defensin",
-     "Fungicide"
-    ],
-    "cells": [
-     "duodenum (high)",
-     "small intestine (high)",
-     "duodenum - paneth cells (high)"
-    ]
-   },
-   {
-    "gene": "AQP8",
-    "description": "Aquaporin 8",
-    "chromosome": "16",
-    "position": "25215731-25228932",
-    "rna": "Group enriched",
-    "score": 460,
-    "proteinClass": [
-     "Metabolic proteins",
-     "Predicted membrane proteins",
-     "Transporters"
-    ],
-    "function": [],
-    "cells": [
-     "pancreas (high)",
-     "pancreas - exocrine glandular cells (high)",
-     "pancreas - pancreatic endocrine cells (low)"
-    ]
-   },
-   {
-    "gene": "MLN",
-    "description": "Motilin",
-    "chromosome": "6",
-    "position": "33794673-33804003",
-    "rna": "Tissue enriched",
-    "score": 410,
-    "proteinClass": [
-     "Predicted secreted proteins"
-    ],
-    "function": [
-     "Hormone"
-    ],
-    "cells": [
-     "duodenum (high)",
-     "small intestine (high)",
-     "duodenum - endocrine cells (high)"
-    ]
-   },
-   {
-    "gene": "RBP2",
-    "description": "Retinol binding protein 2",
-    "chromosome": "3",
-    "position": "139452884-139480747",
-    "rna": "Tissue enriched",
-    "score": 355,
-    "proteinClass": [
-     "Metabolic proteins",
-     "Predicted intracellular proteins",
-     "Transporters"
-    ],
-    "function": [],
-    "cells": [
-     "duodenum (high)",
-     "small intestine (high)",
-     "duodenum - enterocytes (high)"
-    ]
-   },
-   {
-    "gene": "GIP",
-    "description": "Gastric inhibitory polypeptide",
-    "chromosome": "17",
-    "position": "48958554-48968596",
-    "rna": "Tissue enriched",
-    "score": 209,
-    "proteinClass": [
-     "FDA approved drug targets",
-     "Plasma proteins",
-     "Predicted secreted proteins"
-    ],
-    "function": [
-     "Hormone"
-    ],
-    "cells": [
-     "duodenum (high)",
-     "small intestine (high)",
-     "duodenum - endocrine cells (high)"
-    ]
-   },
-   {
-    "gene": "S100G",
-    "description": "S100 calcium binding protein G",
-    "chromosome": "X",
-    "position": "16650158-16654670",
-    "rna": "Tissue enriched",
-    "score": 202,
-    "proteinClass": [
-     "Predicted intracellular proteins"
-    ],
-    "function": [],
-    "cells": [
-     "small intestine (high)",
-     "small intestine - enterocytes (high)",
-     "duodenum (medium)"
-    ]
-   },
-   {
-    "gene": "LCT",
-    "description": "Lactase",
-    "chromosome": "2",
-    "position": "135787850-135837184",
-    "rna": "Tissue enriched",
-    "score": 189,
-    "proteinClass": [
-     "Disease related genes",
-     "Enzymes",
-     "Human disease related genes",
-     "Metabolic proteins",
-     "Plasma proteins",
-     "Potential drug targets",
-     "Predicted membrane proteins"
-    ],
-    "function": [
-     "Glycosidase",
-     "Hydrolase",
-     "Multifunctional enzyme"
-    ],
-    "cells": []
-   },
-   {
-    "gene": "FABP2",
-    "description": "Fatty acid binding protein 2",
-    "chromosome": "4",
-    "position": "119317250-119322138",
-    "rna": "Tissue enriched",
-    "score": 172,
-    "proteinClass": [
-     "Cancer-related genes",
-     "Metabolic proteins",
-     "Plasma proteins",
-     "Predicted intracellular proteins"
-    ],
-    "function": [],
-    "cells": [
-     "duodenum (high)",
-     "small intestine (high)",
-     "duodenum - enterocytes (high)"
-    ]
-   },
-   {
-    "gene": "SI",
-    "description": "Sucrase-isomaltase",
-    "chromosome": "3",
-    "position": "164978898-165078496",
-    "rna": "Tissue enriched",
-    "score": 150,
-    "proteinClass": [
-     "Disease related genes",
-     "Enzymes",
-     "FDA approved drug targets",
-     "Human disease related genes",
-     "Metabolic proteins",
-     "Plasma proteins",
-     "Predicted membrane proteins"
-    ],
-    "function": [
-     "Glycosidase",
-     "Hydrolase",
-     "Multifunctional enzyme"
-    ],
-    "cells": [
-     "duodenum (high)",
-     "small intestine (high)",
-     "duodenum - enterocytes - Microvilli (high)"
-    ]
-   }
-  ]
- }
+ "tissue": [
+  {
+   "model": "simple-columnar",
+   "category": "intestine",
+   "total": 745,
+   "genes": [
+    {
+     "gene": "CCL25",
+     "description": "C-C motif chemokine ligand 25",
+     "chromosome": "19",
+     "position": "8052318-8062660",
+     "rna": "Group enriched",
+     "score": 997,
+     "proteinClass": [
+      "Predicted secreted proteins"
+     ],
+     "function": [
+      "Cytokine"
+     ],
+     "cells": [
+      "small intestine (medium)",
+      "small intestine - glandular cells (medium)",
+      "duodenum (low)"
+     ]
+    },
+    {
+     "gene": "TMPRSS15",
+     "description": "Transmembrane serine protease 15",
+     "chromosome": "21",
+     "position": "18269116-18485879",
+     "rna": "Tissue enriched",
+     "score": 932,
+     "proteinClass": [
+      "Disease related genes",
+      "Enzymes",
+      "Human disease related genes",
+      "Potential drug targets",
+      "Predicted intracellular proteins"
+     ],
+     "function": [
+      "Hydrolase",
+      "Protease",
+      "Serine protease"
+     ],
+     "cells": [
+      "duodenum (high)",
+      "small intestine (high)",
+      "duodenum - enterocytes - Microvilli (high)"
+     ]
+    },
+    {
+     "gene": "DEFA6",
+     "description": "Defensin alpha 6",
+     "chromosome": "8",
+     "position": "6924697-6926076",
+     "rna": "Tissue enriched",
+     "score": 861,
+     "proteinClass": [
+      "Plasma proteins",
+      "Predicted secreted proteins"
+     ],
+     "function": [
+      "Antibiotic",
+      "Antimicrobial",
+      "Defensin",
+      "Fungicide"
+     ],
+     "cells": [
+      "duodenum (high)",
+      "small intestine (high)",
+      "duodenum - paneth cells (high)"
+     ]
+    },
+    {
+     "gene": "DEFA5",
+     "description": "Defensin alpha 5",
+     "chromosome": "8",
+     "position": "7055304-7056739",
+     "rna": "Tissue enriched",
+     "score": 754,
+     "proteinClass": [
+      "Plasma proteins",
+      "Predicted secreted proteins"
+     ],
+     "function": [
+      "Antibiotic",
+      "Antimicrobial",
+      "Defensin",
+      "Fungicide"
+     ],
+     "cells": [
+      "duodenum (high)",
+      "small intestine (high)",
+      "duodenum - paneth cells (high)"
+     ]
+    },
+    {
+     "gene": "AQP8",
+     "description": "Aquaporin 8",
+     "chromosome": "16",
+     "position": "25215731-25228932",
+     "rna": "Group enriched",
+     "score": 460,
+     "proteinClass": [
+      "Metabolic proteins",
+      "Predicted membrane proteins",
+      "Transporters"
+     ],
+     "function": [],
+     "cells": [
+      "pancreas (high)",
+      "pancreas - exocrine glandular cells (high)",
+      "pancreas - pancreatic endocrine cells (low)"
+     ]
+    },
+    {
+     "gene": "MLN",
+     "description": "Motilin",
+     "chromosome": "6",
+     "position": "33794673-33804003",
+     "rna": "Tissue enriched",
+     "score": 410,
+     "proteinClass": [
+      "Predicted secreted proteins"
+     ],
+     "function": [
+      "Hormone"
+     ],
+     "cells": [
+      "duodenum (high)",
+      "small intestine (high)",
+      "duodenum - endocrine cells (high)"
+     ]
+    },
+    {
+     "gene": "RBP2",
+     "description": "Retinol binding protein 2",
+     "chromosome": "3",
+     "position": "139452884-139480747",
+     "rna": "Tissue enriched",
+     "score": 355,
+     "proteinClass": [
+      "Metabolic proteins",
+      "Predicted intracellular proteins",
+      "Transporters"
+     ],
+     "function": [],
+     "cells": [
+      "duodenum (high)",
+      "small intestine (high)",
+      "duodenum - enterocytes (high)"
+     ]
+    },
+    {
+     "gene": "GIP",
+     "description": "Gastric inhibitory polypeptide",
+     "chromosome": "17",
+     "position": "48958554-48968596",
+     "rna": "Tissue enriched",
+     "score": 209,
+     "proteinClass": [
+      "FDA approved drug targets",
+      "Plasma proteins",
+      "Predicted secreted proteins"
+     ],
+     "function": [
+      "Hormone"
+     ],
+     "cells": [
+      "duodenum (high)",
+      "small intestine (high)",
+      "duodenum - endocrine cells (high)"
+     ]
+    },
+    {
+     "gene": "S100G",
+     "description": "S100 calcium binding protein G",
+     "chromosome": "X",
+     "position": "16650158-16654670",
+     "rna": "Tissue enriched",
+     "score": 202,
+     "proteinClass": [
+      "Predicted intracellular proteins"
+     ],
+     "function": [],
+     "cells": [
+      "small intestine (high)",
+      "small intestine - enterocytes (high)",
+      "duodenum (medium)"
+     ]
+    },
+    {
+     "gene": "LCT",
+     "description": "Lactase",
+     "chromosome": "2",
+     "position": "135787850-135837184",
+     "rna": "Tissue enriched",
+     "score": 189,
+     "proteinClass": [
+      "Disease related genes",
+      "Enzymes",
+      "Human disease related genes",
+      "Metabolic proteins",
+      "Plasma proteins",
+      "Potential drug targets",
+      "Predicted membrane proteins"
+     ],
+     "function": [
+      "Glycosidase",
+      "Hydrolase",
+      "Multifunctional enzyme"
+     ],
+     "cells": []
+    },
+    {
+     "gene": "FABP2",
+     "description": "Fatty acid binding protein 2",
+     "chromosome": "4",
+     "position": "119317250-119322138",
+     "rna": "Tissue enriched",
+     "score": 172,
+     "proteinClass": [
+      "Cancer-related genes",
+      "Metabolic proteins",
+      "Plasma proteins",
+      "Predicted intracellular proteins"
+     ],
+     "function": [],
+     "cells": [
+      "duodenum (high)",
+      "small intestine (high)",
+      "duodenum - enterocytes (high)"
+     ]
+    },
+    {
+     "gene": "SI",
+     "description": "Sucrase-isomaltase",
+     "chromosome": "3",
+     "position": "164978898-165078496",
+     "rna": "Tissue enriched",
+     "score": 150,
+     "proteinClass": [
+      "Disease related genes",
+      "Enzymes",
+      "FDA approved drug targets",
+      "Human disease related genes",
+      "Metabolic proteins",
+      "Plasma proteins",
+      "Predicted membrane proteins"
+     ],
+     "function": [
+      "Glycosidase",
+      "Hydrolase",
+      "Multifunctional enzyme"
+     ],
+     "cells": [
+      "duodenum (high)",
+      "small intestine (high)",
+      "duodenum - enterocytes - Microvilli (high)"
+     ]
+    },
+    {
+     "gene": "APOB",
+     "description": "Apolipoprotein B",
+     "chromosome": "2",
+     "position": "21001429-21044073",
+     "rna": "Group enriched",
+     "score": 143,
+     "proteinClass": [
+      "Biomarker genes",
+      "Candidate cardiovascular disease genes",
+      "Disease related genes",
+      "Human disease related genes",
+      "Metabolic proteins",
+      "Plasma proteins",
+      "Predicted secreted proteins"
+     ],
+     "function": [
+      "Heparin-binding"
+     ],
+     "cells": []
+    },
+    {
+     "gene": "ALPI",
+     "description": "Alkaline phosphatase, intestinal",
+     "chromosome": "2",
+     "position": "232456125-232460753",
+     "rna": "Tissue enriched",
+     "score": 139,
+     "proteinClass": [
+      "Enzymes",
+      "Metabolic proteins",
+      "Predicted intracellular proteins"
+     ],
+     "function": [
+      "Hydrolase"
+     ],
+     "cells": [
+      "duodenum (high)",
+      "small intestine (high)",
+      "duodenum - enterocytes - Microvilli (high)"
+     ]
+    },
+    {
+     "gene": "OTC",
+     "description": "Ornithine transcarbamylase",
+     "chromosome": "X",
+     "position": "38352586-38421446",
+     "rna": "Group enriched",
+     "score": 122,
+     "proteinClass": [
+      "Disease related genes",
+      "Enzymes",
+      "Human disease related genes",
+      "Metabolic proteins",
+      "Plasma proteins",
+      "Potential drug targets",
+      "Predicted intracellular proteins"
+     ],
+     "function": [
+      "Transferase"
+     ],
+     "cells": [
+      "duodenum (high)",
+      "liver (high)",
+      "small intestine (high)"
+     ]
+    },
+    {
+     "gene": "INSL5",
+     "description": "Insulin like 5",
+     "chromosome": "1",
+     "position": "66797740-66801276",
+     "rna": "Tissue enriched",
+     "score": 106,
+     "proteinClass": [
+      "Predicted secreted proteins"
+     ],
+     "function": [
+      "Hormone"
+     ],
+     "cells": []
+    },
+    {
+     "gene": "MS4A10",
+     "description": "Membrane spanning 4-domains A10",
+     "chromosome": "11",
+     "position": "60785333-60801305",
+     "rna": "Tissue enriched",
+     "score": 102,
+     "proteinClass": [
+      "Predicted membrane proteins",
+      "Transporters"
+     ],
+     "function": [
+      "Receptor"
+     ],
+     "cells": []
+    },
+    {
+     "gene": "MEP1A",
+     "description": "Meprin A subunit alpha",
+     "chromosome": "6",
+     "position": "46793389-46839778",
+     "rna": "Tissue enriched",
+     "score": 101,
+     "proteinClass": [
+      "Enzymes",
+      "Plasma proteins",
+      "Predicted membrane proteins"
+     ],
+     "function": [
+      "Hydrolase",
+      "Metalloprotease",
+      "Protease"
+     ],
+     "cells": [
+      "small intestine (high)",
+      "small intestine - enterocytes - Microvilli (high)",
+      "duodenum (medium)"
+     ]
+    },
+    {
+     "gene": "C17orf78",
+     "description": "Chromosome 17 open reading frame 78",
+     "chromosome": "17",
+     "position": "37375985-37392708",
+     "rna": "Tissue enriched",
+     "score": 95,
+     "proteinClass": [
+      "Predicted intracellular proteins",
+      "Predicted membrane proteins"
+     ],
+     "function": [],
+     "cells": []
+    },
+    {
+     "gene": "FABP6",
+     "description": "Fatty acid binding protein 6",
+     "chromosome": "5",
+     "position": "160187367-160238735",
+     "rna": "Tissue enriched",
+     "score": 84,
+     "proteinClass": [
+      "Metabolic proteins",
+      "Predicted intracellular proteins"
+     ],
+     "function": [],
+     "cells": [
+      "small intestine (high)",
+      "small intestine - endocrine cells (high)",
+      "small intestine - enterocytes (high)"
+     ]
+    },
+    {
+     "gene": "TM4SF20",
+     "description": "Transmembrane 4 L six family member 20",
+     "chromosome": "2",
+     "position": "227362038-227381995",
+     "rna": "Tissue enriched",
+     "score": 76,
+     "proteinClass": [
+      "Disease related genes",
+      "Potential drug targets",
+      "Predicted intracellular proteins",
+      "Predicted membrane proteins",
+      "Transporters"
+     ],
+     "function": [],
+     "cells": [
+      "duodenum (high)",
+      "small intestine (high)",
+      "duodenum - glandular cells (high)"
+     ]
+    },
+    {
+     "gene": "CREB3L3",
+     "description": "CAMP responsive element binding protein 3 like 3",
+     "chromosome": "19",
+     "position": "4153631-4173054",
+     "rna": "Group enriched",
+     "score": 74,
+     "proteinClass": [
+      "Disease related genes",
+      "Human disease related genes",
+      "Predicted intracellular proteins",
+      "Predicted membrane proteins",
+      "Transcription factors"
+     ],
+     "function": [
+      "Activator",
+      "DNA-binding"
+     ],
+     "cells": [
+      "duodenum (medium)",
+      "small intestine (medium)",
+      "smooth muscle (medium)"
+     ]
+    },
+    {
+     "gene": "ISX",
+     "description": "Intestine specific homeobox",
+     "chromosome": "22",
+     "position": "35066136-35087387",
+     "rna": "Tissue enriched",
+     "score": 70,
+     "proteinClass": [
+      "Predicted intracellular proteins",
+      "Transcription factors"
+     ],
+     "function": [
+      "Activator",
+      "DNA-binding"
+     ],
+     "cells": []
+    },
+    {
+     "gene": "ABCG5",
+     "description": "ATP binding cassette subfamily G member 5",
+     "chromosome": "2",
+     "position": "43812472-43838865",
+     "rna": "Group enriched",
+     "score": 69,
+     "proteinClass": [
+      "Disease related genes",
+      "Human disease related genes",
+      "Metabolic proteins",
+      "Potential drug targets",
+      "Predicted membrane proteins",
+      "Transporters"
+     ],
+     "function": [
+      "Translocase"
+     ],
+     "cells": []
+    },
+    {
+     "gene": "BTNL3",
+     "description": "Butyrophilin like 3",
+     "chromosome": "5",
+     "position": "180988846-181006727",
+     "rna": "Tissue enriched",
+     "score": 65,
+     "proteinClass": [
+      "Predicted membrane proteins"
+     ],
+     "function": [],
+     "cells": []
+    },
+    {
+     "gene": "MUC17",
+     "description": "Mucin 17, cell surface associated",
+     "chromosome": "7",
+     "position": "101020072-101058859",
+     "rna": "Tissue enriched",
+     "score": 64,
+     "proteinClass": [
+      "Cancer-related genes",
+      "Predicted membrane proteins"
+     ],
+     "function": [],
+     "cells": [
+      "duodenum (medium)",
+      "small intestine (medium)",
+      "duodenum - enterocytes - Microvilli (medium)"
+     ]
+    },
+    {
+     "gene": "CA1",
+     "description": "Carbonic anhydrase 1",
+     "chromosome": "8",
+     "position": "85327608-85379014",
+     "rna": "Group enriched",
+     "score": 63,
+     "proteinClass": [
+      "Enzymes",
+      "FDA approved drug targets",
+      "Metabolic proteins",
+      "Plasma proteins",
+      "Predicted intracellular proteins"
+     ],
+     "function": [
+      "Lyase"
+     ],
+     "cells": [
+      "lung (low)",
+      "stomach (low)",
+      "lung - macrophages (low)"
+     ]
+    },
+    {
+     "gene": "REG3A",
+     "description": "Regenerating family member 3 alpha",
+     "chromosome": "2",
+     "position": "79157003-79159753",
+     "rna": "Group enriched",
+     "score": 62,
+     "proteinClass": [
+      "Plasma proteins",
+      "Predicted secreted proteins",
+      "Transporters"
+     ],
+     "function": [
+      "Antimicrobial"
+     ],
+     "cells": [
+      "duodenum (high)",
+      "small intestine (high)",
+      "duodenum - paneth cells (high)"
+     ]
+    },
+    {
+     "gene": "GUCA2A",
+     "description": "Guanylate cyclase activator 2A",
+     "chromosome": "1",
+     "position": "42162690-42164745",
+     "rna": "Tissue enriched",
+     "score": 60,
+     "proteinClass": [
+      "Plasma proteins",
+      "Predicted secreted proteins"
+     ],
+     "function": [],
+     "cells": [
+      "duodenum (high)",
+      "small intestine (high)",
+      "duodenum - paneth cells (high)"
+     ]
+    },
+    {
+     "gene": "RETNLB",
+     "description": "Resistin like beta",
+     "chromosome": "3",
+     "position": "108743424-108757410",
+     "rna": "Tissue enriched",
+     "score": 57,
+     "proteinClass": [
+      "Predicted secreted proteins",
+      "Transporters"
+     ],
+     "function": [
+      "Hormone"
+     ],
+     "cells": [
+      "duodenum (medium)",
+      "small intestine (medium)",
+      "duodenum - glandular cells (medium)"
+     ]
+    },
+    {
+     "gene": "MEP1B",
+     "description": "Meprin A subunit beta",
+     "chromosome": "18",
+     "position": "32185069-32220404",
+     "rna": "Tissue enriched",
+     "score": 56,
+     "proteinClass": [
+      "Enzymes",
+      "Predicted membrane proteins",
+      "Predicted secreted proteins",
+      "Transporters"
+     ],
+     "function": [
+      "Hydrolase",
+      "Metalloprotease",
+      "Protease"
+     ],
+     "cells": [
+      "duodenum (high)",
+      "small intestine (high)",
+      "duodenum - enterocytes - Microvilli (high)"
+     ]
+    },
+    {
+     "gene": "ABCG8",
+     "description": "ATP binding cassette subfamily G member 8",
+     "chromosome": "2",
+     "position": "43831942-43882988",
+     "rna": "Group enriched",
+     "score": 44,
+     "proteinClass": [
+      "Disease related genes",
+      "Human disease related genes",
+      "Metabolic proteins",
+      "Potential drug targets",
+      "Predicted membrane proteins",
+      "Transporters"
+     ],
+     "function": [
+      "Translocase"
+     ],
+     "cells": [
+      "adipose tissue (high)",
+      "duodenum (high)",
+      "lung (high)"
+     ]
+    },
+    {
+     "gene": "NAT2",
+     "description": "N-acetyltransferase 2",
+     "chromosome": "8",
+     "position": "18391282-18401218",
+     "rna": "Group enriched",
+     "score": 42,
+     "proteinClass": [
+      "Cancer-related genes",
+      "Enzymes",
+      "Predicted intracellular proteins"
+     ],
+     "function": [
+      "Acyltransferase",
+      "Transferase"
+     ],
+     "cells": [
+      "duodenum (high)",
+      "kidney (high)",
+      "liver (high)"
+     ]
+    },
+    {
+     "gene": "MUC2",
+     "description": "Mucin 2, oligomeric mucus/gel-forming",
+     "chromosome": "11",
+     "position": "1074875-1110511",
+     "rna": "Tissue enriched",
+     "score": 40,
+     "proteinClass": [
+      "Predicted intracellular proteins"
+     ],
+     "function": [],
+     "cells": [
+      "duodenum (high)",
+      "small intestine (high)",
+      "duodenum - endocrine cells (high)"
+     ]
+    },
+    {
+     "gene": "CEACAM18",
+     "description": "CEA cell adhesion molecule 18",
+     "chromosome": "19",
+     "position": "51478539-51491301",
+     "rna": "Tissue enriched",
+     "score": 39,
+     "proteinClass": [
+      "Predicted intracellular proteins"
+     ],
+     "function": [],
+     "cells": []
+    },
+    {
+     "gene": "ITLN2",
+     "description": "Intelectin 2",
+     "chromosome": "1",
+     "position": "160945025-160954809",
+     "rna": "Tissue enriched",
+     "score": 35,
+     "proteinClass": [
+      "Predicted secreted proteins"
+     ],
+     "function": [],
+     "cells": [
+      "duodenum (high)",
+      "small intestine (high)",
+      "duodenum - goblet cells (high)"
+     ]
+    },
+    {
+     "gene": "SLC6A19",
+     "description": "Solute carrier family 6 member 19",
+     "chromosome": "5",
+     "position": "1201595-1225111",
+     "rna": "Group enriched",
+     "score": 35,
+     "proteinClass": [
+      "Disease related genes",
+      "Human disease related genes",
+      "Metabolic proteins",
+      "Potential drug targets",
+      "Predicted membrane proteins",
+      "Transporters"
+     ],
+     "function": [],
+     "cells": [
+      "duodenum (high)",
+      "kidney (high)",
+      "small intestine (high)"
+     ]
+    },
+    {
+     "gene": "PYY",
+     "description": "Peptide YY",
+     "chromosome": "17",
+     "position": "43952733-44004469",
+     "rna": "Tissue enriched",
+     "score": 33,
+     "proteinClass": [
+      "Predicted secreted proteins"
+     ],
+     "function": [
+      "Hormone"
+     ],
+     "cells": [
+      "duodenum (high)",
+      "small intestine (high)",
+      "duodenum - endocrine cells (high)"
+     ]
+    },
+    {
+     "gene": "SLC39A5",
+     "description": "Solute carrier family 39 member 5",
+     "chromosome": "12",
+     "position": "56230049-56237846",
+     "rna": "Group enriched",
+     "score": 32,
+     "proteinClass": [
+      "Disease related genes",
+      "Human disease related genes",
+      "Metabolic proteins",
+      "Potential drug targets",
+      "Predicted intracellular proteins",
+      "Predicted membrane proteins",
+      "Transporters"
+     ],
+     "function": [],
+     "cells": []
+    },
+    {
+     "gene": "IGLJ4",
+     "description": "Immunoglobulin lambda joining 4 (non-functional)",
+     "chromosome": "22",
+     "position": "22910574-22910606",
+     "rna": "Group enriched",
+     "score": 30,
+     "proteinClass": [
+      "Immunoglobulin genes",
+      "Predicted intracellular proteins"
+     ],
+     "function": [],
+     "cells": []
+    },
+    {
+     "gene": "TMIGD1",
+     "description": "Transmembrane and immunoglobulin domain containing 1",
+     "chromosome": "17",
+     "position": "30316333-30334059",
+     "rna": "Tissue enriched",
+     "score": 29,
+     "proteinClass": [
+      "Predicted intracellular proteins",
+      "Predicted membrane proteins"
+     ],
+     "function": [],
+     "cells": []
+    },
+    {
+     "gene": "UGT1A1",
+     "description": "UDP glucuronosyltransferase family 1 member A1",
+     "chromosome": "2",
+     "position": "233760270-233773300",
+     "rna": "Group enriched",
+     "score": 28,
+     "proteinClass": [
+      "Cancer-related genes",
+      "Disease related genes",
+      "Enzymes",
+      "Human disease related genes",
+      "Metabolic proteins",
+      "Plasma proteins",
+      "Potential drug targets",
+      "Predicted membrane proteins"
+     ],
+     "function": [
+      "Glycosyltransferase",
+      "Transferase"
+     ],
+     "cells": []
+    },
+    {
+     "gene": "APOBEC1",
+     "description": "Apolipoprotein B mRNA editing enzyme catalytic subunit 1",
+     "chromosome": "12",
+     "position": "7649400-7665908",
+     "rna": "Tissue enriched",
+     "score": 25,
+     "proteinClass": [
+      "Enzymes",
+      "Predicted intracellular proteins"
+     ],
+     "function": [
+      "Hydrolase"
+     ],
+     "cells": []
+    },
+    {
+     "gene": "ALDOB",
+     "description": "Aldolase, fructose-bisphosphate B",
+     "chromosome": "9",
+     "position": "101420560-101449664",
+     "rna": "Group enriched",
+     "score": 25,
+     "proteinClass": [
+      "Biomarker genes",
+      "Cancer-related genes",
+      "Disease related genes",
+      "Enzymes",
+      "Human disease related genes",
+      "Metabolic proteins",
+      "Plasma proteins",
+      "Potential drug targets",
+      "Predicted intracellular proteins"
+     ],
+     "function": [
+      "Lyase"
+     ],
+     "cells": [
+      "kidney (high)",
+      "liver (high)",
+      "small intestine (high)"
+     ]
+    },
+    {
+     "gene": "NIBAN3",
+     "description": "Niban apoptosis regulator 3",
+     "chromosome": "19",
+     "position": "17523301-17553839",
+     "rna": "Group enriched",
+     "score": 24,
+     "proteinClass": [
+      "Predicted intracellular proteins"
+     ],
+     "function": [],
+     "cells": [
+      "testis (high)",
+      "testis - round or early spermatids (high)",
+      "testis - sertoli cells (high)"
+     ]
+    },
+    {
+     "gene": "NOX1",
+     "description": "NADPH oxidase 1",
+     "chromosome": "X",
+     "position": "100843324-100874359",
+     "rna": "Tissue enriched",
+     "score": 24,
+     "proteinClass": [
+      "Disease related genes",
+      "Plasma proteins",
+      "Potential drug targets",
+      "Predicted intracellular proteins",
+      "Predicted membrane proteins",
+      "Transporters"
+     ],
+     "function": [
+      "Oxidoreductase"
+     ],
+     "cells": []
+    },
+    {
+     "gene": "NAT8B",
+     "description": "N-acetyltransferase 8B (putative, gene/pseudogene)",
+     "chromosome": "2",
+     "position": "73700576-73701340",
+     "rna": "Group enriched",
+     "score": 24,
+     "proteinClass": [
+      "Predicted membrane proteins"
+     ],
+     "function": [],
+     "cells": [
+      "duodenum (high)",
+      "kidney (high)",
+      "duodenum - paneth cells (high)"
+     ]
+    },
+    {
+     "gene": "MS4A12",
+     "description": "Membrane spanning 4-domains A12",
+     "chromosome": "11",
+     "position": "60492778-60507430",
+     "rna": "Tissue enriched",
+     "score": 23,
+     "proteinClass": [
+      "Predicted membrane proteins"
+     ],
+     "function": [
+      "Receptor"
+     ],
+     "cells": []
+    },
+    {
+     "gene": "ZG16",
+     "description": "Zymogen granule protein 16",
+     "chromosome": "16",
+     "position": "29778256-29782973",
+     "rna": "Tissue enriched",
+     "score": 22,
+     "proteinClass": [
+      "Predicted secreted proteins"
+     ],
+     "function": [],
+     "cells": [
+      "duodenum (high)",
+      "small intestine (high)",
+      "duodenum - goblet cells (high)"
+     ]
+    },
+    {
+     "gene": "ASIC5",
+     "description": "Acid sensing ion channel subunit family member 5",
+     "chromosome": "4",
+     "position": "155829729-155866277",
+     "rna": "Tissue enriched",
+     "score": 22,
+     "proteinClass": [
+      "Predicted membrane proteins",
+      "Transporters"
+     ],
+     "function": [
+      "Ion channel",
+      "Sodium channel"
+     ],
+     "cells": [
+      "duodenum (medium)",
+      "liver (medium)",
+      "pancreas (medium)"
+     ]
+    },
+    {
+     "gene": "ADH1C",
+     "description": "Alcohol dehydrogenase 1C (class I), gamma polypeptide",
+     "chromosome": "4",
+     "position": "99336497-99352746",
+     "rna": "Group enriched",
+     "score": 21,
+     "proteinClass": [
+      "Enzymes",
+      "FDA approved drug targets",
+      "Human disease related genes",
+      "Metabolic proteins",
+      "Plasma proteins",
+      "Predicted intracellular proteins"
+     ],
+     "function": [
+      "Oxidoreductase"
+     ],
+     "cells": [
+      "liver (high)",
+      "liver - hepatocytes (high)",
+      "duodenum (medium)"
+     ]
+    },
+    {
+     "gene": "MTTP",
+     "description": "Microsomal triglyceride transfer protein",
+     "chromosome": "4",
+     "position": "99564081-99623997",
+     "rna": "Group enriched",
+     "score": 21,
+     "proteinClass": [
+      "Disease related genes",
+      "FDA approved drug targets",
+      "Human disease related genes",
+      "Predicted intracellular proteins"
+     ],
+     "function": [],
+     "cells": [
+      "duodenum (high)",
+      "small intestine (high)",
+      "duodenum - glandular cells (high)"
+     ]
+    },
+    {
+     "gene": "SLC28A1",
+     "description": "Solute carrier family 28 member 1",
+     "chromosome": "15",
+     "position": "84884654-84945798",
+     "rna": "Group enriched",
+     "score": 21,
+     "proteinClass": [
+      "Disease related genes",
+      "Metabolic proteins",
+      "Potential drug targets",
+      "Predicted membrane proteins",
+      "Transporters"
+     ],
+     "function": [],
+     "cells": [
+      "duodenum (high)",
+      "kidney (high)",
+      "small intestine (high)"
+     ]
+    },
+    {
+     "gene": "GUCY2C",
+     "description": "Guanylate cyclase 2C",
+     "chromosome": "12",
+     "position": "14612632-14696599",
+     "rna": "Tissue enriched",
+     "score": 20,
+     "proteinClass": [
+      "Disease related genes",
+      "Enzymes",
+      "FDA approved drug targets",
+      "Human disease related genes",
+      "Metabolic proteins",
+      "Predicted membrane proteins",
+      "Transporters"
+     ],
+     "function": [
+      "Lyase",
+      "Receptor"
+     ],
+     "cells": []
+    },
+    {
+     "gene": "MYO1A",
+     "description": "Myosin IA",
+     "chromosome": "12",
+     "position": "57028517-57051198",
+     "rna": "Tissue enriched",
+     "score": 20,
+     "proteinClass": [
+      "Plasma proteins",
+      "Predicted intracellular proteins"
+     ],
+     "function": [
+      "Actin-binding",
+      "Calmodulin-binding",
+      "Motor protein",
+      "Myosin"
+     ],
+     "cells": [
+      "duodenum (high)",
+      "small intestine (high)",
+      "duodenum - enterocytes - Microvilli (high)"
+     ]
+    },
+    {
+     "gene": "BLK",
+     "description": "BLK proto-oncogene, Src family tyrosine kinase",
+     "chromosome": "8",
+     "position": "11486894-11564599",
+     "rna": "Group enriched",
+     "score": 19,
+     "proteinClass": [
+      "Cancer-related genes",
+      "Disease related genes",
+      "Enzymes",
+      "Human disease related genes",
+      "Potential drug targets",
+      "Predicted intracellular proteins"
+     ],
+     "function": [
+      "Kinase",
+      "Transferase",
+      "Tyrosine-protein kinase"
+     ],
+     "cells": [
+      "lung (medium)",
+      "lung - macrophages (medium)",
+      "testis (low)"
+     ]
+    },
+    {
+     "gene": "LYPD8",
+     "description": "LY6/PLAUR domain containing 8",
+     "chromosome": "1",
+     "position": "248739415-248755759",
+     "rna": "Tissue enriched",
+     "score": 19,
+     "proteinClass": [
+      "Predicted secreted proteins"
+     ],
+     "function": [],
+     "cells": []
+    },
+    {
+     "gene": "MOGAT2",
+     "description": "Monoacylglycerol O-acyltransferase 2",
+     "chromosome": "11",
+     "position": "75717838-75732958",
+     "rna": "Group enriched",
+     "score": 19,
+     "proteinClass": [
+      "Enzymes",
+      "Metabolic proteins",
+      "Predicted intracellular proteins",
+      "Predicted membrane proteins"
+     ],
+     "function": [
+      "Acyltransferase",
+      "Transferase"
+     ],
+     "cells": [
+      "duodenum (high)",
+      "kidney (high)",
+      "small intestine (high)"
+     ]
+    },
+    {
+     "gene": "MS4A18",
+     "description": "Membrane spanning 4-domains A18",
+     "chromosome": "11",
+     "position": "60724720-60745028",
+     "rna": "Group enriched",
+     "score": 19,
+     "proteinClass": [
+      "Predicted membrane proteins"
+     ],
+     "function": [],
+     "cells": [
+      "duodenum (medium)",
+      "small intestine (medium)",
+      "duodenum - glandular cells (medium)"
+     ]
+    },
+    {
+     "gene": "DMBT1",
+     "description": "Deleted in malignant brain tumors 1",
+     "chromosome": "10",
+     "position": "122560665-122643736",
+     "rna": "Group enriched",
+     "score": 19,
+     "proteinClass": [
+      "Disease related genes",
+      "Predicted intracellular proteins",
+      "Predicted secreted proteins"
+     ],
+     "function": [
+      "Developmental protein"
+     ],
+     "cells": [
+      "duodenum (high)",
+      "lung (high)",
+      "small intestine (high)"
+     ]
+    },
+    {
+     "gene": "TMEM236",
+     "description": "Transmembrane protein 236",
+     "chromosome": "10",
+     "position": "17752201-17800868",
+     "rna": "Tissue enriched",
+     "score": 19,
+     "proteinClass": [
+      "Predicted membrane proteins"
+     ],
+     "function": [],
+     "cells": [
+      "duodenum (high)",
+      "small intestine (high)",
+      "duodenum - enterocytes - Microvilli (high)"
+     ]
+    },
+    {
+     "gene": "TM6SF2",
+     "description": "Transmembrane 6 superfamily member 2",
+     "chromosome": "19",
+     "position": "19264364-19273391",
+     "rna": "Group enriched",
+     "score": 17,
+     "proteinClass": [
+      "Human disease related genes",
+      "Predicted membrane proteins",
+      "Transporters"
+     ],
+     "function": [],
+     "cells": []
+    },
+    {
+     "gene": "SLC52A1",
+     "description": "Solute carrier family 52 member 1",
+     "chromosome": "17",
+     "position": "5032600-5052009",
+     "rna": "Group enriched",
+     "score": 17,
+     "proteinClass": [
+      "Disease related genes",
+      "Human disease related genes",
+      "Metabolic proteins",
+      "Predicted membrane proteins"
+     ],
+     "function": [
+      "Host cell receptor for virus entry",
+      "Receptor"
+     ],
+     "cells": []
+    },
+    {
+     "gene": "NXPE2",
+     "description": "Neurexophilin and PC-esterase domain family member 2",
+     "chromosome": "11",
+     "position": "114678527-114707069",
+     "rna": "Group enriched",
+     "score": 17,
+     "proteinClass": [
+      "Predicted intracellular proteins"
+     ],
+     "function": [],
+     "cells": [
+      "duodenum (low)",
+      "testis (low)",
+      "duodenum - enterocytes - Microvilli (low)"
+     ]
+    },
+    {
+     "gene": "FOXA3",
+     "description": "Forkhead box A3",
+     "chromosome": "19",
+     "position": "45863989-45873797",
+     "rna": "Group enriched",
+     "score": 16,
+     "proteinClass": [
+      "Predicted intracellular proteins",
+      "Transcription factors"
+     ],
+     "function": [
+      "Activator",
+      "Chromatin regulator",
+      "Developmental protein",
+      "DNA-binding"
+     ],
+     "cells": [
+      "adipose tissue (high)",
+      "heart muscle (high)",
+      "lung (high)"
+     ]
+    },
+    {
+     "gene": "CHP2",
+     "description": "Calcineurin like EF-hand protein 2",
+     "chromosome": "16",
+     "position": "23755026-23758935",
+     "rna": "Group enriched",
+     "score": 16,
+     "proteinClass": [
+      "Cancer-related genes",
+      "Predicted intracellular proteins"
+     ],
+     "function": [],
+     "cells": [
+      "small intestine (high)",
+      "testis (high)",
+      "small intestine - glandular cells (high)"
+     ]
+    },
+    {
+     "gene": "GBA3",
+     "description": "Glucosylceramidase beta 3 (gene/pseudogene)",
+     "chromosome": "4",
+     "position": "22692914-22819575",
+     "rna": "Group enriched",
+     "score": 16,
+     "proteinClass": [
+      "Metabolic proteins",
+      "Predicted intracellular proteins"
+     ],
+     "function": [],
+     "cells": []
+    },
+    {
+     "gene": "FCRL1",
+     "description": "Fc receptor like 1",
+     "chromosome": "1",
+     "position": "157794403-157820120",
+     "rna": "Group enriched",
+     "score": 16,
+     "proteinClass": [
+      "CD markers",
+      "Predicted intracellular proteins",
+      "Predicted membrane proteins"
+     ],
+     "function": [
+      "Receptor"
+     ],
+     "cells": []
+    },
+    {
+     "gene": "BTNL8",
+     "description": "Butyrophilin like 8",
+     "chromosome": "5",
+     "position": "180899077-180950906",
+     "rna": "Tissue enriched",
+     "score": 16,
+     "proteinClass": [
+      "Predicted membrane proteins"
+     ],
+     "function": [],
+     "cells": [
+      "small intestine (high)",
+      "testis (high)",
+      "small intestine - enterocytes (high)"
+     ]
+    },
+    {
+     "gene": "AOC1",
+     "description": "Amine oxidase copper containing 1",
+     "chromosome": "7",
+     "position": "150824627-150861504",
+     "rna": "Group enriched",
+     "score": 16,
+     "proteinClass": [
+      "Enzymes",
+      "Metabolic proteins",
+      "Predicted secreted proteins"
+     ],
+     "function": [
+      "Heparin-binding",
+      "Oxidoreductase"
+     ],
+     "cells": [
+      "kidney (high)",
+      "kidney - cells in tubules (high)",
+      "duodenum (medium)"
+     ]
+    },
+    {
+     "gene": "ADGRG7",
+     "description": "Adhesion G protein-coupled receptor G7",
+     "chromosome": "3",
+     "position": "100609601-100695479",
+     "rna": "Group enriched",
+     "score": 15,
+     "proteinClass": [
+      "G-protein coupled receptors",
+      "Predicted membrane proteins"
+     ],
+     "function": [
+      "G protein-coupled receptor",
+      "Receptor",
+      "Transducer"
+     ],
+     "cells": []
+    },
+    {
+     "gene": "ANKRD40CL",
+     "description": "ANKRD40 C-terminal like",
+     "chromosome": "17",
+     "position": "50761029-50767557",
+     "rna": "Tissue enriched",
+     "score": 15,
+     "proteinClass": [
+      "Predicted intracellular proteins"
+     ],
+     "function": [],
+     "cells": []
+    },
+    {
+     "gene": "CPO",
+     "description": "Carboxypeptidase O",
+     "chromosome": "2",
+     "position": "206939518-206969474",
+     "rna": "Tissue enriched",
+     "score": 15,
+     "proteinClass": [
+      "Enzymes",
+      "Predicted intracellular proteins"
+     ],
+     "function": [
+      "Carboxypeptidase",
+      "Hydrolase",
+      "Metalloprotease",
+      "Protease"
+     ],
+     "cells": []
+    },
+    {
+     "gene": "AQP10",
+     "description": "Aquaporin 10",
+     "chromosome": "1",
+     "position": "154321090-154325325",
+     "rna": "Tissue enriched",
+     "score": 15,
+     "proteinClass": [
+      "Metabolic proteins",
+      "Predicted membrane proteins",
+      "Transporters"
+     ],
+     "function": [],
+     "cells": [
+      "duodenum (high)",
+      "small intestine (high)",
+      "testis (high)"
+     ]
+    },
+    {
+     "gene": "NXPE1",
+     "description": "Neurexophilin and PC-esterase domain family member 1",
+     "chromosome": "11",
+     "position": "114518934-114559881",
+     "rna": "Tissue enriched",
+     "score": 15,
+     "proteinClass": [
+      "Predicted intracellular proteins",
+      "Predicted membrane proteins"
+     ],
+     "function": [],
+     "cells": []
+    },
+    {
+     "gene": "SOWAHA",
+     "description": "Sosondowah ankyrin repeat domain family member A",
+     "chromosome": "5",
+     "position": "132813302-132816786",
+     "rna": "Group enriched",
+     "score": 15,
+     "proteinClass": [
+      "Predicted intracellular proteins"
+     ],
+     "function": [],
+     "cells": [
+      "duodenum (high)",
+      "small intestine (high)",
+      "duodenum - glandular cells (high)"
+     ]
+    },
+    {
+     "gene": "PHGR1",
+     "description": "Proline, histidine and glycine rich 1",
+     "chromosome": "15",
+     "position": "40351033-40356434",
+     "rna": "Tissue enriched",
+     "score": 15,
+     "proteinClass": [
+      "Predicted intracellular proteins"
+     ],
+     "function": [],
+     "cells": [
+      "duodenum (high)",
+      "small intestine (high)",
+      "duodenum - endocrine cells (high)"
+     ]
+    },
+    {
+     "gene": "ERICH4",
+     "description": "Glutamate rich 4",
+     "chromosome": "19",
+     "position": "41443156-41444765",
+     "rna": "Group enriched",
+     "score": 14,
+     "proteinClass": [
+      "Predicted intracellular proteins"
+     ],
+     "function": [],
+     "cells": []
+    },
+    {
+     "gene": "LGALS4",
+     "description": "Galectin 4",
+     "chromosome": "19",
+     "position": "38801671-38812945",
+     "rna": "Tissue enriched",
+     "score": 14,
+     "proteinClass": [
+      "Cancer-related genes",
+      "Plasma proteins",
+      "Predicted intracellular proteins"
+     ],
+     "function": [],
+     "cells": [
+      "duodenum (high)",
+      "small intestine (high)",
+      "duodenum - endocrine cells (high)"
+     ]
+    },
+    {
+     "gene": "CCK",
+     "description": "Cholecystokinin",
+     "chromosome": "3",
+     "position": "42257825-42266185",
+     "rna": "Group enriched",
+     "score": 14,
+     "proteinClass": [
+      "Plasma proteins",
+      "Predicted secreted proteins"
+     ],
+     "function": [
+      "Hormone"
+     ],
+     "cells": [
+      "duodenum (high)",
+      "small intestine (high)",
+      "duodenum - endocrine cells (high)"
+     ]
+    },
+    {
+     "gene": "VIL1",
+     "description": "Villin 1",
+     "chromosome": "2",
+     "position": "218419121-218453295",
+     "rna": "Tissue enriched",
+     "score": 14,
+     "proteinClass": [
+      "Cancer-related genes",
+      "Disease related genes",
+      "Plasma proteins",
+      "Predicted intracellular proteins"
+     ],
+     "function": [
+      "Actin capping",
+      "Actin-binding"
+     ],
+     "cells": [
+      "duodenum (high)",
+      "kidney (high)",
+      "small intestine (high)"
+     ]
+    },
+    {
+     "gene": "CDX1",
+     "description": "Caudal type homeobox 1",
+     "chromosome": "5",
+     "position": "150166778-150184558",
+     "rna": "Tissue enriched",
+     "score": 14,
+     "proteinClass": [
+      "Predicted intracellular proteins",
+      "Transcription factors"
+     ],
+     "function": [
+      "Activator",
+      "Developmental protein",
+      "DNA-binding"
+     ],
+     "cells": [
+      "small intestine (high)",
+      "small intestine - goblet cells (high)",
+      "duodenum (medium)"
+     ]
+    },
+    {
+     "gene": "MALRD1",
+     "description": "MAM and LDL receptor class A domain containing 1",
+     "chromosome": "10",
+     "position": "19048801-19790401",
+     "rna": "Tissue enriched",
+     "score": 14,
+     "proteinClass": [
+      "Predicted intracellular proteins",
+      "Predicted membrane proteins"
+     ],
+     "function": [],
+     "cells": [
+      "duodenum (medium)",
+      "kidney (medium)",
+      "liver (medium)"
+     ]
+    },
+    {
+     "gene": "IGHD2-2",
+     "description": "Immunoglobulin heavy diversity 2-2",
+     "chromosome": "14",
+     "position": "105916826-105916856",
+     "rna": "Group enriched",
+     "score": 14,
+     "proteinClass": [
+      "Immunoglobulin genes",
+      "Predicted intracellular proteins"
+     ],
+     "function": [],
+     "cells": []
+    },
+    {
+     "gene": "TMEM253",
+     "description": "Transmembrane protein 253",
+     "chromosome": "14",
+     "position": "21098811-21103724",
+     "rna": "Tissue enriched",
+     "score": 14,
+     "proteinClass": [
+      "Predicted membrane proteins"
+     ],
+     "function": [],
+     "cells": [
+      "duodenum (high)",
+      "small intestine (high)",
+      "duodenum - enterocytes (high)"
+     ]
+    },
+    {
+     "gene": "URAD",
+     "description": "Ureidoimidazoline (2-oxo-4-hydroxy-4-carboxy-5-) decarboxylase",
+     "chromosome": "13",
+     "position": "27977717-27988693",
+     "rna": "Tissue enriched",
+     "score": 14,
+     "proteinClass": [
+      "Enzymes",
+      "Predicted intracellular proteins"
+     ],
+     "function": [
+      "Decarboxylase",
+      "Lyase"
+     ],
+     "cells": []
+    },
+    {
+     "gene": "CHST5",
+     "description": "Carbohydrate sulfotransferase 5",
+     "chromosome": "16",
+     "position": "75528530-75536108",
+     "rna": "Tissue enriched",
+     "score": 13,
+     "proteinClass": [
+      "Metabolic proteins",
+      "Predicted intracellular proteins",
+      "Predicted membrane proteins"
+     ],
+     "function": [
+      "Transferase"
+     ],
+     "cells": [
+      "duodenum (high)",
+      "small intestine (high)",
+      "duodenum - glandular cells (high)"
+     ]
+    },
+    {
+     "gene": "OTOP2",
+     "description": "Otopetrin 2",
+     "chromosome": "17",
+     "position": "74922950-74933912",
+     "rna": "Group enriched",
+     "score": 13,
+     "proteinClass": [
+      "Predicted membrane proteins",
+      "Transporters"
+     ],
+     "function": [
+      "Ion channel"
+     ],
+     "cells": []
+    },
+    {
+     "gene": "ATOH1",
+     "description": "Atonal bHLH transcription factor 1",
+     "chromosome": "4",
+     "position": "93828753-93830964",
+     "rna": "Tissue enriched",
+     "score": 13,
+     "proteinClass": [
+      "Cancer-related genes",
+      "Plasma proteins",
+      "Predicted intracellular proteins",
+      "Transcription factors"
+     ],
+     "function": [
+      "Activator",
+      "Developmental protein",
+      "DNA-binding"
+     ],
+     "cells": []
+    },
+    {
+     "gene": "CLCA1",
+     "description": "Chloride channel accessory 1",
+     "chromosome": "1",
+     "position": "86468368-86500259",
+     "rna": "Tissue enriched",
+     "score": 13,
+     "proteinClass": [
+      "Predicted secreted proteins",
+      "Transporters"
+     ],
+     "function": [
+      "Hydrolase",
+      "Metalloprotease",
+      "Protease"
+     ],
+     "cells": [
+      "duodenum (high)",
+      "small intestine (high)",
+      "duodenum - goblet cells (high)"
+     ]
+    },
+    {
+     "gene": "NXPE4",
+     "description": "Neurexophilin and PC-esterase domain family member 4",
+     "chromosome": "11",
+     "position": "114570591-114595786",
+     "rna": "Group enriched",
+     "score": 13,
+     "proteinClass": [
+      "Predicted intracellular proteins",
+      "Predicted secreted proteins"
+     ],
+     "function": [],
+     "cells": [
+      "testis (high)",
+      "testis - Leydig cells (high)",
+      "testis - sertoli cells (low)"
+     ]
+    },
+    {
+     "gene": "TBX10",
+     "description": "T-box transcription factor 10",
+     "chromosome": "11",
+     "position": "67631303-67639763",
+     "rna": "Tissue enriched",
+     "score": 13,
+     "proteinClass": [
+      "Predicted intracellular proteins",
+      "Transcription factors"
+     ],
+     "function": [
+      "DNA-binding"
+     ],
+     "cells": []
+    },
+    {
+     "gene": "SLC5A4",
+     "description": "Solute carrier family 5 member 4",
+     "chromosome": "22",
+     "position": "32218464-32255347",
+     "rna": "Tissue enriched",
+     "score": 13,
+     "proteinClass": [
+      "Predicted membrane proteins",
+      "Transporters"
+     ],
+     "function": [],
+     "cells": []
+    },
+    {
+     "gene": "MOGAT3",
+     "description": "Monoacylglycerol O-acyltransferase 3",
+     "chromosome": "7",
+     "position": "101195007-101201038",
+     "rna": "Group enriched",
+     "score": 13,
+     "proteinClass": [
+      "Enzymes",
+      "Metabolic proteins",
+      "Predicted membrane proteins"
+     ],
+     "function": [
+      "Acyltransferase",
+      "Transferase"
+     ],
+     "cells": [
+      "small intestine (high)",
+      "small intestine - glandular cells (high)",
+      "duodenum (medium)"
+     ]
+    },
+    {
+     "gene": "IGHV1OR15-9",
+     "description": "Immunoglobulin heavy variable 1/OR15-9 (non-functional)",
+     "chromosome": "15",
+     "position": "19964666-19965101",
+     "rna": "Group enriched",
+     "score": 13,
+     "proteinClass": [
+      "Immunoglobulin genes",
+      "Predicted intracellular proteins"
+     ],
+     "function": [],
+     "cells": []
+    },
+    {
+     "gene": "NEUROG3",
+     "description": "Neurogenin 3",
+     "chromosome": "10",
+     "position": "69571698-69573422",
+     "rna": "Group enriched",
+     "score": 13,
+     "proteinClass": [
+      "Disease related genes",
+      "Human disease related genes",
+      "Plasma proteins",
+      "Predicted intracellular proteins",
+      "Transcription factors"
+     ],
+     "function": [
+      "Activator",
+      "Developmental protein",
+      "DNA-binding"
+     ],
+     "cells": []
+    },
+    {
+     "gene": "ZNF488",
+     "description": "Zinc finger protein 488",
+     "chromosome": "10",
+     "position": "47365496-47384293",
+     "rna": "Group enriched",
+     "score": 13,
+     "proteinClass": [
+      "Predicted intracellular proteins"
+     ],
+     "function": [
+      "DNA-binding",
+      "Repressor"
+     ],
+     "cells": []
+    },
+    {
+     "gene": "SST",
+     "description": "Somatostatin",
+     "chromosome": "3",
+     "position": "187668912-187670394",
+     "rna": "Group enriched",
+     "score": 12,
+     "proteinClass": [
+      "Cancer-related genes",
+      "Plasma proteins",
+      "Predicted secreted proteins"
+     ],
+     "function": [
+      "Hormone"
+     ],
+     "cells": [
+      "duodenum (high)",
+      "small intestine (high)",
+      "duodenum - endocrine cells (high)"
+     ]
+    },
+    {
+     "gene": "HOXB13",
+     "description": "Homeobox B13",
+     "chromosome": "17",
+     "position": "48724763-48728750",
+     "rna": "Group enriched",
+     "score": 12,
+     "proteinClass": [
+      "Disease related genes",
+      "Human disease related genes",
+      "Predicted intracellular proteins",
+      "Transcription factors"
+     ],
+     "function": [
+      "Developmental protein",
+      "DNA-binding"
+     ],
+     "cells": []
+    },
+    {
+     "gene": "FABP1",
+     "description": "Fatty acid binding protein 1",
+     "chromosome": "2",
+     "position": "88122982-88128062",
+     "rna": "Group enriched",
+     "score": 12,
+     "proteinClass": [
+      "Cancer-related genes",
+      "Metabolic proteins",
+      "Plasma proteins",
+      "Predicted intracellular proteins"
+     ],
+     "function": [],
+     "cells": [
+      "liver (high)",
+      "liver - hepatocytes (high)",
+      "duodenum (medium)"
+     ]
+    }
+   ]
+  }
+ ]
 }
