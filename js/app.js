@@ -272,7 +272,7 @@ const tissueParts = (t, sel) => {
 function tissueCard(t, sel) {
   const p = t.parts.find(x => x.id === sel);
   return p ? `<p><strong>${html(p.name)}</strong></p><p>${html(p.text)}</p><p class="muted" style="font-size:12.5px">${html(t.name)}</p>`
-    : `<p><strong>${html(t.name)}</strong></p><p>${html(t.summary)}</p><p class="muted" style="font-size:12.5px">${html('tissue.pick')}</p>${linkBlock(`tis:${t.id}`)}${atlasTissue(t)}`;
+    : `<p><strong>${html(t.name)}</strong></p><p>${html(t.summary)}</p><p class="muted" style="font-size:12.5px">${html('tissue.pick')}</p>${linkBlock(`${tissues.cellModels.includes(t) ? "cell" : "tis"}:${t.id}`)}${atlasTissue(t)}`;
 }
 
 function render(s) {
