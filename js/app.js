@@ -24,10 +24,10 @@ function bootFailed(err) {
 let data;
 try {
   data = await Promise.all([
-    load('data/catalog.json'), load('data/citations.json'), load('data/links.json'), load('data/tour-points.json'), load('data/anatomy.json'), load('data/tissues.json'), load('data/organelles.json'), load('data/atoms.json'), load('data/protein-location.json'), load('data/bcl2-compare.json'),
+    load('data/catalog.json'), load('data/citations.json'), load('data/links.json'), load('data/tour-points.json'), load('data/anatomy.json'), load('data/tissues.json'), load('data/organelles.json'), load('data/atoms.json'), load('data/protein-location.json'), load('data/atlas-tables.json'), load('data/bcl2-compare.json'),
   ]);
 } catch (err) { bootFailed(err); throw err; }
-const [catalog, { citations }, links, tours, anatomy, tissues, organelles, atoms, ploc, bcl2] = data;
+const [catalog, { citations }, links, tours, anatomy, tissues, organelles, atoms, ploc, atlas, bcl2] = data;
 const $ = id => document.getElementById(id);
 // Cell types: colour is the --kind-* token, group is the domain-level class
 const KINDS = [
@@ -190,6 +190,29 @@ function renderDirections(sm) {
   if (!d) return;
   el.innerHTML = `<h3>${html(d.title)}</h3>${d.items.map(i => `<div class="dir-row"><span class="dir-arrow" aria-hidden="true">${i.arrow}</span><div><strong>${html(i.name)}</strong><br><span class="muted">${html(i.text)}</span></div></div>`).join('')}<p class="muted dir-note">${html(d.note)}</p>`;
 }
+// Organelle models: Human Protein Atlas gene counts for the locations that match the model
+const hpaHost = `https://v${atlas.version}.proteinatlas.org`;
+function atlasOrganelle(id) {
+  const names = atlas.organelle.map[id];
+  if (!names) return '';
+  const rows = names.map(n => { const c = atlas.organelle.locations[n];
+    return `<dt><a href="${hpaHost}/humanproteome/subcellular/${encodeURIComponent(n.toLowerCase()).replace(/%20/g, '+')}" target="_blank" rel="noopener">${html(ploc.locations[n] ?? { en: n, 'zh-Hant': n })}</a></dt><dd>${c.main} / ${c.additional}</dd>`; }).join('');
+  return `<h4 class="card-sub">${html('atlas.org.title')}</h4><dl class="kv">${rows}</dl><p class="muted" style="font-size:12.5px">${html('atlas.org.note').replace('{n}', atlas.organelle.genes.toLocaleString('en'))}</p>`;
+}
+// Tissue model: highest RNA-specificity genes of a Human Protein Atlas tissue category, 12 open and the rest behind a button
+const atlasTable = t => t.id === undefined ? '' : atlas.tissue.find(x => x.model === t.id);
+function atlasTissue(t) {
+  const a = atlasTable(t);
+  if (!a) return '';
+  const head = `<thead><tr><th>${html('atlas.tis.gene')}</th><th>${html('card.info.chr')}</th><th>${html('card.info.class')}</th><th>${html('card.info.fn')}</th><th>${html('atlas.tis.cells')}</th></tr></thead>`;
+  const row = g => `<tr><th scope="row"><a href="${hpaHost}/search/${encodeURIComponent(g.gene)}" target="_blank" rel="noopener">${esc(g.gene)}</a><br><span class="muted">${esc(g.description)}</span></th>
+    <td>${esc(g.chromosome)}: ${esc(g.position)}</td><td>${g.proteinClass.slice(0, 3).map(esc).join(', ')}</td><td>${g.function.map(esc).join(', ') || '–'}</td><td>${g.cells.map(esc).join(', ') || '–'}</td></tr>`;
+  const open = a.genes.slice(0, 12), more = a.genes.slice(12);
+  const tbl = rows => `<div class="compare-scroll"><table class="atlas-table">${head}<tbody>${rows.map(row).join('')}</tbody></table></div>`;
+  return `<h4 class="card-sub">${html('atlas.tis.title')}</h4>${tbl(open)}
+    ${more.length ? `<details><summary>${html('atlas.tis.more').replace('{n}', more.length)}</summary>${tbl(more)}</details>` : ''}
+    <p class="muted" style="font-size:12.5px">${html('atlas.tis.note').replace('{n}', a.total).replace('{k}', a.genes.length)}</p>`;
+}
 // Organelle and atom models: part card plus sizes and function from the catalog compartment, links to structures
 const modelCites = (m, level) => level === 'atom' ? m.cites : (() => { const k = comp(m.compartment); return [...(k?.sizes ?? []).map(z => z.cite), k?.function?.cite].filter(Boolean); })();
 function modelCard(m, sel, level) {
@@ -201,7 +224,7 @@ function modelCard(m, sel, level) {
   const sizes = (k?.sizes ?? []).map(z => `<dl class="kv"><dt>${html('card.sizeref')}</dt><dd>${html(z.text)}</dd></dl><p class="muted" style="font-size:12.5px;margin-top:2px">${esc([citations[z.cite]?.species, citations[z.cite]?.cellType, citations[z.cite]?.source].filter(Boolean).join(', '))}</p>`).join('');
   const fn = k?.function && citations[k.function.cite];
   const fnBlock = fn ? `<dl class="kv"><dt>${html('card.function')}</dt><dd>${html(fn.detail)}</dd></dl>` : '';
-  return `<p><strong>${html(m.name)}</strong></p><p>${html(m.summary)}</p>${sizes}${fnBlock}${mlink}<p class="muted" style="font-size:12.5px">${html('model.pick')}</p>`;
+  return `<p><strong>${html(m.name)}</strong></p><p>${html(m.summary)}</p>${sizes}${fnBlock}${mlink}<p class="muted" style="font-size:12.5px">${html('model.pick')}</p>${level === 'organelle' ? atlasOrganelle(m.id) : ''}`;
 }
 // Tissue level: view buttons and cross-section around the tissue viewer
 const VIEW_KEYS = ['ant', 'post', 'r', 'l', 'sup', 'inf'], AXIS_KEYS = ['transverse', 'sagittal', 'coronal'];
@@ -245,7 +268,7 @@ const tissueParts = (t, sel) => {
 function tissueCard(t, sel) {
   const p = t.parts.find(x => x.id === sel);
   return p ? `<p><strong>${html(p.name)}</strong></p><p>${html(p.text)}</p><p class="muted" style="font-size:12.5px">${html(t.name)}</p>`
-    : `<p><strong>${html(t.name)}</strong></p><p>${html(t.summary)}</p><p class="muted" style="font-size:12.5px">${html('tissue.pick')}</p>`;
+    : `<p><strong>${html(t.name)}</strong></p><p>${html(t.summary)}</p><p class="muted" style="font-size:12.5px">${html('tissue.pick')}</p>${atlasTissue(t)}`;
 }
 
 function render(s) {
@@ -342,6 +365,7 @@ function render(s) {
   if (B && pdb) Object.values(ploc.genes).filter(e => hasStructure(e, pdb.id) || (point && ploc.genes[point.subunit] === e)).forEach(e => ids.add(e.source === 'uniprot' ? ploc.citeUniprot : ploc.cite));
   if (A && !compare && cell?.id === 'hepatocyte') ids.add('bnid-105782');
   if (O || M) (sm ? modelCites(sm, s.level) : []).forEach(id => ids.add(id));
+  if (sm && !s.selection && ((s.level === 'organelle' && atlas.organelle.map[sm.id]) || (T && atlasTable(sm)))) ids.add(T ? atlas.citeTissue : atlas.cite);
   const partCites = sm && !(O || M) ? sm.parts?.find(p => p.id === s.selection)?.cite ?? [] : [];
   $('sources-body').innerHTML = partCites.length ? partCites.map(id => source(citations[id])).join('') : sm && !(O || M) ? `<li class="muted" style="list-style:none;margin-left:-1.4em">${html('tissue.source')}</li>` : ids.size
     ? [...ids].map(id => source(citations[id])).join('')
@@ -423,12 +447,24 @@ async function sync3dMol(id, point, domains, large) {
 // A gene may have more than one structure: `structure` is the main one and `also` lists the others
 const hasStructure = (e, id) => e.structure === id || (e.also ?? []).includes(id);
 const locName = n => html(ploc.locations[n] ?? { en: n, 'zh-Hant': n });
+// Gene page on the Atlas. A versioned host (v23.proteinatlas.org) keeps the link on the release the data came from
+const hpaUrl = (g, e) => `https://${ploc.hpaVersion ? `v${ploc.hpaVersion}` : 'www'}.proteinatlas.org/${e.ensembl}-${g}/subcellular`;
+// Gene details from the Atlas tissue export: description, chromosome, protein class, function, immunohistochemistry
+const levels = o => Object.entries(o).map(([k, v]) => `${esc(k)} (${esc(v)})`).join(', ');
+function infoRows(i) {
+  if (!i) return '';
+  const row = (k, v) => v ? `<dt>${html('card.info.' + k)}</dt><dd>${v}</dd>` : '';
+  return row('gene', esc(i.description)) + row('chr', `${esc(i.chromosome)}: ${esc(i.position)}`) + row('class', (i.proteinClass ?? []).map(esc).join(', ')) +
+    row('fn', (i.function ?? []).map(esc).join(', ')) + row('tissue', levels(i.tissue ?? {})) + row('cell', levels(i.cellType ?? {}));
+}
 function locRows(g) {
   const e = ploc.genes[g];
   if (!e) return '';
   return `<dt>${html('card.loc.main')}</dt><dd>${e.main.map(locName).join(', ') || '–'}</dd>
     ${e.additional.length ? `<dt>${html('card.loc.extra')}</dt><dd>${e.additional.map(locName).join(', ')}</dd>` : ''}
-    <dt>${html('card.loc.grade')}</dt><dd>${esc(e.reliability)}${e.source === 'uniprot' ? ` (UniProt ${esc(e.accession)})` : ''}</dd>`;
+    <dt>${html('card.loc.grade')}</dt><dd>${esc(e.reliability)}${e.source === 'uniprot' ? ` (UniProt ${esc(e.accession)})` : ''}</dd>
+    ${infoRows(e.info)}
+    ${e.source === 'hpa' ? `<dt>${html('card.loc.src')}</dt><dd><a href="${hpaUrl(g, e)}" target="_blank" rel="noopener">${esc(g)}, Human Protein Atlas${ploc.hpaVersion ? ` v${esc(ploc.hpaVersion)}` : ''}</a></dd>` : ''}`;
 }
 function locCard(rows, note = true) {
   return rows ? `<h4 class="card-sub">${html('card.loc')}</h4><dl class="kv">${rows}</dl>${note ? `<p class="muted" style="font-size:12.5px">${html('card.loc.note')}</p>` : ''}` : '';

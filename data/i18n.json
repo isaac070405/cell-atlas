@@ -478,8 +478,64 @@
       "zh-Hant": "其他位置"
     },
     "card.loc.note": {
-      "en": "Human Protein Atlas: immunofluorescence in human cell lines. UniProt (where the Atlas has no entry): curated annotation. The cell compartment is where the gene product is found, not where this structure was isolated.",
-      "zh-Hant": "Human Protein Atlas 為人類細胞株免疫螢光測定；Atlas 無資料者用 UniProt 人工註解。此為基因產物所在之細胞區室，並非此結構之分離來源。"
+      "en": "Image and data credit: Human Protein Atlas (CC BY-SA 4.0); immunofluorescence in human cell lines. UniProt (where the Atlas has no entry): curated annotation. The cell compartment is where the gene product is found, not where this structure was isolated.",
+      "zh-Hant": "資料來源：Human Protein Atlas（CC BY-SA 4.0），為人類細胞株免疫螢光測定；Atlas 無資料者用 UniProt 人工註解。此為基因產物所在之細胞區室，並非此結構之分離來源。"
+    },
+    "card.info.gene": {
+      "en": "Gene",
+      "zh-Hant": "基因"
+    },
+    "card.info.chr": {
+      "en": "Chromosome: position",
+      "zh-Hant": "染色體：位置"
+    },
+    "card.info.class": {
+      "en": "Protein class",
+      "zh-Hant": "蛋白質類別"
+    },
+    "card.info.fn": {
+      "en": "Molecular function",
+      "zh-Hant": "分子功能"
+    },
+    "card.info.tissue": {
+      "en": "Tissue (IHC)",
+      "zh-Hant": "組織（免疫組化）"
+    },
+    "card.info.cell": {
+      "en": "Cell type (IHC)",
+      "zh-Hant": "細胞類型（免疫組化）"
+    },
+    "atlas.org.title": {
+      "en": "Human Protein Atlas genes (main / additional location)",
+      "zh-Hant": "Human Protein Atlas 基因數（主要／其他位置）"
+    },
+    "atlas.org.note": {
+      "en": "Genes of {n} in the Atlas with this location. Image and data credit: Human Protein Atlas (CC BY-SA 4.0). The Atlas has no rough ER class, so rough ER shows the ER class.",
+      "zh-Hant": "Atlas 共 {n} 個基因，按此位置計算。來源：Human Protein Atlas（CC BY-SA 4.0）。Atlas 沒有粗糙內質網類別，故粗糙內質網採用內質網類別。"
+    },
+    "atlas.tis.title": {
+      "en": "Expressed proteins: intestine (Human Protein Atlas)",
+      "zh-Hant": "表達的蛋白質：腸道（Human Protein Atlas）"
+    },
+    "atlas.tis.more": {
+      "en": "Show {n} more genes",
+      "zh-Hant": "顯示另外 {n} 個基因"
+    },
+    "atlas.tis.gene": {
+      "en": "Gene",
+      "zh-Hant": "基因"
+    },
+    "atlas.tis.cells": {
+      "en": "Tissue and cell type (IHC)",
+      "zh-Hant": "組織與細胞類型（免疫組化）"
+    },
+    "atlas.tis.note": {
+      "en": "The {k} genes with the highest RNA tissue specificity score, of {n} in the intestine category. Gene names link to the Atlas. Image and data credit: Human Protein Atlas (CC BY-SA 4.0).",
+      "zh-Hant": "在腸道類別 {n} 個基因中，RNA 組織特異性分數最高的 {k} 個。基因名稱連結至 Atlas。來源：Human Protein Atlas（CC BY-SA 4.0）。"
+    },
+    "card.loc.src": {
+      "en": "Data source",
+      "zh-Hant": "資料來源"
     },
     "card.loc.summary": {
       "en": "genes with a Human Protein Atlas location",

@@ -31,9 +31,10 @@ Experimental structures (PDB and EMDB entries such as 5XTD and 4UG0) load from R
 | Item | Path | Licence | Source |
 | --- | --- | --- | --- |
 | Protein subcellular location, 139 genes | `data/protein-location.json` | CC BY-SA 4.0 | The Human Protein Atlas, https://www.proteinatlas.org/humanproteome/subcellular |
+| Gene counts per location and 12 intestine genes, Atlas 26.0 | `data/atlas-tables.json` | CC BY-SA 4.0 | The Human Protein Atlas, https://v26.proteinatlas.org/humanproteome/subcellular and https://v26.proteinatlas.org/humanproteome/tissue |
 | Protein subcellular location, 19 genes missing from the Atlas, marked `source: uniprot` | `data/protein-location.json` | CC BY 4.0 | UniProt, https://www.uniprot.org/ |
 
-UniProt attribution: The UniProt Consortium, Nucleic Acids Res. Atlas attribution: Thul PJ et al. (2017) Science 356:eaal3321; Uhlen M et al. (2015) Science 347:1260419. The file is a changed copy of the Atlas table, so it stays under CC BY-SA 4.0. The rest of the repository keeps the MIT licence.
+UniProt attribution: The UniProt Consortium, Nucleic Acids Res. Atlas attribution: Thul PJ et al. (2017) Science 356:eaal3321; Uhlen M et al. (2015) Science 347:1260419. The file is a changed copy of the Atlas table, so it stays under CC BY-SA 4.0. Credit: Human Protein Atlas. Each Atlas gene card links to that gene's page (`https://v##.proteinatlas.org/<Ensembl ID>-<gene>/subcellular`, ## from `hpaVersion` in the file; the release list is at https://www.proteinatlas.org/about/releases). The rest of the repository keeps the MIT licence.
 
 ## Open items
 
