@@ -22,6 +22,8 @@ for (const c of cat.cells.filter(c => !c.schematic || c.fractions)) {
 }
 for (const s of cat.structures) for (const k of [].concat(s.cite)) if (!citations[k]) bad(`${s.id}: cite ${k} missing`);
 for (const e of links.edges) for (const k of [e.from, ...e.to]) if (!links.targets[k.split(':')[0]]) bad(`link key ${k}`);
+{ const ids = { atom: read('atoms.json').models, org: read('organelles.json').models };
+  for (const e of links.edges) for (const k of [e.from, ...e.to]) { const [p, id] = k.split(/:(.*)/); if (ids[p] && !ids[p].some(m => m.id === id)) bad(`link ${k}: no model`); } }
 
 // Organelle and atom models: citations resolve, parts unique, bond indices valid, bond length matches the covalent-radius sum
 const tis = read('tissues.json');

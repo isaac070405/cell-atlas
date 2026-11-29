@@ -99,11 +99,12 @@ $('vp-compare').addEventListener('click', e => {
 });
 // Card and compare chips that point inside this site change state instead of reloading
 document.addEventListener('click', e => {
-  const a = e.target.closest('a[data-pdb], a[data-cell], a[data-anat], a[data-tissue], a[data-org], a[data-sys]');
+  const a = e.target.closest('a[data-pdb], a[data-cell], a[data-anat], a[data-tissue], a[data-org], a[data-sys], a[data-atom]');
   if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
   e.preventDefault();
   if (a.dataset.anat) return setState({ level: 'organ', anat: a.dataset.anat });
   if (a.dataset.org) return setState({ level: 'organelle', anat: a.dataset.org, selection: null });
+  if (a.dataset.atom) return setState({ level: 'atom', anat: a.dataset.atom, selection: null });
   if (a.dataset.sys) return setState({ level: 'system', anat: a.dataset.sys });
   if (a.dataset.tissue) return setState({ level: 'tissue', anat: a.dataset.tissue, selection: a.dataset.sel || null });
   setState(a.dataset.pdb ? { pdb: a.dataset.pdb } : { cell: a.dataset.cell, pdb: null });
@@ -228,7 +229,7 @@ function modelCard(m, sel, level) {
   const sizes = (k?.sizes ?? []).map(z => `<dl class="kv"><dt>${html('card.sizeref')}</dt><dd>${html(z.text)}</dd></dl><p class="muted" style="font-size:12.5px;margin-top:2px">${esc([citations[z.cite]?.species, citations[z.cite]?.cellType, citations[z.cite]?.source].filter(Boolean).join(', '))}</p>`).join('');
   const fn = k?.function && citations[k.function.cite];
   const fnBlock = fn ? `<dl class="kv"><dt>${html('card.function')}</dt><dd>${html(fn.detail)}</dd></dl>` : '';
-  return `<p><strong>${html(m.name)}</strong></p><p>${html(m.summary)}</p>${sizes}${fnBlock}${mlink}${level === 'organelle' ? linkBlock(`org:${m.id}`) : ''}<p class="muted" style="font-size:12.5px">${html('model.pick')}</p>${level === 'organelle' ? atlasOrganelle(m.id) : ''}`;
+  return `<p><strong>${html(m.name)}</strong></p><p>${html(m.summary)}</p>${sizes}${fnBlock}${mlink}${linkBlock(`${level === 'organelle' ? 'org' : 'atom'}:${m.id}`)}<p class="muted" style="font-size:12.5px">${html('model.pick')}</p>${level === 'organelle' ? atlasOrganelle(m.id) : ''}`;
 }
 // Tissue level: view buttons and cross-section around the tissue viewer
 const VIEW_KEYS = ['ant', 'post', 'r', 'l', 'sup', 'inf'], AXIS_KEYS = ['transverse', 'sagittal', 'coronal'];
@@ -390,6 +391,7 @@ function linkChip(k) {
     if (t) { const sel = t.id === id ? '' : t.aliases[id]; return `<a class="chip" href="?level=tissue&part=${t.id}${sel ? `&sel=${sel}` : ''}" data-tissue="${t.id}" data-sel="${sel}">${esc(k)}</a>`; }
   }
   if (p === 'org' && organelles.models.some(m => m.id === id)) return `<a class="chip" href="?level=organelle&part=${encodeURIComponent(id)}" data-org="${esc(id)}">${esc(k)}</a>`;
+  if (p === 'atom' && atoms.models.some(m => m.id === id)) return `<a class="chip" href="?level=atom&part=${encodeURIComponent(id)}" data-atom="${esc(id)}">${esc(k)}</a>`;
   if (p === 'sys' && anatomy.systems.some(m => m.id === id)) return `<a class="chip" href="?level=system&part=${encodeURIComponent(id)}" data-sys="${esc(id)}">${esc(k)}</a>`;
   if (p === 'anat') {   // organs and systems built into the in-site 3D Anatomy Model open at the Organ level
     const organ = anatomy.organs.find(o => o.id === id.toLowerCase());

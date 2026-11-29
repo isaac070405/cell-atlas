@@ -1,5 +1,5 @@
 {
-  "_schema": "Shared link keys across the five projects. Prefixes: anat, tis, cell, pdb, spec, diag, ent, org, sys. Edges for org, sys, cell to organelle, organelle to PDB, system to organ and tissue overview to tissue are derived in js/derive.js and are not written here. Each key maps to a URL template; {id} is replaced by the part after the colon. Edges are one-way as written; the site also lists the reverse direction under 'Linked from'.",
+  "_schema": "Shared link keys across the five projects. Prefixes: anat, tis, cell, pdb, spec, diag, ent, org, sys, atom. Edges for org, sys, cell to organelle, organelle to PDB, system to organ and tissue overview to tissue are derived in js/derive.js and are not written here. Each key maps to a URL template; {id} is replaced by the part after the colon. Edges are one-way as written; the site also lists the reverse direction under 'Linked from'.",
   "targets": {
     "anat": {
       "label": "3D Anatomy Model",
@@ -39,6 +39,11 @@
     "sys": {
       "label": "Cell Atlas · System",
       "url": "./?level=system&part={id}",
+      "deepLink": true
+    },
+    "atom": {
+      "label": "Cell Atlas · Atom",
+      "url": "./?level=atom&part={id}",
       "deepLink": true
     },
     "ent": {
@@ -183,6 +188,11 @@
     {
       "from": "pdb:1CAG",
       "to": ["tis:connective"]
-    }
+    },
+    { "from": "atom:atp", "to": ["org:mito", "atom:adp"] },
+    { "from": "atom:adp", "to": ["org:mito", "atom:atp"] },
+    { "from": "atom:nadh", "to": ["pdb:5XTD", "org:mito"] },
+    { "from": "atom:fes", "to": ["pdb:5XTD", "org:mito"] },
+    { "from": "atom:purine", "to": ["atom:xanthine", "atom:atp", "atom:adp", "atom:nadh", "atom:pyrimidine"] }
   ]
 }
