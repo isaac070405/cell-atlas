@@ -64,7 +64,7 @@ const rbm = read('ribosome-model.json');
 if (!citations[rbm.cite]) bad(`ribosome-model: cite ${rbm.cite} missing`);
 if (!orgs0.models.some(m => m.id === 'ribosome')) bad('ribosome-model: no ribosome model in organelles.json');
 for (const [k, pts] of Object.entries(rbm.cloud)) if (!pts.length || pts.some(p => p.length !== 3 || p.some(v => !Number.isFinite(v)))) bad(`ribosome-model: cloud ${k} has bad points`);
-console.log(`protein locations: ${Object.keys(loc.genes).length}`);
+console.log(`protein locations: ${Object.values(loc.genes).filter(e => e.used !== false).length} used, ${Object.values(loc.genes).filter(e => e.used === false).length} kept unused`);
 const fam = read('bcl2-compare.json');
 if (!citations[fam.cite]) bad(`bcl2-compare: cite ${fam.cite} missing`);
 for (const m of fam.members) {

@@ -27,7 +27,7 @@ def table(path):
 
 _, loc = table(sys.argv[1])
 # Only reliability Approved genes count, and only genes shown in Module B (the keys of data/protein-location.json, filled by build-protein-location.py)
-module_b = set(json.loads((Path(__file__).parent.parent / 'data/protein-location.json').read_text(encoding='utf-8'))['genes'])
+module_b = {g for g, e in json.loads((Path(__file__).parent.parent / 'data/protein-location.json').read_text(encoding='utf-8'))['genes'].items() if e.get('used') is not False}
 loc = [r for r in loc if r['Reliability'] == 'Approved' and r['Gene name'] in module_b]
 main, extra = Counter(), Counter()
 for r in loc:

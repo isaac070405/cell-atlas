@@ -29,6 +29,9 @@ try {
 } catch (err) { bootFailed(err); throw err; }
 const [catalog, { citations }, links, tours, anatomy, tissues, organelles, atoms, ploc, atlas, ribosome, bcl2] = data;
 organelles.models.find(m => m.id === 'ribosome').cloud = ribosome;
+// Genes the Atlas grades below Approved stay in the file with `used: false` and are not shown
+ploc.unused = Object.fromEntries(Object.entries(ploc.genes).filter(([, e]) => e.used === false));
+ploc.genes = Object.fromEntries(Object.entries(ploc.genes).filter(([, e]) => e.used !== false));
 const $ = id => document.getElementById(id);
 // Cell types: colour is the --kind-* token, group is the domain-level class
 const KINDS = [

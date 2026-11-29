@@ -10,7 +10,7 @@ Pull request numbers refer to https://github.com/isaac070405/cell-atlas/pull/.
 - The Diagram view (`js/diagram.js`, `data/diagrams.json`, the diagram menu and its styles and strings) and the citations only the diagrams used. The 12 pathway diagrams now live in [Pathway Diagrams](https://isaac070405.github.io/Diagrams/pathways/). `diag:` link chips open the new site in a new tab, and an old `?diagram=<id>&sel=<part>` URL redirects there.
 
 ### Changed
-- Human Protein Atlas subcellular data uses only genes with reliability Approved: 92 Enhanced, Supported and Uncertain genes left out of `data/protein-location.json` (75 genes remain), 12 genes read from the export instead of UniProt, and the organelle gene counts cover the 59 Approved Module B genes only.
+- Human Protein Atlas subcellular data uses only genes with reliability Approved: 92 Enhanced, Supported and Uncertain genes stay in `data/protein-location.json` with `used: false` and are not shown (75 genes shown), 12 genes read from the export instead of UniProt, and the organelle gene counts cover the 59 Approved Module B genes only.
 
 ### Added
 - Ribosome (80S) organelle model drawn from the deposited coordinates of PDB 4UG0: 60S and 40S ellipsoids on their principal axes, thinned rRNA and protein positions, 5S and 5.8S rRNA, and the E-site tRNA (`data/ribosome-model.json`, `scripts/build-ribosome-model.py`).
