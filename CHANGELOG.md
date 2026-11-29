@@ -9,7 +9,11 @@ Pull request numbers refer to https://github.com/isaac070405/cell-atlas/pull/.
 ### Removed
 - The Diagram view (`js/diagram.js`, `data/diagrams.json`, the diagram menu and its styles and strings) and the citations only the diagrams used. The 12 pathway diagrams now live in [Pathway Diagrams](https://isaac070405.github.io/Diagrams/pathways/). `diag:` link chips open the new site in a new tab, and an old `?diagram=<id>&sel=<part>` URL redirects there.
 
+### Changed
+- Human Protein Atlas subcellular data uses only genes with reliability Approved: 92 Enhanced, Supported and Uncertain genes left out of `data/protein-location.json` (75 genes remain), 12 genes read from the export instead of UniProt, and the organelle gene counts cover the 59 Approved Module B genes only.
+
 ### Added
+- Ribosome (80S) organelle model drawn from the deposited coordinates of PDB 4UG0: 60S and 40S ellipsoids on their principal axes, thinned rRNA and protein positions, 5S and 5.8S rRNA, and the E-site tRNA (`data/ribosome-model.json`, `scripts/build-ribosome-model.py`).
 - Expressed-protein tables (100 genes each) for skeletal muscle, heart muscle, smooth muscle, adipose tissue and brain, on the skeletal myocyte, cardiomyocyte, smooth myocyte, white adipocyte and nervous tissue cards, and the intestine table on the enterocyte card too. Tissue cards list the Atlas citation in the sources panel. `data/atlas-tables.json` now holds one line per gene.
 - The 100 liver genes with the highest RNA tissue specificity (845 in the Atlas 26.0 liver category) on the hepatocyte cell card, with chromosome position, protein class, molecular function and tissue and cell type (`data/atlas-tables.json`).
 - Human Protein Atlas gene counts per location on the organelle cards (10 models) and the 100 intestine genes with the highest RNA tissue specificity (12 open, the rest behind a button) on the simple columnar epithelium card, with chromosome position, protein class, molecular function and tissue and cell type (`data/atlas-tables.json`, `scripts/build-atlas-tables.py`, citation `hpa-tissue`).

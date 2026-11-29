@@ -26,13 +26,16 @@ def table(path):
     return head, [dict(zip(head, r)) for r in rows[rows.index(head) + 1:] if len(r) > g and not r[0] and r[g]]
 
 _, loc = table(sys.argv[1])
+# Only reliability Approved genes count, and only genes shown in Module B (the keys of data/protein-location.json, filled by build-protein-location.py)
+module_b = set(json.loads((Path(__file__).parent.parent / 'data/protein-location.json').read_text(encoding='utf-8'))['genes'])
+loc = [r for r in loc if r['Reliability'] == 'Approved' and r['Gene name'] in module_b]
 main, extra = Counter(), Counter()
 for r in loc:
     for k in filter(None, r['Main location'].split(';')): main[k] += 1
     for k in filter(None, r['Additional location'].split(';')): extra[k] += 1
 locations = {k: {'main': main[k], 'additional': extra[k]} for k in sorted(main, key=lambda k: -main[k])}
 for ids in MAP.values():
-    for k in ids: assert k in locations, k
+    for k in ids: locations.setdefault(k, {'main': 0, 'additional': 0})   # locations with no Module B gene show 0
 
 split = lambda v: [x.strip() for x in v.split(',') if x.strip()]
 def cells(r):
@@ -53,7 +56,7 @@ for path in sys.argv[2:]:
     tables.append({'cards': [{'kind': k, 'id': i} for k, i in TISSUE_MODEL[cat]], 'category': cat, 'total': len(tis), 'genes': genes})
     print(f'{cat}: {len(tis)} genes, {len(genes)} kept')
 
-doc = {'_schema': 'Human Protein Atlas tables. organelle.locations counts genes by Atlas location (main and additional) over `genes` genes; organelle.map lists which locations each model in organelles.json shows. tissue is a list of tables, each the 100 highest RNA-specificity genes of one tissue category export, shown on every card in `cards` (`kind` tissue or cell, with `id`) (the first 12 open, the rest under a button); cells are the highest immunohistochemistry levels. Rebuild with scripts/build-atlas-tables.py.',
+doc = {'_schema': 'Human Protein Atlas tables. organelle.locations counts reliability Approved genes of Module B by Atlas location (main and additional), over `genes` genes; organelle.map lists which locations each model in organelles.json shows. tissue is a list of tables, each the 100 highest RNA-specificity genes of one tissue category export, shown on every card in `cards` (`kind` tissue or cell, with `id`) (the first 12 open, the rest under a button); cells are the highest immunohistochemistry levels. Rebuild with scripts/build-atlas-tables.py.',
        'version': VERSION, 'cite': 'hpa-subcellular', 'citeTissue': 'hpa-tissue',
        'organelle': {'genes': len(loc), 'map': MAP, 'locations': locations},
        'tissue': tables}

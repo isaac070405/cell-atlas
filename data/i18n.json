@@ -506,12 +506,12 @@
       "zh-Hant": "細胞類型（免疫組化）"
     },
     "atlas.org.title": {
-      "en": "Human Protein Atlas genes (main / additional location)",
-      "zh-Hant": "Human Protein Atlas 基因數（主要／其他位置）"
+      "en": "Module B genes with this location (main / additional)",
+      "zh-Hant": "Module B 中位於此處嘅基因數（主要／其他）"
     },
     "atlas.org.note": {
-      "en": "Genes of {n} in the Atlas with this location. Image and data credit: Human Protein Atlas (CC BY-SA 4.0). The Atlas has no rough ER class, so rough ER shows the ER class.",
-      "zh-Hant": "Atlas 共 {n} 個基因，按此位置計算。來源：Human Protein Atlas（CC BY-SA 4.0）。Atlas 沒有粗糙內質網類別，故粗糙內質網採用內質網類別。"
+      "en": "Counts reliability Approved Human Protein Atlas genes of the {n} in Module B (other genes are not used). Image and data credit: Human Protein Atlas (CC BY-SA 4.0). The Atlas has no rough ER class, so rough ER shows the ER class.",
+      "zh-Hant": "只計算 Module B 中 {n} 個基因內可靠度為 Approved 嘅 Human Protein Atlas 基因（其他基因不採用）。來源：Human Protein Atlas（CC BY-SA 4.0）。Atlas 沒有粗糙內質網類別，故粗糙內質網採用內質網類別。"
     },
     "atlas.tis.title": {
       "en": "Expressed proteins: {c} (Human Protein Atlas)",

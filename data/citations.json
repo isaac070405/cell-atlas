@@ -669,7 +669,7 @@
       "method": "Immunofluorescence confocal microscopy",
       "url": "https://www.proteinatlas.org/humanproteome/subcellular",
       "status": "verified",
-      "note": "Read from a 13,603-gene export. Atlas version 26.0 (released 2026-11-11, Ensembl 109); gene links use v26.proteinatlas.org. Licence CC BY-SA 4.0 (Thul 2017 Science; Uhlen 2015 Science)."
+      "note": "Read from a 13,658-gene export; only genes with reliability Approved are used, and only those of the Module B structures. Atlas version 26.0 (released 2026-11-11, Ensembl 109); gene links use v26.proteinatlas.org. Licence CC BY-SA 4.0 (Thul 2017 Science; Uhlen 2015 Science)."
     },
     "hpa-tissue": {
       "source": "The Human Protein Atlas, tissue categories (intestine, liver, skeletal, heart and smooth muscle, adipose tissue, brain)",
