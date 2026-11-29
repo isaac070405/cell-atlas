@@ -203,6 +203,97 @@
    ]
   },
   {
+   "id": "ribosome",
+   "name": {
+    "en": "Ribosome (80S)",
+    "zh-Hant": "核糖體（80S）"
+   },
+   "summary": {
+    "en": "Two-subunit machine that reads mRNA and builds proteins. Drawn from the deposited coordinates of the human 80S ribosome (PDB 4UG0, cryo-EM 3.6 Å): dots are thinned RNA (C4′) and protein (Cα) positions, ellipsoids are the principal-axis extent of each subunit (60S about 27 × 29 × 20 nm, 40S about 27 × 19 × 13 nm). Schematic: orientation is the deposited frame and no mRNA is modelled.",
+    "zh-Hant": "由兩個亞基組成、讀取 mRNA 並合成蛋白質嘅機器。按人類 80S 核糖體（PDB 4UG0，冷凍電鏡 3.6 Å）已公布嘅座標繪製：點為抽稀後嘅 RNA（C4′）同蛋白質（Cα）位置，橢球為各亞基沿主軸嘅範圍（60S 約 27 × 29 × 20 nm，40S 約 27 × 19 × 13 nm）。此為示意圖：方向沿用已公布座標系，模型中冇 mRNA。"
+   },
+   "parts": [
+    {
+     "id": "large",
+     "color": "#2F5FA8",
+     "name": {
+      "en": "Large subunit (60S)",
+      "zh-Hant": "大亞基（60S）"
+     },
+     "text": {
+      "en": "Holds the peptidyl transferase centre that joins amino acids. In 4UG0 it has 3 rRNAs (28S, 5.8S, 5S) and 43 proteins, with 3,776 modelled 28S nucleotides.",
+      "zh-Hant": "含有連接胺基酸嘅肽基轉移酶中心。4UG0 內有 3 條 rRNA（28S、5.8S、5S）同 43 個蛋白質，28S 已建模 3,776 個核苷酸。"
+     },
+     "link": "pdb:4UG0"
+    },
+    {
+     "id": "small",
+     "color": "#D9A441",
+     "name": {
+      "en": "Small subunit (40S)",
+      "zh-Hant": "小亞基（40S）"
+     },
+     "text": {
+      "en": "Binds mRNA and checks codon–anticodon pairing. In 4UG0 it has the 18S rRNA (1,742 modelled nucleotides) and 33 proteins, RACK1 among them.",
+      "zh-Hant": "結合 mRNA 並檢查密碼子與反密碼子配對。4UG0 內有 18S rRNA（已建模 1,742 個核苷酸）同 33 個蛋白質，包括 RACK1。"
+     },
+     "link": "pdb:4UG0"
+    },
+    {
+     "id": "rrna",
+     "color": "#1F3F7A",
+     "name": {
+      "en": "Ribosomal RNA (28S, 18S)",
+      "zh-Hant": "核糖體 RNA（28S、18S）"
+     },
+     "text": {
+      "en": "RNA is the bulk of the particle and forms the scaffold of both subunits. Dots are 420 thinned C4′ positions of the 28S rRNA and 300 of the 18S rRNA.",
+      "zh-Hant": "RNA 佔顆粒大部分，構成兩個亞基嘅支架。圖中點為 28S rRNA 抽稀後嘅 420 個 C4′ 位置，同 18S rRNA 嘅 300 個。"
+     },
+     "link": "pdb:4UG0"
+    },
+    {
+     "id": "proteins",
+     "color": "#9DB9E6",
+     "name": {
+      "en": "Ribosomal proteins",
+      "zh-Hant": "核糖體蛋白質"
+     },
+     "text": {
+      "en": "76 proteins, mostly on the outside of the RNA scaffold. Dots are 330 thinned Cα positions of the 60S proteins and 250 of the 40S (6,777 and 4,898 modelled).",
+      "zh-Hant": "76 個蛋白質，大多位於 RNA 支架外面。圖中點為 60S 蛋白質抽稀後嘅 330 個 Cα 位置，同 40S 嘅 250 個（已建模分別為 6,777 同 4,898 個）。"
+     },
+     "link": "pdb:4UG0"
+    },
+    {
+     "id": "cp",
+     "color": "#8E4A9C",
+     "name": {
+      "en": "5S and 5.8S rRNA",
+      "zh-Hant": "5S 與 5.8S rRNA"
+     },
+     "text": {
+      "en": "The 5S rRNA sits in the central protuberance of the 60S; the 5.8S rRNA pairs with the 28S rRNA. Dots are 60 thinned C4′ positions of each (120 and 156 modelled nucleotides).",
+      "zh-Hant": "5S rRNA 位於 60S 嘅中央突起；5.8S rRNA 與 28S rRNA 配對。圖中點為兩者各抽稀後嘅 60 個 C4′ 位置（已建模分別為 120 同 156 個核苷酸）。"
+     },
+     "link": "pdb:4UG0"
+    },
+    {
+     "id": "trna",
+     "color": "#C0392B",
+     "name": {
+      "en": "E-site tRNA",
+      "zh-Hant": "E 位點 tRNA"
+     },
+     "text": {
+      "en": "One initiator Met-tRNA is modelled in the exit (E) site, E/E state (75 nucleotides). No A-site or P-site tRNA and no mRNA are modelled in 4UG0.",
+      "zh-Hant": "E（出口）位點內建有一條起始 Met-tRNA，E/E 狀態（75 個核苷酸）。4UG0 內冇建 A 位點或 P 位點 tRNA，亦冇 mRNA。"
+     },
+     "link": "pdb:4UG0"
+    }
+   ]
+  },
+  {
    "id": "golgi",
    "compartment": "golgi",
    "name": {

@@ -205,7 +205,8 @@
    "main": ["Plasma membrane"],
    "additional": ["Basal body", "Cytokinetic bridge", "Microtubules", "Mitotic spindle", "Primary cilium"],
    "go": ["Basal body (GO:0036064)", "Cytokinetic bridge (GO:0045171)", "Microtubules (GO:0015630)", "Mitotic spindle (GO:0072686)", "Plasma membrane (GO:0005886)", "Primary cilium (GO:0005929)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "ALDH2": {
    "source": "uniprot",
@@ -241,7 +242,8 @@
    "main": ["Mitochondria"],
    "additional": ["End piece"],
    "go": ["End piece (GO:0097229)", "Mitochondria (GO:0005739)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "ATP5F1B": {
    "ensembl": "ENSG00000110955",
@@ -250,7 +252,8 @@
    "main": ["Mitochondria"],
    "additional": [],
    "go": ["Mitochondria (GO:0005739)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "ATP5F1C": {
    "source": "uniprot",
@@ -268,7 +271,8 @@
    "main": ["Mitochondria", "Principal piece"],
    "additional": ["Connecting piece", "Flagellar centriole"],
    "go": ["Connecting piece (GO:0120212)", "Flagellar centriole (GO:0005814)", "Mitochondria (GO:0005739)", "Principal piece (GO:0097228)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "ATP5F1E": {
    "source": "uniprot",
@@ -286,7 +290,8 @@
    "main": ["Mitochondria"],
    "additional": [],
    "go": ["Mitochondria (GO:0005739)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "ATP5MC1": {
    "source": "uniprot",
@@ -322,7 +327,8 @@
    "main": ["Mitochondria"],
    "additional": [],
    "go": ["Mitochondria (GO:0005739)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "ATP5MF": {
    "ensembl": "ENSG00000241468",
@@ -331,7 +337,8 @@
    "main": ["Mitochondria"],
    "additional": ["Nuclear membrane"],
    "go": ["Mitochondria (GO:0005739)", "Nuclear membrane (GO:0031965)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "ATP5MG": {
    "ensembl": "ENSG00000167283",
@@ -340,7 +347,8 @@
    "main": ["Mitochondria"],
    "additional": ["Principal piece"],
    "go": ["Mitochondria (GO:0005739)", "Principal piece (GO:0097228)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "ATP5MGL": {
    "ensembl": "ENSG00000249222",
@@ -358,7 +366,8 @@
    "main": ["Mitochondria"],
    "additional": ["Nucleoli fibrillar center"],
    "go": ["Mitochondria (GO:0005739)", "Nucleoli fibrillar center (GO:0001650)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "ATP5MK": {
    "ensembl": "ENSG00000173915",
@@ -367,7 +376,8 @@
    "main": ["Mitochondria"],
    "additional": [],
    "go": ["Mitochondria (GO:0005739)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "ATP5PB": {
    "ensembl": "ENSG00000116459",
@@ -376,7 +386,8 @@
    "main": ["Mitochondria"],
    "additional": [],
    "go": ["Mitochondria (GO:0005739)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "ATP5PD": {
    "ensembl": "ENSG00000167863",
@@ -385,7 +396,8 @@
    "main": ["Mitochondria"],
    "additional": [],
    "go": ["Mitochondria (GO:0005739)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "ATP5PF": {
    "ensembl": "ENSG00000154723",
@@ -394,7 +406,8 @@
    "main": ["Mitochondria"],
    "additional": ["End piece", "Flagellar centriole"],
    "go": ["End piece (GO:0097229)", "Flagellar centriole (GO:0005814)", "Mitochondria (GO:0005739)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "ATP5PO": {
    "ensembl": "ENSG00000241837",
@@ -430,7 +443,8 @@
    "main": ["Mitochondria"],
    "additional": [],
    "go": ["Mitochondria (GO:0005739)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "BCL2L1": {
    "ensembl": "ENSG00000171552",
@@ -442,40 +456,40 @@
    "source": "hpa"
   },
   "COL1A1": {
-   "source": "uniprot",
-   "accession": "P02452",
+   "ensembl": "ENSG00000108821",
    "structure": "1CAG",
-   "reliability": "Annotated",
-   "main": ["Secreted, extracellular space, extracellular matrix"],
-   "additional": [],
-   "go": []
+   "reliability": "Approved",
+   "main": ["Endoplasmic reticulum"],
+   "additional": ["Vesicles"],
+   "go": ["Endoplasmic reticulum (GO:0005783)", "Vesicles (GO:0043231)"],
+   "source": "hpa"
   },
   "COL1A2": {
-   "source": "uniprot",
-   "accession": "P08123",
+   "ensembl": "ENSG00000164692",
    "structure": "1CAG",
-   "reliability": "Annotated",
-   "main": ["Secreted, extracellular space, extracellular matrix"],
+   "reliability": "Approved",
+   "main": ["Endoplasmic reticulum"],
    "additional": [],
-   "go": []
+   "go": ["Endoplasmic reticulum (GO:0005783)"],
+   "source": "hpa"
   },
   "COL2A1": {
-   "source": "uniprot",
-   "accession": "P02458",
+   "ensembl": "ENSG00000139219",
    "structure": "1CAG",
-   "reliability": "Annotated",
-   "main": ["Secreted, extracellular space, extracellular matrix"],
+   "reliability": "Approved",
+   "main": ["Nucleoplasm"],
    "additional": [],
-   "go": []
+   "go": ["Nucleoplasm (GO:0005654)"],
+   "source": "hpa"
   },
   "COL3A1": {
-   "source": "uniprot",
-   "accession": "P02461",
+   "ensembl": "ENSG00000168542",
    "structure": "1CAG",
-   "reliability": "Annotated",
-   "main": ["Secreted, extracellular space, extracellular matrix"],
+   "reliability": "Approved",
+   "main": ["Endoplasmic reticulum"],
    "additional": [],
-   "go": []
+   "go": ["Endoplasmic reticulum (GO:0005783)"],
+   "source": "hpa"
   },
   "CYP3A4": {
    "ensembl": "ENSG00000160868",
@@ -497,13 +511,13 @@
    "source": "hpa"
   },
   "ELN": {
-   "source": "uniprot",
-   "accession": "P15502",
+   "ensembl": "ENSG00000049540",
    "structure": "candidate",
-   "reliability": "Experimental",
-   "main": ["Secreted, extracellular space, extracellular matrix"],
+   "reliability": "Approved",
+   "main": ["Plasma membrane"],
    "additional": [],
-   "go": []
+   "go": ["Plasma membrane (GO:0005886)"],
+   "source": "hpa"
   },
   "GNAS": {
    "source": "uniprot",
@@ -515,31 +529,31 @@
    "go": []
   },
   "GNB1": {
-   "source": "uniprot",
-   "accession": "P62873",
+   "ensembl": "ENSG00000078369",
    "structure": "3SN6",
-   "reliability": "Annotated",
-   "main": ["Photoreceptor outer segment membrane", "Photoreceptor inner segment"],
-   "additional": [],
-   "go": []
+   "reliability": "Approved",
+   "main": ["Plasma membrane"],
+   "additional": ["Golgi apparatus"],
+   "go": ["Golgi apparatus (GO:0005794)", "Plasma membrane (GO:0005886)"],
+   "source": "hpa"
   },
   "GNG2": {
-   "source": "uniprot",
-   "accession": "P59768",
+   "ensembl": "ENSG00000186469",
    "structure": "3SN6",
-   "reliability": "Annotated",
-   "main": ["Cell membrane"],
-   "additional": [],
-   "go": []
+   "reliability": "Approved",
+   "main": ["Plasma membrane"],
+   "additional": ["Vesicles"],
+   "go": ["Plasma membrane (GO:0005886)", "Vesicles (GO:0043231)"],
+   "source": "hpa"
   },
   "HMGCR": {
-   "source": "uniprot",
-   "accession": "P04035",
+   "ensembl": "ENSG00000113161",
    "structure": "candidate",
-   "reliability": "Experimental",
-   "main": ["Endoplasmic reticulum membrane", "Peroxisome membrane"],
+   "reliability": "Approved",
+   "main": ["Cytosol", "Endoplasmic reticulum"],
    "additional": [],
-   "go": []
+   "go": ["Cytosol (GO:0005829)", "Endoplasmic reticulum (GO:0005783)"],
+   "source": "hpa"
   },
   "LCT": {
    "source": "uniprot",
@@ -558,7 +572,8 @@
    "main": ["Mitochondria"],
    "additional": [],
    "go": ["Mitochondria (GO:0005739)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "MT-ND3": {
    "ensembl": "ENSG00000198840",
@@ -567,7 +582,8 @@
    "main": ["Cytosol"],
    "additional": [],
    "go": ["Cytosol (GO:0005829)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "MT-ND4": {
    "ensembl": "ENSG00000198886",
@@ -594,7 +610,8 @@
    "main": ["Cytosol", "Mitochondria"],
    "additional": [],
    "go": ["Cytosol (GO:0005829)", "Mitochondria (GO:0005739)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "NDUFA10": {
    "ensembl": "ENSG00000130414",
@@ -621,7 +638,8 @@
    "main": ["Mitochondria"],
    "additional": ["Cytosol"],
    "go": ["Cytosol (GO:0005829)", "Mitochondria (GO:0005739)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "NDUFA13": {
    "ensembl": "ENSG00000186010",
@@ -630,7 +648,8 @@
    "main": ["Mitochondria"],
    "additional": [],
    "go": ["Mitochondria (GO:0005739)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "NDUFA2": {
    "ensembl": "ENSG00000131495",
@@ -648,7 +667,8 @@
    "main": ["Mitochondria"],
    "additional": [],
    "go": ["Mitochondria (GO:0005739)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "NDUFA5": {
    "ensembl": "ENSG00000128609",
@@ -684,7 +704,8 @@
    "main": ["Mitochondria"],
    "additional": ["End piece", "Mid piece", "Principal piece"],
    "go": ["End piece (GO:0097229)", "Mid piece (GO:0097225)", "Mitochondria (GO:0005739)", "Principal piece (GO:0097228)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "NDUFA9": {
    "ensembl": "ENSG00000139180",
@@ -702,7 +723,8 @@
    "main": ["Mitochondria"],
    "additional": [],
    "go": ["Mitochondria (GO:0005739)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "NDUFB1": {
    "ensembl": "ENSG00000183648",
@@ -711,7 +733,8 @@
    "main": ["Mitochondria"],
    "additional": ["Nuclear speckles"],
    "go": ["Mitochondria (GO:0005739)", "Nuclear speckles (GO:0016607)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "NDUFB11": {
    "ensembl": "ENSG00000147123",
@@ -720,7 +743,8 @@
    "main": ["Mitochondria"],
    "additional": ["Acrosome", "Connecting piece", "Equatorial segment", "Mid piece", "Principal piece"],
    "go": ["Acrosome (GO:0001669)", "Connecting piece (GO:0120212)", "Equatorial segment ()", "Mid piece (GO:0097225)", "Mitochondria (GO:0005739)", "Principal piece (GO:0097228)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "NDUFB2": {
    "ensembl": "ENSG00000090266",
@@ -729,7 +753,8 @@
    "main": ["Nucleoplasm"],
    "additional": ["Mitochondria"],
    "go": ["Mitochondria (GO:0005739)", "Nucleoplasm (GO:0005654)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "NDUFB4": {
    "ensembl": "ENSG00000065518",
@@ -747,7 +772,8 @@
    "main": ["Mitochondria"],
    "additional": ["Nucleoplasm"],
    "go": ["Mitochondria (GO:0005739)", "Nucleoplasm (GO:0005654)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "NDUFB6": {
    "ensembl": "ENSG00000165264",
@@ -765,7 +791,8 @@
    "main": ["Mitochondria"],
    "additional": [],
    "go": ["Mitochondria (GO:0005739)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "NDUFB9": {
    "ensembl": "ENSG00000147684",
@@ -774,7 +801,8 @@
    "main": ["Mitochondria"],
    "additional": [],
    "go": ["Mitochondria (GO:0005739)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "NDUFC1": {
    "ensembl": "ENSG00000109390",
@@ -783,7 +811,8 @@
    "main": ["Mitochondria"],
    "additional": [],
    "go": ["Mitochondria (GO:0005739)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "NDUFC2": {
    "ensembl": "ENSG00000151366",
@@ -801,7 +830,8 @@
    "main": ["Mitochondria"],
    "additional": [],
    "go": ["Mitochondria (GO:0005739)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "NDUFS2": {
    "ensembl": "ENSG00000158864",
@@ -819,7 +849,8 @@
    "main": ["Mitochondria"],
    "additional": ["Nuclear bodies", "Principal piece"],
    "go": ["Mitochondria (GO:0005739)", "Nuclear bodies (GO:0016604)", "Principal piece (GO:0097228)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "NDUFS4": {
    "ensembl": "ENSG00000164258",
@@ -828,7 +859,8 @@
    "main": ["Mitochondria"],
    "additional": ["Calyx", "Equatorial segment", "Perinuclear theca"],
    "go": ["Calyx (GO:0120238)", "Equatorial segment ()", "Mitochondria (GO:0005739)", "Perinuclear theca (GO:0033011)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "NDUFS7": {
    "source": "uniprot",
@@ -873,7 +905,8 @@
    "main": ["Mitochondria"],
    "additional": [],
    "go": ["Mitochondria (GO:0005739)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "NUP107": {
    "ensembl": "ENSG00000111581",
@@ -882,7 +915,8 @@
    "main": ["Nucleoplasm"],
    "additional": ["Centrosome", "Nuclear membrane"],
    "go": ["Centrosome (GO:0005813)", "Nuclear membrane (GO:0031965)", "Nucleoplasm (GO:0005654)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "NUP133": {
    "ensembl": "ENSG00000069248",
@@ -891,7 +925,8 @@
    "main": ["Nuclear membrane"],
    "additional": [],
    "go": ["Nuclear membrane (GO:0031965)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "NUP153": {
    "ensembl": "ENSG00000124789",
@@ -900,7 +935,8 @@
    "main": ["Nuclear membrane"],
    "additional": [],
    "go": ["Nuclear membrane (GO:0031965)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "NUP155": {
    "ensembl": "ENSG00000113569",
@@ -909,16 +945,17 @@
    "main": ["Nuclear membrane"],
    "additional": [],
    "go": ["Nuclear membrane (GO:0031965)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "NUP188": {
-   "source": "uniprot",
-   "accession": "Q5SRE5",
+   "ensembl": "ENSG00000095319",
    "structure": "candidate",
-   "reliability": "Annotated",
-   "main": ["Nucleus, nuclear pore complex"],
-   "additional": [],
-   "go": []
+   "reliability": "Approved",
+   "main": ["Nucleoplasm"],
+   "additional": ["Cytosol", "Nucleoli"],
+   "go": ["Cytosol (GO:0005829)", "Nucleoli (GO:0005730)", "Nucleoplasm (GO:0005654)"],
+   "source": "hpa"
   },
   "NUP205": {
    "source": "uniprot",
@@ -939,22 +976,22 @@
    "go": []
   },
   "NUP35": {
-   "source": "uniprot",
-   "accession": "Q8NFH5",
+   "ensembl": "ENSG00000163002",
    "structure": "candidate",
-   "reliability": "Experimental",
-   "main": ["Nucleus, nuclear pore complex", "Nucleus membrane"],
-   "additional": [],
-   "go": []
+   "reliability": "Approved",
+   "main": ["Nuclear membrane", "Nucleoplasm"],
+   "additional": ["Plasma membrane"],
+   "go": ["Nuclear membrane (GO:0031965)", "Nucleoplasm (GO:0005654)", "Plasma membrane (GO:0005886)"],
+   "source": "hpa"
   },
   "NUP54": {
-   "source": "uniprot",
-   "accession": "Q7Z3B4",
+   "ensembl": "ENSG00000138750",
    "structure": "candidate",
-   "reliability": "Annotated",
-   "main": ["Nucleus, nuclear pore complex", "Nucleus membrane", "Nucleus membrane"],
+   "reliability": "Approved",
+   "main": ["Nucleoplasm"],
    "additional": [],
-   "go": []
+   "go": ["Nucleoplasm (GO:0005654)"],
+   "source": "hpa"
   },
   "NUP62": {
    "ensembl": "ENSG00000213024",
@@ -963,7 +1000,8 @@
    "main": ["Nuclear membrane"],
    "additional": ["Nucleoplasm"],
    "go": ["Nuclear membrane (GO:0031965)", "Nucleoplasm (GO:0005654)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "NUP85": {
    "ensembl": "ENSG00000125450",
@@ -972,16 +1010,17 @@
    "main": ["Nucleoplasm"],
    "additional": ["Actin filaments", "Basal body", "Cytosol", "Vesicles"],
    "go": ["Actin filaments (GO:0015629)", "Basal body (GO:0036064)", "Cytosol (GO:0005829)", "Nucleoplasm (GO:0005654)", "Vesicles (GO:0043231)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "NUP88": {
-   "source": "uniprot",
-   "accession": "Q99567",
+   "ensembl": "ENSG00000108559",
    "structure": "candidate",
-   "reliability": "Experimental",
-   "main": ["Nucleus, nuclear pore complex"],
+   "reliability": "Approved",
+   "main": ["Nucleoplasm"],
    "additional": [],
-   "go": []
+   "go": ["Nucleoplasm (GO:0005654)"],
+   "source": "hpa"
   },
   "NUP93": {
    "source": "uniprot",
@@ -1008,7 +1047,8 @@
    "main": ["Nucleoplasm"],
    "additional": ["Cytosol"],
    "go": ["Cytosol (GO:0005829)", "Nucleoplasm (GO:0005654)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "RPL10": {
    "ensembl": "ENSG00000147403",
@@ -1017,7 +1057,8 @@
    "main": ["Cytosol", "Endoplasmic reticulum"],
    "additional": [],
    "go": ["Cytosol (GO:0005829)", "Endoplasmic reticulum (GO:0005783)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "RPL10A": {
    "ensembl": "ENSG00000198755",
@@ -1026,7 +1067,8 @@
    "main": ["Cytosol", "Endoplasmic reticulum", "Nucleoli"],
    "additional": [],
    "go": ["Cytosol (GO:0005829)", "Endoplasmic reticulum (GO:0005783)", "Nucleoli (GO:0005730)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "RPL12": {
    "ensembl": "ENSG00000197958",
@@ -1044,7 +1086,8 @@
    "main": ["Cytosol", "Endoplasmic reticulum", "Nucleoli"],
    "additional": [],
    "go": ["Cytosol (GO:0005829)", "Endoplasmic reticulum (GO:0005783)", "Nucleoli (GO:0005730)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "RPL13A": {
    "ensembl": "ENSG00000142541",
@@ -1062,7 +1105,8 @@
    "main": ["Cytosol", "Endoplasmic reticulum"],
    "additional": [],
    "go": ["Cytosol (GO:0005829)", "Endoplasmic reticulum (GO:0005783)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "RPL17": {
    "ensembl": "ENSG00000265681",
@@ -1071,7 +1115,8 @@
    "main": ["Cytosol", "Endoplasmic reticulum"],
    "additional": [],
    "go": ["Cytosol (GO:0005829)", "Endoplasmic reticulum (GO:0005783)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "RPL18": {
    "ensembl": "ENSG00000063177",
@@ -1080,7 +1125,8 @@
    "main": ["Cytosol", "Endoplasmic reticulum"],
    "additional": ["Nucleoli"],
    "go": ["Cytosol (GO:0005829)", "Endoplasmic reticulum (GO:0005783)", "Nucleoli (GO:0005730)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "RPL18A": {
    "ensembl": "ENSG00000105640",
@@ -1098,7 +1144,8 @@
    "main": ["Cytosol", "Nucleoli"],
    "additional": [],
    "go": ["Cytosol (GO:0005829)", "Nucleoli (GO:0005730)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "RPL21": {
    "ensembl": "ENSG00000122026",
@@ -1107,7 +1154,8 @@
    "main": ["Cytosol", "Endoplasmic reticulum", "Nucleoli fibrillar center"],
    "additional": [],
    "go": ["Cytosol (GO:0005829)", "Endoplasmic reticulum (GO:0005783)", "Nucleoli fibrillar center (GO:0001650)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "RPL22": {
    "ensembl": "ENSG00000116251",
@@ -1116,7 +1164,8 @@
    "main": ["Nucleoli"],
    "additional": ["Nucleoplasm"],
    "go": ["Nucleoli (GO:0005730)", "Nucleoplasm (GO:0005654)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "RPL23": {
    "ensembl": "ENSG00000125691",
@@ -1125,7 +1174,8 @@
    "main": ["Cytosol"],
    "additional": [],
    "go": ["Cytosol (GO:0005829)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "RPL23A": {
    "ensembl": "ENSG00000198242",
@@ -1143,7 +1193,8 @@
    "main": ["Cytosol", "Endoplasmic reticulum"],
    "additional": [],
    "go": ["Cytosol (GO:0005829)", "Endoplasmic reticulum (GO:0005783)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "RPL26": {
    "ensembl": "ENSG00000161970",
@@ -1161,7 +1212,8 @@
    "main": ["Nucleoli"],
    "additional": ["Nucleoplasm"],
    "go": ["Nucleoli (GO:0005730)", "Nucleoplasm (GO:0005654)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "RPL27A": {
    "ensembl": "ENSG00000166441",
@@ -1170,7 +1222,8 @@
    "main": ["Cytosol", "Endoplasmic reticulum"],
    "additional": [],
    "go": ["Cytosol (GO:0005829)", "Endoplasmic reticulum (GO:0005783)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "RPL28": {
    "ensembl": "ENSG00000108107",
@@ -1179,7 +1232,8 @@
    "main": ["Cytosol", "Endoplasmic reticulum"],
    "additional": [],
    "go": ["Cytosol (GO:0005829)", "Endoplasmic reticulum (GO:0005783)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "RPL29": {
    "ensembl": "ENSG00000162244",
@@ -1188,7 +1242,8 @@
    "main": ["Cytosol", "Endoplasmic reticulum", "Nucleoli"],
    "additional": [],
    "go": ["Cytosol (GO:0005829)", "Endoplasmic reticulum (GO:0005783)", "Nucleoli (GO:0005730)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "RPL3": {
    "ensembl": "ENSG00000100316",
@@ -1197,7 +1252,8 @@
    "main": ["Cytosol", "Nucleoli"],
    "additional": [],
    "go": ["Cytosol (GO:0005829)", "Nucleoli (GO:0005730)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "RPL30": {
    "ensembl": "ENSG00000156482",
@@ -1224,7 +1280,8 @@
    "main": ["Cytosol", "Endoplasmic reticulum"],
    "additional": ["Nucleoli"],
    "go": ["Cytosol (GO:0005829)", "Endoplasmic reticulum (GO:0005783)", "Nucleoli (GO:0005730)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "RPL35": {
    "ensembl": "ENSG00000136942",
@@ -1242,7 +1299,8 @@
    "main": ["Cytosol"],
    "additional": [],
    "go": ["Cytosol (GO:0005829)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "RPL36A": {
    "ensembl": "ENSG00000241343",
@@ -1251,7 +1309,8 @@
    "main": ["Cytosol", "Endoplasmic reticulum"],
    "additional": ["Plasma membrane"],
    "go": ["Cytosol (GO:0005829)", "Endoplasmic reticulum (GO:0005783)", "Plasma membrane (GO:0005886)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "RPL37A": {
    "ensembl": "ENSG00000197756",
@@ -1269,7 +1328,8 @@
    "main": ["Cytosol", "Endoplasmic reticulum"],
    "additional": [],
    "go": ["Cytosol (GO:0005829)", "Endoplasmic reticulum (GO:0005783)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "RPL4": {
    "ensembl": "ENSG00000174444",
@@ -1278,7 +1338,8 @@
    "main": ["Cytosol", "Endoplasmic reticulum"],
    "additional": ["Nuclear bodies", "Nucleoli"],
    "go": ["Cytosol (GO:0005829)", "Endoplasmic reticulum (GO:0005783)", "Nuclear bodies (GO:0016604)", "Nucleoli (GO:0005730)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "RPL41": {
    "ensembl": "ENSG00000229117",
@@ -1287,7 +1348,8 @@
    "main": ["Endoplasmic reticulum"],
    "additional": [],
    "go": ["Endoplasmic reticulum (GO:0005783)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "RPL5": {
    "ensembl": "ENSG00000122406",
@@ -1296,7 +1358,8 @@
    "main": ["Cytosol", "Endoplasmic reticulum"],
    "additional": ["Nucleoli", "Nucleoli rim"],
    "go": ["Cytosol (GO:0005829)", "Endoplasmic reticulum (GO:0005783)", "Nucleoli (GO:0005730)", "Nucleoli rim (GO:0005730)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "RPL7": {
    "ensembl": "ENSG00000147604",
@@ -1305,7 +1368,8 @@
    "main": ["Cytosol", "Endoplasmic reticulum"],
    "additional": ["Nucleoli"],
    "go": ["Cytosol (GO:0005829)", "Endoplasmic reticulum (GO:0005783)", "Nucleoli (GO:0005730)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "RPL7A": {
    "ensembl": "ENSG00000148303",
@@ -1323,7 +1387,8 @@
    "main": ["Cytosol", "Endoplasmic reticulum", "Nucleoli"],
    "additional": [],
    "go": ["Cytosol (GO:0005829)", "Endoplasmic reticulum (GO:0005783)", "Nucleoli (GO:0005730)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "RPL9": {
    "ensembl": "ENSG00000163682",
@@ -1332,7 +1397,8 @@
    "main": ["Cytosol", "Endoplasmic reticulum"],
    "additional": ["Nucleoli"],
    "go": ["Cytosol (GO:0005829)", "Endoplasmic reticulum (GO:0005783)", "Nucleoli (GO:0005730)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "RPLP0": {
    "ensembl": "ENSG00000089157",
@@ -1341,7 +1407,8 @@
    "main": ["Cytosol", "Endoplasmic reticulum"],
    "additional": [],
    "go": ["Cytosol (GO:0005829)", "Endoplasmic reticulum (GO:0005783)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "RPLP1": {
    "ensembl": "ENSG00000137818",
@@ -1350,7 +1417,8 @@
    "main": ["Cytosol", "Endoplasmic reticulum"],
    "additional": [],
    "go": ["Cytosol (GO:0005829)", "Endoplasmic reticulum (GO:0005783)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "RPLP2": {
    "ensembl": "ENSG00000177600",
@@ -1386,7 +1454,8 @@
    "main": ["Cytosol"],
    "additional": ["Golgi apparatus", "Vesicles"],
    "go": ["Cytosol (GO:0005829)", "Golgi apparatus (GO:0005794)", "Vesicles (GO:0043231)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "RPS13": {
    "ensembl": "ENSG00000110700",
@@ -1404,7 +1473,8 @@
    "main": ["Cytosol", "Endoplasmic reticulum"],
    "additional": [],
    "go": ["Cytosol (GO:0005829)", "Endoplasmic reticulum (GO:0005783)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "RPS15": {
    "ensembl": "ENSG00000115268",
@@ -1422,7 +1492,8 @@
    "main": ["Cytosol", "Endoplasmic reticulum"],
    "additional": [],
    "go": ["Cytosol (GO:0005829)", "Endoplasmic reticulum (GO:0005783)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "RPS17": {
    "ensembl": "ENSG00000182774",
@@ -1440,7 +1511,8 @@
    "main": ["Cytosol"],
    "additional": [],
    "go": ["Cytosol (GO:0005829)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "RPS19": {
    "ensembl": "ENSG00000105372",
@@ -1449,7 +1521,8 @@
    "main": ["Nucleoplasm"],
    "additional": [],
    "go": ["Nucleoplasm (GO:0005654)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "RPS2": {
    "ensembl": "ENSG00000140988",
@@ -1467,7 +1540,8 @@
    "main": ["Cytosol", "Endoplasmic reticulum"],
    "additional": [],
    "go": ["Cytosol (GO:0005829)", "Endoplasmic reticulum (GO:0005783)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "RPS21": {
    "ensembl": "ENSG00000171858",
@@ -1476,7 +1550,8 @@
    "main": ["Cytosol", "Endoplasmic reticulum"],
    "additional": [],
    "go": ["Cytosol (GO:0005829)", "Endoplasmic reticulum (GO:0005783)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "RPS23": {
    "ensembl": "ENSG00000186468",
@@ -1485,7 +1560,8 @@
    "main": ["Cytosol"],
    "additional": ["Endoplasmic reticulum"],
    "go": ["Cytosol (GO:0005829)", "Endoplasmic reticulum (GO:0005783)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "RPS24": {
    "ensembl": "ENSG00000138326",
@@ -1494,7 +1570,8 @@
    "main": ["Cytosol", "Endoplasmic reticulum"],
    "additional": [],
    "go": ["Cytosol (GO:0005829)", "Endoplasmic reticulum (GO:0005783)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "RPS25": {
    "ensembl": "ENSG00000118181",
@@ -1503,7 +1580,8 @@
    "main": ["Cytosol", "Endoplasmic reticulum"],
    "additional": ["Nucleoli"],
    "go": ["Cytosol (GO:0005829)", "Endoplasmic reticulum (GO:0005783)", "Nucleoli (GO:0005730)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "RPS26": {
    "ensembl": "ENSG00000197728",
@@ -1512,7 +1590,8 @@
    "main": ["Cytosol", "Endoplasmic reticulum"],
    "additional": ["Nucleoli"],
    "go": ["Cytosol (GO:0005829)", "Endoplasmic reticulum (GO:0005783)", "Nucleoli (GO:0005730)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "RPS27": {
    "ensembl": "ENSG00000177954",
@@ -1530,7 +1609,8 @@
    "main": ["Cytosol", "Endoplasmic reticulum", "Nucleoli"],
    "additional": ["Acrosome", "Equatorial segment"],
    "go": ["Acrosome (GO:0001669)", "Cytosol (GO:0005829)", "Endoplasmic reticulum (GO:0005783)", "Equatorial segment ()", "Nucleoli (GO:0005730)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "RPS28": {
    "ensembl": "ENSG00000233927",
@@ -1548,7 +1628,8 @@
    "main": ["Cytosol", "Endoplasmic reticulum"],
    "additional": [],
    "go": ["Cytosol (GO:0005829)", "Endoplasmic reticulum (GO:0005783)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "RPS3": {
    "ensembl": "ENSG00000149273",
@@ -1557,7 +1638,8 @@
    "main": ["Cytosol", "Endoplasmic reticulum"],
    "additional": [],
    "go": ["Cytosol (GO:0005829)", "Endoplasmic reticulum (GO:0005783)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "RPS3A": {
    "ensembl": "ENSG00000145425",
@@ -1566,7 +1648,8 @@
    "main": ["Cytosol", "Endoplasmic reticulum", "Nucleoli"],
    "additional": [],
    "go": ["Cytosol (GO:0005829)", "Endoplasmic reticulum (GO:0005783)", "Nucleoli (GO:0005730)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "RPS5": {
    "ensembl": "ENSG00000083845",
@@ -1575,7 +1658,8 @@
    "main": ["Cytosol", "Endoplasmic reticulum"],
    "additional": [],
    "go": ["Cytosol (GO:0005829)", "Endoplasmic reticulum (GO:0005783)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "RPS6": {
    "ensembl": "ENSG00000137154",
@@ -1584,7 +1668,8 @@
    "main": ["Cytosol", "Endoplasmic reticulum"],
    "additional": [],
    "go": ["Cytosol (GO:0005829)", "Endoplasmic reticulum (GO:0005783)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "RPS7": {
    "ensembl": "ENSG00000171863",
@@ -1593,7 +1678,8 @@
    "main": ["Cytosol", "Endoplasmic reticulum"],
    "additional": [],
    "go": ["Cytosol (GO:0005829)", "Endoplasmic reticulum (GO:0005783)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "RPS8": {
    "ensembl": "ENSG00000142937",
@@ -1602,7 +1688,8 @@
    "main": ["Cytosol", "Endoplasmic reticulum"],
    "additional": [],
    "go": ["Cytosol (GO:0005829)", "Endoplasmic reticulum (GO:0005783)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "SCN10A": {
    "ensembl": "ENSG00000185313",
@@ -1620,7 +1707,8 @@
    "main": ["Nucleoplasm", "Plasma membrane"],
    "additional": ["Nuclear bodies"],
    "go": ["Nuclear bodies (GO:0016604)", "Nucleoplasm (GO:0005654)", "Plasma membrane (GO:0005886)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "SCN4A": {
    "ensembl": "ENSG00000007314",
@@ -1629,7 +1717,8 @@
    "main": ["Golgi apparatus"],
    "additional": [],
    "go": ["Golgi apparatus (GO:0005794)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "SCN5A": {
    "ensembl": "ENSG00000183873",
@@ -1638,7 +1727,8 @@
    "main": ["Plasma membrane"],
    "additional": ["Nucleoli", "Nucleoplasm"],
    "go": ["Nucleoli (GO:0005730)", "Nucleoplasm (GO:0005654)", "Plasma membrane (GO:0005886)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "SCN7A": {
    "ensembl": "ENSG00000136546",
@@ -1674,7 +1764,8 @@
    "main": ["Mid piece", "Plasma membrane", "Principal piece"],
    "additional": [],
    "go": ["Mid piece (GO:0097225)", "Plasma membrane (GO:0005886)", "Principal piece (GO:0097228)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "SLC2A5": {
    "ensembl": "ENSG00000142583",
@@ -1683,7 +1774,8 @@
    "main": ["Plasma membrane"],
    "additional": ["Mid piece", "Principal piece"],
    "go": ["Mid piece (GO:0097225)", "Plasma membrane (GO:0005886)", "Principal piece (GO:0097228)"],
-   "source": "hpa"
+   "source": "hpa",
+   "used": false
   },
   "SLC5A1": {
    "ensembl": "ENSG00000100170",

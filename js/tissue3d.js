@@ -416,6 +416,27 @@ export async function createTissueView(host, { onPick, elements }) {
       for (let i = 0; i < 40; i++) { const v = V(r() - 0.5, r() - 0.5, r() - 0.5).normalize().multiplyScalar(0.6 + r() * 0.5); ball(v.toArray(), 0.05, '#A8D5D5', 'matrix'); }
     },
 
+    // Ribosome: coordinates of the human 80S ribosome (PDB 4UG0), thinned, 1 unit = 100 angstrom (data/ribosome-model.json)
+    ribosome(model) {
+      const rb = model.cloud, K = 0.01, o = new THREE.Object3D();
+      const dots = (pts, rad, color, part) => {
+        const im = new THREE.InstancedMesh(new THREE.SphereGeometry(rad, 8, 6), new THREE.MeshStandardMaterial({ color, roughness: 0.5 }), pts.length);
+        pts.forEach((p, k) => { o.position.set(p[0] * K, p[1] * K, p[2] * K); o.updateMatrix(); im.setMatrixAt(k, o.matrix); });
+        im.userData.part = part; im.userData.base = 1; group.add(im); meshes.push(im);
+      };
+      const shell = (u, color, part) => {   // ellipsoid on the subunit's principal axes
+        const [a, b, c] = u.axes.map(v => V(...v)), m = put(new THREE.SphereGeometry(1, 40, 28), color, part, { opacity: 0.16 });
+        m.scale.set(...u.half.map(h => h * K * 0.85)); m.position.set(...u.center.map(x => x * K)); m.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(a, b, c));
+      };
+      shell(rb.subunits.large, '#2F5FA8', 'large'); shell(rb.subunits.small, '#D9A441', 'small');
+      dots(rb.cloud['large-rrna28'], 0.026, '#1F3F7A', 'rrna'); dots(rb.cloud['small-rrna18'], 0.026, '#A8761A', 'rrna');
+      dots(rb.cloud['large-protein'], 0.04, '#9DB9E6', 'proteins'); dots(rb.cloud['small-protein'], 0.04, '#F0CF86', 'proteins');
+      dots(rb.cloud['large-rrna5'], 0.05, '#8E4A9C', 'cp'); dots(rb.cloud['large-rrna58'], 0.05, '#8E4A9C', 'cp');
+      tube(rb.cloud.trna.map(p => p.map(x => x * K)), 0.045, '#C0392B', 'trna');
+      const box = new THREE.Box3().setFromObject(group), mid = box.getCenter(V(0, 0, 0));
+      group.children.forEach(ch => ch.position.sub(mid));   // centre on the particle
+    },
+
     microfilament() {   // two strands of beads twisted into a double helix
       const n = 46, R = 0.34, step = 0.17, strand = off => Array.from({ length: n }, (_, k) => { const a = k * 0.55 + off; return V(Math.cos(a) * R, (k - n / 2) * step * 0.55 * 1.0, Math.sin(a) * R); });
       for (const off of [0, Math.PI]) strand(off).forEach((p, k) => ball(p.toArray(), 0.16, '#D9534F', 'actin'));
@@ -744,7 +765,7 @@ export async function createTissueView(host, { onPick, elements }) {
     if (sl.scene) for (const o of [...sl.scene.children]) if (o.userData.isClone) sl.scene.remove(o);
     renderer.clippingPlanes = []; sl.pct = 50; sl.cut3d = false;
     group.clear(); group.rotation.set(0, 0, 0); meshes = []; picked = null;
-    if (model?.atoms) buildAtoms(model, elements); else BUILD[id]();
+    if (model?.atoms) buildAtoms(model, elements); else BUILD[id](model);
     const box = new THREE.Box3().setFromObject(group), c = box.getCenter(V(0, 0, 0)), reach = box.getSize(V(0, 0, 0)).length() / 2;
     controls.target.copy(c);
     // distance that fits the model's height and width in the view, so tall models (the phage) are not cropped

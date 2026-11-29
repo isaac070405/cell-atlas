@@ -1,5 +1,5 @@
 """Build data/protein-location.json from an HPA subcellular_location export (.numbers, .tsv or .csv).
-Run: python3 scripts/build-protein-location.py path/to/subcellular_location.numbers
+Run: python3 scripts/build-protein-location.py path/to/cell_location_data.csv   (genes below reliability Approved are kept with used: false)
 Needs `pip install numbers-parser` only for .numbers input."""
 import csv, json, sys, re, urllib.request
 from pathlib import Path
@@ -11,7 +11,12 @@ if src.suffix == '.numbers':
 else:
     with open(src, newline='', encoding='utf-8') as f:
         rows = list(csv.reader(f, delimiter='\t' if src.suffix == '.tsv' else ','))
-head = list(rows[0]); by = {r[1]: dict(zip(head, r)) for r in rows[1:] if isinstance(r[1], str) and r[1]}
+# The Atlas CSV export has a title row, a header row and group rows; the .numbers and .tsv exports have the header first
+hi = next(i for i, r in enumerate(rows) if 'Gene name' in r); head = list(rows[hi])
+table = [dict(zip(head, r)) for r in rows[hi + 1:] if len(r) > head.index('Gene name') and r[head.index('Gene name')] and not r[0]]
+everything = {r['Gene name']: r for r in table}
+# Only genes with reliability Approved are used. The others are still written, with `used: false`, and the site does not show them.
+by = everything
 
 # Genes per structure shown in Module B. Prefix rules pick whole families present in the table.
 SETS = {
@@ -37,7 +42,7 @@ EXTRA = {'COL1A1': '1CAG', 'COL1A2': '1CAG', 'COL2A1': '1CAG', 'COL3A1': '1CAG',
          'ATP5F1C': 'candidate', 'ATP5F1E': 'candidate', 'ATP5MC1': 'candidate', 'ATP5MC2': 'candidate', 'ATP5MC3': 'candidate',
          'GNAS': '3SN6', 'GNB1': '3SN6', 'GNG2': '3SN6', 'NUP35': 'candidate', 'NUP54': 'candidate', 'NUP88': 'candidate', 'NUP93': 'candidate', 'NUP98': 'candidate', 'NUP188': 'candidate', 'NUP205': 'candidate', 'NUP214': 'candidate'}
 for g, sid in EXTRA.items():
-    if g in out: continue
+    if g in out or g in everything: continue   # genes present in the export are not filled from UniProt
     url = f'https://rest.uniprot.org/uniprotkb/search?query=gene_exact:{g}+AND+organism_id:9606+AND+reviewed:true&fields=accession,cc_subcellular_location&format=json&size=1'
     r = json.load(urllib.request.urlopen(url, timeout=30))['results'][0]
     locs, exp, go = [], False, []
@@ -56,6 +61,8 @@ for g, sid in EXTRA.items():
 for g, sid in {'BCL2': '1G5M', 'BCL2L1': '1MAZ', 'BAX': '1F16', 'MCL1': '2PQK', 'ADRB2': '3SN6'}.items():
     if g in out: out[g]['structure'] = sid
 for e in out.values(): e.setdefault('source', 'hpa')
+for e in out.values():
+    if e['source'] == 'hpa' and e['reliability'] != 'Approved': e['used'] = False
 doc = {'_schema': 'Subcellular location for genes of the structures in catalog.json. source is hpa (Human Protein Atlas, reliability Enhanced, Supported, Approved or Uncertain) or uniprot (genes missing from the HPA export, reliability Experimental when UniProt cites experimental evidence, else Annotated). main and additional are HPA location names; go lists "name (GO:id)". Rebuild with scripts/build-protein-location.py. cite is in citations.json.',
        'cite': 'hpa-subcellular', 'citeUniprot': 'uniprot-subcellular', 'hpaVersion': '26', 'locations': {k: {'en': k, 'zh-Hant': v} for k, v in ZH.items()}, 'genes': dict(sorted(out.items()))}
 Path(__file__).parent.parent.joinpath('data/protein-location.json').write_text(json.dumps(doc, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
