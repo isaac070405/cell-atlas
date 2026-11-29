@@ -102,7 +102,7 @@ export function renderCompare(s) {
     }).join('');
 
   return `${subSwitch('cells')}<p class="compare-lede">${html('compare.lede')}</p>
-    <div class="compare-scroll"><table class="compare">
+    <div class="compare-scroll"><table class="compare compare-wide">
       <thead><tr><th scope="col" class="corner">${html('compare.compartment')}</th>${head}</tr></thead>
       <tbody>${rows}</tbody>
     </table></div>

@@ -218,6 +218,15 @@ html[data-kind="animal"] { --k-now: var(--kind-animal); --k-on-now: var(--kind-o
 .compare .seg-sm { flex-wrap: wrap; max-width: 100%; }
 .compare .seg-sm button { padding: 3px 6px; font-size: 11px; }
 
+/* Wide cell comparison: each column keeps a fixed width and the table scrolls sideways
+   (scrollbar under the table) when the screen is narrower than 6 x 240px + the label column. */
+.compare-scroll { padding-bottom: var(--s2); scrollbar-gutter: stable; }
+.compare-wide { width: max-content; min-width: 100%; }
+.compare-wide .corner { width: 200px; min-width: 200px; }
+.compare-wide thead th:not(.corner) { width: 240px; min-width: 240px; }
+.compare-wide .seg-sm { flex-wrap: nowrap; }
+.compare-wide .seg-sm button { padding: 4px 10px; font-size: 12px; white-space: nowrap; }
+
 /* Directional terminology beside a tissue model */
 #vp-tissue { position: relative; }
 .tissue-dir { position: absolute; top: var(--s3); right: var(--s3); width: min(280px, 38%); padding: var(--s3); background: color-mix(in srgb, var(--paper-raised) 92%, transparent); border: 1px solid var(--rule); border-radius: var(--radius); font-size: 13.5px; line-height: 1.45; }
