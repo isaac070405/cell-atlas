@@ -1,5 +1,5 @@
 {
- "_schema": "Human Protein Atlas tables. organelle.locations counts genes by Atlas location (main and additional) over `genes` genes; organelle.map lists which locations each model in organelles.json shows. tissue is a list of tables, each the 100 highest RNA-specificity genes of one tissue category export, shown on the tissue model `model` (the first 12 open, the rest under a button); cells are the highest immunohistochemistry levels. Rebuild with scripts/build-atlas-tables.py.",
+ "_schema": "Human Protein Atlas tables. organelle.locations counts genes by Atlas location (main and additional) over `genes` genes; organelle.map lists which locations each model in organelles.json shows. tissue is a list of tables, each the 100 highest RNA-specificity genes of one tissue category export, shown on the card of the `kind` (tissue or cell) with id `model` (the first 12 open, the rest under a button); cells are the highest immunohistochemistry levels. Rebuild with scripts/build-atlas-tables.py.",
  "version": "26",
  "cite": "hpa-subcellular",
  "citeTissue": "hpa-tissue",
@@ -242,6 +242,7 @@
  },
  "tissue": [
   {
+   "kind": "tissue",
    "model": "simple-columnar",
    "category": "intestine",
    "total": 745,
@@ -2155,6 +2156,1949 @@
       "liver - hepatocytes (high)",
       "duodenum (medium)"
      ]
+    }
+   ]
+  },
+  {
+   "kind": "cell",
+   "model": "hepatocyte",
+   "category": "liver",
+   "total": 845,
+   "genes": [
+    {
+     "gene": "SPP2",
+     "description": "Secreted phosphoprotein 2",
+     "chromosome": "2",
+     "position": "234050679-234077134",
+     "rna": "Tissue enriched",
+     "score": 4391,
+     "proteinClass": [
+      "Plasma proteins",
+      "Predicted intracellular proteins",
+      "Predicted secreted proteins"
+     ],
+     "function": [],
+     "cells": []
+    },
+    {
+     "gene": "AHSG",
+     "description": "Alpha 2-HS glycoprotein",
+     "chromosome": "3",
+     "position": "186613060-186621318",
+     "rna": "Tissue enriched",
+     "score": 4319,
+     "proteinClass": [
+      "Cancer-related genes",
+      "Disease related genes",
+      "Human disease related genes",
+      "Plasma proteins",
+      "Predicted secreted proteins"
+     ],
+     "function": [],
+     "cells": []
+    },
+    {
+     "gene": "CFHR2",
+     "description": "Complement factor H related 2",
+     "chromosome": "1",
+     "position": "196943738-196959622",
+     "rna": "Tissue enriched",
+     "score": 2834,
+     "proteinClass": [
+      "Plasma proteins",
+      "Predicted intracellular proteins",
+      "Predicted secreted proteins"
+     ],
+     "function": [],
+     "cells": []
+    },
+    {
+     "gene": "F9",
+     "description": "Coagulation factor IX",
+     "chromosome": "X",
+     "position": "139530739-139563459",
+     "rna": "Tissue enriched",
+     "score": 2787,
+     "proteinClass": [
+      "Biomarker genes",
+      "Candidate cardiovascular disease genes",
+      "Disease related genes",
+      "Enzymes",
+      "FDA approved drug targets",
+      "Human disease related genes",
+      "Plasma proteins",
+      "Predicted secreted proteins"
+     ],
+     "function": [
+      "Hydrolase",
+      "Protease",
+      "Serine protease"
+     ],
+     "cells": []
+    },
+    {
+     "gene": "MBL2",
+     "description": "Mannose binding lectin 2",
+     "chromosome": "10",
+     "position": "52765380-52772784",
+     "rna": "Tissue enriched",
+     "score": 2628,
+     "proteinClass": [
+      "Human disease related genes",
+      "Plasma proteins",
+      "Predicted secreted proteins"
+     ],
+     "function": [],
+     "cells": [
+      "liver (high)",
+      "liver - hepatocytes (high)"
+     ]
+    },
+    {
+     "gene": "CFHR5",
+     "description": "Complement factor H related 5",
+     "chromosome": "1",
+     "position": "196975010-197009678",
+     "rna": "Tissue enriched",
+     "score": 1562,
+     "proteinClass": [
+      "Disease related genes",
+      "Human disease related genes",
+      "Plasma proteins",
+      "Predicted intracellular proteins",
+      "Predicted secreted proteins"
+     ],
+     "function": [],
+     "cells": []
+    },
+    {
+     "gene": "APOA2",
+     "description": "Apolipoprotein A2",
+     "chromosome": "1",
+     "position": "161222292-161223631",
+     "rna": "Tissue enriched",
+     "score": 1359,
+     "proteinClass": [
+      "Cancer-related genes",
+      "Candidate cardiovascular disease genes",
+      "Human disease related genes",
+      "Plasma proteins",
+      "Predicted intracellular proteins",
+      "Predicted secreted proteins",
+      "Transporters"
+     ],
+     "function": [],
+     "cells": []
+    },
+    {
+     "gene": "SERPINC1",
+     "description": "Serpin family C member 1",
+     "chromosome": "1",
+     "position": "173903800-173917327",
+     "rna": "Tissue enriched",
+     "score": 1345,
+     "proteinClass": [
+      "Biomarker genes",
+      "Candidate cardiovascular disease genes",
+      "Disease related genes",
+      "FDA approved drug targets",
+      "Human disease related genes",
+      "Plasma proteins",
+      "Predicted secreted proteins"
+     ],
+     "function": [
+      "Heparin-binding",
+      "Protease inhibitor",
+      "Serine protease inhibitor"
+     ],
+     "cells": []
+    },
+    {
+     "gene": "F2",
+     "description": "Coagulation factor II, thrombin",
+     "chromosome": "11",
+     "position": "46719196-46739506",
+     "rna": "Tissue enriched",
+     "score": 1206,
+     "proteinClass": [
+      "Biomarker genes",
+      "Cancer-related genes",
+      "Candidate cardiovascular disease genes",
+      "Disease related genes",
+      "Enzymes",
+      "FDA approved drug targets",
+      "Human disease related genes",
+      "Metabolic proteins",
+      "Plasma proteins",
+      "Predicted intracellular proteins",
+      "Predicted secreted proteins"
+     ],
+     "function": [
+      "Hydrolase",
+      "Protease",
+      "Serine protease"
+     ],
+     "cells": [
+      "liver (medium)",
+      "liver - hepatocytes (medium)"
+     ]
+    },
+    {
+     "gene": "ACSM2A",
+     "description": "Acyl-CoA synthetase medium chain family member 2A",
+     "chromosome": "16",
+     "position": "20451461-20487669",
+     "rna": "Group enriched",
+     "score": 1198,
+     "proteinClass": [
+      "Enzymes",
+      "Metabolic proteins",
+      "Predicted intracellular proteins",
+      "Predicted membrane proteins"
+     ],
+     "function": [
+      "Ligase"
+     ],
+     "cells": [
+      "liver (high)",
+      "liver - hepatocytes (high)"
+     ]
+    },
+    {
+     "gene": "SLC10A1",
+     "description": "Solute carrier family 10 member 1",
+     "chromosome": "14",
+     "position": "69775416-69797241",
+     "rna": "Tissue enriched",
+     "score": 1060,
+     "proteinClass": [
+      "Disease related genes",
+      "FDA approved drug targets",
+      "Human disease related genes",
+      "Metabolic proteins",
+      "Predicted membrane proteins",
+      "Transporters"
+     ],
+     "function": [
+      "Host cell receptor for virus entry",
+      "Receptor"
+     ],
+     "cells": [
+      "liver (medium)",
+      "liver - hepatocytes (medium)"
+     ]
+    },
+    {
+     "gene": "HPX",
+     "description": "Hemopexin",
+     "chromosome": "11",
+     "position": "6431049-6442617",
+     "rna": "Tissue enriched",
+     "score": 792,
+     "proteinClass": [
+      "Candidate cardiovascular disease genes",
+      "Plasma proteins",
+      "Predicted secreted proteins"
+     ],
+     "function": [],
+     "cells": []
+    },
+    {
+     "gene": "CFHR3",
+     "description": "Complement factor H related 3",
+     "chromosome": "1",
+     "position": "196774813-196795407",
+     "rna": "Tissue enriched",
+     "score": 743,
+     "proteinClass": [
+      "Disease related genes",
+      "Human disease related genes",
+      "Plasma proteins",
+      "Predicted secreted proteins"
+     ],
+     "function": [],
+     "cells": []
+    },
+    {
+     "gene": "A1BG",
+     "description": "Alpha-1-B glycoprotein",
+     "chromosome": "19",
+     "position": "58345178-58353492",
+     "rna": "Tissue enriched",
+     "score": 736,
+     "proteinClass": [
+      "Plasma proteins",
+      "Predicted intracellular proteins",
+      "Predicted secreted proteins"
+     ],
+     "function": [],
+     "cells": []
+    },
+    {
+     "gene": "ITIH1",
+     "description": "Inter-alpha-trypsin inhibitor heavy chain 1",
+     "chromosome": "3",
+     "position": "52777595-52792068",
+     "rna": "Tissue enriched",
+     "score": 642,
+     "proteinClass": [
+      "Plasma proteins",
+      "Predicted intracellular proteins",
+      "Predicted secreted proteins"
+     ],
+     "function": [
+      "Protease inhibitor",
+      "Serine protease inhibitor"
+     ],
+     "cells": []
+    },
+    {
+     "gene": "APOC4-APOC2",
+     "description": "APOC4-APOC2 readthrough (NMD candidate)",
+     "chromosome": "19",
+     "position": "44942238-44949565",
+     "rna": "Tissue enriched",
+     "score": 611,
+     "proteinClass": [
+      "Predicted membrane proteins"
+     ],
+     "function": [],
+     "cells": [
+      "liver (medium)",
+      "liver - hepatocytes (medium)"
+     ]
+    },
+    {
+     "gene": "SLCO1B1",
+     "description": "Solute carrier organic anion transporter family member 1B1",
+     "chromosome": "12",
+     "position": "21131194-21239796",
+     "rna": "Tissue enriched",
+     "score": 610,
+     "proteinClass": [
+      "Disease related genes",
+      "Human disease related genes",
+      "Metabolic proteins",
+      "Plasma proteins",
+      "Potential drug targets",
+      "Predicted membrane proteins",
+      "Transporters"
+     ],
+     "function": [],
+     "cells": []
+    },
+    {
+     "gene": "SERPINA7",
+     "description": "Serpin family A member 7",
+     "chromosome": "X",
+     "position": "106032435-106038727",
+     "rna": "Tissue enriched",
+     "score": 608,
+     "proteinClass": [
+      "Biomarker genes",
+      "Plasma proteins",
+      "Predicted secreted proteins"
+     ],
+     "function": [],
+     "cells": []
+    },
+    {
+     "gene": "HAO1",
+     "description": "Hydroxyacid oxidase 1",
+     "chromosome": "20",
+     "position": "7882985-7940458",
+     "rna": "Tissue enriched",
+     "score": 584,
+     "proteinClass": [
+      "Enzymes",
+      "FDA approved drug targets",
+      "Metabolic proteins",
+      "Predicted intracellular proteins"
+     ],
+     "function": [
+      "Oxidoreductase"
+     ],
+     "cells": [
+      "liver (high)",
+      "liver - hepatocytes (high)"
+     ]
+    },
+    {
+     "gene": "APOH",
+     "description": "Apolipoprotein H",
+     "chromosome": "17",
+     "position": "66212033-66256525",
+     "rna": "Tissue enriched",
+     "score": 564,
+     "proteinClass": [
+      "Candidate cardiovascular disease genes",
+      "Plasma proteins",
+      "Predicted intracellular proteins",
+      "Predicted secreted proteins"
+     ],
+     "function": [
+      "Heparin-binding"
+     ],
+     "cells": []
+    },
+    {
+     "gene": "ITIH2",
+     "description": "Inter-alpha-trypsin inhibitor heavy chain 2",
+     "chromosome": "10",
+     "position": "7703316-7749520",
+     "rna": "Tissue enriched",
+     "score": 561,
+     "proteinClass": [
+      "Plasma proteins",
+      "Predicted secreted proteins"
+     ],
+     "function": [
+      "Protease inhibitor",
+      "Serine protease inhibitor"
+     ],
+     "cells": []
+    },
+    {
+     "gene": "CFHR4",
+     "description": "Complement factor H related 4",
+     "chromosome": "1",
+     "position": "196888014-196918795",
+     "rna": "Tissue enriched",
+     "score": 536,
+     "proteinClass": [
+      "Plasma proteins",
+      "Predicted secreted proteins"
+     ],
+     "function": [],
+     "cells": []
+    },
+    {
+     "gene": "APOC4",
+     "description": "Apolipoprotein C4",
+     "chromosome": "19",
+     "position": "44942237-44945496",
+     "rna": "Tissue enriched",
+     "score": 506,
+     "proteinClass": [
+      "Plasma proteins",
+      "Predicted secreted proteins"
+     ],
+     "function": [],
+     "cells": []
+    },
+    {
+     "gene": "SLC22A1",
+     "description": "Solute carrier family 22 member 1",
+     "chromosome": "6",
+     "position": "160121815-160158718",
+     "rna": "Tissue enriched",
+     "score": 400,
+     "proteinClass": [
+      "Metabolic proteins",
+      "Predicted intracellular proteins",
+      "Predicted membrane proteins",
+      "Transporters"
+     ],
+     "function": [],
+     "cells": [
+      "liver (medium)",
+      "liver - hepatocytes (medium)"
+     ]
+    },
+    {
+     "gene": "UROC1",
+     "description": "Urocanate hydratase 1",
+     "chromosome": "3",
+     "position": "126481166-126517773",
+     "rna": "Tissue enriched",
+     "score": 396,
+     "proteinClass": [
+      "Disease related genes",
+      "Enzymes",
+      "Human disease related genes",
+      "Metabolic proteins",
+      "Plasma proteins",
+      "Potential drug targets",
+      "Predicted intracellular proteins"
+     ],
+     "function": [
+      "Lyase"
+     ],
+     "cells": [
+      "liver (medium)",
+      "liver - hepatocytes (medium)"
+     ]
+    },
+    {
+     "gene": "FGA",
+     "description": "Fibrinogen alpha chain",
+     "chromosome": "4",
+     "position": "154583126-154590742",
+     "rna": "Tissue enriched",
+     "score": 384,
+     "proteinClass": [
+      "Cancer-related genes",
+      "Candidate cardiovascular disease genes",
+      "Disease related genes",
+      "FDA approved drug targets",
+      "Human disease related genes",
+      "Metabolic proteins",
+      "Plasma proteins",
+      "Predicted secreted proteins"
+     ],
+     "function": [],
+     "cells": []
+    },
+    {
+     "gene": "CYP2C8",
+     "description": "Cytochrome P450 family 2 subfamily C member 8",
+     "chromosome": "10",
+     "position": "95036772-95069497",
+     "rna": "Tissue enriched",
+     "score": 363,
+     "proteinClass": [
+      "Enzymes",
+      "Metabolic proteins",
+      "Plasma proteins",
+      "Predicted intracellular proteins"
+     ],
+     "function": [
+      "Monooxygenase",
+      "Oxidoreductase"
+     ],
+     "cells": [
+      "liver (high)",
+      "liver - hepatocytes (high)"
+     ]
+    },
+    {
+     "gene": "SLC25A47",
+     "description": "Solute carrier family 25 member 47",
+     "chromosome": "14",
+     "position": "100323339-100330421",
+     "rna": "Tissue enriched",
+     "score": 357,
+     "proteinClass": [
+      "Predicted membrane proteins",
+      "Transporters"
+     ],
+     "function": [],
+     "cells": []
+    },
+    {
+     "gene": "FGB",
+     "description": "Fibrinogen beta chain",
+     "chromosome": "4",
+     "position": "154563011-154572807",
+     "rna": "Tissue enriched",
+     "score": 351,
+     "proteinClass": [
+      "Cancer-related genes",
+      "Candidate cardiovascular disease genes",
+      "Disease related genes",
+      "FDA approved drug targets",
+      "Human disease related genes",
+      "Plasma proteins",
+      "Predicted intracellular proteins",
+      "Predicted secreted proteins"
+     ],
+     "function": [],
+     "cells": []
+    },
+    {
+     "gene": "CYP4A11",
+     "description": "Cytochrome P450 family 4 subfamily A member 11",
+     "chromosome": "1",
+     "position": "46929177-46941484",
+     "rna": "Group enriched",
+     "score": 344,
+     "proteinClass": [
+      "Enzymes",
+      "Metabolic proteins",
+      "Predicted intracellular proteins"
+     ],
+     "function": [
+      "Monooxygenase",
+      "Oxidoreductase"
+     ],
+     "cells": []
+    },
+    {
+     "gene": "APOF",
+     "description": "Apolipoprotein F",
+     "chromosome": "12",
+     "position": "56360568-56362857",
+     "rna": "Tissue enriched",
+     "score": 343,
+     "proteinClass": [
+      "Plasma proteins",
+      "Predicted secreted proteins"
+     ],
+     "function": [],
+     "cells": []
+    },
+    {
+     "gene": "UGT1A9",
+     "description": "UDP glucuronosyltransferase family 1 member A9",
+     "chromosome": "2",
+     "position": "233671898-233773300",
+     "rna": "Group enriched",
+     "score": 341,
+     "proteinClass": [
+      "Cancer-related genes",
+      "Enzymes",
+      "Predicted membrane proteins"
+     ],
+     "function": [
+      "Glycosyltransferase",
+      "Transferase"
+     ],
+     "cells": []
+    },
+    {
+     "gene": "ACSM2B",
+     "description": "Acyl-CoA synthetase medium chain family member 2B",
+     "chromosome": "16",
+     "position": "20536226-20576427",
+     "rna": "Group enriched",
+     "score": 338,
+     "proteinClass": [
+      "Enzymes",
+      "Metabolic proteins",
+      "Predicted intracellular proteins",
+      "Predicted membrane proteins"
+     ],
+     "function": [
+      "Ligase"
+     ],
+     "cells": [
+      "liver (high)",
+      "liver - hepatocytes (high)"
+     ]
+    },
+    {
+     "gene": "FGG",
+     "description": "Fibrinogen gamma chain",
+     "chromosome": "4",
+     "position": "154604134-154612967",
+     "rna": "Tissue enriched",
+     "score": 327,
+     "proteinClass": [
+      "Cancer-related genes",
+      "Candidate cardiovascular disease genes",
+      "Disease related genes",
+      "FDA approved drug targets",
+      "Human disease related genes",
+      "Plasma proteins",
+      "Predicted intracellular proteins",
+      "Predicted secreted proteins"
+     ],
+     "function": [],
+     "cells": []
+    },
+    {
+     "gene": "F12",
+     "description": "Coagulation factor XII",
+     "chromosome": "5",
+     "position": "177402133-177416583",
+     "rna": "Tissue enriched",
+     "score": 316,
+     "proteinClass": [
+      "Biomarker genes",
+      "Candidate cardiovascular disease genes",
+      "Disease related genes",
+      "Enzymes",
+      "FDA approved drug targets",
+      "Human disease related genes",
+      "Plasma proteins",
+      "Predicted secreted proteins"
+     ],
+     "function": [
+      "Hydrolase",
+      "Protease",
+      "Serine protease"
+     ],
+     "cells": []
+    },
+    {
+     "gene": "CYP2E1",
+     "description": "Cytochrome P450 family 2 subfamily E member 1",
+     "chromosome": "10",
+     "position": "133520406-133561220",
+     "rna": "Tissue enriched",
+     "score": 307,
+     "proteinClass": [
+      "Cancer-related genes",
+      "Enzymes",
+      "Metabolic proteins",
+      "Predicted intracellular proteins"
+     ],
+     "function": [
+      "Monooxygenase",
+      "Oxidoreductase"
+     ],
+     "cells": [
+      "liver (high)",
+      "liver - hepatocytes (high)"
+     ]
+    },
+    {
+     "gene": "ADH1A",
+     "description": "Alcohol dehydrogenase 1A (class I), alpha polypeptide",
+     "chromosome": "4",
+     "position": "99276369-99291003",
+     "rna": "Tissue enriched",
+     "score": 304,
+     "proteinClass": [
+      "Enzymes",
+      "FDA approved drug targets",
+      "Metabolic proteins",
+      "Plasma proteins",
+      "Predicted intracellular proteins"
+     ],
+     "function": [
+      "Oxidoreductase"
+     ],
+     "cells": [
+      "liver (medium)",
+      "liver - hepatocytes (medium)"
+     ]
+    },
+    {
+     "gene": "ORM2",
+     "description": "Orosomucoid 2",
+     "chromosome": "9",
+     "position": "114329869-114333251",
+     "rna": "Tissue enriched",
+     "score": 295,
+     "proteinClass": [
+      "FDA approved drug targets",
+      "Plasma proteins",
+      "Predicted secreted proteins"
+     ],
+     "function": [],
+     "cells": []
+    },
+    {
+     "gene": "SLC22A10",
+     "description": "Solute carrier family 22 member 10",
+     "chromosome": "11",
+     "position": "63268022-63311783",
+     "rna": "Tissue enriched",
+     "score": 286,
+     "proteinClass": [
+      "Metabolic proteins",
+      "Predicted membrane proteins",
+      "Transporters"
+     ],
+     "function": [],
+     "cells": []
+    },
+    {
+     "gene": "C8A",
+     "description": "Complement C8 alpha chain",
+     "chromosome": "1",
+     "position": "56854768-56918223",
+     "rna": "Tissue enriched",
+     "score": 277,
+     "proteinClass": [
+      "Disease related genes",
+      "Human disease related genes",
+      "Plasma proteins",
+      "Potential drug targets",
+      "Predicted secreted proteins",
+      "Transporters"
+     ],
+     "function": [],
+     "cells": []
+    },
+    {
+     "gene": "C9",
+     "description": "Complement C9",
+     "chromosome": "5",
+     "position": "39284140-39371324",
+     "rna": "Tissue enriched",
+     "score": 263,
+     "proteinClass": [
+      "Biomarker genes",
+      "Disease related genes",
+      "Human disease related genes",
+      "Plasma proteins",
+      "Predicted intracellular proteins",
+      "Predicted secreted proteins"
+     ],
+     "function": [],
+     "cells": []
+    },
+    {
+     "gene": "CYP1A2",
+     "description": "Cytochrome P450 family 1 subfamily A member 2",
+     "chromosome": "15",
+     "position": "74748845-74756607",
+     "rna": "Tissue enriched",
+     "score": 236,
+     "proteinClass": [
+      "Cancer-related genes",
+      "Enzymes",
+      "Metabolic proteins",
+      "Predicted membrane proteins"
+     ],
+     "function": [
+      "Lyase",
+      "Monooxygenase",
+      "Oxidoreductase"
+     ],
+     "cells": [
+      "liver (high)",
+      "liver - hepatocytes (high)"
+     ]
+    },
+    {
+     "gene": "APOA5",
+     "description": "Apolipoprotein A5",
+     "chromosome": "11",
+     "position": "116789367-116792420",
+     "rna": "Tissue enriched",
+     "score": 227,
+     "proteinClass": [
+      "Disease related genes",
+      "Human disease related genes",
+      "Plasma proteins",
+      "Predicted secreted proteins"
+     ],
+     "function": [],
+     "cells": []
+    },
+    {
+     "gene": "CFHR1",
+     "description": "Complement factor H related 1",
+     "chromosome": "1",
+     "position": "196819731-196837159",
+     "rna": "Tissue enriched",
+     "score": 225,
+     "proteinClass": [
+      "Cancer-related genes",
+      "Disease related genes",
+      "Human disease related genes",
+      "Plasma proteins",
+      "Predicted secreted proteins"
+     ],
+     "function": [],
+     "cells": []
+    },
+    {
+     "gene": "F13B",
+     "description": "Coagulation factor XIII B chain",
+     "chromosome": "1",
+     "position": "197038741-197067260",
+     "rna": "Tissue enriched",
+     "score": 210,
+     "proteinClass": [
+      "Cancer-related genes",
+      "Candidate cardiovascular disease genes",
+      "Disease related genes",
+      "FDA approved drug targets",
+      "Human disease related genes",
+      "Plasma proteins",
+      "Predicted intracellular proteins",
+      "Predicted secreted proteins"
+     ],
+     "function": [],
+     "cells": []
+    },
+    {
+     "gene": "AGXT",
+     "description": "Alanine--glyoxylate aminotransferase",
+     "chromosome": "2",
+     "position": "240868824-240880502",
+     "rna": "Tissue enriched",
+     "score": 190,
+     "proteinClass": [
+      "Disease related genes",
+      "Enzymes",
+      "Human disease related genes",
+      "Metabolic proteins",
+      "Plasma proteins",
+      "Potential drug targets",
+      "Predicted intracellular proteins"
+     ],
+     "function": [
+      "Aminotransferase",
+      "Transferase"
+     ],
+     "cells": [
+      "liver (high)",
+      "liver - hepatocytes (high)"
+     ]
+    },
+    {
+     "gene": "ORM1",
+     "description": "Orosomucoid 1",
+     "chromosome": "9",
+     "position": "114323098-114326479",
+     "rna": "Tissue enriched",
+     "score": 187,
+     "proteinClass": [
+      "Cancer-related genes",
+      "Candidate cardiovascular disease genes",
+      "FDA approved drug targets",
+      "Plasma proteins",
+      "Predicted secreted proteins"
+     ],
+     "function": [],
+     "cells": []
+    },
+    {
+     "gene": "HRG",
+     "description": "Histidine rich glycoprotein",
+     "chromosome": "3",
+     "position": "186660216-186678234",
+     "rna": "Tissue enriched",
+     "score": 173,
+     "proteinClass": [
+      "Disease related genes",
+      "Human disease related genes",
+      "Plasma proteins",
+      "Predicted secreted proteins"
+     ],
+     "function": [
+      "Heparin-binding"
+     ],
+     "cells": []
+    },
+    {
+     "gene": "CYP2A6",
+     "description": "Cytochrome P450 family 2 subfamily A member 6",
+     "chromosome": "19",
+     "position": "40843541-40850447",
+     "rna": "Tissue enriched",
+     "score": 170,
+     "proteinClass": [
+      "Human disease related genes",
+      "Metabolic proteins",
+      "Plasma proteins",
+      "Predicted intracellular proteins"
+     ],
+     "function": [
+      "Monooxygenase",
+      "Oxidoreductase"
+     ],
+     "cells": [
+      "liver (high)",
+      "liver - hepatocytes (high)"
+     ]
+    },
+    {
+     "gene": "SLC17A2",
+     "description": "Solute carrier family 17 member 2",
+     "chromosome": "6",
+     "position": "25912754-25930691",
+     "rna": "Tissue enriched",
+     "score": 166,
+     "proteinClass": [
+      "Metabolic proteins",
+      "Predicted membrane proteins",
+      "Transporters"
+     ],
+     "function": [],
+     "cells": []
+    },
+    {
+     "gene": "GBP7",
+     "description": "Guanylate binding protein 7",
+     "chromosome": "1",
+     "position": "89131742-89176009",
+     "rna": "Tissue enriched",
+     "score": 152,
+     "proteinClass": [
+      "Predicted intracellular proteins"
+     ],
+     "function": [
+      "Antimicrobial",
+      "Hydrolase"
+     ],
+     "cells": []
+    },
+    {
+     "gene": "UGT2B10",
+     "description": "UDP glucuronosyltransferase family 2 member B10",
+     "chromosome": "4",
+     "position": "68815994-68832023",
+     "rna": "Tissue enriched",
+     "score": 148,
+     "proteinClass": [
+      "Enzymes",
+      "Metabolic proteins",
+      "Predicted membrane proteins"
+     ],
+     "function": [
+      "Glycosyltransferase",
+      "Transferase"
+     ],
+     "cells": []
+    },
+    {
+     "gene": "APOB",
+     "description": "Apolipoprotein B",
+     "chromosome": "2",
+     "position": "21001429-21044073",
+     "rna": "Group enriched",
+     "score": 143,
+     "proteinClass": [
+      "Biomarker genes",
+      "Candidate cardiovascular disease genes",
+      "Disease related genes",
+      "Human disease related genes",
+      "Metabolic proteins",
+      "Plasma proteins",
+      "Predicted secreted proteins"
+     ],
+     "function": [
+      "Heparin-binding"
+     ],
+     "cells": []
+    },
+    {
+     "gene": "SAA4",
+     "description": "Serum amyloid A4, constitutive",
+     "chromosome": "11",
+     "position": "18231355-18236802",
+     "rna": "Tissue enriched",
+     "score": 140,
+     "proteinClass": [
+      "Plasma proteins",
+      "Predicted secreted proteins"
+     ],
+     "function": [],
+     "cells": [
+      "liver (low)",
+      "liver - hepatocytes (low)"
+     ]
+    },
+    {
+     "gene": "INHBC",
+     "description": "Inhibin subunit beta C",
+     "chromosome": "12",
+     "position": "57434784-57452062",
+     "rna": "Tissue enriched",
+     "score": 138,
+     "proteinClass": [
+      "Plasma proteins",
+      "Predicted secreted proteins"
+     ],
+     "function": [
+      "Growth factor",
+      "Hormone"
+     ],
+     "cells": []
+    },
+    {
+     "gene": "ALB",
+     "description": "Albumin",
+     "chromosome": "4",
+     "position": "73397114-73421482",
+     "rna": "Tissue enriched",
+     "score": 134,
+     "proteinClass": [
+      "Biomarker genes",
+      "Cancer-related genes",
+      "Candidate cardiovascular disease genes",
+      "Disease related genes",
+      "FDA approved drug targets",
+      "Metabolic proteins",
+      "Plasma proteins",
+      "Predicted intracellular proteins",
+      "Predicted secreted proteins"
+     ],
+     "function": [],
+     "cells": []
+    },
+    {
+     "gene": "C8B",
+     "description": "Complement C8 beta chain",
+     "chromosome": "1",
+     "position": "56929207-56974383",
+     "rna": "Tissue enriched",
+     "score": 126,
+     "proteinClass": [
+      "Disease related genes",
+      "Human disease related genes",
+      "Plasma proteins",
+      "Predicted secreted proteins"
+     ],
+     "function": [],
+     "cells": [
+      "liver (medium)",
+      "liver - hepatocytes (medium)"
+     ]
+    },
+    {
+     "gene": "OTC",
+     "description": "Ornithine transcarbamylase",
+     "chromosome": "X",
+     "position": "38352586-38421446",
+     "rna": "Group enriched",
+     "score": 122,
+     "proteinClass": [
+      "Disease related genes",
+      "Enzymes",
+      "Human disease related genes",
+      "Metabolic proteins",
+      "Plasma proteins",
+      "Potential drug targets",
+      "Predicted intracellular proteins"
+     ],
+     "function": [
+      "Transferase"
+     ],
+     "cells": [
+      "liver (high)",
+      "liver - hepatocytes (high)"
+     ]
+    },
+    {
+     "gene": "RDH16",
+     "description": "Retinol dehydrogenase 16",
+     "chromosome": "12",
+     "position": "56951431-56959374",
+     "rna": "Tissue enriched",
+     "score": 119,
+     "proteinClass": [
+      "Enzymes",
+      "Metabolic proteins",
+      "Predicted membrane proteins"
+     ],
+     "function": [
+      "Oxidoreductase"
+     ],
+     "cells": [
+      "liver (high)",
+      "liver - hepatocytes (high)"
+     ]
+    },
+    {
+     "gene": "GDF2",
+     "description": "Growth differentiation factor 2",
+     "chromosome": "10",
+     "position": "47322454-47327588",
+     "rna": "Tissue enriched",
+     "score": 118,
+     "proteinClass": [
+      "Disease related genes",
+      "Human disease related genes",
+      "Plasma proteins",
+      "Predicted secreted proteins"
+     ],
+     "function": [
+      "Cytokine",
+      "Growth factor"
+     ],
+     "cells": []
+    },
+    {
+     "gene": "CYP2A7",
+     "description": "Cytochrome P450 family 2 subfamily A member 7",
+     "chromosome": "19",
+     "position": "40875439-40882752",
+     "rna": "Tissue enriched",
+     "score": 117,
+     "proteinClass": [
+      "Enzymes",
+      "Metabolic proteins",
+      "Predicted intracellular proteins"
+     ],
+     "function": [
+      "Monooxygenase",
+      "Oxidoreductase"
+     ],
+     "cells": [
+      "liver (high)",
+      "liver - hepatocytes (high)"
+     ]
+    },
+    {
+     "gene": "APOC2",
+     "description": "Apolipoprotein C2",
+     "chromosome": "19",
+     "position": "44946035-44949565",
+     "rna": "Tissue enriched",
+     "score": 115,
+     "proteinClass": [
+      "Candidate cardiovascular disease genes",
+      "Disease related genes",
+      "Human disease related genes",
+      "Metabolic proteins",
+      "Plasma proteins",
+      "Predicted secreted proteins"
+     ],
+     "function": [],
+     "cells": []
+    },
+    {
+     "gene": "CYP7A1",
+     "description": "Cytochrome P450 family 7 subfamily A member 1",
+     "chromosome": "8",
+     "position": "58490178-58500163",
+     "rna": "Tissue enriched",
+     "score": 112,
+     "proteinClass": [
+      "Enzymes",
+      "Metabolic proteins",
+      "Predicted intracellular proteins"
+     ],
+     "function": [
+      "Monooxygenase",
+      "Oxidoreductase"
+     ],
+     "cells": []
+    },
+    {
+     "gene": "SERPINA10",
+     "description": "Serpin family A member 10",
+     "chromosome": "14",
+     "position": "94280460-94293268",
+     "rna": "Tissue enriched",
+     "score": 112,
+     "proteinClass": [
+      "Plasma proteins",
+      "Predicted intracellular proteins",
+      "Predicted secreted proteins"
+     ],
+     "function": [
+      "Heparin-binding",
+      "Protease inhibitor",
+      "Serine protease inhibitor"
+     ],
+     "cells": []
+    },
+    {
+     "gene": "UGT2B4",
+     "description": "UDP glucuronosyltransferase family 2 member B4",
+     "chromosome": "4",
+     "position": "69480165-69526014",
+     "rna": "Tissue enriched",
+     "score": 106,
+     "proteinClass": [
+      "Enzymes",
+      "Metabolic proteins",
+      "Predicted intracellular proteins",
+      "Predicted membrane proteins"
+     ],
+     "function": [
+      "Glycosyltransferase",
+      "Transferase"
+     ],
+     "cells": [
+      "liver (medium)",
+      "liver - hepatocytes (medium)"
+     ]
+    },
+    {
+     "gene": "FGF21",
+     "description": "Fibroblast growth factor 21",
+     "chromosome": "19",
+     "position": "48755524-48758333",
+     "rna": "Tissue enriched",
+     "score": 105,
+     "proteinClass": [
+      "Predicted secreted proteins",
+      "RAS pathway related proteins"
+     ],
+     "function": [
+      "Growth factor"
+     ],
+     "cells": []
+    },
+    {
+     "gene": "PON1",
+     "description": "Paraoxonase 1",
+     "chromosome": "7",
+     "position": "95297676-95324532",
+     "rna": "Tissue enriched",
+     "score": 104,
+     "proteinClass": [
+      "Cancer-related genes",
+      "Candidate cardiovascular disease genes",
+      "Disease related genes",
+      "Enzymes",
+      "Human disease related genes",
+      "Metabolic proteins",
+      "Plasma proteins",
+      "Potential drug targets",
+      "Predicted secreted proteins",
+      "Transporters"
+     ],
+     "function": [
+      "Hydrolase"
+     ],
+     "cells": []
+    },
+    {
+     "gene": "F7",
+     "description": "Coagulation factor VII",
+     "chromosome": "13",
+     "position": "113105788-113120685",
+     "rna": "Tissue enriched",
+     "score": 95,
+     "proteinClass": [
+      "Biomarker genes",
+      "Candidate cardiovascular disease genes",
+      "Disease related genes",
+      "Enzymes",
+      "FDA approved drug targets",
+      "Human disease related genes",
+      "Plasma proteins",
+      "Predicted secreted proteins"
+     ],
+     "function": [
+      "Hydrolase",
+      "Protease",
+      "Serine protease"
+     ],
+     "cells": []
+    },
+    {
+     "gene": "SERPINA11",
+     "description": "Serpin family A member 11",
+     "chromosome": "14",
+     "position": "94442464-94452800",
+     "rna": "Tissue enriched",
+     "score": 92,
+     "proteinClass": [
+      "Plasma proteins",
+      "Predicted secreted proteins"
+     ],
+     "function": [
+      "Protease inhibitor",
+      "Serine protease inhibitor"
+     ],
+     "cells": []
+    },
+    {
+     "gene": "HP",
+     "description": "Haptoglobin",
+     "chromosome": "16",
+     "position": "72054505-72061055",
+     "rna": "Tissue enriched",
+     "score": 90,
+     "proteinClass": [
+      "Biomarker genes",
+      "Cancer-related genes",
+      "Disease related genes",
+      "Enzymes",
+      "Plasma proteins",
+      "Potential drug targets",
+      "Predicted secreted proteins"
+     ],
+     "function": [
+      "Antibiotic",
+      "Antimicrobial",
+      "Antioxidant",
+      "Serine protease homolog"
+     ],
+     "cells": [
+      "liver (high)",
+      "liver - hepatocytes (high)"
+     ]
+    },
+    {
+     "gene": "INHBE",
+     "description": "Inhibin subunit beta E",
+     "chromosome": "12",
+     "position": "57452323-57459280",
+     "rna": "Tissue enriched",
+     "score": 90,
+     "proteinClass": [
+      "Plasma proteins",
+      "Predicted secreted proteins"
+     ],
+     "function": [
+      "Growth factor",
+      "Hormone"
+     ],
+     "cells": []
+    },
+    {
+     "gene": "CPB2",
+     "description": "Carboxypeptidase B2",
+     "chromosome": "13",
+     "position": "46053186-46105033",
+     "rna": "Tissue enriched",
+     "score": 84,
+     "proteinClass": [
+      "Enzymes",
+      "FDA approved drug targets",
+      "Plasma proteins",
+      "Predicted secreted proteins"
+     ],
+     "function": [
+      "Carboxypeptidase",
+      "Hydrolase",
+      "Metalloprotease",
+      "Protease"
+     ],
+     "cells": [
+      "liver (low)",
+      "liver - cholangiocytes (low)",
+      "liver - hepatocytes (low)"
+     ]
+    },
+    {
+     "gene": "AKR1D1",
+     "description": "Aldo-keto reductase family 1 member D1",
+     "chromosome": "7",
+     "position": "138002324-138118305",
+     "rna": "Tissue enriched",
+     "score": 82,
+     "proteinClass": [
+      "Disease related genes",
+      "Enzymes",
+      "FDA approved drug targets",
+      "Human disease related genes",
+      "Metabolic proteins",
+      "Predicted intracellular proteins"
+     ],
+     "function": [
+      "Oxidoreductase"
+     ],
+     "cells": [
+      "liver (medium)",
+      "liver - hepatocytes (medium)"
+     ]
+    },
+    {
+     "gene": "CRP",
+     "description": "C-reactive protein",
+     "chromosome": "1",
+     "position": "159712289-159714589",
+     "rna": "Tissue enriched",
+     "score": 81,
+     "proteinClass": [
+      "Biomarker genes",
+      "Cancer-related genes",
+      "Candidate cardiovascular disease genes",
+      "Human disease related genes",
+      "Plasma proteins",
+      "Predicted intracellular proteins",
+      "Predicted secreted proteins"
+     ],
+     "function": [],
+     "cells": [
+      "liver (high)",
+      "liver - hepatocytes (high)"
+     ]
+    },
+    {
+     "gene": "BHMT",
+     "description": "Betaine--homocysteine S-methyltransferase",
+     "chromosome": "5",
+     "position": "79111809-79132288",
+     "rna": "Group enriched",
+     "score": 80,
+     "proteinClass": [
+      "Enzymes",
+      "FDA approved drug targets",
+      "Metabolic proteins",
+      "Plasma proteins",
+      "Predicted intracellular proteins"
+     ],
+     "function": [
+      "Methyltransferase",
+      "Transferase"
+     ],
+     "cells": [
+      "liver (high)",
+      "liver - hepatocytes (high)"
+     ]
+    },
+    {
+     "gene": "APCS",
+     "description": "Amyloid P component, serum",
+     "chromosome": "1",
+     "position": "159587826-159588865",
+     "rna": "Tissue enriched",
+     "score": 76,
+     "proteinClass": [
+      "Disease related genes",
+      "Plasma proteins",
+      "Potential drug targets",
+      "Predicted secreted proteins",
+      "Transporters"
+     ],
+     "function": [],
+     "cells": []
+    },
+    {
+     "gene": "CREB3L3",
+     "description": "CAMP responsive element binding protein 3 like 3",
+     "chromosome": "19",
+     "position": "4153631-4173054",
+     "rna": "Group enriched",
+     "score": 74,
+     "proteinClass": [
+      "Disease related genes",
+      "Human disease related genes",
+      "Predicted intracellular proteins",
+      "Predicted membrane proteins",
+      "Transcription factors"
+     ],
+     "function": [
+      "Activator",
+      "DNA-binding"
+     ],
+     "cells": [
+      "liver (low)",
+      "liver - hepatocytes (low)"
+     ]
+    },
+    {
+     "gene": "ABCG5",
+     "description": "ATP binding cassette subfamily G member 5",
+     "chromosome": "2",
+     "position": "43812472-43838865",
+     "rna": "Group enriched",
+     "score": 69,
+     "proteinClass": [
+      "Disease related genes",
+      "Human disease related genes",
+      "Metabolic proteins",
+      "Potential drug targets",
+      "Predicted membrane proteins",
+      "Transporters"
+     ],
+     "function": [
+      "Translocase"
+     ],
+     "cells": []
+    },
+    {
+     "gene": "AMBP",
+     "description": "Alpha-1-microglobulin/bikunin precursor",
+     "chromosome": "9",
+     "position": "114060127-114078328",
+     "rna": "Tissue enriched",
+     "score": 68,
+     "proteinClass": [
+      "Plasma proteins",
+      "Predicted intracellular proteins",
+      "Predicted secreted proteins"
+     ],
+     "function": [
+      "Oxidoreductase",
+      "Protease inhibitor",
+      "Serine protease inhibitor"
+     ],
+     "cells": []
+    },
+    {
+     "gene": "UGT1A4",
+     "description": "UDP glucuronosyltransferase family 1 member A4",
+     "chromosome": "2",
+     "position": "233718736-233773300",
+     "rna": "Tissue enriched",
+     "score": 68,
+     "proteinClass": [
+      "Cancer-related genes",
+      "Enzymes",
+      "Metabolic proteins",
+      "Predicted membrane proteins"
+     ],
+     "function": [
+      "Glycosyltransferase",
+      "Transferase"
+     ],
+     "cells": []
+    },
+    {
+     "gene": "LPA",
+     "description": "Lipoprotein(a)",
+     "chromosome": "6",
+     "position": "160531482-160664275",
+     "rna": "Tissue enriched",
+     "score": 65,
+     "proteinClass": [
+      "Candidate cardiovascular disease genes",
+      "Enzymes",
+      "Plasma proteins",
+      "Predicted intracellular proteins",
+      "Predicted secreted proteins"
+     ],
+     "function": [
+      "Hydrolase",
+      "Protease",
+      "Serine protease"
+     ],
+     "cells": [
+      "liver (medium)",
+      "liver - hepatocytes (medium)"
+     ]
+    },
+    {
+     "gene": "HSD17B13",
+     "description": "Hydroxysteroid 17-beta dehydrogenase 13",
+     "chromosome": "4",
+     "position": "87303789-87322886",
+     "rna": "Tissue enriched",
+     "score": 61,
+     "proteinClass": [
+      "Predicted intracellular proteins"
+     ],
+     "function": [
+      "Oxidoreductase"
+     ],
+     "cells": [
+      "liver (low)",
+      "liver - hepatocytes (low)"
+     ]
+    },
+    {
+     "gene": "SLC38A4",
+     "description": "Solute carrier family 38 member 4",
+     "chromosome": "12",
+     "position": "46764761-46832408",
+     "rna": "Tissue enriched",
+     "score": 61,
+     "proteinClass": [
+      "FDA approved drug targets",
+      "Metabolic proteins",
+      "Predicted intracellular proteins",
+      "Predicted membrane proteins",
+      "Transporters"
+     ],
+     "function": [],
+     "cells": []
+    },
+    {
+     "gene": "CA5A",
+     "description": "Carbonic anhydrase 5A",
+     "chromosome": "16",
+     "position": "87881546-87936580",
+     "rna": "Tissue enriched",
+     "score": 57,
+     "proteinClass": [
+      "Disease related genes",
+      "Enzymes",
+      "Essential proteins",
+      "FDA approved drug targets",
+      "Human disease related genes",
+      "Metabolic proteins",
+      "Predicted intracellular proteins"
+     ],
+     "function": [
+      "Lyase"
+     ],
+     "cells": []
+    },
+    {
+     "gene": "HGFAC",
+     "description": "HGF activator",
+     "chromosome": "4",
+     "position": "3441968-3449486",
+     "rna": "Tissue enriched",
+     "score": 57,
+     "proteinClass": [
+      "Cancer-related genes",
+      "Enzymes",
+      "Plasma proteins",
+      "Predicted secreted proteins"
+     ],
+     "function": [
+      "Hydrolase",
+      "Protease",
+      "Serine protease"
+     ],
+     "cells": []
+    },
+    {
+     "gene": "MASP2",
+     "description": "MBL associated serine protease 2",
+     "chromosome": "1",
+     "position": "11022009-11047239",
+     "rna": "Tissue enriched",
+     "score": 57,
+     "proteinClass": [
+      "Disease related genes",
+      "Enzymes",
+      "Human disease related genes",
+      "Plasma proteins",
+      "Potential drug targets",
+      "Predicted secreted proteins"
+     ],
+     "function": [
+      "Hydrolase",
+      "Protease",
+      "Serine protease"
+     ],
+     "cells": []
+    },
+    {
+     "gene": "TRPM8",
+     "description": "Transient receptor potential cation channel subfamily M member 8",
+     "chromosome": "2",
+     "position": "233917373-234019522",
+     "rna": "Group enriched",
+     "score": 57,
+     "proteinClass": [
+      "FDA approved drug targets",
+      "Predicted intracellular proteins",
+      "Predicted membrane proteins",
+      "Transporters",
+      "Voltage-gated ion channels"
+     ],
+     "function": [
+      "Ion channel"
+     ],
+     "cells": []
+    },
+    {
+     "gene": "LECT2",
+     "description": "Leukocyte cell derived chemotaxin 2",
+     "chromosome": "5",
+     "position": "135922279-135954983",
+     "rna": "Tissue enriched",
+     "score": 53,
+     "proteinClass": [
+      "Plasma proteins",
+      "Predicted intracellular proteins",
+      "Predicted secreted proteins"
+     ],
+     "function": [],
+     "cells": []
+    },
+    {
+     "gene": "ANG",
+     "description": "Angiogenin",
+     "chromosome": "14",
+     "position": "20684177-20698971",
+     "rna": "Tissue enriched",
+     "score": 50,
+     "proteinClass": [
+      "Cancer-related genes",
+      "Disease related genes",
+      "Human disease related genes",
+      "Plasma proteins",
+      "Predicted secreted proteins"
+     ],
+     "function": [
+      "Developmental protein",
+      "DNA-binding",
+      "Endonuclease",
+      "Hydrolase",
+      "Nuclease",
+      "Protein synthesis inhibitor"
+     ],
+     "cells": []
+    },
+    {
+     "gene": "CPN1",
+     "description": "Carboxypeptidase N subunit 1",
+     "chromosome": "10",
+     "position": "100042193-100081869",
+     "rna": "Tissue enriched",
+     "score": 50,
+     "proteinClass": [
+      "Disease related genes",
+      "Enzymes",
+      "Human disease related genes",
+      "Plasma proteins",
+      "Potential drug targets",
+      "Predicted intracellular proteins",
+      "Predicted secreted proteins"
+     ],
+     "function": [
+      "Carboxypeptidase",
+      "Hydrolase",
+      "Metalloprotease",
+      "Protease"
+     ],
+     "cells": []
+    },
+    {
+     "gene": "SLC17A1",
+     "description": "Solute carrier family 17 member 1",
+     "chromosome": "6",
+     "position": "25782915-25832052",
+     "rna": "Group enriched",
+     "score": 49,
+     "proteinClass": [
+      "Metabolic proteins",
+      "Predicted membrane proteins",
+      "Transporters"
+     ],
+     "function": [],
+     "cells": []
+    },
+    {
+     "gene": "PLGLB2",
+     "description": "Plasminogen like B2",
+     "chromosome": "2",
+     "position": "87748087-87759476",
+     "rna": "Tissue enriched",
+     "score": 48,
+     "proteinClass": [
+      "Predicted secreted proteins"
+     ],
+     "function": [],
+     "cells": []
+    },
+    {
+     "gene": "TDO2",
+     "description": "Tryptophan 2,3-dioxygenase",
+     "chromosome": "4",
+     "position": "155854738-155920406",
+     "rna": "Tissue enriched",
+     "score": 47,
+     "proteinClass": [
+      "Disease related genes",
+      "Enzymes",
+      "Human disease related genes",
+      "Metabolic proteins",
+      "Potential drug targets",
+      "Predicted intracellular proteins"
+     ],
+     "function": [
+      "Dioxygenase",
+      "Oxidoreductase"
+     ],
+     "cells": [
+      "liver (low)",
+      "liver - cholangiocytes (low)",
+      "liver - hepatocytes (low)"
+     ]
+    },
+    {
+     "gene": "VTN",
+     "description": "Vitronectin",
+     "chromosome": "17",
+     "position": "28367284-28373091",
+     "rna": "Tissue enriched",
+     "score": 46,
+     "proteinClass": [
+      "Cancer-related genes",
+      "Candidate cardiovascular disease genes",
+      "Plasma proteins",
+      "Predicted secreted proteins",
+      "Transporters"
+     ],
+     "function": [
+      "Heparin-binding"
+     ],
+     "cells": []
+    },
+    {
+     "gene": "ASGR1",
+     "description": "Asialoglycoprotein receptor 1",
+     "chromosome": "17",
+     "position": "7173431-7179564",
+     "rna": "Tissue enriched",
+     "score": 45,
+     "proteinClass": [
+      "Predicted intracellular proteins",
+      "Predicted secreted proteins"
+     ],
+     "function": [
+      "Receptor"
+     ],
+     "cells": [
+      "liver (high)",
+      "liver - hepatocytes (high)"
+     ]
+    },
+    {
+     "gene": "ABCG8",
+     "description": "ATP binding cassette subfamily G member 8",
+     "chromosome": "2",
+     "position": "43831942-43882988",
+     "rna": "Group enriched",
+     "score": 44,
+     "proteinClass": [
+      "Disease related genes",
+      "Human disease related genes",
+      "Metabolic proteins",
+      "Potential drug targets",
+      "Predicted membrane proteins",
+      "Transporters"
+     ],
+     "function": [
+      "Translocase"
+     ],
+     "cells": [
+      "liver (medium)",
+      "liver - hepatocytes (medium)",
+      "liver - cholangiocytes (low)"
+     ]
+    },
+    {
+     "gene": "CCL16",
+     "description": "C-C motif chemokine ligand 16",
+     "chromosome": "17",
+     "position": "35976493-35981497",
+     "rna": "Tissue enriched",
+     "score": 44,
+     "proteinClass": [
+      "Cancer-related genes",
+      "Plasma proteins",
+      "Predicted secreted proteins"
+     ],
+     "function": [
+      "Cytokine"
+     ],
+     "cells": []
+    },
+    {
+     "gene": "RTP3",
+     "description": "Receptor transporter protein 3",
+     "chromosome": "3",
+     "position": "46494611-46500950",
+     "rna": "Tissue enriched",
+     "score": 44,
+     "proteinClass": [
+      "Predicted membrane proteins"
+     ],
+     "function": [],
+     "cells": []
+    },
+    {
+     "gene": "AGXT2",
+     "description": "Alanine--glyoxylate aminotransferase 2",
+     "chromosome": "5",
+     "position": "34998101-35048135",
+     "rna": "Group enriched",
+     "score": 43,
+     "proteinClass": [
+      "Enzymes",
+      "Metabolic proteins",
+      "Predicted intracellular proteins"
+     ],
+     "function": [
+      "Aminotransferase",
+      "Transferase"
+     ],
+     "cells": [
+      "liver (medium)",
+      "liver - hepatocytes (medium)"
+     ]
+    },
+    {
+     "gene": "DIO1",
+     "description": "Iodothyronine deiodinase 1",
+     "chromosome": "1",
+     "position": "53891239-53911086",
+     "rna": "Group enriched",
+     "score": 42,
+     "proteinClass": [
+      "Disease related genes",
+      "Enzymes",
+      "Human disease related genes",
+      "Metabolic proteins",
+      "Potential drug targets",
+      "Predicted intracellular proteins",
+      "Predicted membrane proteins"
+     ],
+     "function": [
+      "Oxidoreductase"
+     ],
+     "cells": []
     }
    ]
   }
