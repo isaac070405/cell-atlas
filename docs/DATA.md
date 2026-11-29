@@ -28,7 +28,7 @@ One object per source, keyed by id (for example `guo-2017`). Fields: `source`, `
 
 ## `links.json`
 
-`targets` maps a prefix to a label and a URL template where `{id}` is the part after the colon. Prefixes: `anat`, `tis`, `cell`, `pdb`, `spec`, `diag`, `ent`, `org` (organelle model), `sys` (system) and `atom` (atom model). `edges` lists one-way links such as `cell:hepatocyte` to `pdb:5XTD`. The site shows the reverse direction under "Linked from". `js/derive.js` adds edges at load that are not written in the file: `cell:` to `org:` (organelle compartment in the cell's `fractions`), `org:` to `pdb:` (compartment `structure` and part `link`), `sys:` to `anat:` (shared `keys`) and `tis:` overview to `tis:` children (same `category`). `atom:` edges are written by hand, and `scripts/check-data.mjs` checks that `atom:` and `org:` keys name a real model.
+`targets` maps a prefix to a label and a URL template where `{id}` is the part after the colon. Prefixes: `anat`, `tis`, `cell`, `pdb`, `spec`, `diag`, `ent`, `org` (organelle model), `sys` (system) and `atom` (atom model). `edges` lists one-way links such as `cell:hepatocyte` to `pdb:5XTD`. The site shows the reverse direction under "Linked from". `js/derive.js` adds edges at load that are not written in the file: `cell:` to `org:` (organelle compartment in the cell's `fractions`, or a part of the schematic eukaryote cell model in `tissues.json`), `org:` to `pdb:` (compartment `structure` and part `link`), `sys:` to `anat:` (shared `keys`) and `tis:` overview to `tis:` children (same `category`). `atom:` edges are written by hand, and `scripts/check-data.mjs` checks that `atom:` and `org:` keys name a real model.
 
 ## `protein-location.json`
 
