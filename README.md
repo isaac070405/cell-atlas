@@ -42,6 +42,7 @@ This repo holds the site shell (roadmap stage 0), the data views (stages 2 and 3
 | `js/app.js` | Page wiring: data loading, panels, cards, theme, language, Module B pane |
 | `css/app.css` | Layout and component styles |
 | `js/state.js` | Scale controller and URL deep links |
+| `js/derive.js` | Derives link edges from the data files and merges them with `links.json` |
 | `js/i18n.js` | Language modes |
 | `js/ruler.js` | Scale navigator |
 | `js/compare.js` | Four-cell comparison and fraction chart |
@@ -67,7 +68,7 @@ This repo holds the site shell (roadmap stage 0), the data views (stages 2 and 3
 | `data/atlas-tables.json` | Human Protein Atlas 26.0 gene counts per organelle location and genes of seven tissue categories with chromosome position, protein class, function and tissue and cell type |
 | `data/protein-location.json` | HPA and UniProt subcellular location for 167 genes, 75 shown (Approved HPA and UniProt) |
 | `data/organelles.json`, `data/atoms.json` | Organelle and atom models for the Organelle and Atom levels |
-| `data/links.json` | Shared link keys `anat:` `tis:` `cell:` `pdb:` `spec:` `diag:` `ent:` |
+| `data/links.json` | Shared link keys `anat:` `tis:` `cell:` `pdb:` `spec:` `diag:` `ent:` `org:` `sys:` `atom:` |
 | `data/i18n.json` | All interface text in `en` and `zh-Hant` |
 
 ## Check the data

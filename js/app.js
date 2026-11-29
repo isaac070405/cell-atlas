@@ -1,6 +1,7 @@
 import { readUrl, setState, onChange, getState, levelInfo } from './state.js';
 import { loadStrings, setLang, getLang, applyStatic, html, text, esc } from './i18n.js';
 import { buildRuler, renderRuler } from './ruler.js';
+import { deriveEdges, mergeEdges } from './derive.js';
 import { initCompare, renderCompare, renderChart, columnCells, resolve, valueText, comp } from './compare.js';
 import { buildModel, crowded } from './cellmodel.js';
 import { showStructure, setDomainMap } from './molview.js';
@@ -101,10 +102,13 @@ $('vp-compare').addEventListener('click', e => {
 });
 // Card and compare chips that point inside this site change state instead of reloading
 document.addEventListener('click', e => {
-  const a = e.target.closest('a[data-pdb], a[data-cell], a[data-anat], a[data-tissue]');
+  const a = e.target.closest('a[data-pdb], a[data-cell], a[data-anat], a[data-tissue], a[data-org], a[data-sys], a[data-atom]');
   if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
   e.preventDefault();
   if (a.dataset.anat) return setState({ level: 'organ', anat: a.dataset.anat });
+  if (a.dataset.org) return setState({ level: 'organelle', anat: a.dataset.org, selection: null });
+  if (a.dataset.atom) return setState({ level: 'atom', anat: a.dataset.atom, selection: null });
+  if (a.dataset.sys) return setState({ level: 'system', anat: a.dataset.sys });
   if (a.dataset.tissue) return setState({ level: 'tissue', anat: a.dataset.tissue, selection: a.dataset.sel || null });
   setState(a.dataset.pdb ? { pdb: a.dataset.pdb } : { cell: a.dataset.cell, pdb: null });
 });
@@ -222,13 +226,12 @@ const modelCites = (m, level) => level === 'atom' ? m.cites : (() => { const k =
 function modelCard(m, sel, level) {
   const p = m.parts.find(x => x.id === sel);
   const link = p?.link ? `<div class="chips"><span class="link-site">${html('model.opensite')}</span>${linkChip(p.link)}</div>` : '';
-  const mlink = !p && m.link ? `<div class="chips"><span class="link-site">${html('model.link')}</span>${linkChip(m.link)}</div>` : '';
   if (p) return `<p><strong>${html(p.name)}</strong></p><p>${html(p.text)}</p>${link}<p class="muted" style="font-size:12.5px">${html(m.name)}</p>`;
   const k = level === 'organelle' ? comp(m.compartment) : null;
   const sizes = (k?.sizes ?? []).map(z => `<dl class="kv"><dt>${html('card.sizeref')}</dt><dd>${html(z.text)}</dd></dl><p class="muted" style="font-size:12.5px;margin-top:2px">${esc([citations[z.cite]?.species, citations[z.cite]?.cellType, citations[z.cite]?.source].filter(Boolean).join(', '))}</p>`).join('');
   const fn = k?.function && citations[k.function.cite];
   const fnBlock = fn ? `<dl class="kv"><dt>${html('card.function')}</dt><dd>${html(fn.detail)}</dd></dl>` : '';
-  return `<p><strong>${html(m.name)}</strong></p><p>${html(m.summary)}</p>${sizes}${fnBlock}${mlink}<p class="muted" style="font-size:12.5px">${html('model.pick')}</p>${level === 'organelle' ? atlasOrganelle(m.id) : ''}`;
+  return `<p><strong>${html(m.name)}</strong></p><p>${html(m.summary)}</p>${sizes}${fnBlock}${linkBlock(`${level === 'organelle' ? 'org' : 'atom'}:${m.id}`)}<p class="muted" style="font-size:12.5px">${html('model.pick')}</p>${level === 'organelle' ? atlasOrganelle(m.id) : ''}`;
 }
 // Tissue level: view buttons and cross-section around the tissue viewer
 const VIEW_KEYS = ['ant', 'post', 'r', 'l', 'sup', 'inf'], AXIS_KEYS = ['transverse', 'sagittal', 'coronal'];
@@ -272,7 +275,7 @@ const tissueParts = (t, sel) => {
 function tissueCard(t, sel) {
   const p = t.parts.find(x => x.id === sel);
   return p ? `<p><strong>${html(p.name)}</strong></p><p>${html(p.text)}</p><p class="muted" style="font-size:12.5px">${html(t.name)}</p>`
-    : `<p><strong>${html(t.name)}</strong></p><p>${html(t.summary)}</p><p class="muted" style="font-size:12.5px">${html('tissue.pick')}</p>${atlasTissue(t)}`;
+    : `<p><strong>${html(t.name)}</strong></p><p>${html(t.summary)}</p><p class="muted" style="font-size:12.5px">${html('tissue.pick')}</p>${linkBlock(`${tissues.cellModels.includes(t) ? "cell" : "tis"}:${t.id}`)}${atlasTissue(t)}`;
 }
 
 function render(s) {
@@ -357,8 +360,9 @@ function render(s) {
 
   // Panel 2: selected object card
   const item = C || P ? null : A ? cell : pdb;
+  const cpart = C ? partsFor(s.level).find(p => p.id === s.anat) : null;
   $('card-body').innerHTML = sm ? (O || M ? modelCard(sm, s.selection, s.level) : tissueCard(sm, s.selection)) : (A && cell && s.selection ? orgCard(cell, s.selection) : '') + (point ? tourCard(point) : '') +
-    (item ? card(item, A ? 'cell' : 'pdb') : `<p class="muted">${html('panel.card.empty')}</p>`);
+    (item ? card(item, A ? 'cell' : 'pdb') : C && cpart ? `<p><strong>${html(cpart.name)}</strong></p>${linkBlock(`${s.level === 'system' ? 'sys' : 'anat'}:${cpart.id}`)}` : `<p class="muted">${html('panel.card.empty')}</p>`);
 
   // Panel 3: every source behind a number on screen
   const ids = new Set();
@@ -388,6 +392,9 @@ function linkChip(k) {
     const t = tissues.tissues.find(x => x.id === id || x.aliases?.[id]);
     if (t) { const sel = t.id === id ? '' : t.aliases[id]; return `<a class="chip" href="?level=tissue&part=${t.id}${sel ? `&sel=${sel}` : ''}" data-tissue="${t.id}" data-sel="${sel}">${esc(k)}</a>`; }
   }
+  if (p === 'org' && organelles.models.some(m => m.id === id)) return `<a class="chip" href="?level=organelle&part=${encodeURIComponent(id)}" data-org="${esc(id)}">${esc(k)}</a>`;
+  if (p === 'atom' && atoms.models.some(m => m.id === id)) return `<a class="chip" href="?level=atom&part=${encodeURIComponent(id)}" data-atom="${esc(id)}">${esc(k)}</a>`;
+  if (p === 'sys' && anatomy.systems.some(m => m.id === id)) return `<a class="chip" href="?level=system&part=${encodeURIComponent(id)}" data-sys="${esc(id)}">${esc(k)}</a>`;
   if (p === 'anat') {   // organs and systems built into the in-site 3D Anatomy Model open at the Organ level
     const organ = anatomy.organs.find(o => o.id === id.toLowerCase());
     if (organ) return `<a class="chip" href="?level=organ&part=${organ.id}" data-anat="${organ.id}">${esc(k)}</a>`;
@@ -496,11 +503,17 @@ function tourCard(p) {
   </div>`;
 }
 
-function card(item, kind) {
-  const key = `${kind}:${item.id}`;
+// Outgoing edges from the item's own row, plus every row that lists it
+function linkBlock(key) {
   const shown = k => !HIDDEN_LINKS.includes(k.slice(0, k.indexOf(':')));
   const out = (links.edges.find(e => e.from === key)?.to ?? []).filter(shown);
   const inc = links.edges.filter(e => e.to.includes(key) && !out.includes(e.from)).map(e => e.from).filter(shown);
+  return out.length || inc.length
+    ? `${out.length ? `<h4 class="card-sub">${html('card.links')}</h4>${grouped(out)}` : ''}
+       ${inc.length ? `<h4 class="card-sub">${html('card.linkedfrom')}</h4>${grouped(inc)}` : ''}`
+    : `<p class="muted" style="margin-top:8px">${html('card.links.none')}</p>`;
+}
+function card(item, kind) {
   let rows = '';
   if (kind === 'pdb') rows = `<dt>${html('card.method')}</dt><dd>${esc(item.method)}</dd>`;
   else if (item.size) rows = `<dt>${html('card.size')}</dt><dd>${html(item.size)}</dd>`;
@@ -508,12 +521,8 @@ function card(item, kind) {
   if (kind === 'cell' && item.kind) rows += `<dt>${html('card.kind')}</dt><dd>${html('kind.' + item.kind)}</dd><dt>${html('card.group')}</dt><dd>${html('group.' + (KINDS.find(k => k.id === item.kind)?.group ?? 'eukaryote'))}</dd>`;
   if (kind === 'cell' && item.species) rows += `<dt>${html('card.species')}</dt><dd>${html(item.species)}</dd>`;
   const status = kind === 'cell' && !item.data ? `<p class="muted" style="margin-top:8px">${html('status.nodata')}</p>` : '';
-  const linkBlock = out.length || inc.length
-    ? `${out.length ? `<h4 class="card-sub">${html('card.links')}</h4>${grouped(out)}` : ''}
-       ${inc.length ? `<h4 class="card-sub">${html('card.linkedfrom')}</h4>${grouped(inc)}` : ''}`
-    : `<p class="muted" style="margin-top:8px">${html('card.links.none')}</p>`;
   return `<p><strong>${html(item.name)}</strong></p>
-    <dl class="kv"><dt>${html('release')}</dt><dd>${item.release}</dd>${rows}</dl>${status}${kind === 'pdb' ? structureLoc(item.id) : ''}${kind === 'cell' ? atlasTissue(item, 'cell') : ''}${linkBlock}`;
+    <dl class="kv"><dt>${html('release')}</dt><dd>${item.release}</dd>${rows}</dl>${status}${kind === 'pdb' ? structureLoc(item.id) : ''}${kind === 'cell' ? atlasTissue(item, 'cell') : ''}${linkBlock(`${kind}:${item.id}`)}`;
 }
 
 function source(c) {
