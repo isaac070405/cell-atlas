@@ -31,7 +31,7 @@ This repo holds the site shell (roadmap stage 0), the data views (stages 2 and 3
 - **Organelle size and function text**: the cell card shows size ranges and function text from PubMed and SciSpace sources. `data/citations.json` holds 97 citations in total, all verified.
 - **`@isaac070405/cell-3d`** (`packages/cell-3d/`): the 3D cell model and view as an npm package, published to GitHub Packages by `.github/workflows/publish-cell-3d.yml`.
 - **Protein subcellular location** (`data/protein-location.json`): Human Protein Atlas location, reliability and GO terms for 167 genes of the Module B structures, shown in the Module B cards. A gene can list a second structure (`also`, for example CYP3A4 on 1TQN and 1W0E). 28 genes (20 missing from the HPA export, COL1A1, COL1A2, COL2A1, COL3A1 and ELN, and GNAS, GNB1 and GNG2 for 3SN6) come from UniProt and are labelled as such. Rebuilt with `scripts/build-protein-location.py`; HPA data is CC BY-SA 4.0 (`THIRD_PARTY_NOTICES.md`).
-- Two-way links: each card lists its own `links.json` edges grouped by site, plus every item that links to it. Mitochondria and rough ER rows jump to PDB 5XTD and 4UG0.
+- Two-way links: each card lists its own edges grouped by site, plus every item that links to it. Cell, structure, tissue, organelle, atom, system and organ cards all show them. Edges come from `data/links.json` and from `js/derive.js`, which derives cell to organelle (from the cell's volume fractions), organelle to PDB (from the compartment structure and part links), system to organ (shared model keys) and tissue overview to tissue (category) edges. Atom edges are written by hand in `links.json`; water, ammonia and methane have none. Mitochondria and rough ER rows jump to PDB 5XTD and 4UG0.
 
 ## Files
 
@@ -42,6 +42,7 @@ This repo holds the site shell (roadmap stage 0), the data views (stages 2 and 3
 | `js/app.js` | Page wiring: data loading, panels, cards, theme, language, Module B pane |
 | `css/app.css` | Layout and component styles |
 | `js/state.js` | Scale controller and URL deep links |
+| `js/derive.js` | Derives link edges from the data files and merges them with `links.json` |
 | `js/i18n.js` | Language modes |
 | `js/ruler.js` | Scale navigator |
 | `js/compare.js` | Four-cell comparison and fraction chart |
@@ -67,7 +68,7 @@ This repo holds the site shell (roadmap stage 0), the data views (stages 2 and 3
 | `data/atlas-tables.json` | Human Protein Atlas 26.0 gene counts per organelle location and intestine and liver genes with chromosome position, protein class, function and tissue and cell type |
 | `data/protein-location.json` | HPA and UniProt subcellular location for 167 genes |
 | `data/organelles.json`, `data/atoms.json` | Organelle and atom models for the Organelle and Atom levels |
-| `data/links.json` | Shared link keys `anat:` `tis:` `cell:` `pdb:` `spec:` `diag:` `ent:` |
+| `data/links.json` | Shared link keys `anat:` `tis:` `cell:` `pdb:` `spec:` `diag:` `ent:` `org:` `sys:` `atom:` |
 | `data/i18n.json` | All interface text in `en` and `zh-Hant` |
 
 ## Check the data
