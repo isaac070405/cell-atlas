@@ -24,10 +24,10 @@ function bootFailed(err) {
 let data;
 try {
   data = await Promise.all([
-    load('data/catalog.json'), load('data/citations.json'), load('data/links.json'), load('data/tour-points.json'), load('data/anatomy.json'), load('data/tissues.json'), load('data/organelles.json'), load('data/atoms.json'), load('data/protein-location.json'), load('data/bcl2-compare.json'),
+    load('data/catalog.json'), load('data/citations.json'), load('data/links.json'), load('data/tour-points.json'), load('data/anatomy.json'), load('data/tissues.json'), load('data/organelles.json'), load('data/atoms.json'), load('data/protein-location.json'), load('data/atlas-tables.json'), load('data/bcl2-compare.json'),
   ]);
 } catch (err) { bootFailed(err); throw err; }
-const [catalog, { citations }, links, tours, anatomy, tissues, organelles, atoms, ploc, bcl2] = data;
+const [catalog, { citations }, links, tours, anatomy, tissues, organelles, atoms, ploc, atlas, bcl2] = data;
 const $ = id => document.getElementById(id);
 // Cell types: colour is the --kind-* token, group is the domain-level class
 const KINDS = [
@@ -190,6 +190,24 @@ function renderDirections(sm) {
   if (!d) return;
   el.innerHTML = `<h3>${html(d.title)}</h3>${d.items.map(i => `<div class="dir-row"><span class="dir-arrow" aria-hidden="true">${i.arrow}</span><div><strong>${html(i.name)}</strong><br><span class="muted">${html(i.text)}</span></div></div>`).join('')}<p class="muted dir-note">${html(d.note)}</p>`;
 }
+// Organelle models: Human Protein Atlas gene counts for the locations that match the model
+const hpaHost = `https://v${atlas.version}.proteinatlas.org`;
+function atlasOrganelle(id) {
+  const names = atlas.organelle.map[id];
+  if (!names) return '';
+  const rows = names.map(n => { const c = atlas.organelle.locations[n];
+    return `<dt><a href="${hpaHost}/humanproteome/subcellular/${encodeURIComponent(n.toLowerCase()).replace(/%20/g, '+')}" target="_blank" rel="noopener">${html(ploc.locations[n] ?? { en: n, 'zh-Hant': n })}</a></dt><dd>${c.main} / ${c.additional}</dd>`; }).join('');
+  return `<h4 class="card-sub">${html('atlas.org.title')}</h4><dl class="kv">${rows}</dl><p class="muted" style="font-size:12.5px">${html('atlas.org.note').replace('{n}', atlas.organelle.genes.toLocaleString('en'))}</p>`;
+}
+// Tissue model: highest RNA-specificity genes of a Human Protein Atlas tissue category
+function atlasTissue(t) {
+  const a = atlas.tissue;
+  if (t.id !== a.model) return '';
+  const rows = a.genes.map(g => `<tr><th scope="row"><a href="${hpaHost}/search/${encodeURIComponent(g.gene)}" target="_blank" rel="noopener">${esc(g.gene)}</a><br><span class="muted">${esc(g.description)}</span></th>
+    <td>${esc(g.chromosome)}: ${esc(g.position)}</td><td>${g.proteinClass.slice(0, 3).map(esc).join(', ')}</td><td>${g.function.map(esc).join(', ') || '–'}</td><td>${g.cells.map(esc).join(', ') || '–'}</td></tr>`).join('');
+  return `<h4 class="card-sub">${html('atlas.tis.title')}</h4><div class="compare-scroll"><table class="atlas-table"><thead><tr><th>${html('atlas.tis.gene')}</th><th>${html('card.info.chr')}</th><th>${html('card.info.class')}</th><th>${html('card.info.fn')}</th><th>${html('atlas.tis.cells')}</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <p class="muted" style="font-size:12.5px">${html('atlas.tis.note').replace('{n}', a.total)}</p>`;
+}
 // Organelle and atom models: part card plus sizes and function from the catalog compartment, links to structures
 const modelCites = (m, level) => level === 'atom' ? m.cites : (() => { const k = comp(m.compartment); return [...(k?.sizes ?? []).map(z => z.cite), k?.function?.cite].filter(Boolean); })();
 function modelCard(m, sel, level) {
@@ -201,7 +219,7 @@ function modelCard(m, sel, level) {
   const sizes = (k?.sizes ?? []).map(z => `<dl class="kv"><dt>${html('card.sizeref')}</dt><dd>${html(z.text)}</dd></dl><p class="muted" style="font-size:12.5px;margin-top:2px">${esc([citations[z.cite]?.species, citations[z.cite]?.cellType, citations[z.cite]?.source].filter(Boolean).join(', '))}</p>`).join('');
   const fn = k?.function && citations[k.function.cite];
   const fnBlock = fn ? `<dl class="kv"><dt>${html('card.function')}</dt><dd>${html(fn.detail)}</dd></dl>` : '';
-  return `<p><strong>${html(m.name)}</strong></p><p>${html(m.summary)}</p>${sizes}${fnBlock}${mlink}<p class="muted" style="font-size:12.5px">${html('model.pick')}</p>`;
+  return `<p><strong>${html(m.name)}</strong></p><p>${html(m.summary)}</p>${sizes}${fnBlock}${mlink}<p class="muted" style="font-size:12.5px">${html('model.pick')}</p>${level === 'organelle' ? atlasOrganelle(m.id) : ''}`;
 }
 // Tissue level: view buttons and cross-section around the tissue viewer
 const VIEW_KEYS = ['ant', 'post', 'r', 'l', 'sup', 'inf'], AXIS_KEYS = ['transverse', 'sagittal', 'coronal'];
@@ -245,7 +263,7 @@ const tissueParts = (t, sel) => {
 function tissueCard(t, sel) {
   const p = t.parts.find(x => x.id === sel);
   return p ? `<p><strong>${html(p.name)}</strong></p><p>${html(p.text)}</p><p class="muted" style="font-size:12.5px">${html(t.name)}</p>`
-    : `<p><strong>${html(t.name)}</strong></p><p>${html(t.summary)}</p><p class="muted" style="font-size:12.5px">${html('tissue.pick')}</p>`;
+    : `<p><strong>${html(t.name)}</strong></p><p>${html(t.summary)}</p><p class="muted" style="font-size:12.5px">${html('tissue.pick')}</p>${atlasTissue(t)}`;
 }
 
 function render(s) {
@@ -342,6 +360,7 @@ function render(s) {
   if (B && pdb) Object.values(ploc.genes).filter(e => hasStructure(e, pdb.id) || (point && ploc.genes[point.subunit] === e)).forEach(e => ids.add(e.source === 'uniprot' ? ploc.citeUniprot : ploc.cite));
   if (A && !compare && cell?.id === 'hepatocyte') ids.add('bnid-105782');
   if (O || M) (sm ? modelCites(sm, s.level) : []).forEach(id => ids.add(id));
+  if (sm && !s.selection && ((s.level === 'organelle' && atlas.organelle.map[sm.id]) || (T && sm.id === atlas.tissue.model))) ids.add(T ? atlas.citeTissue : atlas.cite);
   const partCites = sm && !(O || M) ? sm.parts?.find(p => p.id === s.selection)?.cite ?? [] : [];
   $('sources-body').innerHTML = partCites.length ? partCites.map(id => source(citations[id])).join('') : sm && !(O || M) ? `<li class="muted" style="list-style:none;margin-left:-1.4em">${html('tissue.source')}</li>` : ids.size
     ? [...ids].map(id => source(citations[id])).join('')

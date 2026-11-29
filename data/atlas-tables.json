@@ -1,0 +1,505 @@
+{
+ "_schema": "Human Protein Atlas tables. organelle.locations counts genes by Atlas location (main and additional) over `genes` genes; organelle.map lists which locations each model in organelles.json shows. tissue.genes are the 12 highest RNA-specificity genes of a tissue category export, shown on the tissue model `tissue.model`; cells are the highest immunohistochemistry levels. Rebuild with scripts/build-atlas-tables.py.",
+ "version": "26",
+ "cite": "hpa-subcellular",
+ "citeTissue": "hpa-tissue",
+ "organelle": {
+  "genes": 13658,
+  "map": {
+   "mito": [
+    "Mitochondria"
+   ],
+   "nucleus": [
+    "Nucleoplasm",
+    "Nuclear membrane",
+    "Nucleoli",
+    "Nuclear speckles"
+   ],
+   "er-rough": [
+    "Endoplasmic reticulum"
+   ],
+   "golgi": [
+    "Golgi apparatus"
+   ],
+   "lyso": [
+    "Lysosomes"
+   ],
+   "perox": [
+    "Peroxisomes"
+   ],
+   "microfilament": [
+    "Actin filaments"
+   ],
+   "intermediate": [
+    "Intermediate filaments"
+   ],
+   "microtubule": [
+    "Microtubules"
+   ],
+   "centrosome": [
+    "Centrosome",
+    "Centriolar satellite"
+   ]
+  },
+  "locations": {
+   "Nucleoplasm": {
+    "main": 4895,
+    "additional": 1412
+   },
+   "Cytosol": {
+    "main": 3102,
+    "additional": 2238
+   },
+   "Plasma membrane": {
+    "main": 1679,
+    "additional": 626
+   },
+   "Vesicles": {
+    "main": 1657,
+    "additional": 851
+   },
+   "Mitochondria": {
+    "main": 976,
+    "additional": 160
+   },
+   "Golgi apparatus": {
+    "main": 887,
+    "additional": 401
+   },
+   "Nucleoli": {
+    "main": 643,
+    "additional": 488
+   },
+   "Endoplasmic reticulum": {
+    "main": 494,
+    "additional": 91
+   },
+   "Nuclear speckles": {
+    "main": 413,
+    "additional": 97
+   },
+   "Nuclear bodies": {
+    "main": 315,
+    "additional": 318
+   },
+   "Centrosome": {
+    "main": 248,
+    "additional": 274
+   },
+   "Microtubules": {
+    "main": 234,
+    "additional": 129
+   },
+   "Nucleoli fibrillar center": {
+    "main": 196,
+    "additional": 137
+   },
+   "Nuclear membrane": {
+    "main": 193,
+    "additional": 108
+   },
+   "Cell Junctions": {
+    "main": 190,
+    "additional": 142
+   },
+   "Mid piece": {
+    "main": 150,
+    "additional": 203
+   },
+   "Basal body": {
+    "main": 141,
+    "additional": 360
+   },
+   "Principal piece": {
+    "main": 140,
+    "additional": 230
+   },
+   "Primary cilium": {
+    "main": 140,
+    "additional": 388
+   },
+   "Actin filaments": {
+    "main": 140,
+    "additional": 118
+   },
+   "Nucleoli rim": {
+    "main": 125,
+    "additional": 28
+   },
+   "Centriolar satellite": {
+    "main": 106,
+    "additional": 123
+   },
+   "Intermediate filaments": {
+    "main": 95,
+    "additional": 51
+   },
+   "Focal adhesion sites": {
+    "main": 91,
+    "additional": 58
+   },
+   "End piece": {
+    "main": 77,
+    "additional": 118
+   },
+   "Flagellar centriole": {
+    "main": 60,
+    "additional": 56
+   },
+   "Acrosome": {
+    "main": 53,
+    "additional": 59
+   },
+   "Cytoplasmic bodies": {
+    "main": 42,
+    "additional": 30
+   },
+   "Connecting piece": {
+    "main": 33,
+    "additional": 59
+   },
+   "Equatorial segment": {
+    "main": 29,
+    "additional": 53
+   },
+   "Cytokinetic bridge": {
+    "main": 28,
+    "additional": 227
+   },
+   "Lipid droplets": {
+    "main": 27,
+    "additional": 14
+   },
+   "Mitotic spindle": {
+    "main": 27,
+    "additional": 142
+   },
+   "Annulus": {
+    "main": 27,
+    "additional": 23
+   },
+   "Peroxisomes": {
+    "main": 23,
+    "additional": 1
+   },
+   "Primary cilium transition zone": {
+    "main": 21,
+    "additional": 76
+   },
+   "Lysosomes": {
+    "main": 18,
+    "additional": 2
+   },
+   "Mitotic chromosome": {
+    "main": 18,
+    "additional": 63
+   },
+   "Midbody": {
+    "main": 17,
+    "additional": 40
+   },
+   "Endosomes": {
+    "main": 15,
+    "additional": 1
+   },
+   "Primary cilium tip": {
+    "main": 14,
+    "additional": 145
+   },
+   "Calyx": {
+    "main": 14,
+    "additional": 56
+   },
+   "Perinuclear theca": {
+    "main": 10,
+    "additional": 60
+   },
+   "Rods & Rings": {
+    "main": 7,
+    "additional": 12
+   },
+   "Microtubule ends": {
+    "main": 5,
+    "additional": 3
+   },
+   "Midbody ring": {
+    "main": 4,
+    "additional": 22
+   },
+   "Aggresome": {
+    "main": 3,
+    "additional": 16
+   },
+   "Kinetochore": {
+    "main": 2,
+    "additional": 6
+   },
+   "Cleavage furrow": {
+    "main": 1,
+    "additional": 1
+   }
+  }
+ },
+ "tissue": {
+  "model": "simple-columnar",
+  "category": "intestine",
+  "total": 745,
+  "genes": [
+   {
+    "gene": "CCL25",
+    "description": "C-C motif chemokine ligand 25",
+    "chromosome": "19",
+    "position": "8052318-8062660",
+    "rna": "Group enriched",
+    "score": 997,
+    "proteinClass": [
+     "Predicted secreted proteins"
+    ],
+    "function": [
+     "Cytokine"
+    ],
+    "cells": [
+     "small intestine (medium)",
+     "small intestine - glandular cells (medium)",
+     "duodenum (low)"
+    ]
+   },
+   {
+    "gene": "TMPRSS15",
+    "description": "Transmembrane serine protease 15",
+    "chromosome": "21",
+    "position": "18269116-18485879",
+    "rna": "Tissue enriched",
+    "score": 932,
+    "proteinClass": [
+     "Disease related genes",
+     "Enzymes",
+     "Human disease related genes",
+     "Potential drug targets",
+     "Predicted intracellular proteins"
+    ],
+    "function": [
+     "Hydrolase",
+     "Protease",
+     "Serine protease"
+    ],
+    "cells": [
+     "duodenum (high)",
+     "small intestine (high)",
+     "duodenum - enterocytes - Microvilli (high)"
+    ]
+   },
+   {
+    "gene": "DEFA6",
+    "description": "Defensin alpha 6",
+    "chromosome": "8",
+    "position": "6924697-6926076",
+    "rna": "Tissue enriched",
+    "score": 861,
+    "proteinClass": [
+     "Plasma proteins",
+     "Predicted secreted proteins"
+    ],
+    "function": [
+     "Antibiotic",
+     "Antimicrobial",
+     "Defensin",
+     "Fungicide"
+    ],
+    "cells": [
+     "duodenum (high)",
+     "small intestine (high)",
+     "duodenum - paneth cells (high)"
+    ]
+   },
+   {
+    "gene": "DEFA5",
+    "description": "Defensin alpha 5",
+    "chromosome": "8",
+    "position": "7055304-7056739",
+    "rna": "Tissue enriched",
+    "score": 754,
+    "proteinClass": [
+     "Plasma proteins",
+     "Predicted secreted proteins"
+    ],
+    "function": [
+     "Antibiotic",
+     "Antimicrobial",
+     "Defensin",
+     "Fungicide"
+    ],
+    "cells": [
+     "duodenum (high)",
+     "small intestine (high)",
+     "duodenum - paneth cells (high)"
+    ]
+   },
+   {
+    "gene": "AQP8",
+    "description": "Aquaporin 8",
+    "chromosome": "16",
+    "position": "25215731-25228932",
+    "rna": "Group enriched",
+    "score": 460,
+    "proteinClass": [
+     "Metabolic proteins",
+     "Predicted membrane proteins",
+     "Transporters"
+    ],
+    "function": [],
+    "cells": [
+     "pancreas (high)",
+     "pancreas - exocrine glandular cells (high)",
+     "pancreas - pancreatic endocrine cells (low)"
+    ]
+   },
+   {
+    "gene": "MLN",
+    "description": "Motilin",
+    "chromosome": "6",
+    "position": "33794673-33804003",
+    "rna": "Tissue enriched",
+    "score": 410,
+    "proteinClass": [
+     "Predicted secreted proteins"
+    ],
+    "function": [
+     "Hormone"
+    ],
+    "cells": [
+     "duodenum (high)",
+     "small intestine (high)",
+     "duodenum - endocrine cells (high)"
+    ]
+   },
+   {
+    "gene": "RBP2",
+    "description": "Retinol binding protein 2",
+    "chromosome": "3",
+    "position": "139452884-139480747",
+    "rna": "Tissue enriched",
+    "score": 355,
+    "proteinClass": [
+     "Metabolic proteins",
+     "Predicted intracellular proteins",
+     "Transporters"
+    ],
+    "function": [],
+    "cells": [
+     "duodenum (high)",
+     "small intestine (high)",
+     "duodenum - enterocytes (high)"
+    ]
+   },
+   {
+    "gene": "GIP",
+    "description": "Gastric inhibitory polypeptide",
+    "chromosome": "17",
+    "position": "48958554-48968596",
+    "rna": "Tissue enriched",
+    "score": 209,
+    "proteinClass": [
+     "FDA approved drug targets",
+     "Plasma proteins",
+     "Predicted secreted proteins"
+    ],
+    "function": [
+     "Hormone"
+    ],
+    "cells": [
+     "duodenum (high)",
+     "small intestine (high)",
+     "duodenum - endocrine cells (high)"
+    ]
+   },
+   {
+    "gene": "S100G",
+    "description": "S100 calcium binding protein G",
+    "chromosome": "X",
+    "position": "16650158-16654670",
+    "rna": "Tissue enriched",
+    "score": 202,
+    "proteinClass": [
+     "Predicted intracellular proteins"
+    ],
+    "function": [],
+    "cells": [
+     "small intestine (high)",
+     "small intestine - enterocytes (high)",
+     "duodenum (medium)"
+    ]
+   },
+   {
+    "gene": "LCT",
+    "description": "Lactase",
+    "chromosome": "2",
+    "position": "135787850-135837184",
+    "rna": "Tissue enriched",
+    "score": 189,
+    "proteinClass": [
+     "Disease related genes",
+     "Enzymes",
+     "Human disease related genes",
+     "Metabolic proteins",
+     "Plasma proteins",
+     "Potential drug targets",
+     "Predicted membrane proteins"
+    ],
+    "function": [
+     "Glycosidase",
+     "Hydrolase",
+     "Multifunctional enzyme"
+    ],
+    "cells": []
+   },
+   {
+    "gene": "FABP2",
+    "description": "Fatty acid binding protein 2",
+    "chromosome": "4",
+    "position": "119317250-119322138",
+    "rna": "Tissue enriched",
+    "score": 172,
+    "proteinClass": [
+     "Cancer-related genes",
+     "Metabolic proteins",
+     "Plasma proteins",
+     "Predicted intracellular proteins"
+    ],
+    "function": [],
+    "cells": [
+     "duodenum (high)",
+     "small intestine (high)",
+     "duodenum - enterocytes (high)"
+    ]
+   },
+   {
+    "gene": "SI",
+    "description": "Sucrase-isomaltase",
+    "chromosome": "3",
+    "position": "164978898-165078496",
+    "rna": "Tissue enriched",
+    "score": 150,
+    "proteinClass": [
+     "Disease related genes",
+     "Enzymes",
+     "FDA approved drug targets",
+     "Human disease related genes",
+     "Metabolic proteins",
+     "Plasma proteins",
+     "Predicted membrane proteins"
+    ],
+    "function": [
+     "Glycosidase",
+     "Hydrolase",
+     "Multifunctional enzyme"
+    ],
+    "cells": [
+     "duodenum (high)",
+     "small intestine (high)",
+     "duodenum - enterocytes - Microvilli (high)"
+    ]
+   }
+  ]
+ }
+}

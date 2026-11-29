@@ -36,6 +36,10 @@ Human Protein Atlas subcellular location for the genes of the Module B structure
 
 `info` (optional, Atlas genes only) holds the gene details from the Atlas tissue export: `description`, `chromosome`, `position`, `proteinClass`, `function`, `evidence`, `tissue` and `cellType` (immunohistochemistry levels, "not detected" left out). Merge it with `python3 scripts/build-gene-info.py path/to/tissue_category_rna.csv`. The export holds 745 intestine-category genes and 2 of the 167 genes here match (LCT, SLC5A1).
 
+## `atlas-tables.json`
+
+Two Human Protein Atlas tables (version 26.0), built by `scripts/build-atlas-tables.py` from the subcellular location export and a tissue category export. `organelle.locations` counts genes by Atlas location (main and additional) over 13,658 genes, and `organelle.map` lists the locations shown for each model in `organelles.json`. `tissue.genes` holds the 12 genes with the highest RNA tissue specificity score of the 745 in the intestine category, with chromosome position, protein class, molecular function and the highest immunohistochemistry tissue and cell type levels. They appear on the card of the tissue model `tissue.model` (simple columnar epithelium). Cites: `hpa-subcellular`, `hpa-tissue`.
+
 ## `tour-points.json`
 
 Preset views for Module B (5XTD, 4UG0, 1TQN, 1ZUM, 1MAZ, 1G5M, 2IMS, 1F16, 2PQK, 1CAG), keyed by PDB ID. Each point has `id`, `label`, `kind`, `comp`, `chain`, `subunit`, `xyz` (Å in the deposited frame, model 1), `basis` and `select` (a Mol* locus). `basis` is `computed` (read from deposited coordinates) or `literature` (stated in the cited paper). Each structure carries a `cite`.

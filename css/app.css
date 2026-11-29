@@ -297,3 +297,8 @@ body.bare .panels { display: none; }
 /* First-run path: three source-linked links, shown only on the empty Cell view */
 .onboard-try { margin: var(--s3) 0 0; font-size: 14px; color: var(--ink-soft); max-width: 60ch; }
 .onboard-try .chip { margin: 0 2px; }
+
+/* Human Protein Atlas expressed-protein table in the tissue card */
+.atlas-table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 12.5px; }
+.atlas-table th, .atlas-table td { padding: var(--s1) var(--s2); text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule, currentColor); }
+.atlas-table thead th { font: 12px/1.6 var(--font-label); color: var(--ink-soft); }

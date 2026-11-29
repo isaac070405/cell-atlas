@@ -46,12 +46,20 @@ for (const [id, st] of Object.entries(tp)) {
   }
 }
 for (const e of links.edges) for (const k of [e.from, ...e.to]) if (k.startsWith('diag:') && !/^[a-z0-9-]+$/.test(k.slice(5))) bad(`link ${k}: bad diagram id`);
+const orgs0 = read('organelles.json');
 const loc = read('protein-location.json');
 if (!citations[loc.cite]) bad(`protein-location: cite ${loc.cite} missing`);
 for (const [g, e] of Object.entries(loc.genes)) if (!citations[loc.citeUniprot]) bad(`protein-location: cite ${loc.citeUniprot} missing`);
 for (const [g, e] of Object.entries(loc.genes)) if (!['Enhanced', 'Supported', 'Approved', 'Uncertain', 'Experimental', 'Annotated'].includes(e.reliability) || !e.main.length && !e.additional.length) bad(`protein-location ${g}: reliability or location`);
 if (loc.hpaVersion !== null && !/^\d{2}$/.test(String(loc.hpaVersion))) bad(`protein-location: hpaVersion ${loc.hpaVersion} is not a two-digit Atlas version`);
 if (loc.hpaVersion === null) console.warn('protein-location: hpaVersion unset, gene links use www.proteinatlas.org');
+const atl = read('atlas-tables.json');
+for (const id of [atl.cite, atl.citeTissue]) if (!citations[id]) bad(`atlas-tables: cite ${id} missing`);
+for (const [id, names] of Object.entries(atl.organelle.map)) {
+  if (!orgs0.models.some(m => m.id === id)) bad(`atlas-tables: organelle ${id} missing`);
+  for (const n of names) if (!atl.organelle.locations[n]) bad(`atlas-tables: location ${n} missing`);
+}
+if (!tis.tissues.some(t => t.id === atl.tissue.model)) bad(`atlas-tables: tissue ${atl.tissue.model} missing`);
 console.log(`protein locations: ${Object.keys(loc.genes).length}`);
 const fam = read('bcl2-compare.json');
 if (!citations[fam.cite]) bad(`bcl2-compare: cite ${fam.cite} missing`);

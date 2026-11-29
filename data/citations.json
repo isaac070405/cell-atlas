@@ -671,6 +671,20 @@
       "status": "verified",
       "note": "Read from a 13,603-gene export. Atlas version 26.0 (released 2026-11-11, Ensembl 109); gene links use v26.proteinatlas.org. Licence CC BY-SA 4.0 (Thul 2017 Science; Uhlen 2015 Science)."
     },
+    "hpa-tissue": {
+      "source": "The Human Protein Atlas, tissue category (intestine)",
+      "detail": {
+        "en": "Genes of the intestine category with chromosome position, protein class, molecular function, RNA tissue specificity and immunohistochemistry by tissue and cell type",
+        "zh-Hant": "腸道類別基因的染色體位置、蛋白質類別、分子功能、RNA 組織特異性，以及按組織與細胞類型的免疫組化結果"
+      },
+      "species": "Human",
+      "cellType": "Tissues and tissue cell types",
+      "method": "RNA sequencing and immunohistochemistry",
+      "year": 2026,
+      "url": "https://v26.proteinatlas.org/humanproteome/tissue",
+      "status": "verified",
+      "note": "Atlas version 26.0, released 2026-11-11, Ensembl 109. 745 genes in the export. Licence CC BY-SA 4.0 (Uhlen 2015 Science)."
+    },
     "uniprot-subcellular": {
       "source": "UniProtKB/Swiss-Prot, subcellular location",
       "detail": {
