@@ -50,6 +50,8 @@ const loc = read('protein-location.json');
 if (!citations[loc.cite]) bad(`protein-location: cite ${loc.cite} missing`);
 for (const [g, e] of Object.entries(loc.genes)) if (!citations[loc.citeUniprot]) bad(`protein-location: cite ${loc.citeUniprot} missing`);
 for (const [g, e] of Object.entries(loc.genes)) if (!['Enhanced', 'Supported', 'Approved', 'Uncertain', 'Experimental', 'Annotated'].includes(e.reliability) || !e.main.length && !e.additional.length) bad(`protein-location ${g}: reliability or location`);
+if (loc.hpaVersion !== null && !/^\d{2}$/.test(String(loc.hpaVersion))) bad(`protein-location: hpaVersion ${loc.hpaVersion} is not a two-digit Atlas version`);
+if (loc.hpaVersion === null) console.warn('protein-location: hpaVersion unset, gene links use www.proteinatlas.org');
 console.log(`protein locations: ${Object.keys(loc.genes).length}`);
 const fam = read('bcl2-compare.json');
 if (!citations[fam.cite]) bad(`bcl2-compare: cite ${fam.cite} missing`);

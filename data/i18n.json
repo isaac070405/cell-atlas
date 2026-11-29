@@ -478,8 +478,12 @@
       "zh-Hant": "其他位置"
     },
     "card.loc.note": {
-      "en": "Human Protein Atlas: immunofluorescence in human cell lines. UniProt (where the Atlas has no entry): curated annotation. The cell compartment is where the gene product is found, not where this structure was isolated.",
-      "zh-Hant": "Human Protein Atlas 為人類細胞株免疫螢光測定；Atlas 無資料者用 UniProt 人工註解。此為基因產物所在之細胞區室，並非此結構之分離來源。"
+      "en": "Image and data credit: Human Protein Atlas (CC BY-SA 4.0); immunofluorescence in human cell lines. UniProt (where the Atlas has no entry): curated annotation. The cell compartment is where the gene product is found, not where this structure was isolated.",
+      "zh-Hant": "資料來源：Human Protein Atlas（CC BY-SA 4.0），為人類細胞株免疫螢光測定；Atlas 無資料者用 UniProt 人工註解。此為基因產物所在之細胞區室，並非此結構之分離來源。"
+    },
+    "card.loc.src": {
+      "en": "Data source",
+      "zh-Hant": "資料來源"
     },
     "card.loc.summary": {
       "en": "genes with a Human Protein Atlas location",

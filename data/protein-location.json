@@ -2,6 +2,7 @@
  "_schema": "Subcellular location for genes of the structures in catalog.json. source is hpa (Human Protein Atlas, reliability Enhanced, Supported, Approved or Uncertain) or uniprot (genes missing from the HPA export, reliability Experimental when UniProt cites experimental evidence, else Annotated). main and additional are HPA location names; go lists \"name (GO:id)\". Rebuild with scripts/build-protein-location.py. cite is in citations.json.",
  "cite": "hpa-subcellular",
  "citeUniprot": "uniprot-subcellular",
+ "hpaVersion": null,
  "locations": {
   "Cytosol": {
    "en": "Cytosol",

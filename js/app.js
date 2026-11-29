@@ -423,12 +423,15 @@ async function sync3dMol(id, point, domains, large) {
 // A gene may have more than one structure: `structure` is the main one and `also` lists the others
 const hasStructure = (e, id) => e.structure === id || (e.also ?? []).includes(id);
 const locName = n => html(ploc.locations[n] ?? { en: n, 'zh-Hant': n });
+// Gene page on the Atlas. A versioned host (v23.proteinatlas.org) keeps the link on the release the data came from
+const hpaUrl = (g, e) => `https://${ploc.hpaVersion ? `v${ploc.hpaVersion}` : 'www'}.proteinatlas.org/${e.ensembl}-${g}/subcellular`;
 function locRows(g) {
   const e = ploc.genes[g];
   if (!e) return '';
   return `<dt>${html('card.loc.main')}</dt><dd>${e.main.map(locName).join(', ') || '–'}</dd>
     ${e.additional.length ? `<dt>${html('card.loc.extra')}</dt><dd>${e.additional.map(locName).join(', ')}</dd>` : ''}
-    <dt>${html('card.loc.grade')}</dt><dd>${esc(e.reliability)}${e.source === 'uniprot' ? ` (UniProt ${esc(e.accession)})` : ''}</dd>`;
+    <dt>${html('card.loc.grade')}</dt><dd>${esc(e.reliability)}${e.source === 'uniprot' ? ` (UniProt ${esc(e.accession)})` : ''}</dd>
+    ${e.source === 'hpa' ? `<dt>${html('card.loc.src')}</dt><dd><a href="${hpaUrl(g, e)}" target="_blank" rel="noopener">${esc(g)}, Human Protein Atlas${ploc.hpaVersion ? ` v${esc(ploc.hpaVersion)}` : ''}</a></dd>` : ''}`;
 }
 function locCard(rows, note = true) {
   return rows ? `<h4 class="card-sub">${html('card.loc')}</h4><dl class="kv">${rows}</dl>${note ? `<p class="muted" style="font-size:12.5px">${html('card.loc.note')}</p>` : ''}` : '';
