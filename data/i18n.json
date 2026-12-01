@@ -61,6 +61,10 @@
       "en": "Zoom level",
       "zh-Hant": "放大層級"
     },
+    "nav.pathways": {
+      "en": "Pathway Diagrams ↗",
+      "zh-Hant": "途徑圖解 ↗"
+    },
     "moduleA.title": {
       "en": "Module A: 3D cell",
       "zh-Hant": "模組 A：3D 細胞"

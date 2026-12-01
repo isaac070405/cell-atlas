@@ -66,7 +66,7 @@ export function renderBcl2() {
   }).join('')}</tr>`;
   const plain = (key, f) => `<tr><th scope="row">${html(`compare.bcl2.${key}`)}</th>${ms.map(m => `<td><span class="val">${esc(f(m))}</span></td>`).join('')}</tr>`;
   return `${subSwitch('bcl2')}<p class="compare-lede">${html('compare.bcl2.lede')}</p>
-    <div class="compare-scroll"><table class="compare">
+    <div class="compare-scroll"><table class="compare compare-bcl2">
       <thead><tr><th scope="col" class="corner">${html('compare.bcl2.member')}</th>${head}</tr></thead>
       <tbody>${plain('uniprot', m => m.uniprot)}${count('entries')}${count('xray')}${count('nmr')}${count('cryoem')}${count('peptideOnly')}
       ${plain('best', m => m.bestResolution ? `${m.bestResolution} Å` : '—')}${plain('years', m => m.firstRelease ? (m.firstRelease === m.lastRelease ? `${m.firstRelease}` : `${m.firstRelease}–${m.lastRelease}`) : '—')}</tbody>
