@@ -20,6 +20,8 @@ colors:
   rule-dark: "#2E3946"
   stain-dark: "#7F9FE6"
   select-dark: "#E77AA4"
+  ok-dark: "#6FBF96"
+  warn-dark: "#D9A75A"
   kind-animal: "#C62828"
   kind-plant: "#2E7D32"
   kind-fungal: "#795548"
@@ -108,7 +110,7 @@ components:
     textColor: "{colors.stain}"
     typography: "{typography.label}"
     rounded: "{rounded.base}"
-    padding: "4px 6px"
+    padding: "6px 8px"
   badge-verified:
     textColor: "{colors.ok}"
     rounded: "{rounded.base}"
@@ -117,6 +119,16 @@ components:
     textColor: "{colors.warn}"
     rounded: "{rounded.base}"
     padding: "2px 5px"
+  hud-link:
+    textColor: "{colors.stain}"
+    typography: "{typography.label}"
+    rounded: "{rounded.base}"
+    padding: "9px 10px"
+  panel-frame:
+    backgroundColor: "{colors.paper-raised}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.base}"
+    padding: "12px"
 ---
 
 # Design System: Cell Atlas
@@ -154,7 +166,7 @@ A restrained paper and ink palette with two stain accents, plus fixed categorica
 - **Ink** (#1D232B, dark #E3E1D9): body text and ruler ticks.
 - **Soft Ink** (#5A6270, dark #98A0AC): labels, units, secondary text.
 - **Rule Grey** (#C9C4B6, dark #2E3946): hairlines, dividers, grid lines.
-- **Control Edge** (soft ink at 75% over paper: #7F848C light 3.1:1, #777F89 dark 4.3:1): borders of buttons and segmented controls, `--edge`.
+- **Control Edge** (soft ink at 75% over paper: #7F848C light 3.1:1, #777F89 dark 4.3:1): borders of buttons, segmented controls and icon buttons, `--edge`.
 
 ### Status
 - **Verified Green** (#2F6B4F, dark #6FBF96) and **Pending Amber** (#8A5A12, dark #D9A75A): source badges, always outlined and paired with text.
@@ -169,7 +181,7 @@ A restrained paper and ink palette with two stain accents, plus fixed categorica
 ### Named Rules
 **The Two Stains Rule.** Blue means structure and the active level. Pink means the current selection. No third accent is added.
 
-**The Fixed Palette Rule.** Cell-kind and organelle colours never change per page, and never carry meaning without a text label. Text on a kind fill uses `--kind-on-*`: white on animal, plant, viral and fungal, ink on bacterial, archaeal and protist.
+**The Fixed Palette Rule.** Cell-kind and organelle colours never change per page, and never carry meaning without a text label. Text on a kind fill uses `--kind-on-*`: in light mode white on animal, plant, viral and fungal and ink on bacterial, archaeal and protist; in dark mode every kind takes the dark paper colour.
 
 ## Typography
 
@@ -184,25 +196,25 @@ A restrained paper and ink palette with two stain accents, plus fixed categorica
 - **Headline** (600, 22px): viewport titles.
 - **Body** (400, 17px, 1.6): reading text; panel body 15px; max line length 60 to 72ch.
 - **Body small** (400, 14 to 15px): panel text (15px), key-value rows, source lists, compare table (14px). **Caption** (13px): link-site names.
-- **Label** (500, 12 to 13px, mono; 11px small): HUD readouts, panel headings, ruler bands, ids, chips.
+- **Label** (500, 12 to 13px, mono; 11px small): HUD readouts, panel headings, ruler bands, ids, chips. Group headings in pickers and the cell-kind legend set 11px mono in capitals with 0.06em tracking.
 
 ### Named Rules
 **The Mono Is Data Rule.** Anything measured, identified or sourced (values, units, PDB ids, chips) sets in the monospace.
 
 ## Layout
 
-A three-row page: HUD, scale ruler, then stage. The stage is a viewport over three info panels (columns 1fr 1fr 1.2fr) divided by hairlines. Spacing uses a 4px base scale (4, 8, 12, 16, 24, 32, 48). On coarse pointers, controls are 44px tall, chips 36px, and 3D canvases shorter so the page still scrolls. Laptop and desktop only: the page holds a 1024px minimum width, and narrower windows scroll sideways under a bilingual notice. Phone layouts are out of scope.
+A three-row page: HUD, scale ruler, then stage. The stage is a viewport over three info panels (columns 1fr 1fr 1.2fr) divided by hairlines. Spacing uses a 4px base scale (4, 8, 12, 16, 24, 32, 48). Cell and tissue views place a 260px cross-section panel beside the 3D canvas; it drops away when the tissue has none. Wide tables (comparison, Bcl-2, Human Protein Atlas) scroll sideways inside their own frame at a minimum of 720 to 980px. On coarse pointers, controls are 44px tall, chips 36px, and 3D canvases shorter so the page still scrolls. Laptop and desktop only: the page holds a 1024px minimum width, and narrower windows scroll sideways under a bilingual notice. Phone layouts are out of scope.
 
 ## Elevation & Depth
 
-Flat by default. Depth comes from hairline rules, a raised-paper tone on the viewport frame and a faint 40px grid inside it. The only shadow-like device is an inset 3px bar (eosin, or the cell-kind colour) on the pressed queue button, and a 2px inset underline on the active compare column.
+Flat by default. Depth comes from hairline rules, a raised-paper tone on the viewport frame and a faint 40px grid inside it. The only shadow-like device is an inset 3px bar (eosin, or the cell-kind colour) on the pressed queue or view button, and a 2px inset underline on the active compare column. Floating annotations (the tissue direction note) sit on raised paper at 92% opacity with a hairline border and no blur.
 
 ### Named Rules
 **The Flat Rule.** No drop shadows. State shows as an inset bar or a border colour change, plus an underline on the pressed label so colour is not the only cue.
 
 ## Shapes
 
-One corner radius, 3px, on buttons, chips, badges and segmented controls. Borders are 1px rule grey. Dashed borders mark a disabled or unlinked chip.
+One corner radius, 3px, on buttons, chips, badges, panels, swatches and bars. The one exception is the 12px round colour dot beside a part in the queue list. Borders are 1px rule grey; control borders use the control edge. Organelle cards carry a 3px left border in the organelle colour. Dashed borders mark a disabled or unlinked chip.
 
 ## Components
 
@@ -220,8 +232,17 @@ One corner radius, 3px, on buttons, chips, badges and segmented controls. Border
 ### Badges
 - **Style:** mono 11px, outlined in currentColor, green for verified, amber for pending.
 
+### HUD link and icon button
+- **Style:** control-edge border, 3px radius. The link sets mono 12.5px in blue with 9px 10px padding. The icon button is transparent with 5px 7px padding.
+
+### Panel frames (cross-section, view buttons)
+- **Style:** raised paper, 1px rule border, 3px radius, 12px padding. Group headings inside set 11px mono capitals in soft ink.
+
+### Bars and charts
+- **Style:** 8px track at 45% rule colour, fill in the item colour, range shown as a 1.5px outlined box at 30% fill. Every bar sits beside its value and unit in mono.
+
 ### Scale ruler
-- **Style:** SVG axis with ink ticks, mono tick labels, blue bands at 8% opacity that rise to 90% when selected (0.25s).
+- **Style:** SVG axis with ink ticks, mono tick labels, blue bands at 8% opacity that rise to 90% when selected (0.25s). Control hover and press changes run 120ms; reduced motion turns every transition off.
 
 ### Compare table
 - **Style:** hairline row dividers at 55% rule colour, mono corner header, eosin inset underline on the active column. Unmeasured cells show a dash.
@@ -233,6 +254,7 @@ One corner radius, 3px, on buttons, chips, badges and segmented controls. Border
 - **Do** use the fixed organelle and cell-kind colours with a text label.
 - **Do** keep a 2px eosin focus outline with 2px offset on every focusable control.
 - **Do** honour `prefers-color-scheme`, `data-theme` and `prefers-reduced-motion`.
+- **Do** keep 44px touch targets on coarse pointers.
 - **Do** set English above Chinese at 0.88em in soft ink for bilingual text.
 
 ### Don't:
