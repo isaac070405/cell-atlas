@@ -327,8 +327,9 @@ function render(s) {
   renderTissueTools(T && !!sm);
   if (sm) syncTissue(sm, s.selection);
   $('vp-queue').hidden = compare;
-  $('kind-legend').hidden = !A;
-  if (A) $('kind-legend').innerHTML = kindLegend();
+  const showLegend = A && !(compare && s.cmp === 'bcl2');   // the cell colours mean nothing in the Bcl-2 table
+  $('kind-legend').hidden = !showLegend;
+  if (showLegend) $('kind-legend').innerHTML = kindLegend();
   $('vp-compare').hidden = !compare;
   const show3d = A && !compare && !cell?.schematic && !!cell?.fractions?.length;
   $('vp-cell').hidden = !show3d;
