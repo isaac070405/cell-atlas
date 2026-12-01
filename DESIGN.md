@@ -64,6 +64,10 @@ typography:
     fontSize: "14px"
     fontWeight: 400
     lineHeight: 1.6
+  body-table:
+    fontFamily: "Source Serif 4, Noto Serif TC, Georgia, serif"
+    fontSize: "16px"
+    lineHeight: 1.6
   body-panel:
     fontFamily: "Source Serif 4, Noto Serif TC, Georgia, serif"
     fontSize: "15px"
@@ -197,6 +201,7 @@ A restrained paper and ink palette with two stain accents, plus fixed categorica
 - **Title** (600, 30px, 1.1, -0.01em): the HUD title.
 - **Headline** (600, 22px): viewport titles.
 - **Body** (400, 17px, 1.6): reading text; panel body 15px; max line length 60 to 72ch.
+- **Body table** (400, 16px): the nine-column Bcl-2 family table, which needs more room than the four-cell comparison.
 - **Body small** (400, 14 to 15px): panel text (15px), key-value rows, source lists, compare table (14px). **Caption** (13px): link-site names.
 - **Label** (500, 12 to 13px, mono; 11px small): HUD readouts, panel headings, ruler bands, ids, chips. Group headings in pickers and the cell-kind legend set 11px mono in capitals with 0.06em tracking.
 

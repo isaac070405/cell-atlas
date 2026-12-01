@@ -175,6 +175,10 @@
       "body-sm": {
         "displayName": "Body small",
         "purpose": "Panel text, key-value rows, sources, compare table."
+      },
+      "body-table": {
+        "displayName": "Body table",
+        "purpose": "Bcl-2 family table."
       }
     },
     "shadows": [
