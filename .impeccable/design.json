@@ -283,6 +283,11 @@
         "section": "colors"
       },
       {
+        "name": "The Specimen Paper Rule",
+        "body": "The #ECE9DF ground is a deliberate choice: the paper of the lab-notebook identity. The Impeccable cream-palette finding is accepted (scan of 2026-12-01).",
+        "section": "colors"
+      },
+      {
         "name": "The Fixed Palette Rule",
         "body": "Cell-kind and organelle colours never change per page, and never carry meaning without a text label. Text on a kind fill uses --kind-on-*: white or ink on light, dark paper on dark.",
         "section": "colors"
@@ -291,6 +296,11 @@
         "name": "The Mono Is Data Rule",
         "body": "Anything measured, identified or sourced sets in the monospace.",
         "section": "typography"
+      },
+      {
+        "name": "The Measurement Grid Rule",
+        "body": "The faint 40px grid inside the viewport frame marks a measurement surface and appears nowhere else. The Impeccable codex-grid-background advisory is accepted (scan of 2026-12-01).",
+        "section": "elevation"
       },
       {
         "name": "The Flat Rule",

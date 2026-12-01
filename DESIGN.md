@@ -181,6 +181,8 @@ A restrained paper and ink palette with two stain accents, plus fixed categorica
 ### Named Rules
 **The Two Stains Rule.** Blue means structure and the active level. Pink means the current selection. No third accent is added.
 
+**The Specimen Paper Rule.** The #ECE9DF ground is a deliberate choice, not a default off-white: it is the paper of the lab-notebook identity and carries the 3:1 control edge and the rule greys. The Impeccable `cream-palette` finding is accepted (scan of 2026-12-01).
+
 **The Fixed Palette Rule.** Cell-kind and organelle colours never change per page, and never carry meaning without a text label. Text on a kind fill uses `--kind-on-*`: in light mode white on animal, plant, viral and fungal and ink on bacterial, archaeal and protist; in dark mode every kind takes the dark paper colour.
 
 ## Typography
@@ -210,6 +212,8 @@ A three-row page: HUD, scale ruler, then stage. The stage is a viewport over thr
 Flat by default. Depth comes from hairline rules, a raised-paper tone on the viewport frame and a faint 40px grid inside it. The only shadow-like device is an inset 3px bar (eosin, or the cell-kind colour) on the pressed queue or view button, and a 2px inset underline on the active compare column. Floating annotations (the tissue direction note) sit on raised paper at 92% opacity with a hairline border and no blur.
 
 ### Named Rules
+**The Measurement Grid Rule.** The faint 40px grid inside the viewport frame marks a measurement surface, where the 3D models are placed to scale. It appears nowhere else. The Impeccable `codex-grid-background` advisory is accepted (scan of 2026-12-01).
+
 **The Flat Rule.** No drop shadows. State shows as an inset bar or a border colour change, plus an underline on the pressed label so colour is not the only cue.
 
 ## Shapes
