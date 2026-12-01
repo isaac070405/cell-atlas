@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-26T18:37:53.563266+00:00",
+  "generatedAt": "2026-12-01T09:01:17.537158+00:00",
   "title": "Design System: Cell Atlas",
   "extensions": {
     "colorMeta": {
@@ -181,7 +181,7 @@
       {
         "name": "selected-bar",
         "value": "inset 3px 0 0 var(--select)",
-        "purpose": "Pressed queue button."
+        "purpose": "Pressed queue or view button (cell-kind colour for cells)."
       },
       {
         "name": "active-underline",
@@ -194,12 +194,17 @@
         "name": "band-fade",
         "value": "opacity .25s",
         "purpose": "Ruler band selection."
+      },
+      {
+        "name": "control-feedback",
+        "value": "120ms cubic-bezier(.16,1,.3,1)",
+        "purpose": "Hover and press on controls. Reduced motion turns every transition off."
       }
     ],
     "breakpoints": [
       {
-        "name": "mobile",
-        "value": "760px"
+        "name": "desktop-min",
+        "value": "1024px"
       }
     ]
   },
@@ -235,11 +240,35 @@
       "description": "Source verified.",
       "html": "<span class=\"ds-badge\">verified</span>",
       "css": ".ds-badge{font:11px/1 var(--font-label);padding:2px 5px;border-radius:3px;color:var(--ok);border:1px solid currentColor}"
+    },
+    {
+      "name": "HUD Link",
+      "kind": "button",
+      "refersTo": "hud-link",
+      "description": "Header link to a sibling page.",
+      "html": "<a class=\"ds-hud\" href=\"#\">Nutrient fate</a>",
+      "css": ".ds-hud{font:12.5px/1 var(--font-label);color:var(--stain);text-decoration:none;border:1px solid var(--edge);border-radius:3px;padding:9px 10px;white-space:nowrap}.ds-hud:hover{border-color:var(--stain)}.ds-hud:focus-visible{outline:2px solid var(--select);outline-offset:2px}"
+    },
+    {
+      "name": "Panel Frame",
+      "kind": "custom",
+      "refersTo": "panel-frame",
+      "description": "Raised-paper frame for the cross-section and view buttons.",
+      "html": "<div class=\"ds-frame\"><h3>Cross-section</h3><p>Slice position</p></div>",
+      "css": ".ds-frame{background:var(--paper-raised);border:1px solid var(--rule);border-radius:3px;padding:12px}.ds-frame h3{margin:0 0 8px;font:500 12px/1.3 var(--font-label);color:var(--ink-soft)}.ds-frame p{margin:0;font-size:14px}"
+    },
+    {
+      "name": "Value Bar",
+      "kind": "custom",
+      "refersTo": "bar-track",
+      "description": "Bar beside a measured value; range shown as an outlined box.",
+      "html": "<span class=\"ds-track\"><span class=\"ds-fill\"></span></span>",
+      "css": ".ds-track{position:relative;display:block;height:8px;border-radius:3px;background:color-mix(in srgb,var(--rule) 45%,transparent)}.ds-fill{position:absolute;left:0;top:0;bottom:0;width:60%;min-width:2px;border-radius:3px;background:var(--org-nucleus)}"
     }
   ],
   "narrative": {
     "northStar": "The Lab Notebook",
-    "overview": "The page reads like a bench notebook: warm specimen paper, ink-black serif text, and monospace marginalia for every label, unit and source. Structure is drawn with hairline rules, not boxes.",
+    "overview": "The page reads like a bench notebook: warm specimen paper, ink-black serif text, and monospace marginalia for every label, unit and source. Structure is drawn with hairline rules, not boxes. Two stains do the work: methylene blue for structure and the active level, eosin for the single selection.",
     "keyCharacteristics": [
       "Warm paper ground, ink text, hairline rules.",
       "Monospace labels, serif reading text.",
@@ -255,7 +284,7 @@
       },
       {
         "name": "The Fixed Palette Rule",
-        "body": "Cell-kind and organelle colours never change per page, and never carry meaning without a text label.",
+        "body": "Cell-kind and organelle colours never change per page, and never carry meaning without a text label. Text on a kind fill uses --kind-on-*: white or ink on light, dark paper on dark.",
         "section": "colors"
       },
       {
@@ -265,7 +294,7 @@
       },
       {
         "name": "The Flat Rule",
-        "body": "No drop shadows. State shows as an inset bar or a border colour change, plus an underline on the pressed label so colour is not the only cue.",
+        "body": "No drop shadows. State shows as an inset bar or a border colour change, plus an underline on the pressed label so colour is not the only cue. Floating notes use raised paper at 92% opacity with a hairline border.",
         "section": "elevation"
       }
     ],
@@ -274,6 +303,7 @@
       "Do use the fixed organelle and cell-kind colours with a text label.",
       "Do keep a 2px eosin focus outline with 2px offset on every focusable control.",
       "Do honour prefers-color-scheme, data-theme and prefers-reduced-motion.",
+      "Do keep 44px touch targets on coarse pointers.",
       "Do set English above Chinese at 0.88em in soft ink for bilingual text."
     ],
     "donts": [
