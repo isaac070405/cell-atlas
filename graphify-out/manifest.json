@@ -359,42 +359,6 @@
     "ast_hash": "b051abb9f11d853dc3ddcf8a1391ddd5",
     "semantic_hash": "b051abb9f11d853dc3ddcf8a1391ddd5"
   },
-  "anatomy/vendor/three/examples/jsm/controls/OrbitControls.js": {
-    "mtime": 1795989596.959162,
-    "seen": 1796132929.8417044,
-    "ast_hash": "d89befe1ee733c0316a94e6e27e93293",
-    "semantic_hash": "d89befe1ee733c0316a94e6e27e93293"
-  },
-  "anatomy/vendor/three/examples/jsm/exporters/GLTFExporter.js": {
-    "mtime": 1795989596.959162,
-    "seen": 1796132929.8417048,
-    "ast_hash": "a2a3402c5db06f2c3485567ba38008f5",
-    "semantic_hash": "a2a3402c5db06f2c3485567ba38008f5"
-  },
-  "anatomy/vendor/three/examples/jsm/exporters/OBJExporter.js": {
-    "mtime": 1795989596.9595969,
-    "seen": 1796132929.8417058,
-    "ast_hash": "c6c361b9b7f4a9f81cb2ac0389285ad4",
-    "semantic_hash": "c6c361b9b7f4a9f81cb2ac0389285ad4"
-  },
-  "anatomy/vendor/three/examples/jsm/loaders/GLTFLoader.js": {
-    "mtime": 1795989596.9595969,
-    "seen": 1796132929.8417063,
-    "ast_hash": "862bd249aa80671fc26ac465abc08d45",
-    "semantic_hash": "862bd249aa80671fc26ac465abc08d45"
-  },
-  "anatomy/vendor/three/examples/jsm/utils/BufferGeometryUtils.js": {
-    "mtime": 1795989596.9595969,
-    "seen": 1796132929.841707,
-    "ast_hash": "b9b00f9e4f742faff73b149dbf327dba",
-    "semantic_hash": "b9b00f9e4f742faff73b149dbf327dba"
-  },
-  "anatomy/vendor/three/examples/jsm/utils/SkeletonUtils.js": {
-    "mtime": 1795989596.9601135,
-    "seen": 1796132929.8417077,
-    "ast_hash": "81536ba470144a5b550b4de70eeeac6d",
-    "semantic_hash": "81536ba470144a5b550b4de70eeeac6d"
-  },
   "anatomy/zh-hant.js": {
     "mtime": 1795989596.9601135,
     "seen": 1796132929.8417087,
@@ -622,36 +586,6 @@
     "seen": 1796132929.8417437,
     "ast_hash": "7cdc2eec57299449661386191872582f",
     "semantic_hash": "7cdc2eec57299449661386191872582f"
-  },
-  "vendor/molstar/molstar.css": {
-    "mtime": 1795989597.1489055,
-    "seen": 1796132929.8417444,
-    "ast_hash": "7da6b047b0607e8f7e1762e7be0132b9",
-    "semantic_hash": "7da6b047b0607e8f7e1762e7be0132b9"
-  },
-  "vendor/molstar/molstar.js": {
-    "mtime": 1795989597.1634471,
-    "seen": 1796132929.841745,
-    "ast_hash": "27ab528f3a468d8ed41037ee110caba2",
-    "semantic_hash": "27ab528f3a468d8ed41037ee110caba2"
-  },
-  "vendor/three/OrbitControls.js": {
-    "mtime": 1795989597.1690204,
-    "seen": 1796132929.8417459,
-    "ast_hash": "8bf2ba980227d8e20946c9916e23685a",
-    "semantic_hash": "8bf2ba980227d8e20946c9916e23685a"
-  },
-  "vendor/three/three.core.js": {
-    "mtime": 1795989597.1690204,
-    "seen": 1796132929.8417468,
-    "ast_hash": "811340fb3cff993a2da58dfba5f0e526",
-    "semantic_hash": "811340fb3cff993a2da58dfba5f0e526"
-  },
-  "vendor/three/three.module.js": {
-    "mtime": 1795989597.1690204,
-    "seen": 1796132929.8417473,
-    "ast_hash": "ae4c053a1933941f597ee608c348e358",
-    "semantic_hash": "ae4c053a1933941f597ee608c348e358"
   },
   ".claude/agents/impeccable-asset-producer.md": {
     "mtime": 1796131964.0626132,
