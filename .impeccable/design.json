@@ -310,6 +310,11 @@
         "name": "The Flat Rule",
         "body": "No drop shadows. State shows as an inset bar or a border colour change, plus an underline on the pressed label so colour is not the only cue. Floating notes use raised paper at 92% opacity with a hairline border.",
         "section": "elevation"
+      },
+      {
+        "name": "The Four-Pixel Scale Rule",
+        "body": "Every gap and padding is a step of the 4px scale (4, 8, 12, 16, 24, 32, 48), varied by role. The Impeccable monotonous-spacing finding is accepted (scan of 2026-12-01).",
+        "section": "layout"
       }
     ],
     "dos": [

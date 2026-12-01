@@ -210,7 +210,7 @@ A restrained paper and ink palette with two stain accents, plus fixed categorica
 
 ## Layout
 
-A three-row page: HUD, scale ruler, then stage. The stage is a viewport over three info panels (columns 1fr 1fr 1.2fr) divided by hairlines. Spacing uses a 4px base scale (4, 8, 12, 16, 24, 32, 48). Cell and tissue views place a 260px cross-section panel beside the 3D canvas; it drops away when the tissue has none. Wide tables (comparison, Bcl-2, Human Protein Atlas) scroll sideways inside their own frame at a minimum of 720 to 980px. On coarse pointers, controls are 44px tall, chips 36px, and 3D canvases shorter so the page still scrolls. Laptop and desktop only: the page holds a 1024px minimum width, and narrower windows scroll sideways under a bilingual notice. Phone layouts are out of scope.
+A three-row page: HUD, scale ruler, then stage. The stage is a viewport over three info panels (columns 1fr 1fr 1.2fr) divided by hairlines. Spacing uses a 4px base scale (4, 8, 12, 16, 24, 32, 48). The Impeccable `monotonous-spacing` finding (~4px in 63% of values) is accepted: every value is a step of that scale, and the steps vary by role (8px inside controls, 12 to 16px between groups, 24 to 32px around panels). Cell and tissue views place a 260px cross-section panel beside the 3D canvas; it drops away when the tissue has none. Wide tables (comparison, Bcl-2, Human Protein Atlas) scroll sideways inside their own frame at a minimum of 720 to 980px. On coarse pointers, controls are 44px tall, chips 36px, and 3D canvases shorter so the page still scrolls. Laptop and desktop only: the page holds a 1024px minimum width, and narrower windows scroll sideways under a bilingual notice. Phone layouts are out of scope.
 
 ## Elevation & Depth
 
