@@ -357,6 +357,15 @@ export async function createTissueView(host, { onPick, elements }) {
         c.rotation.z = Math.PI / 2; c.position.set(-1.6 + k * 0.53, (k % 2 ? 0.14 : -0.14), 0); c.scale.set(1, 1, 1);
       }
       const dna = put(new THREE.TorusGeometry(0.2, 0.04, 8, 24), '#3B4F9C', 'mtdna'); dna.position.set(0.5, -0.15, 0.2); dna.rotation.set(1, 0.4, 0);
+      // Not to scale: TOM-VDAC2-PINK1 on the outer membrane, MPC dimers and the I2III2IV2 megacomplex on the inner membrane
+      for (const dx of [-0.17, 0.17]) { const t = put(new THREE.CylinderGeometry(0.11, 0.11, 0.07, 20), '#6F7FC0', 'tom'); t.position.set(-0.7 + dx, 1.02, 0); }   // two TOM core complexes
+      put(new THREE.CylinderGeometry(0.07, 0.07, 0.07, 16), '#5FA8A0', 'tom').position.set(-0.7, 1.02, 0.17);   // VDAC2
+      put(new THREE.CylinderGeometry(0.07, 0.07, 0.07, 16), '#5FA8A0', 'tom').position.set(-0.7, 1.02, -0.17);
+      ball([-0.7, 1.11, 0], 0.1, '#E48FB4', 'tom', [1.9, 0.8, 1]);   // PINK1 dimer on the cytosolic face
+      for (const dz of [-0.05, 0.05]) { const r = put(new THREE.CylinderGeometry(0.025, 0.025, 0.14, 8), dz < 0 ? '#3FA34D' : '#2FA7C9', 'mpc'); r.position.set(0.9, 0.88, dz); }   // MPC1 and MPC2
+      const mc = (p, r, color, sc) => ball(p, r, color, 'megacomplex', sc);
+      mc([0.2, -0.86, 0], 0.09, '#E08A2E', [1, 0.8, 1.4]);   // CIII dimer in the centre
+      for (const s of [-1, 1]) { mc([0.2 + s * 0.2, -0.86, 0.17], 0.09, '#4E6FB8', [1.6, 0.8, 1]); mc([0.2 + s * 0.2, -0.86, -0.17], 0.07, '#C0398B', [1.2, 0.8, 1]); }   // two CI and two CIV around it
     },
 
     nucleus() {

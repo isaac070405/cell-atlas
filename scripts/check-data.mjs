@@ -68,8 +68,7 @@ if (!orgs0.models.some(m => m.id === 'ribosome')) bad('ribosome-model: no riboso
 const rbmSets = { ...Object.fromEntries(Object.entries(rbm.cloud).map(([k, v]) => [`cloud ${k}`, v])), ...Object.fromEntries(Object.entries(rbm.ions).map(([k, v]) => [`ions ${k}`, v])),
   ...Object.fromEntries(Object.entries(rbm.mods).flatMap(([k, o]) => Object.entries(o).map(([u, v]) => [`mods ${k} ${u}`, v]))) };
 for (const [k, pts] of Object.entries(rbmSets)) if (!pts.length || pts.some(p => p.length !== 3 || p.some(v => !Number.isFinite(v)))) bad(`ribosome-model: ${k} has bad points`);
-const rbmo = orgs0.models.find(m => m.id === 'ribosome');
-for (const id of rbmo.cites ?? []) if (!citations[id]) bad(`ribosome model: cite ${id} missing`);
+for (const m of orgs0.models) for (const id of [...(m.cites ?? []), ...m.parts.flatMap(p => p.cite ?? [])]) if (!citations[id]) bad(`organelle model ${m.id}: cite ${id} missing`);
 console.log(`protein locations: ${Object.values(loc.genes).filter(e => e.used !== false).length} used, ${Object.values(loc.genes).filter(e => e.used === false).length} kept unused`);
 const fam = read('bcl2-compare.json');
 if (!citations[fam.cite]) bad(`bcl2-compare: cite ${fam.cite} missing`);

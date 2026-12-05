@@ -31,8 +31,8 @@
     "guo-2017": {
       "source": "Guo et al. (2017) Cell 170:1247–1257",
       "detail": {
-        "en": "Human respiratory chain Complex I, PDB 5XTD, EMDB EMD-6773",
-        "zh-Hant": "人類呼吸鏈 Complex I，PDB 5XTD，EMDB EMD-6773"
+        "en": "Human respiratory chain: Complex I PDB 5XTD (EMDB EMD-6773), SCI₁III₂IV₁ (3.9 Å) and megacomplex I₂III₂IV₂ (17.4 Å)",
+        "zh-Hant": "人類呼吸鏈：Complex I PDB 5XTD（EMDB EMD-6773）、SCI₁III₂IV₁（3.9 Å）及巨型複合體 I₂III₂IV₂（17.4 Å）"
       },
       "species": "Human",
       "method": "Cryo-EM, 3.7 Å",
@@ -1228,6 +1228,30 @@
       "method": "Cryo-EM, 2.5–3.2 Å",
       "year": 2023,
       "url": "https://doi.org/10.1101/2023.03.14.532478",
+      "status": "verified"
+    },
+    "callegari-2025": {
+      "source": "Callegari et al. (2025) Science 388",
+      "detail": {
+        "en": "Structure of human PINK1 at a mitochondrial TOM-VDAC array, PDB 9EIH (EMDB-48083), import-stalled PINK1 TOM complex",
+        "zh-Hant": "人類 PINK1 在粒線體 TOM-VDAC 陣列上嘅結構，PDB 9EIH（EMDB-48083），輸入停滯嘅 PINK1 TOM 複合體"
+      },
+      "species": "Human",
+      "method": "Cryo-EM, 3.1 Å",
+      "year": 2025,
+      "url": "https://doi.org/10.1126/science.adu6445",
+      "status": "verified"
+    },
+    "sun-2025": {
+      "source": "Sun et al. (2025) Nat Commun 16:6700",
+      "detail": {
+        "en": "Structure of human mitochondrial pyruvate carrier MPC1 and MPC2 complex (PubMed 40691140)",
+        "zh-Hant": "人類粒線體丙酮酸載體 MPC1 與 MPC2 複合體嘅結構（PubMed 40691140）"
+      },
+      "species": "Human",
+      "method": "Cryo-EM",
+      "year": 2025,
+      "url": "https://doi.org/10.1038/s41467-025-61939-z",
       "status": "verified"
     }
   }

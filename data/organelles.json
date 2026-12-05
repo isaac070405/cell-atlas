@@ -21,8 +21,8 @@
       "zh-Hant": "外膜"
      },
      "text": {
-      "en": "Smooth membrane with porins, permeable to small molecules. BAK and BAX permeabilize it in apoptosis (PDB 2IMS), and BCL-2 family anti-apoptotic proteins block this.",
-      "zh-Hant": "平滑嘅膜，含孔蛋白，小分子可以通過。細胞凋亡時 BAK 與 BAX 令外膜通透化（PDB 2IMS），Bcl-2 家族的抗凋亡蛋白則阻止此過程。"
+      "en": "Smooth membrane with porins, permeable to small molecules. BAK and BAX permeabilize it in apoptosis (PDB 2IMS), and BCL-2 family anti-apoptotic proteins block this. The TOM translocase sits here (PDB 9EIH).",
+      "zh-Hant": "平滑嘅膜，含孔蛋白，小分子可以通過。細胞凋亡時 BAK 與 BAX 令外膜通透化（PDB 2IMS），Bcl-2 家族的抗凋亡蛋白則阻止此過程。TOM 轉位酶位於此處（PDB 9EIH）。"
      },
      "link": "pdb:2IMS"
     },
@@ -64,6 +64,51 @@
      }
     },
     {
+     "id": "tom",
+     "color": "#6F7FC0",
+     "name": {
+      "en": "TOM–VDAC2–PINK1 supercomplex",
+      "zh-Hant": "TOM–VDAC2–PINK1 超複合體"
+     },
+     "text": {
+      "en": "Cryo-EM structure PDB 9EIH (3.1 Å, EMDB-48083) of PINK1 captured on stalled import at the outer-membrane TOM complex. The entry has 2 TOM core complexes (4 TOM40, with TOM22, TOM5, TOM6 and TOM7 in four copies each), 2 TOM20, 2 VDAC2 and a PINK1 dimer on the cytosolic side. Drawn as discs, not to scale.",
+      "zh-Hant": "PINK1 停留於外膜 TOM 複合體輸入停滯狀態嘅冷凍電鏡結構 PDB 9EIH（3.1 Å，EMDB-48083）。條目內有 2 個 TOM 核心複合體（4 個 TOM40，TOM22、TOM5、TOM6、TOM7 各 4 個）、2 個 TOM20、2 個 VDAC2，同位於胞質一側嘅 PINK1 二聚體。以圓盤示意，非按比例。"
+     },
+     "cite": [
+      "callegari-2025"
+     ]
+    },
+    {
+     "id": "mpc",
+     "color": "#3FA34D",
+     "name": {
+      "en": "Mitochondrial pyruvate carrier (MPC)",
+      "zh-Hant": "粒線體丙酮酸載體（MPC）"
+     },
+     "text": {
+      "en": "Inner-membrane carrier that brings pyruvate into the matrix, a heterodimer of MPC1 and MPC2. Its channel is formed by transmembrane helices 1 and 2 of each subunit. Cryo-EM shows an intermembrane-space-open state and a matrix-open state bound to the inhibitor UK5099, which uses the same site as pyruvate. Drawn as a pair of rods, not to scale.",
+      "zh-Hant": "將丙酮酸帶入基質嘅內膜載體，係 MPC1 同 MPC2 嘅異源二聚體。通道由兩個亞基各自嘅跨膜螺旋 1 同 2 組成。冷凍電鏡顯示膜間腔開放狀態，以及結合抑制劑 UK5099 嘅基質開放狀態，UK5099 同丙酮酸用同一個位點。以一對棒狀示意，非按比例。"
+     },
+     "cite": [
+      "sun-2025"
+     ]
+    },
+    {
+     "id": "megacomplex",
+     "color": "#E08A2E",
+     "name": {
+      "en": "Respiratory megacomplex I₂III₂IV₂",
+      "zh-Hant": "呼吸鏈巨型複合體 I₂III₂IV₂"
+     },
+     "text": {
+      "en": "Human megacomplex of 140 subunits (cryo-EM, 17.4 Å; the I₁III₂IV₁ supercomplex reached 3.9 Å). It forms a ring: a CIII dimer (orange) in the centre, two CI (blue) and two CIV (magenta) around it, with two cytochrome c on the CIII surface. Analyses suggest complex II could fill the gaps between CI and CIV to close the ring. Drawn as blobs, not to scale.",
+      "zh-Hant": "人類 140 個亞基嘅巨型複合體（冷凍電鏡 17.4 Å；I₁III₂IV₁ 超複合體達 3.9 Å）。形成環狀：中央係 CIII 二聚體（橙），周圍係兩個 CI（藍）同兩個 CIV（洋紅），CIII 表面有兩個細胞色素 c。分析顯示複合體 II 可能填入 CI 同 CIV 之間嘅空隙而閉合成環。以團塊示意，非按比例。"
+     },
+     "cite": [
+      "guo-2017"
+     ]
+    },
+    {
      "id": "matrix",
      "color": "#F3E0A8",
      "name": {
@@ -87,6 +132,11 @@
       "zh-Hant": "基質內嘅小型環狀基因組。"
      }
     }
+   ],
+   "cites": [
+    "guo-2017",
+    "callegari-2025",
+    "sun-2025"
    ]
   },
   {
