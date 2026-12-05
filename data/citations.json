@@ -1266,6 +1266,18 @@
       "year": 2017,
       "url": "https://doi.org/10.1128/genomeA.01185-17",
       "status": "verified"
+    },
+    "giachin-2016": {
+      "source": "Giachin et al. (2016) Front Mol Biosci 3:43",
+      "detail": {
+        "en": "Dynamics of human mitochondrial complex I assembly: implications for neurodegenerative diseases (review); Figure 1 uses the bovine heart cryo-EM model, PDB 4UQ8",
+        "zh-Hant": "人類粒線體複合體 I 組裝嘅動態：與神經退行性疾病嘅關係（綜述）；圖 1 採用牛心冷凍電鏡模型 PDB 4UQ8"
+      },
+      "species": "Human (review); bovine model",
+      "method": "Review",
+      "year": 2016,
+      "url": "https://doi.org/10.3389/fmolb.2016.00043",
+      "status": "verified"
     }
   }
 }

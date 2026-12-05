@@ -46,10 +46,13 @@
       "zh-Hant": "內膜"
      },
      "text": {
-      "en": "Holds the respiratory complexes and ATP synthase. Complex I (PDB 5XTD) sits here.",
-      "zh-Hant": "載有呼吸鏈複合體同 ATP 合成酶。Complex I（PDB 5XTD）位於此處。"
+      "en": "Holds the respiratory complexes and ATP synthase. Complex I (PDB 5XTD) sits here. Complex I is the largest respiratory enzyme: 44 subunits of about 1 MDa, 7 of them (ND1 to ND6 and ND4L) encoded by mtDNA. It oxidises NADH, passes the electrons along a chain of Fe–S clusters about 100 Å long to coenzyme Q10, and pumps 4 protons per cycle. Its four modules are N (FMN site), Q, and the proximal and distal membrane pump modules. It supplies about 40% of the proton motive force and is the main source of superoxide.",
+      "zh-Hant": "載有呼吸鏈複合體同 ATP 合成酶。Complex I（PDB 5XTD）位於此處。複合體 I 係最大嘅呼吸酶：44 個亞基，約 1 MDa，其中 7 個（ND1 至 ND6 同 ND4L）由 mtDNA 編碼。佢氧化 NADH，電子沿一條約 100 Å 長嘅鐵硫簇鏈傳至輔酶 Q10，每個循環泵出 4 個質子。四個模組為 N（FMN 位點）、Q，以及近端同遠端膜泵模組。佢提供約 40% 嘅質子動力，亦係超氧化物嘅主要來源。"
      },
-     "link": "pdb:5XTD"
+     "link": "pdb:5XTD",
+     "cite": [
+      "giachin-2016"
+     ]
     },
     {
      "id": "cristae",
@@ -140,7 +143,8 @@
     "guo-2017",
     "callegari-2025",
     "sun-2025",
-    "zhang-2017"
+    "zhang-2017",
+    "giachin-2016"
    ]
   },
   {
