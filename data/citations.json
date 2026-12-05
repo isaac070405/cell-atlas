@@ -1278,6 +1278,18 @@
       "year": 2016,
       "url": "https://doi.org/10.3389/fmolb.2016.00043",
       "status": "verified"
+    },
+    "courbon-2022": {
+      "source": "Courbon & Rubinstein (2022) Front Microbiol 13:864006",
+      "detail": {
+        "en": "CryoEM reveals the complexity and diversity of ATP synthases (review, CC BY 4.0); rotary mechanism from Bacillus PS3 structures 6N2Y, 6N30, 6N2Z, 7L1R, 7L1Q (PubMed 35783400)",
+        "zh-Hant": "冷凍電鏡揭示 ATP 合成酶嘅複雜性同多樣性（綜述，CC BY 4.0）；旋轉機制取自芽孢桿菌 PS3 結構 6N2Y、6N30、6N2Z、7L1R、7L1Q（PubMed 35783400）"
+      },
+      "species": "Bacillus PS3 (structures)",
+      "method": "Review of cryo-EM structures",
+      "year": 2022,
+      "url": "https://doi.org/10.3389/fmicb.2022.864006",
+      "status": "verified"
     }
   }
 }
