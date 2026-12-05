@@ -1253,6 +1253,19 @@
       "year": 2025,
       "url": "https://doi.org/10.1038/s41467-025-61939-z",
       "status": "verified"
+    },
+    "zhang-2017": {
+      "source": "Zhang et al. (2017) Genome Announc 5(46):e01185-17",
+      "detail": {
+        "en": "Complete mitochondrial genome of the human neuroblastoma cell line 751-NA, GenBank MF737176.1, 16,566 bp (PubMed 29146848)",
+        "zh-Hant": "人類神經母細胞瘤細胞株 751-NA 嘅完整粒線體基因組，GenBank MF737176.1，16,566 bp（PubMed 29146848）"
+      },
+      "species": "Human",
+      "cellType": "Neuroblastoma cell line 751-NA",
+      "method": "Genome sequencing",
+      "year": 2017,
+      "url": "https://doi.org/10.1128/genomeA.01185-17",
+      "status": "verified"
     }
   }
 }

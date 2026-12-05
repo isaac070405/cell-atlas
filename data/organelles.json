@@ -128,15 +128,19 @@
       "zh-Hant": "粒線體 DNA"
      },
      "text": {
-      "en": "Small circular genome in the matrix.",
-      "zh-Hant": "基質內嘅小型環狀基因組。"
-     }
+      "en": "Small circular genome in the matrix. The 751-NA neuroblastoma line genome (GenBank MF737176.1) is 16,566 bp with 13 protein-coding genes, 2 rRNAs and 22 tRNAs and a 1,136 bp D-loop. Counted from the record, the sequence strand is 30.8% A, 31.3% C, 13.1% G and 24.7% T (44.4% G+C). The 13 proteins are all respiratory chain or ATP synthase subunits.",
+      "zh-Hant": "基質內嘅細小環狀基因組。751-NA 神經母細胞瘤細胞株嘅基因組（GenBank MF737176.1）長 16,566 bp，有 13 個蛋白質編碼基因、2 條 rRNA、22 條 tRNA，同 1,136 bp 嘅 D 環。按記錄計算，序列股為 30.8% A、31.3% C、13.1% G、24.7% T（G+C 44.4%）。13 個蛋白質全部係呼吸鏈或 ATP 合成酶亞基。"
+     },
+     "cite": [
+      "zhang-2017"
+     ]
     }
    ],
    "cites": [
     "guo-2017",
     "callegari-2025",
-    "sun-2025"
+    "sun-2025",
+    "zhang-2017"
    ]
   },
   {
