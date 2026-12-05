@@ -448,6 +448,20 @@ export async function createTissueView(host, { onPick, elements }) {
       group.children.forEach(ch => ch.position.sub(mid));   // centre on the particle
     },
 
+    // Cell death complex: Apaf-1 apoptosome with cytochrome c (PDB 3JBT) beside the p53 core domain tetramer on the BAX response element (PDB 4HJE), 1 unit = 100 angstrom (data/cell-death-model.json)
+    'cell-death'(model) {
+      const cd = model.cloud, K = 0.01, o = new THREE.Object3D();
+      const dots = (pts, rad, color, part) => {
+        const im = new THREE.InstancedMesh(new THREE.SphereGeometry(rad, 8, 6), new THREE.MeshStandardMaterial({ color, roughness: 0.5 }), pts.length);
+        pts.forEach((p, k) => { o.position.set(p[0] * K, p[1] * K, p[2] * K); o.updateMatrix(); im.setMatrixAt(k, o.matrix); });
+        im.userData.part = part; im.userData.base = 1; group.add(im); meshes.push(im);
+      };
+      dots(cd.cloud.apaf1, 0.04, '#4B6CB7', 'apaf1'); dots(cd.cloud.cytc, 0.055, '#C0392B', 'cytc'); dots(cd.cloud.p53, 0.035, '#E08A2E', 'p53');
+      tube(cd.cloud.dna1.map(p => p.map(x => x * K)), 0.05, '#2E7D32', 'dna'); tube(cd.cloud.dna2.map(p => p.map(x => x * K)), 0.05, '#7BB661', 'dna');
+      const box = new THREE.Box3().setFromObject(group), mid = box.getCenter(V(0, 0, 0));
+      group.children.forEach(ch => ch.position.sub(mid));
+    },
+
     microfilament() {   // two strands of beads twisted into a double helix
       const n = 46, R = 0.34, step = 0.17, strand = off => Array.from({ length: n }, (_, k) => { const a = k * 0.55 + off; return V(Math.cos(a) * R, (k - n / 2) * step * 0.55 * 1.0, Math.sin(a) * R); });
       for (const off of [0, Math.PI]) strand(off).forEach((p, k) => ball(p.toArray(), 0.16, '#D9534F', 'actin'));

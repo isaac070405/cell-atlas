@@ -404,6 +404,84 @@
    ]
   },
   {
+   "id": "cell-death",
+   "cites": [
+    "zhou-2015",
+    "chen-2013"
+   ],
+   "name": {
+    "en": "Cell death complex (p53 and apoptosome)",
+    "zh-Hant": "細胞死亡複合體（p53 與凋亡體）"
+   },
+   "summary": {
+    "en": "Two steps of one cell death pathway, drawn from deposited coordinates: the p53 core domain tetramer on the BAX response element DNA (PDB 4HJE, X-ray 1.9 Å) and the human Apaf-1 apoptosome with seven cytochrome c (PDB 3JBT, cryo-EM 3.8 Å). Dots are thinned Cα positions and the DNA is traced through its C4′ atoms. Schematic: the two entries are separate structures placed side by side (apoptosome about 30 nm across, p53–DNA about 9 nm long), not a physical complex, and neither entry holds caspase-9.",
+    "zh-Hant": "同一條細胞死亡途徑嘅兩個步驟，按已公布座標繪製：p53 核心結構域四聚體結合 BAX 反應元件 DNA（PDB 4HJE，X 射線 1.9 Å），以及人類 Apaf-1 凋亡體連七個細胞色素 c（PDB 3JBT，冷凍電鏡 3.8 Å）。點為抽稀後嘅 Cα 位置，DNA 以 C4′ 原子連線。此為示意圖：兩個條目係獨立結構並排放置（凋亡體闊約 30 nm，p53–DNA 長約 9 nm），並非真實複合體，兩個條目內亦冇 caspase-9。"
+   },
+   "parts": [
+    {
+     "id": "apaf1",
+     "color": "#4B6CB7",
+     "name": {
+      "en": "Apaf-1 (7 chains)",
+      "zh-Hant": "Apaf-1（7 條鏈）"
+     },
+     "text": {
+      "en": "Seven Apaf-1 chains (8,008 modelled residues) form the wheel-shaped apoptosome. The 3JBT structure shows how cytochrome c and dATP activate Apaf-1. Dots are 700 thinned Cα positions.",
+      "zh-Hant": "七條 Apaf-1 鏈（已建模 8,008 個殘基）組成輪狀凋亡體。3JBT 結構顯示細胞色素 c 同 dATP 點樣活化 Apaf-1。圖中點為抽稀後嘅 700 個 Cα 位置。"
+     },
+     "cite": [
+      "zhou-2015"
+     ]
+    },
+    {
+     "id": "cytc",
+     "color": "#C0392B",
+     "name": {
+      "en": "Cytochrome c (7 chains)",
+      "zh-Hant": "細胞色素 c（7 條鏈）"
+     },
+     "text": {
+      "en": "One cytochrome c is bound to each Apaf-1 (728 modelled residues, 140 thinned Cα dots). Each carries one heme iron, and each Apaf-1 also holds one Mg²⁺ in the entry.",
+      "zh-Hant": "每個 Apaf-1 結合一個細胞色素 c（已建模 728 個殘基，140 個抽稀 Cα 點）。每個帶有一個血紅素鐵，條目內每個 Apaf-1 亦帶一個 Mg²⁺。"
+     },
+     "cite": [
+      "zhou-2015"
+     ]
+    },
+    {
+     "id": "p53",
+     "color": "#E08A2E",
+     "name": {
+      "en": "p53 core domain (4 chains)",
+      "zh-Hant": "p53 核心結構域（4 條鏈）"
+     },
+     "text": {
+      "en": "Four p53 core domains (800 modelled residues, 300 thinned Cα dots) bound to DNA, each with a Zn²⁺ ion. This is the DNA-binding step of the pathway.",
+      "zh-Hant": "四個 p53 核心結構域（已建模 800 個殘基，300 個抽稀 Cα 點）結合 DNA，每個帶一個 Zn²⁺ 離子。此為途徑中嘅 DNA 結合步驟。"
+     },
+     "cite": [
+      "chen-2013"
+     ]
+    },
+    {
+     "id": "dna",
+     "color": "#2E7D32",
+     "name": {
+      "en": "BAX response element DNA",
+      "zh-Hant": "BAX 反應元件 DNA"
+     },
+     "text": {
+      "en": "Two 21-nucleotide strands carrying the p53 response element of the BAX gene (C4′ trace). BAX protein permeabilises the mitochondrial outer membrane; see the Bcl-2 family structure 2IMS.",
+      "zh-Hant": "兩條各 21 個核苷酸嘅 DNA 鏈，帶有 BAX 基因嘅 p53 反應元件（C4′ 連線）。BAX 蛋白令粒線體外膜通透，見 Bcl-2 家族結構 2IMS。"
+     },
+     "link": "pdb:2IMS",
+     "cite": [
+      "chen-2013"
+     ]
+    }
+   ]
+  },
+  {
    "id": "golgi",
    "compartment": "golgi",
    "name": {

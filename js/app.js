@@ -25,11 +25,12 @@ function bootFailed(err) {
 let data;
 try {
   data = await Promise.all([
-    load('data/catalog.json'), load('data/citations.json'), load('data/links.json'), load('data/tour-points.json'), load('data/anatomy.json'), load('data/tissues.json'), load('data/organelles.json'), load('data/atoms.json'), load('data/protein-location.json'), load('data/atlas-tables.json'), load('data/ribosome-model.json'), load('data/bcl2-compare.json'),
+    load('data/catalog.json'), load('data/citations.json'), load('data/links.json'), load('data/tour-points.json'), load('data/anatomy.json'), load('data/tissues.json'), load('data/organelles.json'), load('data/atoms.json'), load('data/protein-location.json'), load('data/atlas-tables.json'), load('data/ribosome-model.json'), load('data/cell-death-model.json'), load('data/bcl2-compare.json'),
   ]);
 } catch (err) { bootFailed(err); throw err; }
-const [catalog, { citations }, links, tours, anatomy, tissues, organelles, atoms, ploc, atlas, ribosome, bcl2] = data;
+const [catalog, { citations }, links, tours, anatomy, tissues, organelles, atoms, ploc, atlas, ribosome, cellDeath, bcl2] = data;
 organelles.models.find(m => m.id === 'ribosome').cloud = ribosome;
+organelles.models.find(m => m.id === 'cell-death').cloud = cellDeath;
 // Genes the Atlas grades below Approved stay in the file with `used: false` and are not shown
 ploc.unused = Object.fromEntries(Object.entries(ploc.genes).filter(([, e]) => e.used === false));
 ploc.genes = Object.fromEntries(Object.entries(ploc.genes).filter(([, e]) => e.used !== false));
@@ -346,10 +347,11 @@ function render(s) {
     $('vp-compare').innerHTML = renderCompare(s);
   } else {
     $('vp-empty').innerHTML = html(A ? 'moduleA.empty' : C ? 'moduleC.empty' : T ? 'moduleT.empty' : O ? 'moduleO.empty' : M ? 'moduleM.empty' : 'moduleB.empty');
-    $('vp-queue').innerHTML = T ? tissueQueue(s) : C || P ? partsFor(s.level).map(p => `<li><button data-kind="part" data-id="${p.id}" aria-pressed="${p.id === s.anat}"><span>${html(p.name)}</span></button></li>`).join('') : (A ? catalog.cells : catalog.structures).map(item => {
+    $('vp-queue').innerHTML = T ? tissueQueue(s) : C || P ? partsFor(s.level).map(p => `<li><button data-kind="part" data-id="${p.id}" aria-pressed="${p.id === s.anat}"><span>${html(p.name)}</span></button></li>`).join('') : (A ? catalog.cells : catalog.structures).map((item, i, all) => {
       const kind = A ? 'cell' : 'pdb';
       const on = A ? item.id === s.cell : item.id === s.pdb;
-      return `<li><button data-kind="${kind}" data-id="${item.id}" aria-pressed="${on}"${A ? ` style="--k:var(--kind-${item.kind ?? 'animal'})"` : ''}>
+      const head = !A && item.group && item.group !== all[i - 1]?.group ? `<li class="queue-group"><h3>${html('section.' + item.group)}</h3></li>` : '';   // a structure with a group opens a titled section
+      return `${head}<li><button data-kind="${kind}" data-id="${item.id}" aria-pressed="${on}"${A ? ` style="--k:var(--kind-${item.kind ?? 'animal'})"` : ''}>
         ${A ? '' : `<span class="id">${item.id}</span>`}<span>${html(item.name)}</span></button></li>`;
     }).join('');
   }

@@ -808,6 +808,10 @@
     "onboard.try.pdb": {
       "en": "Complex I (5XTD)",
       "zh-Hant": "Complex I（5XTD）"
+    },
+    "section.transport": {
+      "en": "Primary transport proteins",
+      "zh-Hant": "主要運輸蛋白"
     }
   }
 }
