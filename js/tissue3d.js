@@ -357,6 +357,15 @@ export async function createTissueView(host, { onPick, elements }) {
         c.rotation.z = Math.PI / 2; c.position.set(-1.6 + k * 0.53, (k % 2 ? 0.14 : -0.14), 0); c.scale.set(1, 1, 1);
       }
       const dna = put(new THREE.TorusGeometry(0.2, 0.04, 8, 24), '#3B4F9C', 'mtdna'); dna.position.set(0.5, -0.15, 0.2); dna.rotation.set(1, 0.4, 0);
+      // Not to scale: TOM-VDAC2-PINK1 on the outer membrane, MPC dimers and the I2III2IV2 megacomplex on the inner membrane
+      for (const dx of [-0.17, 0.17]) { const t = put(new THREE.CylinderGeometry(0.11, 0.11, 0.07, 20), '#6F7FC0', 'tom'); t.position.set(-0.7 + dx, 1.02, 0); }   // two TOM core complexes
+      put(new THREE.CylinderGeometry(0.07, 0.07, 0.07, 16), '#5FA8A0', 'tom').position.set(-0.7, 1.02, 0.17);   // VDAC2
+      put(new THREE.CylinderGeometry(0.07, 0.07, 0.07, 16), '#5FA8A0', 'tom').position.set(-0.7, 1.02, -0.17);
+      ball([-0.7, 1.11, 0], 0.1, '#E48FB4', 'tom', [1.9, 0.8, 1]);   // PINK1 dimer on the cytosolic face
+      for (const dz of [-0.05, 0.05]) { const r = put(new THREE.CylinderGeometry(0.025, 0.025, 0.14, 8), dz < 0 ? '#3FA34D' : '#2FA7C9', 'mpc'); r.position.set(0.9, 0.88, dz); }   // MPC1 and MPC2
+      const mc = (p, r, color, sc) => ball(p, r, color, 'megacomplex', sc);
+      mc([0.2, -0.86, 0], 0.09, '#E08A2E', [1, 0.8, 1.4]);   // CIII dimer in the centre
+      for (const s of [-1, 1]) { mc([0.2 + s * 0.2, -0.86, 0.17], 0.09, '#4E6FB8', [1.6, 0.8, 1]); mc([0.2 + s * 0.2, -0.86, -0.17], 0.07, '#C0398B', [1.2, 0.8, 1]); }   // two CI and two CIV around it
     },
 
     nucleus() {
@@ -416,7 +425,7 @@ export async function createTissueView(host, { onPick, elements }) {
       for (let i = 0; i < 40; i++) { const v = V(r() - 0.5, r() - 0.5, r() - 0.5).normalize().multiplyScalar(0.6 + r() * 0.5); ball(v.toArray(), 0.05, '#A8D5D5', 'matrix'); }
     },
 
-    // Ribosome: coordinates of the human 80S ribosome (PDB 4UG0), thinned, 1 unit = 100 angstrom (data/ribosome-model.json)
+    // Ribosome: coordinates of the human 80S ribosome (PDB 8QOI), thinned, with all ions and modified nucleotides, 1 unit = 100 angstrom (data/ribosome-model.json)
     ribosome(model) {
       const rb = model.cloud, K = 0.01, o = new THREE.Object3D();
       const dots = (pts, rad, color, part) => {
@@ -433,8 +442,24 @@ export async function createTissueView(host, { onPick, elements }) {
       dots(rb.cloud['large-protein'], 0.04, '#9DB9E6', 'proteins'); dots(rb.cloud['small-protein'], 0.04, '#F0CF86', 'proteins');
       dots(rb.cloud['large-rrna5'], 0.05, '#8E4A9C', 'cp'); dots(rb.cloud['large-rrna58'], 0.05, '#8E4A9C', 'cp');
       tube(rb.cloud.trna.map(p => p.map(x => x * K)), 0.045, '#C0392B', 'trna');
+      dots(rb.ions.mg, 0.035, '#3FA34D', 'ions'); dots(rb.ions.k, 0.045, '#C2399B', 'ions'); dots(rb.ions.zn, 0.055, '#D62828', 'ions');
+      dots([...rb.mods.ome.large, ...rb.mods.ome.small], 0.032, '#00A6A6', 'ome'); dots([...rb.mods.psi.large, ...rb.mods.psi.small], 0.032, '#F28C28', 'psi');
       const box = new THREE.Box3().setFromObject(group), mid = box.getCenter(V(0, 0, 0));
       group.children.forEach(ch => ch.position.sub(mid));   // centre on the particle
+    },
+
+    // Cell death complex: Apaf-1 apoptosome with cytochrome c (PDB 3JBT) beside the p53 core domain tetramer on the BAX response element (PDB 4HJE), 1 unit = 100 angstrom (data/cell-death-model.json)
+    'cell-death'(model) {
+      const cd = model.cloud, K = 0.01, o = new THREE.Object3D();
+      const dots = (pts, rad, color, part) => {
+        const im = new THREE.InstancedMesh(new THREE.SphereGeometry(rad, 8, 6), new THREE.MeshStandardMaterial({ color, roughness: 0.5 }), pts.length);
+        pts.forEach((p, k) => { o.position.set(p[0] * K, p[1] * K, p[2] * K); o.updateMatrix(); im.setMatrixAt(k, o.matrix); });
+        im.userData.part = part; im.userData.base = 1; group.add(im); meshes.push(im);
+      };
+      dots(cd.cloud.apaf1, 0.04, '#4B6CB7', 'apaf1'); dots(cd.cloud.cytc, 0.055, '#C0392B', 'cytc'); dots(cd.cloud.p53, 0.035, '#E08A2E', 'p53');
+      tube(cd.cloud.dna1.map(p => p.map(x => x * K)), 0.05, '#2E7D32', 'dna'); tube(cd.cloud.dna2.map(p => p.map(x => x * K)), 0.05, '#7BB661', 'dna');
+      const box = new THREE.Box3().setFromObject(group), mid = box.getCenter(V(0, 0, 0));
+      group.children.forEach(ch => ch.position.sub(mid));
     },
 
     microfilament() {   // two strands of beads twisted into a double helix

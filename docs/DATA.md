@@ -11,7 +11,7 @@ Names and long text use an object with `en` and `zh-Hant` keys. Write Traditiona
 | `compartments` | One entry per organelle: `id`, colour `token` (a CSS variable from `css/tokens.css`), `name`, and `sizes[]` with a `cite` and a `text` |
 | `compareRows`, `compareColumns`, `muscleTypes` | Layout of the compare view |
 | `cells` | Nine cells (six with volume fractions, plus the general eukaryotic cell, E. coli and bacteriophage T4 as schematic models): `id`, `kind` (`animal`, `plant`, `bacterial`, `virus`), `name`, `release`, `species`, `basis`, `data` (a citation id), `fractions[]` |
-| `structures` | Molecular structures: `id` (PDB ID), `name`, `method`, `from`, `release`, `cite` |
+| `structures` | Molecular structures: `id` (PDB ID), `name`, `method`, `from`, `release`, `cite`, and an optional `group` (for example `transport`) that opens a titled section in the Complex queue; the title is the `section.<group>` string in `i18n.json` |
 
 Rules for `fractions[]`:
 - `value` is a percentage, or a range `[low, high]`.
@@ -42,8 +42,13 @@ Two Human Protein Atlas tables (version 26.0), built by `scripts/build-atlas-tab
 
 ## `ribosome-model.json`
 
-Point cloud and subunit axes of the human 80S ribosome (PDB 4UG0, Khatter 2015, model 1, angstrom) for the Ribosome model in `organelles.json`, built by `scripts/build-ribosome-model.py` from https://files.rcsb.org/download/4UG0.cif. `subunits.large` and `subunits.small` give the centroid, principal axes and half-extents of the C4′ and Cα positions. `cloud` holds thinned points per component (28S, 5.8S, 5S and 18S rRNA, 60S and 40S proteins, E-site tRNA). `counts` are the modelled nucleotides and residues before thinning.
+Point cloud and subunit axes of the human 80S ribosome (PDB 8QOI, Holvec 2024, 1.9 Å, model 1, angstrom) for the Ribosome model in `organelles.json`, built by `scripts/build-ribosome-model.py` from https://files.rcsb.org/download/8QOI.cif and https://files.rcsb.org/download/4UG0.cif. `subunits.large` and `subunits.small` give the centroid, principal axes and half-extents of the C4′ and Cα positions. `cloud` holds thinned points per component (28S, 5.8S, 5S and 18S rRNA, 60S and 40S proteins, E-site tRNA). `ions` holds every Mg²⁺ (`mg`), K⁺ (`k`) and Zn²⁺ (`zn`) position. `mods` holds the C4′ position of every 2′-O-methylated nucleotide (`ome`), pseudouridine (`psi`) and base-modified nucleotide (`base`), split by `large` and `small` subunit. `counts` are the modelled nucleotides, residues, ions and modified nucleotides before thinning.
 
+8QOI has no tRNA, so the E-site tRNA of 4UG0 (`citeTrna`) is moved into the 8QOI frame by fitting 2,400 rRNA C4′ atoms of each particle (5 Å root-mean-square). The 4UG0 coordinates are only read for that tRNA.
+
+## `cell-death-model.json`
+
+Point clouds for the Cell death complex model in `organelles.json`, built by `scripts/build-cell-death-model.py` from https://files.rcsb.org/download/3JBT.cif (human Apaf-1 apoptosome with cytochrome c, Zhou 2015) and https://files.rcsb.org/download/4HJE.cif (p53 core domain on the BAX response element, Chen 2013). `cloud.apaf1` and `cloud.cytc` hold thinned Cα positions of the seven Apaf-1 and seven cytochrome c chains, centred with the seven-fold axis along z. `cloud.p53` holds thinned Cα positions of the four p53 core domains, and `cloud.dna1` and `cloud.dna2` the C4′ positions of the two DNA strands in chain order, turned so the DNA axis lies along x and set beside the apoptosome. `counts` are the modelled residues and nucleotides before thinning and `size` is the extent in angstrom. The two entries are separate structures, not a physical complex.
 ## `tour-points.json`
 
 Preset views for Module B (5XTD, 4UG0, 1TQN, 1ZUM, 1MAZ, 1G5M, 2IMS, 1F16, 2PQK, 1CAG), keyed by PDB ID. Each point has `id`, `label`, `kind`, `comp`, `chain`, `subunit`, `xyz` (Å in the deposited frame, model 1), `basis` and `select` (a Mol* locus). `basis` is `computed` (read from deposited coordinates) or `literature` (stated in the cited paper). Each structure carries a `cite`.

@@ -31,8 +31,8 @@
     "guo-2017": {
       "source": "Guo et al. (2017) Cell 170:1247–1257",
       "detail": {
-        "en": "Human respiratory chain Complex I, PDB 5XTD, EMDB EMD-6773",
-        "zh-Hant": "人類呼吸鏈 Complex I，PDB 5XTD，EMDB EMD-6773"
+        "en": "Human respiratory chain: Complex I PDB 5XTD (EMDB EMD-6773), SCI₁III₂IV₁ (3.9 Å) and megacomplex I₂III₂IV₂ (17.4 Å)",
+        "zh-Hant": "人類呼吸鏈：Complex I PDB 5XTD（EMDB EMD-6773）、SCI₁III₂IV₁（3.9 Å）及巨型複合體 I₂III₂IV₂（17.4 Å）"
       },
       "species": "Human",
       "method": "Cryo-EM, 3.7 Å",
@@ -1205,6 +1205,163 @@
       "url": "https://www.uniprot.org/uniprotkb?query=xref:pdb-4UG0",
       "status": "verified",
       "note": "Fetched from rest.uniprot.org on 2026-11-28 (release not recorded). Licence CC BY 4.0. 75 proteins are listed for 4UG0. RPL41 (chain Ln, named eS32 in the current nomenclature but lettered L in the entry) is left grey because the two conventions disagree. Proteins UniProt does not link to 4UG0 also stay grey."
+    },
+    "holvec-2024": {
+      "source": "Holvec et al. (2024) Nat Struct Mol Biol 31:1251–1264",
+      "detail": {
+        "en": "Human 80S ribosome, PDB 8QOI (EMDB-18539): ions, 2′-O-methylation, pseudouridine and base modifications",
+        "zh-Hant": "人類 80S 核糖體，PDB 8QOI（EMDB-18539）：離子、2′-O-甲基化、假尿苷及鹼基修飾"
+      },
+      "species": "Human (HeLa)",
+      "method": "Cryo-EM, average 1.9 Å",
+      "year": 2024,
+      "url": "https://www.rcsb.org/structure/8QOI",
+      "status": "verified"
+    },
+    "vanden-broeck-2023": {
+      "source": "Vanden Broeck & Klinge (2023) bioRxiv 2023.03.14.532478 (preprint)",
+      "detail": {
+        "en": "Principles of human pre-60S biogenesis: 5S RNP rotation and ITS2 processing in nuclear pre-60S particles",
+        "zh-Hant": "人類 pre-60S 生物生成原理：核內 pre-60S 顆粒嘅 5S RNP 旋轉與 ITS2 加工"
+      },
+      "species": "Human",
+      "method": "Cryo-EM, 2.5–3.2 Å",
+      "year": 2023,
+      "url": "https://doi.org/10.1101/2023.03.14.532478",
+      "status": "verified"
+    },
+    "callegari-2025": {
+      "source": "Callegari et al. (2025) Science 388",
+      "detail": {
+        "en": "Structure of human PINK1 at a mitochondrial TOM-VDAC array, PDB 9EIH (EMDB-48083), import-stalled PINK1 TOM complex",
+        "zh-Hant": "人類 PINK1 在粒線體 TOM-VDAC 陣列上嘅結構，PDB 9EIH（EMDB-48083），輸入停滯嘅 PINK1 TOM 複合體"
+      },
+      "species": "Human",
+      "method": "Cryo-EM, 3.1 Å",
+      "year": 2025,
+      "url": "https://doi.org/10.1126/science.adu6445",
+      "status": "verified"
+    },
+    "sun-2025": {
+      "source": "Sun et al. (2025) Nat Commun 16:6700",
+      "detail": {
+        "en": "Structure of human mitochondrial pyruvate carrier MPC1 and MPC2 complex (PubMed 40691140)",
+        "zh-Hant": "人類粒線體丙酮酸載體 MPC1 與 MPC2 複合體嘅結構（PubMed 40691140）"
+      },
+      "species": "Human",
+      "method": "Cryo-EM",
+      "year": 2025,
+      "url": "https://doi.org/10.1038/s41467-025-61939-z",
+      "status": "verified"
+    },
+    "zhang-2017": {
+      "source": "Zhang et al. (2017) Genome Announc 5(46):e01185-17",
+      "detail": {
+        "en": "Complete mitochondrial genome of the human neuroblastoma cell line 751-NA, GenBank MF737176.1, 16,566 bp (PubMed 29146848)",
+        "zh-Hant": "人類神經母細胞瘤細胞株 751-NA 嘅完整粒線體基因組，GenBank MF737176.1，16,566 bp（PubMed 29146848）"
+      },
+      "species": "Human",
+      "cellType": "Neuroblastoma cell line 751-NA",
+      "method": "Genome sequencing",
+      "year": 2017,
+      "url": "https://doi.org/10.1128/genomeA.01185-17",
+      "status": "verified"
+    },
+    "giachin-2016": {
+      "source": "Giachin et al. (2016) Front Mol Biosci 3:43",
+      "detail": {
+        "en": "Dynamics of human mitochondrial complex I assembly: implications for neurodegenerative diseases (review); Figure 1 uses the bovine heart cryo-EM model, PDB 4UQ8",
+        "zh-Hant": "人類粒線體複合體 I 組裝嘅動態：與神經退行性疾病嘅關係（綜述）；圖 1 採用牛心冷凍電鏡模型 PDB 4UQ8"
+      },
+      "species": "Human (review); bovine model",
+      "method": "Review",
+      "year": 2016,
+      "url": "https://doi.org/10.3389/fmolb.2016.00043",
+      "status": "verified"
+    },
+    "courbon-2022": {
+      "source": "Courbon & Rubinstein (2022) Front Microbiol 13:864006",
+      "detail": {
+        "en": "CryoEM reveals the complexity and diversity of ATP synthases (review, CC BY 4.0); rotary mechanism from Bacillus PS3 structures 6N2Y, 6N30, 6N2Z, 7L1R, 7L1Q (PubMed 35783400)",
+        "zh-Hant": "冷凍電鏡揭示 ATP 合成酶嘅複雜性同多樣性（綜述，CC BY 4.0）；旋轉機制取自芽孢桿菌 PS3 結構 6N2Y、6N30、6N2Z、7L1R、7L1Q（PubMed 35783400）"
+      },
+      "species": "Bacillus PS3 (structures)",
+      "method": "Review of cryo-EM structures",
+      "year": 2022,
+      "url": "https://doi.org/10.3389/fmicb.2022.864006",
+      "status": "verified"
+    },
+    "shaanan-1983": {
+      "source": "Shaanan (1983) J Mol Biol 171:31–59",
+      "detail": {
+        "en": "Human oxyhemoglobin, PDB 1HHO (PubMed 6644819)",
+        "zh-Hant": "人類氧合血紅蛋白，PDB 1HHO（PubMed 6644819）"
+      },
+      "species": "Human",
+      "method": "X-ray, 2.1 Å",
+      "year": 1983,
+      "url": "https://doi.org/10.1016/S0022-2836(83)80313-1",
+      "status": "verified"
+    },
+    "fermi-1984": {
+      "source": "Fermi et al. (1984) J Mol Biol 175:159–174",
+      "detail": {
+        "en": "Human deoxyhemoglobin, PDB 2HHB (PubMed 6726807)",
+        "zh-Hant": "人類去氧血紅蛋白，PDB 2HHB（PubMed 6726807）"
+      },
+      "species": "Human",
+      "method": "X-ray, 1.74 Å",
+      "year": 1984,
+      "url": "https://doi.org/10.1016/0022-2836(84)90472-8",
+      "status": "verified"
+    },
+    "hempstead-1997": {
+      "source": "Hempstead et al. (1997) J Mol Biol 268:424–448",
+      "detail": {
+        "en": "Recombinant human H ferritin, PDB 2FHA (PubMed 9159481)",
+        "zh-Hant": "重組人類鐵蛋白 H 鏈，PDB 2FHA（PubMed 9159481）"
+      },
+      "species": "Human",
+      "method": "X-ray, 1.9 Å",
+      "year": 1997,
+      "url": "https://doi.org/10.1006/jmbi.1997.0970",
+      "status": "verified"
+    },
+    "wang-2006": {
+      "source": "Wang et al. (2006) Acta Crystallogr D 62:800–806",
+      "detail": {
+        "en": "Human ferritin L chain, PDB 2FFX (PubMed 16790936)",
+        "zh-Hant": "人類鐵蛋白 L 鏈，PDB 2FFX（PubMed 16790936）"
+      },
+      "species": "Human",
+      "method": "X-ray, 1.9 Å",
+      "year": 2006,
+      "url": "https://doi.org/10.1107/S0907444906018294",
+      "status": "verified"
+    },
+    "zhou-2015": {
+      "source": "Zhou et al. (2015) Genes Dev 29:2349–2361",
+      "detail": {
+        "en": "Apaf-1 apoptosome with cytochrome c and dATP, PDB 3JBT (PubMed 26543158)",
+        "zh-Hant": "Apaf-1 凋亡體與細胞色素 c 及 dATP，PDB 3JBT（PubMed 26543158）"
+      },
+      "species": "Human",
+      "method": "Cryo-EM, 3.8 Å",
+      "year": 2015,
+      "url": "https://doi.org/10.1101/gad.272278.115",
+      "status": "verified"
+    },
+    "chen-2013": {
+      "source": "Chen et al. (2013) Nucleic Acids Res 41:8368–8376",
+      "detail": {
+        "en": "p53 core domain bound to the BAX response element, PDB 4HJE (PubMed 23836939)",
+        "zh-Hant": "p53 核心結構域結合 BAX 反應元件，PDB 4HJE（PubMed 23836939）"
+      },
+      "species": "Human",
+      "method": "X-ray, 1.9 Å",
+      "year": 2013,
+      "url": "https://doi.org/10.1093/nar/gkt584",
+      "status": "verified"
     }
   }
 }

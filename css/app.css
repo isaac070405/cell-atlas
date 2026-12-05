@@ -92,6 +92,8 @@ html[data-lang="both"] .ruler-bands button { line-height: 1.1; padding-top: 2px;
 .queue button[aria-pressed="true"] > span:last-child { text-decoration: underline; text-underline-offset: 3px; }
 .queue button[aria-pressed="true"] { border-color: var(--select); box-shadow: inset 3px 0 0 var(--select); }
 .queue .id { font: 500 13px/1 var(--font-label); color: var(--stain); }
+.queue .queue-group { flex-basis: 100%; margin-top: var(--s3); padding-top: var(--s2); border-top: 1px solid var(--rule); }
+.queue .queue-group h3 { margin: 0; font: 500 13px/1.2 var(--font-label); color: var(--ink-soft); text-transform: uppercase; letter-spacing: 0.04em; }
 .schematic { position: absolute; right: calc(var(--s5) + var(--s3)); bottom: calc(var(--s5) + var(--s2)); margin: 0; font: 11px/1 var(--font-label); color: var(--ink-soft); }
 
 /* Panels */
