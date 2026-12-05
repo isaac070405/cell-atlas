@@ -1205,6 +1205,30 @@
       "url": "https://www.uniprot.org/uniprotkb?query=xref:pdb-4UG0",
       "status": "verified",
       "note": "Fetched from rest.uniprot.org on 2026-11-28 (release not recorded). Licence CC BY 4.0. 75 proteins are listed for 4UG0. RPL41 (chain Ln, named eS32 in the current nomenclature but lettered L in the entry) is left grey because the two conventions disagree. Proteins UniProt does not link to 4UG0 also stay grey."
+    },
+    "holvec-2024": {
+      "source": "Holvec et al. (2024) Nat Struct Mol Biol 31:1251–1264",
+      "detail": {
+        "en": "Human 80S ribosome, PDB 8QOI (EMDB-18539): ions, 2′-O-methylation, pseudouridine and base modifications",
+        "zh-Hant": "人類 80S 核糖體，PDB 8QOI（EMDB-18539）：離子、2′-O-甲基化、假尿苷及鹼基修飾"
+      },
+      "species": "Human (HeLa)",
+      "method": "Cryo-EM, average 1.9 Å",
+      "year": 2024,
+      "url": "https://www.rcsb.org/structure/8QOI",
+      "status": "verified"
+    },
+    "vanden-broeck-2023": {
+      "source": "Vanden Broeck & Klinge (2023) bioRxiv 2023.03.14.532478 (preprint)",
+      "detail": {
+        "en": "Principles of human pre-60S biogenesis: 5S RNP rotation and ITS2 processing in nuclear pre-60S particles",
+        "zh-Hant": "人類 pre-60S 生物生成原理：核內 pre-60S 顆粒嘅 5S RNP 旋轉與 ITS2 加工"
+      },
+      "species": "Human",
+      "method": "Cryo-EM, 2.5–3.2 Å",
+      "year": 2023,
+      "url": "https://doi.org/10.1101/2023.03.14.532478",
+      "status": "verified"
     }
   }
 }

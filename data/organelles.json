@@ -209,8 +209,8 @@
     "zh-Hant": "核糖體（80S）"
    },
    "summary": {
-    "en": "Two-subunit machine that reads mRNA and builds proteins. Drawn from the deposited coordinates of the human 80S ribosome (PDB 4UG0, cryo-EM 3.6 Å): dots are thinned RNA (C4′) and protein (Cα) positions, ellipsoids are the principal-axis extent of each subunit (60S about 27 × 29 × 20 nm, 40S about 27 × 19 × 13 nm). Schematic: orientation is the deposited frame and no mRNA is modelled.",
-    "zh-Hant": "由兩個亞基組成、讀取 mRNA 並合成蛋白質嘅機器。按人類 80S 核糖體（PDB 4UG0，冷凍電鏡 3.6 Å）已公布嘅座標繪製：點為抽稀後嘅 RNA（C4′）同蛋白質（Cα）位置，橢球為各亞基沿主軸嘅範圍（60S 約 27 × 29 × 20 nm，40S 約 27 × 19 × 13 nm）。此為示意圖：方向沿用已公布座標系，模型中冇 mRNA。"
+    "en": "Two-subunit machine that reads mRNA and builds proteins. Drawn from the deposited coordinates of the human 80S ribosome (PDB 8QOI, cryo-EM 1.9 Å): dots are thinned RNA (C4′) and protein (Cα) positions, ellipsoids are the principal-axis extent of each subunit (60S about 28 × 30 × 20 nm, 40S about 28 × 19 × 13 nm), and every Mg²⁺, K⁺ and Zn²⁺ ion and every 2′-O-methylated and pseudouridine nucleotide of the entry is marked. Schematic: orientation is the deposited frame, the E-site tRNA comes from PDB 4UG0 fitted into that frame, and no mRNA is modelled.",
+    "zh-Hant": "由兩個亞基組成、讀取 mRNA 並合成蛋白質嘅機器。按人類 80S 核糖體（PDB 8QOI，冷凍電鏡 1.9 Å）已公布嘅座標繪製：點為抽稀後嘅 RNA（C4′）同蛋白質（Cα）位置，橢球為各亞基沿主軸嘅範圍（60S 約 28 × 30 × 20 nm，40S 約 28 × 19 × 13 nm），並標出此條目內每個 Mg²⁺、K⁺、Zn²⁺ 離子，以及每個 2′-O-甲基化同假尿苷核苷酸。此為示意圖：方向沿用已公布座標系，E 位點 tRNA 取自 PDB 4UG0 並擬合入該座標系，模型中冇 mRNA。"
    },
    "parts": [
     {
@@ -221,8 +221,8 @@
       "zh-Hant": "大亞基（60S）"
      },
      "text": {
-      "en": "Holds the peptidyl transferase centre that joins amino acids. In 4UG0 it has 3 rRNAs (28S, 5.8S, 5S) and 43 proteins, with 3,776 modelled 28S nucleotides.",
-      "zh-Hant": "含有連接胺基酸嘅肽基轉移酶中心。4UG0 內有 3 條 rRNA（28S、5.8S、5S）同 43 個蛋白質，28S 已建模 3,776 個核苷酸。"
+      "en": "Holds the peptidyl transferase centre that joins amino acids. In 8QOI it has 3 rRNAs (28S, 5.8S, 5S) and 42 proteins, with 3,773 modelled 28S nucleotides.",
+      "zh-Hant": "含有連接胺基酸嘅肽基轉移酶中心。8QOI 內有 3 條 rRNA（28S、5.8S、5S）同 42 個蛋白質，28S 已建模 3,773 個核苷酸。"
      },
      "link": "pdb:4UG0"
     },
@@ -234,8 +234,8 @@
       "zh-Hant": "小亞基（40S）"
      },
      "text": {
-      "en": "Binds mRNA and checks codon–anticodon pairing. In 4UG0 it has the 18S rRNA (1,742 modelled nucleotides) and 33 proteins, RACK1 among them.",
-      "zh-Hant": "結合 mRNA 並檢查密碼子與反密碼子配對。4UG0 內有 18S rRNA（已建模 1,742 個核苷酸）同 33 個蛋白質，包括 RACK1。"
+      "en": "Binds mRNA and checks codon–anticodon pairing. In 8QOI it has the 18S rRNA (1,740 modelled nucleotides) and 33 proteins, RACK1 among them.",
+      "zh-Hant": "結合 mRNA 並檢查密碼子與反密碼子配對。8QOI 內有 18S rRNA（已建模 1,740 個核苷酸）同 33 個蛋白質，包括 RACK1。"
      },
      "link": "pdb:4UG0"
     },
@@ -247,8 +247,8 @@
       "zh-Hant": "核糖體 RNA（28S、18S）"
      },
      "text": {
-      "en": "RNA is the bulk of the particle and forms the scaffold of both subunits. Dots are 420 thinned C4′ positions of the 28S rRNA and 300 of the 18S rRNA.",
-      "zh-Hant": "RNA 佔顆粒大部分，構成兩個亞基嘅支架。圖中點為 28S rRNA 抽稀後嘅 420 個 C4′ 位置，同 18S rRNA 嘅 300 個。"
+      "en": "RNA is the bulk of the particle and forms the scaffold of both subunits. Dots are 420 thinned C4′ positions of the 28S rRNA and 300 of the 18S rRNA. The 18S and 28S rRNAs carry 12 base modifications (7 and 5) beside the marked 2′-O-methyl and pseudouridine sites.",
+      "zh-Hant": "RNA 佔顆粒大部分，構成兩個亞基嘅支架。圖中點為 28S rRNA 抽稀後嘅 420 個 C4′ 位置，同 18S rRNA 嘅 300 個。除標出嘅 2′-O-甲基同假尿苷位點外，18S 同 28S rRNA 另有 12 個鹼基修飾（分別 7 同 5 個）。"
      },
      "link": "pdb:4UG0"
     },
@@ -260,8 +260,8 @@
       "zh-Hant": "核糖體蛋白質"
      },
      "text": {
-      "en": "76 proteins, mostly on the outside of the RNA scaffold. Dots are 330 thinned Cα positions of the 60S proteins and 250 of the 40S (6,777 and 4,898 modelled).",
-      "zh-Hant": "76 個蛋白質，大多位於 RNA 支架外面。圖中點為 60S 蛋白質抽稀後嘅 330 個 Cα 位置，同 40S 嘅 250 個（已建模分別為 6,777 同 4,898 個）。"
+      "en": "75 proteins, mostly on the outside of the RNA scaffold. Dots are 330 thinned Cα positions of the 60S proteins and 250 of the 40S (6,556 and 4,884 modelled).",
+      "zh-Hant": "75 個蛋白質，大多位於 RNA 支架外面。圖中點為 60S 蛋白質抽稀後嘅 330 個 Cα 位置，同 40S 嘅 250 個（已建模分別為 6,556 同 4,884 個）。"
      },
      "link": "pdb:4UG0"
     },
@@ -273,10 +273,55 @@
       "zh-Hant": "5S 與 5.8S rRNA"
      },
      "text": {
-      "en": "The 5S rRNA sits in the central protuberance of the 60S; the 5.8S rRNA pairs with the 28S rRNA. Dots are 60 thinned C4′ positions of each (120 and 156 modelled nucleotides).",
-      "zh-Hant": "5S rRNA 位於 60S 嘅中央突起；5.8S rRNA 與 28S rRNA 配對。圖中點為兩者各抽稀後嘅 60 個 C4′ 位置（已建模分別為 120 同 156 個核苷酸）。"
+      "en": "The 5S rRNA sits in the central protuberance of the 60S; the 5.8S rRNA pairs with the 28S rRNA. Dots are 60 thinned C4′ positions of each (120 and 156 modelled nucleotides). During nuclear maturation of the pre-60S particle the 5S RNP rotates into this position, and only then does cleavage of internal transcribed spacer 2 free the mature 5.8S end.",
+      "zh-Hant": "5S rRNA 位於 60S 嘅中央突起；5.8S rRNA 與 28S rRNA 配對。圖中點為兩者各抽稀後嘅 60 個 C4′ 位置（已建模分別為 120 同 156 個核苷酸）。pre-60S 顆粒在核內成熟時，5S RNP 會旋轉到此位置，之後內部轉錄間隔區 2 被切開，才釋出成熟嘅 5.8S 末端。"
      },
      "link": "pdb:4UG0"
+    },
+    {
+     "id": "ions",
+     "color": "#3FA34D",
+     "name": {
+      "en": "Mg²⁺, K⁺ and Zn²⁺ ions",
+      "zh-Hant": "Mg²⁺、K⁺ 同 Zn²⁺ 離子"
+     },
+     "text": {
+      "en": "292 Mg²⁺ (green), 108 K⁺ (magenta) and 8 Zn²⁺ (red) in the 8QOI entry. Mg²⁺ ions sit in octahedral water shells between RNA phosphates and hold the rRNA fold. K⁺ ions have 6 to 8 coordinating atoms, one at the peptidyl transferase centre. The Zn²⁺ ions are held by four cysteines in 60S and 40S proteins.",
+      "zh-Hant": "8QOI 條目內有 292 個 Mg²⁺（綠）、108 個 K⁺（洋紅）同 8 個 Zn²⁺（紅）。Mg²⁺ 以八面體水合殼位於 RNA 磷酸基團之間，穩定 rRNA 摺疊。K⁺ 有 6 至 8 個配位原子，其中一個位於肽基轉移酶中心。Zn²⁺ 由 60S 同 40S 蛋白質內四個半胱胺酸固定。"
+     },
+     "cite": [
+      "holvec-2024"
+     ]
+    },
+    {
+     "id": "ome",
+     "color": "#00A6A6",
+     "name": {
+      "en": "2′-O-methylated nucleotides",
+      "zh-Hant": "2′-O-甲基化核苷酸"
+     },
+     "text": {
+      "en": "101 nucleotides carry a methyl group on the ribose 2′ oxygen: 62 in the 28S, 2 in the 5.8S and 37 in the 18S rRNA. They cluster around the peptidyl transferase and decoding centres, and few lie on the solvent side of the 60S.",
+      "zh-Hant": "101 個核苷酸嘅核糖 2′ 氧帶有甲基：28S 有 62 個，5.8S 有 2 個，18S rRNA 有 37 個。它們集中在肽基轉移酶中心同解碼中心周圍，60S 溶劑面上甚少。"
+     },
+     "cite": [
+      "holvec-2024"
+     ]
+    },
+    {
+     "id": "psi",
+     "color": "#F28C28",
+     "name": {
+      "en": "Pseudouridines",
+      "zh-Hant": "假尿苷"
+     },
+     "text": {
+      "en": "110 uridines are isomerised to pseudouridine: 58 in the 28S, 2 in the 5.8S and 50 in the 18S rRNA. Most carry a water molecule on the free N1 that bridges to a neighbouring phosphate, which stabilises U–A base pairs.",
+      "zh-Hant": "110 個尿苷異構化為假尿苷：28S 有 58 個，5.8S 有 2 個，18S rRNA 有 50 個。多數在游離嘅 N1 上結合一個水分子，橋接鄰近磷酸基團，穩定 U–A 鹼基對。"
+     },
+     "cite": [
+      "holvec-2024"
+     ]
     },
     {
      "id": "trna",
@@ -286,11 +331,16 @@
       "zh-Hant": "E 位點 tRNA"
      },
      "text": {
-      "en": "One initiator Met-tRNA is modelled in the exit (E) site, E/E state (75 nucleotides). No A-site or P-site tRNA and no mRNA are modelled in 4UG0.",
-      "zh-Hant": "E（出口）位點內建有一條起始 Met-tRNA，E/E 狀態（75 個核苷酸）。4UG0 內冇建 A 位點或 P 位點 tRNA，亦冇 mRNA。"
+      "en": "One initiator Met-tRNA in the exit (E) site, E/E state (75 nucleotides), taken from PDB 4UG0 and fitted onto the 8QOI rRNA (5 Å root-mean-square on the C4′ atoms). 8QOI itself has no tRNA and no mRNA.",
+      "zh-Hant": "E（出口）位點內有一條起始 Met-tRNA，E/E 狀態（75 個核苷酸），取自 PDB 4UG0 並擬合到 8QOI 嘅 rRNA 上（C4′ 原子均方根偏差 5 Å）。8QOI 本身冇 tRNA，亦冇 mRNA。"
      },
      "link": "pdb:4UG0"
     }
+   ],
+   "cites": [
+    "holvec-2024",
+    "khatter-2015",
+    "vanden-broeck-2023"
    ]
   },
   {

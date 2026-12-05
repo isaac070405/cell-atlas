@@ -63,9 +63,13 @@ for (const [id, names] of Object.entries(atl.organelle.map)) {
 }
 for (const t of atl.tissue) for (const c of t.cards) if (!(c.kind === 'cell' ? cat.cells : tis.tissues).some(m => m.id === c.id)) bad(`atlas-tables: ${c.kind} ${c.id} missing`);
 const rbm = read('ribosome-model.json');
-if (!citations[rbm.cite]) bad(`ribosome-model: cite ${rbm.cite} missing`);
+for (const id of [rbm.cite, rbm.citeTrna]) if (!citations[id]) bad(`ribosome-model: cite ${id} missing`);
 if (!orgs0.models.some(m => m.id === 'ribosome')) bad('ribosome-model: no ribosome model in organelles.json');
-for (const [k, pts] of Object.entries(rbm.cloud)) if (!pts.length || pts.some(p => p.length !== 3 || p.some(v => !Number.isFinite(v)))) bad(`ribosome-model: cloud ${k} has bad points`);
+const rbmSets = { ...Object.fromEntries(Object.entries(rbm.cloud).map(([k, v]) => [`cloud ${k}`, v])), ...Object.fromEntries(Object.entries(rbm.ions).map(([k, v]) => [`ions ${k}`, v])),
+  ...Object.fromEntries(Object.entries(rbm.mods).flatMap(([k, o]) => Object.entries(o).map(([u, v]) => [`mods ${k} ${u}`, v]))) };
+for (const [k, pts] of Object.entries(rbmSets)) if (!pts.length || pts.some(p => p.length !== 3 || p.some(v => !Number.isFinite(v)))) bad(`ribosome-model: ${k} has bad points`);
+const rbmo = orgs0.models.find(m => m.id === 'ribosome');
+for (const id of rbmo.cites ?? []) if (!citations[id]) bad(`ribosome model: cite ${id} missing`);
 console.log(`protein locations: ${Object.values(loc.genes).filter(e => e.used !== false).length} used, ${Object.values(loc.genes).filter(e => e.used === false).length} kept unused`);
 const fam = read('bcl2-compare.json');
 if (!citations[fam.cite]) bad(`bcl2-compare: cite ${fam.cite} missing`);

@@ -416,7 +416,7 @@ export async function createTissueView(host, { onPick, elements }) {
       for (let i = 0; i < 40; i++) { const v = V(r() - 0.5, r() - 0.5, r() - 0.5).normalize().multiplyScalar(0.6 + r() * 0.5); ball(v.toArray(), 0.05, '#A8D5D5', 'matrix'); }
     },
 
-    // Ribosome: coordinates of the human 80S ribosome (PDB 4UG0), thinned, 1 unit = 100 angstrom (data/ribosome-model.json)
+    // Ribosome: coordinates of the human 80S ribosome (PDB 8QOI), thinned, with all ions and modified nucleotides, 1 unit = 100 angstrom (data/ribosome-model.json)
     ribosome(model) {
       const rb = model.cloud, K = 0.01, o = new THREE.Object3D();
       const dots = (pts, rad, color, part) => {
@@ -433,6 +433,8 @@ export async function createTissueView(host, { onPick, elements }) {
       dots(rb.cloud['large-protein'], 0.04, '#9DB9E6', 'proteins'); dots(rb.cloud['small-protein'], 0.04, '#F0CF86', 'proteins');
       dots(rb.cloud['large-rrna5'], 0.05, '#8E4A9C', 'cp'); dots(rb.cloud['large-rrna58'], 0.05, '#8E4A9C', 'cp');
       tube(rb.cloud.trna.map(p => p.map(x => x * K)), 0.045, '#C0392B', 'trna');
+      dots(rb.ions.mg, 0.035, '#3FA34D', 'ions'); dots(rb.ions.k, 0.045, '#C2399B', 'ions'); dots(rb.ions.zn, 0.055, '#D62828', 'ions');
+      dots([...rb.mods.ome.large, ...rb.mods.ome.small], 0.032, '#00A6A6', 'ome'); dots([...rb.mods.psi.large, ...rb.mods.psi.small], 0.032, '#F28C28', 'psi');
       const box = new THREE.Box3().setFromObject(group), mid = box.getCenter(V(0, 0, 0));
       group.children.forEach(ch => ch.position.sub(mid));   // centre on the particle
     },

@@ -222,7 +222,7 @@ function atlasOne(a) {
     <p class="muted" style="font-size:12.5px">${html('atlas.tis.note').replace('{n}', a.total).replace('{k}', a.genes.length).replace('{c}', html('atlas.cat.' + a.category))}</p>`;
 }
 // Organelle and atom models: part card plus sizes and function from the catalog compartment, links to structures
-const modelCites = (m, level) => level === 'atom' ? m.cites : (() => { const k = comp(m.compartment); return [...(k?.sizes ?? []).map(z => z.cite), k?.function?.cite].filter(Boolean); })();
+const modelCites = (m, level) => level === 'atom' || m.cites ? m.cites : (() => { const k = comp(m.compartment); return [...(k?.sizes ?? []).map(z => z.cite), k?.function?.cite].filter(Boolean); })();
 function modelCard(m, sel, level) {
   const p = m.parts.find(x => x.id === sel);
   const link = p?.link ? `<div class="chips"><span class="link-site">${html('model.opensite')}</span>${linkChip(p.link)}</div>` : '';
