@@ -1,113 +1,61 @@
-/**
- * Reads CSS design tokens from css/tokens.css and applies the 6-part
- * 60S / 40S subunit color scheme onto PDB 4UG0 inside a Mol* PluginUIContext.
- */
+// Six-part 60S / 40S colour scheme for PDB 4UG0 in the Mol* viewer, read from the --ribo-* tokens in css/tokens.css.
+// The vendored Mol* bundle exposes only window.molstar.lib.{structure,plugin,...}, so this builds the parts as
+// tagged selection + cartoon nodes, the same way molview.js builds the domain map.
+const TAG = 'ribo-theme';
+const tokenColor = (name, fallback) => parseInt((getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback).replace('#', ''), 16);
 
-// 1. Read CSS token and convert #RRGGBB -> Mol* 0xRRGGBB integer
-function readTokenColor(varName, fallbackHex) {
-  const raw = getComputedStyle(document.documentElement)
-    .getPropertyValue(varName)
-    .trim();
-  const hex = (raw || fallbackHex).replace('#', '');
-  return parseInt(hex, 16);
+// 4UG0 author chains: L5 28S, L8 5.8S, L7 5S, S2 18S. Any other chain starting with S or s is a 40S protein, the rest of the polymer chains are 60S proteins.
+const RNA_CHAINS = { r28S: 'L5', r5_8S: 'L8', r5S: 'L7', r18S: 'S2' };
+
+function chainIds(structure) {
+  const ids = new Set(), { auth_asym_id } = structure.model.atomicHierarchy.chains;
+  for (let i = 0; i < auth_asym_id.rowCount; i++) ids.add(auth_asym_id.value(i));
+  return [...ids];
 }
 
-// 2. Build the 6-part chain-group queries using MolScript expressions
-function buildRibosome4UG0Spec() {
-  const { MolScriptBuilder: MS } = molstar.lib.molScript;
+const chainScript = ids => ({
+  language: 'mol-script',
+  expression: `(sel.atom.atom-groups :residue-test ${ids.length > 1 ? `(or ${ids.map(c => `(= atom.auth_asym_id ${c})`).join(' ')})` : `(= atom.auth_asym_id ${ids[0]})`})`,
+});
 
-  const palette = {
-    r28S:    readTokenColor('--ribo-60s-28s',  '#B0563A'),
-    r5_8S:   readTokenColor('--ribo-60s-5-8s', '#C39A2E'),
-    r5S:     readTokenColor('--ribo-60s-5s',   '#D4824A'),
-    prot60S: readTokenColor('--ribo-60s-prot', '#C99E8C'),
-    r18S:    readTokenColor('--ribo-40s-18s',  '#3B4F9C'),
-    prot40S: readTokenColor('--ribo-40s-prot', '#8C97C4'),
-    paper:   readTokenColor('--paper',         '#ECE9DF'),
-  };
-
-  // Helper: match chains by auth_asym_id list or prefix
-  const chainsExact = (ids) =>
-    MS.struct.generator.atomGroups({
-      'chain-test': MS.core.set.has([
-        MS.set(...ids),
-        MS.struct.atomProperty.macromolecular.auth_asym_id(),
-      ]),
-    });
-
-  // 40S proteins: auth_asym_id starts with 'S' or 's', excluding 'S2' (18S rRNA)
-  const query40SProteins = MS.struct.generator.atomGroups({
-    'chain-test': MS.core.logic.and([
-      MS.core.logic.or([
-        MS.core.str.startsWith([MS.struct.atomProperty.macromolecular.auth_asym_id(), 'S']),
-        MS.core.str.startsWith([MS.struct.atomProperty.macromolecular.auth_asym_id(), 's']),
-      ]),
-      MS.core.logic.not([
-        MS.core.rel.eq([MS.struct.atomProperty.macromolecular.auth_asym_id(), 'S2']),
-      ]),
-    ]),
-  });
-
-  // 60S proteins: all polymer chains NOT in 40S and NOT 28S/5.8S/5S rRNAs
-  const query60SProteins = MS.struct.generator.atomGroups({
-    'chain-test': MS.core.logic.and([
-      MS.core.logic.not([
-        MS.core.set.has([
-          MS.set('L5', 'L7', 'L8', 'S2'),
-          MS.struct.atomProperty.macromolecular.auth_asym_id(),
-        ]),
-      ]),
-      MS.core.logic.not([
-        MS.core.str.startsWith([MS.struct.atomProperty.macromolecular.auth_asym_id(), 'S']),
-      ]),
-      MS.core.logic.not([
-        MS.core.str.startsWith([MS.struct.atomProperty.macromolecular.auth_asym_id(), 's']),
-      ]),
-    ]),
-  });
-
-  return {
-    paper: palette.paper,
-    layers: [
-      { label: '60S · 28S rRNA',    color: palette.r28S,    query: chainsExact(['L5']), isRNA: true },
-      { label: '60S · 5.8S rRNA',   color: palette.r5_8S,   query: chainsExact(['L8']), isRNA: true },
-      { label: '60S · 5S rRNA',     color: palette.r5S,     query: chainsExact(['L7']), isRNA: true },
-      { label: '60S · 49 Proteins', color: palette.prot60S, query: query60SProteins,    isRNA: false },
-      { label: '40S · 18S rRNA',    color: palette.r18S,    query: chainsExact(['S2']), isRNA: true },
-      { label: '40S · 33 Proteins', color: palette.prot40S, query: query40SProteins,    isRNA: false },
-    ],
-  };
-}
-
-// 3. Apply the theme to a loaded 4UG0 structure in Mol*
 export async function applyRibosome4UG0Theme(plugin, structureRef) {
-  const { StructureSelection, QueryContext } = molstar.lib.molModel.structure;
-  const { setStructureOverpaint } = molstar.lib.molPluginState.helpers.structureOverpaint;
-  const { setStructureTransparency } = molstar.lib.molPluginState.helpers.structureTransparency;
-  const { Script } = molstar.lib.molScript;
+  const { StateTransforms } = window.molstar.lib.plugin;
+  const structure = structureRef.cell.obj?.data;
+  if (!structure) return;
+  const colors = {
+    r28S: tokenColor('--ribo-60s-28s', '#B0563A'), r5_8S: tokenColor('--ribo-60s-5-8s', '#C39A2E'), r5S: tokenColor('--ribo-60s-5s', '#D4824A'),
+    prot60S: tokenColor('--ribo-60s-prot', '#C99E8C'), r18S: tokenColor('--ribo-40s-18s', '#3B4F9C'), prot40S: tokenColor('--ribo-40s-prot', '#8C97C4'),
+  };
+  const all = chainIds(structure), rna = Object.values(RNA_CHAINS);
+  const is40 = c => /^[Ss]/.test(c) && c !== RNA_CHAINS.r18S;
+  const parts = [
+    ['60S 28S rRNA', [RNA_CHAINS.r28S], colors.r28S, 1],
+    ['60S 5.8S rRNA', [RNA_CHAINS.r5_8S], colors.r5_8S, 1],
+    ['60S 5S rRNA', [RNA_CHAINS.r5S], colors.r5S, 1],
+    ['60S proteins', all.filter(c => !rna.includes(c) && !is40(c)), colors.prot60S, 0.65],
+    ['40S 18S rRNA', [RNA_CHAINS.r18S], colors.r18S, 1],
+    ['40S proteins', all.filter(is40), colors.prot40S, 0.65],
+  ].filter(p => p[1].length && p[1].every(c => all.includes(c)));
 
-  const spec = buildRibosome4UG0Spec();
-  const structure = structureRef.cell.obj.data;
+  plugin.canvas3d?.setProps({ renderer: { backgroundColor: tokenColor('--paper', '#ECE9DF') } });
 
-  // Sync Mol* canvas background with --paper (light or dark theme)
-  plugin.canvas3d?.setProps({
-    renderer: { backgroundColor: spec.paper },
-  });
+  // Drop the default cartoon and any earlier pass of this theme, then add the six parts.
+  const old = plugin.state.data.selectQ(q => q.root.subtree().filter(c => c.transform.tags?.includes(TAG)));
+  const clear = plugin.state.data.build();
+  old.forEach(c => clear.delete(c.transform.ref));
+  await clear.commit();
+  await plugin.managers.structure.component.removeRepresentations?.(
+    plugin.managers.structure.hierarchy.current.structures[0]?.components.filter(c => !c.cell.transform.tags?.includes(TAG) && !c.cell.transform.tags?.includes('domain-map')) ?? []);
 
-  // Paint each of the 6 subparts onto the polymer components
-  const components = plugin.managers.structure.hierarchy.current.structures[0]?.components ?? [];
-
-  for (const layer of spec.layers) {
-    const lociGetter = async (s) => {
-      const sel = Script.getStructureSelection(layer.query, s);
-      return StructureSelection.toLociWithSourceUnits(sel);
-    };
-
-    await setStructureOverpaint(plugin, components, layer.color, lociGetter);
-
-    // Optional: slightly fade ribosomal proteins (35% transparency) so rRNA cores pop
-    if (!layer.isRNA) {
-      await setStructureTransparency(plugin, components, 0.35, lociGetter);
-    }
+  const b = plugin.state.data.build();
+  for (const [label, ids, color, alpha] of parts) {
+    b.to(structureRef.cell.transform.ref)
+      .apply(StateTransforms.Model.StructureSelectionFromScript, { script: chainScript(ids), label }, { tags: [TAG] })
+      .apply(StateTransforms.Representation.StructureRepresentation3D, {
+        type: { name: 'cartoon', params: { alpha } },
+        colorTheme: { name: 'uniform', params: { value: color } },
+        sizeTheme: { name: 'uniform', params: {} },
+      });
   }
+  await b.commit();
 }
