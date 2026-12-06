@@ -1,7 +1,10 @@
 // Module B viewer: Mol* loaded on first use, one viewer reused for every structure.
 // Structures stream as binary CIF from RCSB (the deposited coordinates, so data/tour-points.json lines up).
+import { applyRibosome4UG0Theme } from './molstar-ribosome-preset.js';
+
 const BASE = new URL('../vendor/molstar/', import.meta.url).href;
 let viewerP = null, shown = null, ticket = 0, domainMap = false, eligible = true, looked = false, domains = null;
+let themeObserverStarted = false;
 
 function loadAssets() {
   const css = document.createElement('link');
@@ -14,13 +17,41 @@ function loadAssets() {
   });
 }
 
+function startRibosomeThemeObserver(viewer) {
+  if (themeObserverStarted) return;
+  themeObserverStarted = true;
+  const observer = new MutationObserver(async () => {
+    if (shown?.toUpperCase() !== '4UG0') return;
+    const structureRef = viewer.plugin.managers.structure.hierarchy.current.structures[0];
+    if (structureRef) {
+      await applyRibosome4UG0Theme(viewer.plugin, structureRef);
+    }
+  });
+  observer.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['data-theme'],
+  });
+}
+
 function getViewer(el) {
-  viewerP ??= loadAssets().then(() => window.molstar.Viewer.create(el, {
-    layoutIsExpanded: false, layoutShowControls: false, layoutShowRemoteState: false, layoutShowSequence: false,
-    layoutShowLog: false, layoutShowLeftPanel: false, viewportShowExpand: false, viewportShowSelectionMode: false,
-    viewportShowAnimation: false, pdbProvider: 'rcsb', emdbProvider: 'rcsb',
-  })).catch(e => { viewerP = null; throw e; });
+  viewerP ??= loadAssets().then(async () => {
+    const viewer = await window.molstar.Viewer.create(el, {
+      layoutIsExpanded: false, layoutShowControls: false, layoutShowRemoteState: false, layoutShowSequence: false,
+      layoutShowLog: false, layoutShowLeftPanel: false, viewportShowExpand: false, viewportShowSelectionMode: false,
+      viewportShowAnimation: false, pdbProvider: 'rcsb', emdbProvider: 'rcsb',
+    });
+    startRibosomeThemeObserver(viewer);
+    return viewer;
+  }).catch(e => { viewerP = null; throw e; });
   return viewerP;
+}
+
+async function applyCustomStructureTheme(viewer, pdbId) {
+  if (pdbId?.toUpperCase() !== '4UG0') return;
+  const structureRef = viewer.plugin.managers.structure.hierarchy.current.structures[0];
+  if (structureRef) {
+    await applyRibosome4UG0Theme(viewer.plugin, structureRef);
+  }
 }
 
 // Show one structure and, if given, select and focus one tour point. Resolves false when a newer call replaced this one.
@@ -36,7 +67,11 @@ export async function showStructure(el, pdbId, point, ranges, large = true) {
     await viewer.loadStructureFromUrl(`https://models.rcsb.org/${pdbId}.bcif`, 'mmcif', true);
     if (mine !== ticket) return false;
     shown = pdbId;
-    if ((domainMap && eligible) || looked) await applyLook(viewer, domainMap && eligible);
+    if ((domainMap && eligible) || looked) {
+      await applyLook(viewer, domainMap && eligible);
+    }
+    // Apply custom 60S / 40S token palette for 4UG0 after base representation / domainMap
+    await applyCustomStructureTheme(viewer, pdbId);
   }
   if (point?.select) {
     viewer.structureInteractivity({
@@ -111,5 +146,10 @@ async function applyLook(viewer, on) {
 // Switch the domain map look on or off for the structure on screen, and for structures loaded later.
 export async function setDomainMap(el, on) {
   domainMap = on;
-  if (shown && eligible) await applyLook(await getViewer(el), on);
+  if (shown && eligible) {
+    const viewer = await getViewer(el);
+    await applyLook(viewer, on);
+    // Re-apply 4UG0 60S / 40S overpaint so toggling domain map doesn't wipe custom colors
+    await applyCustomStructureTheme(viewer, shown);
+  }
 }
