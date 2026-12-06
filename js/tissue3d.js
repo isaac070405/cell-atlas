@@ -425,9 +425,19 @@ export async function createTissueView(host, { onPick, elements }) {
       for (let i = 0; i < 40; i++) { const v = V(r() - 0.5, r() - 0.5, r() - 0.5).normalize().multiplyScalar(0.6 + r() * 0.5); ball(v.toArray(), 0.05, '#A8D5D5', 'matrix'); }
     },
 
-    // Ribosome: coordinates of the human 80S ribosome (PDB 8QOI), thinned, with all ions and modified nucleotides, 1 unit = 100 angstrom (data/ribosome-model.json)
+// Ribosome: coordinates of the human 80S ribosome (PDB 8QOI), thinned, with all ions and modified nucleotides, 1 unit = 100 angstrom (data/ribosome-model.json)
     ribosome(model) {
       const rb = model.cloud, K = 0.01, o = new THREE.Object3D();
+      const tok = (name, fallback) =>
+        getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
+
+      const c28s    = tok('--ribo-60s-28s',  '#B0563A');
+      const c5_8s   = tok('--ribo-60s-5-8s', '#C39A2E');
+      const c5s     = tok('--ribo-60s-5s',   '#D4824A');
+      const cProt60 = tok('--ribo-60s-prot', '#C99E8C');
+      const c18s    = tok('--ribo-40s-18s',  '#3B4F9C');
+      const cProt40 = tok('--ribo-40s-prot', '#8C97C4');
+
       const dots = (pts, rad, color, part) => {
         const im = new THREE.InstancedMesh(new THREE.SphereGeometry(rad, 8, 6), new THREE.MeshStandardMaterial({ color, roughness: 0.5 }), pts.length);
         pts.forEach((p, k) => { o.position.set(p[0] * K, p[1] * K, p[2] * K); o.updateMatrix(); im.setMatrixAt(k, o.matrix); });
@@ -437,13 +447,27 @@ export async function createTissueView(host, { onPick, elements }) {
         const [a, b, c] = u.axes.map(v => V(...v)), m = put(new THREE.SphereGeometry(1, 40, 28), color, part, { opacity: 0.16 });
         m.scale.set(...u.half.map(h => h * K * 0.85)); m.position.set(...u.center.map(x => x * K)); m.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(a, b, c));
       };
-      shell(rb.subunits.large, '#2F5FA8', 'large'); shell(rb.subunits.small, '#D9A441', 'small');
-      dots(rb.cloud['large-rrna28'], 0.026, '#1F3F7A', 'rrna'); dots(rb.cloud['small-rrna18'], 0.026, '#A8761A', 'rrna');
-      dots(rb.cloud['large-protein'], 0.04, '#9DB9E6', 'proteins'); dots(rb.cloud['small-protein'], 0.04, '#F0CF86', 'proteins');
-      dots(rb.cloud['large-rrna5'], 0.05, '#8E4A9C', 'cp'); dots(rb.cloud['large-rrna58'], 0.05, '#8E4A9C', 'cp');
+
+      // 60S & 40S translucent shells matched to primary rRNA anchors
+      shell(rb.subunits.large, c28s, 'large');
+      shell(rb.subunits.small, c18s, 'small');
+
+      // 6 subparts reading directly from css/tokens.css
+      dots(rb.cloud['large-rrna28'], 0.026, c28s,    'rrna');
+      dots(rb.cloud['small-rrna18'], 0.026, c18s,    'rrna');
+      dots(rb.cloud['large-protein'], 0.04, cProt60, 'proteins');
+      dots(rb.cloud['small-protein'], 0.04, cProt40, 'proteins');
+      dots(rb.cloud['large-rrna5'],   0.05, c5s,     'cp');
+      dots(rb.cloud['large-rrna58'],  0.05, c5_8s,   'cp');
+
+      // E-site tRNA, ions (Mg, K, Zn), and RNA modifications (2'-O-methyl, pseudouridine) preserved
       tube(rb.cloud.trna.map(p => p.map(x => x * K)), 0.045, '#C0392B', 'trna');
-      dots(rb.ions.mg, 0.035, '#3FA34D', 'ions'); dots(rb.ions.k, 0.045, '#C2399B', 'ions'); dots(rb.ions.zn, 0.055, '#D62828', 'ions');
-      dots([...rb.mods.ome.large, ...rb.mods.ome.small], 0.032, '#00A6A6', 'ome'); dots([...rb.mods.psi.large, ...rb.mods.psi.small], 0.032, '#F28C28', 'psi');
+      dots(rb.ions.mg, 0.035, '#3FA34D', 'ions');
+      dots(rb.ions.k,  0.045, '#C2399B', 'ions');
+      dots(rb.ions.zn, 0.055, '#D62828', 'ions');
+      dots([...rb.mods.ome.large, ...rb.mods.ome.small], 0.032, '#00A6A6', 'ome');
+      dots([...rb.mods.psi.large, ...rb.mods.psi.small], 0.032, '#F28C28', 'psi');
+
       const box = new THREE.Box3().setFromObject(group), mid = box.getCenter(V(0, 0, 0));
       group.children.forEach(ch => ch.position.sub(mid));   // centre on the particle
     },
