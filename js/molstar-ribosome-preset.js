@@ -18,7 +18,15 @@ const chainScript = ids => ({
   expression: `(sel.atom.atom-groups :residue-test ${ids.length > 1 ? `(or ${ids.map(c => `(= atom.auth_asym_id ${c})`).join(' ')})` : `(= atom.auth_asym_id ${ids[0]})`})`,
 });
 
-export async function applyRibosome4UG0Theme(plugin, structureRef) {
+// Calls run one at a time, so a theme change during a running pass cannot leave two sets of parts.
+let queue = Promise.resolve();
+export function applyRibosome4UG0Theme(plugin, structureRef) {
+  const run = queue.then(() => paint(plugin, structureRef));
+  queue = run.catch(() => {});
+  return run;
+}
+
+async function paint(plugin, structureRef) {
   const { StateTransforms } = window.molstar.lib.plugin;
   const structure = structureRef.cell.obj?.data;
   if (!structure) return;
