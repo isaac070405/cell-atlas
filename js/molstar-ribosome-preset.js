@@ -20,13 +20,13 @@ const chainScript = ids => ({
 
 // Calls run one at a time, so a theme change during a running pass cannot leave two sets of parts.
 let queue = Promise.resolve();
-export function applyRibosome4UG0Theme(plugin, structureRef) {
-  const run = queue.then(() => paint(plugin, structureRef));
+export function applyRibosome4UG0Theme(plugin, structureRef, surface = false) {
+  const run = queue.then(() => paint(plugin, structureRef, surface));
   queue = run.catch(() => {});
   return run;
 }
 
-async function paint(plugin, structureRef) {
+async function paint(plugin, structureRef, surface) {
   const { StateTransforms } = window.molstar.lib.plugin;
   const structure = structureRef.cell.obj?.data;
   if (!structure) return;
@@ -60,9 +60,9 @@ async function paint(plugin, structureRef) {
     b.to(structureRef.cell.transform.ref)
       .apply(StateTransforms.Model.StructureSelectionFromScript, { script: chainScript(ids), label }, { tags: [TAG] })
       .apply(StateTransforms.Representation.StructureRepresentation3D, {
-        type: { name: 'cartoon', params: { alpha } },
+        type: surface ? { name: 'gaussian-surface', params: { alpha } } : { name: 'cartoon', params: { alpha } },
         colorTheme: { name: 'uniform', params: { value: color } },
-        sizeTheme: { name: 'uniform', params: {} },
+        sizeTheme: surface ? { name: 'physical', params: {} } : { name: 'uniform', params: {} },
       });
   }
   await b.commit();
