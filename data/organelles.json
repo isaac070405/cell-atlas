@@ -920,6 +920,11 @@
    ]
   },
   {
+   "id": "membrane-pm",
+   "patch": "pm",
+   "lazy": "data/membrane-model.json",
+   "cam": [
+    0.25,
    "id": "membranes",
    "lazy": "data/membrane-model.json",
    "cam": [
@@ -928,6 +933,12 @@
     1
    ],
    "name": {
+    "en": "Plasma membrane",
+    "zh-Hant": "細胞膜"
+   },
+   "summary": {
+    "en": "One bilayer with the cytosol below and the extracellular space above. The β2 adrenergic receptor with its Gs complex, GLUT1, SGLT1 and Na⁺/K⁺-ATPase are drawn from the deposited Cα positions of experimental structures. Each is placed in the Orientations of Proteins in Membranes (OPM) frame, so its hydrophobic belt sits in the lipid core, and the side of the membrane was checked from residues of known location. Schematic: copies are packed without overlap, not at measured densities, and lipids are drawn as plates.",
+    "zh-Hant": "一層脂雙層，下面係細胞質，上面係細胞外。β2 腎上腺素受體連 Gs 複合體、GLUT1、SGLT1 同鈉鉀 ATP 酶，用實驗結構已公布嘅 Cα 位置繪畫。每個蛋白質按 OPM（Orientations of Proteins in Membranes）座標放入脂雙層，令疏水帶落在脂質核心，而膜嘅哪一側由已知位置嘅殘基核對。示意圖：複本只係無重疊地排列，並非實測密度，脂質以平板表示。"
     "en": "Membranes and membrane proteins",
     "zh-Hant": "膜結構與膜蛋白"
    },
@@ -1032,6 +1043,30 @@
       "kanai-2013",
       "lomize-2012"
      ]
+    }
+   ],
+   "cites": [
+    "lomize-2012"
+   ]
+  },
+  {
+   "id": "membrane-mito",
+   "patch": "mito",
+   "lazy": "data/membrane-model.json",
+   "cam": [
+    0.2,
+    0.3,
+    1
+   ],
+   "name": {
+    "en": "Mitochondrial membranes",
+    "zh-Hant": "粒線體膜"
+   },
+   "summary": {
+    "en": "The inner membrane (matrix below) and the outer membrane (cytosol above) with the intermembrane space between them. Complexes I to IV, ATP synthase and the ADP/ATP carrier sit in the inner membrane, and TOM and VDAC in the outer membrane, drawn from the deposited Cα positions of experimental structures in the Orientations of Proteins in Membranes (OPM) frame. The side of the membrane was checked for each protein. Schematic: copies are packed without overlap, not at measured densities, and lipids are drawn as plates.",
+    "zh-Hant": "內膜（下面係基質）同外膜（上面係細胞質），兩者之間係膜間腔。複合體 I 至 IV、ATP 合成酶同 ADP/ATP 載體位於內膜，TOM 同 VDAC 位於外膜，用實驗結構已公布嘅 Cα 位置按 OPM（Orientations of Proteins in Membranes）座標繪畫。每個蛋白質膜嘅哪一側都有核對。示意圖：複本只係無重疊地排列，並非實測密度，脂質以平板表示。"
+   },
+   "parts": [
     },
     {
      "id": "imm",
@@ -1193,6 +1228,30 @@
       "pebay-peyroula-2003",
       "lomize-2012"
      ]
+    }
+   ],
+   "cites": [
+    "lomize-2012"
+   ]
+  },
+  {
+   "id": "membrane-ne",
+   "patch": "ne",
+   "lazy": "data/membrane-model.json",
+   "cam": [
+    0.2,
+    0.3,
+    1
+   ],
+   "name": {
+    "en": "Nuclear envelope",
+    "zh-Hant": "核膜"
+   },
+   "summary": {
+    "en": "The outer and inner nuclear membranes fuse around a nuclear pore. The nuclear pore complex (one spoke of PDB 7R5K, repeated eight times) sits in the pore membrane, and SUN2-KASH1 trimers (PDB 4DXR) span the perinuclear space. Dots are deposited Cα positions. Schematic: the SUN2 coiled coil and transmembrane helices are sketches, and lipids are drawn as plates.",
+    "zh-Hant": "外核膜同內核膜喺核孔周圍融合。核孔複合體（PDB 7R5K 嘅一個輻條，重複八次）位於孔膜，SUN2-KASH1 三聚體（PDB 4DXR）橫跨核周隙。點為已公布嘅 Cα 位置。示意圖：SUN2 嘅捲曲螺旋同跨膜螺旋只係草圖，脂質以平板表示。"
+   },
+   "parts": [
     },
     {
      "id": "onm",

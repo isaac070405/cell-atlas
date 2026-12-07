@@ -92,6 +92,12 @@ const cdm = read('cell-death-model.json');
 for (const id of cdm.cite) if (!citations[id]) bad(`cell-death-model: cite ${id} missing`);
 if (!orgs0.models.some(m => m.id === 'cell-death')) bad('cell-death-model: no cell-death model in organelles.json');
 for (const [k, pts] of Object.entries(cdm.cloud)) if (!pts.length || pts.some(p => p.length !== 3 || p.some(v => !Number.isFinite(v)))) bad(`cell-death-model: cloud ${k} has bad points`);
+const mm = read('membrane-model.json'), mmModels = orgs0.models.filter(m => m.patch);
+if (mmModels.map(m => m.patch).sort().join() !== 'mito,ne,pm') bad('membrane-model: need one model each for pm, mito and ne in organelles.json');
+else {
+  const finite = pts => pts.length % 3 === 0 && pts.every(Number.isFinite);
+  const partIds = new Set(mmModels.flatMap(m => m.parts.map(p => p.id)));
+  for (const m of mmModels) if (m.lazy !== 'data/membrane-model.json') bad(`membrane-model: ${m.id} lazy file`);
 const mm = read('membrane-model.json'), mmModel = orgs0.models.find(m => m.id === 'membranes');
 if (!mmModel) bad('membrane-model: no membranes model in organelles.json');
 else {

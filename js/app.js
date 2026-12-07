@@ -13,6 +13,7 @@ if (/^[a-z0-9-]+$/.test(oldDiagram.get('diagram') ?? '')) {
   await new Promise(() => {});
 }
 
+const lazyFiles = {};   // one fetch per lazy data file, shared by the models that read it
 const load = p => fetch(p).then(r => { if (!r.ok) throw new Error(`${p}: HTTP ${r.status}`); return r.json(); });
 // Data files come from one origin; a failed one leaves nothing to draw, so say so instead of showing a blank page
 function bootFailed(err) {
@@ -183,6 +184,7 @@ async function syncTissue(t, sel) {
       const { createTissueView } = await import('./tissue3d.js');
       tview = await createTissueView($('tissue3d'), { elements: atoms.elements, onPick: part => setState({ selection: part === getState().selection ? null : part }) });
     }
+    if (t.lazy && !t.cloud) t.cloud = await (lazyFiles[t.lazy] ??= load(t.lazy));   // large coordinate files load when the model is first opened
     if (t.lazy && !t.cloud) t.cloud = await load(t.lazy);   // large coordinate files load when the model is first opened
     const key = `${getState().level}:${t.id}`;
     wireTissueTools();
