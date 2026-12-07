@@ -496,11 +496,14 @@ export async function createTissueView(host, { onPick, elements }) {
     // Three patches in a row: plasma membrane, mitochondrial envelope (outer and inner membrane) and nuclear envelope with a nuclear pore complex.
     membranes(model) {   // one patch per model: model.patch is pm, mito or ne
       const only = model.patch, D = model.cloud, K = 0.01, o = new THREE.Object3D(), rad = d => d * Math.PI / 180;
+    membranes(model) {
+      const D = model.cloud, K = 0.01, o = new THREE.Object3D(), rad = d => d * Math.PI / 180;
       const tok = (name, fallback) => getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
       const LIPID = { pm: ['#E8B04A', '#F2D27A', '#D9972B'], inner: ['#B0563A', '#E6B9A5', '#8C3A22'], outer: ['#D98A6B', '#F0D2C4', '#B8664A'], ne: [tok('--org-perinuclear', '#8C97C4'), '#DDE0F2', '#6B77AE'] };   // [heads facing the cytosolic or outer side, hydrophobic core, heads facing the other side]
       patchOf = {};
       const frame = (name, x) => {   // Angstrom frame of one patch: bilayer plane is x-y, membrane normal is z
         const g = new THREE.Group(); g.position.set(0, 0, 0); group.add(g);
+        const g = new THREE.Group(); g.position.set(x * K, 0, 0); group.add(g);
         const f = new THREE.Group(); f.rotation.x = -Math.PI / 2; f.scale.setScalar(K); g.add(f);
         return { f, name };
       };
@@ -554,17 +557,20 @@ export async function createTissueView(host, { onPick, elements }) {
 
       // Plasma membrane: one bilayer, cytosol below, extracellular space above
       if (only === 'pm') { const pm = byPatch.pm, P = frame('pm', pm.x), h = 15.5, head = 8;
+      { const pm = byPatch.pm, P = frame('pm', pm.x), h = 15.5, head = 8;
         bilayer(P, rectShape(pm.size[0], pm.size[1], pm.inst.map(i => holeOf(i))), 0, h, head, LIPID.pm, 'pm-bilayer');
         copies(P, pm.inst, () => 0); }
 
       // Mitochondrial envelope: inner membrane at z 0 with the matrix below, outer membrane 132 angstrom above with the cytosol over it, intermembrane space between
       if (only === 'mito') { const mi = byPatch.mito, P = frame('mito', mi.x), hI = 14.5, hO = 11.5, head = 8, zO = 132;
+      { const mi = byPatch.mito, P = frame('mito', mi.x), hI = 14.5, hO = 11.5, head = 8, zO = 132;
         bilayer(P, rectShape(mi.size[0], mi.size[1], mi.inst.filter(i => i.b === 0).map(i => holeOf(i))), 0, hI, head, LIPID.inner, 'imm');
         bilayer(P, rectShape(mi.size[0], mi.size[1], mi.inst.filter(i => i.b === 1).map(i => holeOf(i))), zO, hO, head, LIPID.outer, 'omm');
         copies(P, mi.inst, i => i.b === 1 ? zO : 0); }
 
       // Nuclear envelope: two membranes fused around the pore. Flat annuli outside, a hairpin of revolution (two quarter turns and a wall) around the pore wall.
       if (only === 'ne') { const ne = D.ne, P = frame('ne', ne.x), { h, head, zON, zIN, wall, bend, rmax } = ne, rin = wall + bend;
+      { const ne = D.ne, P = frame('ne', ne.x), { h, head, zON, zIN, wall, bend, rmax } = ne, rin = wall + bend;
         const linc = D.linc, lincR = Math.max(...linc.kfirst.map(p => Math.hypot(p[0], p[1]))) + 12;
         const ring = holes => { const s = new THREE.Shape(); s.absarc(0, 0, rmax, 0, Math.PI * 2, false); const hole = new THREE.Path(); hole.absarc(0, 0, rin, 0, Math.PI * 2, true); s.holes.push(hole, ...holes); return s; };
         const circ = (x, y, r) => { const p = new THREE.Path(); p.absarc(x, y, r, 0, Math.PI * 2, true); return p; };

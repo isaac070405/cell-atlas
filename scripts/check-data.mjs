@@ -98,6 +98,11 @@ else {
   const finite = pts => pts.length % 3 === 0 && pts.every(Number.isFinite);
   const partIds = new Set(mmModels.flatMap(m => m.parts.map(p => p.id)));
   for (const m of mmModels) if (m.lazy !== 'data/membrane-model.json') bad(`membrane-model: ${m.id} lazy file`);
+const mm = read('membrane-model.json'), mmModel = orgs0.models.find(m => m.id === 'membranes');
+if (!mmModel) bad('membrane-model: no membranes model in organelles.json');
+else {
+  const finite = pts => pts.length % 3 === 0 && pts.every(Number.isFinite);
+  const partIds = new Set(mmModel.parts.map(p => p.id));
   for (const [t, ty] of Object.entries(mm.types)) {
     if (!ty.fp?.length) bad(`membrane-model: type ${t} has no footprint`);
     for (const g of ty.groups) {

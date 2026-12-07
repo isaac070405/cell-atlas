@@ -185,6 +185,7 @@ async function syncTissue(t, sel) {
       tview = await createTissueView($('tissue3d'), { elements: atoms.elements, onPick: part => setState({ selection: part === getState().selection ? null : part }) });
     }
     if (t.lazy && !t.cloud) t.cloud = await (lazyFiles[t.lazy] ??= load(t.lazy));   // large coordinate files load when the model is first opened
+    if (t.lazy && !t.cloud) t.cloud = await load(t.lazy);   // large coordinate files load when the model is first opened
     const key = `${getState().level}:${t.id}`;
     wireTissueTools();
     if (tshown !== key) { tview.show(t.id, t); tshown = key; $('txsec-cut').value = 50; $('txsec-3d').checked = false; }
