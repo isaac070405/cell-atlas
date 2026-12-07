@@ -92,6 +92,23 @@ const cdm = read('cell-death-model.json');
 for (const id of cdm.cite) if (!citations[id]) bad(`cell-death-model: cite ${id} missing`);
 if (!orgs0.models.some(m => m.id === 'cell-death')) bad('cell-death-model: no cell-death model in organelles.json');
 for (const [k, pts] of Object.entries(cdm.cloud)) if (!pts.length || pts.some(p => p.length !== 3 || p.some(v => !Number.isFinite(v)))) bad(`cell-death-model: cloud ${k} has bad points`);
+const mm = read('membrane-model.json'), mmModel = orgs0.models.find(m => m.id === 'membranes');
+if (!mmModel) bad('membrane-model: no membranes model in organelles.json');
+else {
+  const finite = pts => pts.length % 3 === 0 && pts.every(Number.isFinite);
+  const partIds = new Set(mmModel.parts.map(p => p.id));
+  for (const [t, ty] of Object.entries(mm.types)) {
+    if (!ty.fp?.length) bad(`membrane-model: type ${t} has no footprint`);
+    for (const g of ty.groups) {
+      if (!partIds.has(g.part)) bad(`membrane-model: type ${t} part ${g.part} not in organelles.json`);
+      if (!g.pts.length || !finite(g.pts)) bad(`membrane-model: type ${t} group ${g.part} has bad points`);
+    }
+  }
+  for (const pa of mm.patches) for (const i of pa.inst) if (!mm.types[i.t]) bad(`membrane-model: patch ${pa.id} uses unknown type ${i.t}`);
+  for (const g of mm.npc.groups) if (!partIds.has(g.part) || !g.pts.length || !finite(g.pts)) bad(`membrane-model: npc group ${g.part} bad`);
+  for (const k of ['sun', 'kash']) if (!finite(mm.linc[k])) bad(`membrane-model: linc ${k} has bad points`);
+  console.log(`membrane model: ${Object.keys(mm.types).length} protein types, ${mm.patches.reduce((n, p) => n + p.inst.length, 0)} copies`);
+}
 const fam = read('bcl2-compare.json');
 if (!citations[fam.cite]) bad(`bcl2-compare: cite ${fam.cite} missing`);
 for (const m of fam.members) {

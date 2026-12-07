@@ -24,6 +24,8 @@ See `anatomy/NOTICE.md` for the origin of the rest of the 3D Anatomy Model, whic
 
 ## Structure data loaded at view time
 
+Membrane protein orientations come from the Orientations of Proteins in Membranes database (Lomize 2012, https://opm.phar.umich.edu), whose coordinate files are read at build time by `scripts/build-membrane-model.py` and reduced to `data/membrane-model.json`.
+
 Experimental structures (PDB and EMDB entries such as 5XTD and 4UG0) load from RCSB when a page is viewed. The archives' own terms apply, and each entry is cited in `data/citations.json`.
 
 ## Data derived from other sources
