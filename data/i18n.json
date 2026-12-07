@@ -158,8 +158,20 @@
       "zh-Hant": "未載入數據。請揀一個有已核實數據嘅細胞。"
     },
     "panel.chart.empty.b": {
-      "en": "No subunit data loaded. Subunit lists come from UniProt in stage 4.",
-      "zh-Hant": "未載入亞基數據。亞基清單會喺第 4 階段由 UniProt 載入。"
+      "en": "No structure selected. Pick one to list its subunits from UniProt.",
+      "zh-Hant": "未揀結構。揀一個結構就會列出佢嘅 UniProt 亞基。"
+    },
+    "subunits.summary": {
+      "en": "Entities: {e}. Chains in the entry: {c}. Linked to UniProt: {u}.",
+      "zh-Hant": "實體 {e} 種，條目內 {c} 條鏈，已連結 UniProt {u} 種。"
+    },
+    "subunits.nouniprot": {
+      "en": "no UniProt entry",
+      "zh-Hant": "無 UniProt 條目"
+    },
+    "subunits.rna": {
+      "en": "nucleic acid",
+      "zh-Hant": "核酸"
     },
     "panel.card": {
       "en": "Selected object",

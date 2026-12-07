@@ -79,3 +79,7 @@ PDB structure catalogue for the Bcl-2 family: 543 rows covering 445 unique PDB I
 2. Add the value with its `cite`, species and method.
 3. Add `en` and `zh-Hant` text.
 4. Run `node scripts/check-data.mjs`.
+
+### data/subunits.json
+
+Polymer entities of every structure in `data/catalog.json`, shown in the Module B "Subunit composition" panel. `structures` is keyed by PDB ID; each value is a list in PDB entity order. An entity has `name` (PDB description), `kind` (`protein`, `rna`, `dna` or `hybrid`), `length` (residues or nucleotides), `copies` (chains of the entity in the deposited file) and, when the entry links a UniProt accession, `uniprot`, `entry` (UniProt entry name), `gene` and `protein`. Entities without `uniprot` are rRNA, tRNA, peptides, engineered chains, or accessions UniProt has deleted. `cite` is `uniprot-subunits`. Rebuild with `python3 scripts/build-subunits.py <cache dir>`; `node scripts/check-data.mjs` checks one list per catalog structure and well-formed accessions.

@@ -25,10 +25,10 @@ function bootFailed(err) {
 let data;
 try {
   data = await Promise.all([
-    load('data/catalog.json'), load('data/citations.json'), load('data/links.json'), load('data/tour-points.json'), load('data/anatomy.json'), load('data/tissues.json'), load('data/organelles.json'), load('data/atoms.json'), load('data/protein-location.json'), load('data/atlas-tables.json'), load('data/ribosome-model.json'), load('data/cell-death-model.json'), load('data/bcl2-compare.json'),
+    load('data/catalog.json'), load('data/citations.json'), load('data/links.json'), load('data/tour-points.json'), load('data/anatomy.json'), load('data/tissues.json'), load('data/organelles.json'), load('data/atoms.json'), load('data/protein-location.json'), load('data/atlas-tables.json'), load('data/ribosome-model.json'), load('data/cell-death-model.json'), load('data/bcl2-compare.json'), load('data/subunits.json'),
   ]);
 } catch (err) { bootFailed(err); throw err; }
-const [catalog, { citations }, links, tours, anatomy, tissues, organelles, atoms, ploc, atlas, ribosome, cellDeath, bcl2] = data;
+const [catalog, { citations }, links, tours, anatomy, tissues, organelles, atoms, ploc, atlas, ribosome, cellDeath, bcl2, subunits] = data;
 organelles.models.find(m => m.id === 'ribosome').cloud = ribosome;
 organelles.models.find(m => m.id === 'cell-death').cloud = cellDeath;
 // Genes the Atlas grades below Approved stay in the file with `used: false` and are not shown
@@ -268,6 +268,20 @@ function tissueQueue(s) {
   }
   return out;
 }
+// Module B subunit list: the polymer entities of the PDB entry, names from UniProt (data/subunits.json)
+const subunitList = id => {
+  const rows = subunits.structures[id];
+  if (!rows?.length) return '';
+  const chains = rows.reduce((n, e) => n + e.copies, 0), linked = rows.filter(e => e.uniprot).length;
+  const unit = e => `${e.length.toLocaleString('en')} ${e.kind === 'protein' ? 'aa' : 'nt'}`;
+  const li = e => {
+    const label = e.gene || e.name, sub = e.protein && e.protein !== label ? e.protein : e.gene && e.name !== e.gene ? e.name : '';
+    const link = e.uniprot ? `<a class="chip" href="https://www.uniprot.org/uniprotkb/${encodeURIComponent(e.uniprot)}" target="_blank" rel="noopener" title="${esc(e.entry)}">${esc(e.uniprot)}</a>` : `<span class="muted">${html(e.kind === 'protein' ? 'subunits.nouniprot' : 'subunits.rna')}</span>`;
+    return `<li><span class="su-name"><strong>${esc(label)}</strong>${sub ? `<br><span class="muted">${esc(sub)}</span>` : ''}</span><span class="su-n">${e.copies > 1 ? `×${e.copies}` : ''}</span><span class="su-len muted">${unit(e)}</span>${link}</li>`;
+  };
+  return `<p>${html('subunits.summary').replace('{e}', rows.length).replace('{c}', chains).replace('{u}', linked)}</p><ul class="subunits">${rows.map(li).join('')}</ul>`;
+};
+
 const tissueParts = (t, sel) => {
   let g = null;
   const li = p => `<li><button data-kind="tpart" data-id="${p.id}" aria-pressed="${p.id === sel}"><span class="sw" style="background:${p.color}"></span><span>${html(p.name)}</span></button></li>`;
@@ -358,7 +372,7 @@ function render(s) {
 
   // Panel 1: volume fractions of the selected cell
   $('chart-title').innerHTML = html(M ? 'panel.chart.m' : sm ? 'panel.chart.t' : A ? 'panel.chart.a' : C ? 'panel.chart.c' : T ? 'panel.chart.t' : 'panel.chart.b');
-  const chart = sm ? tissueParts(sm, s.selection) : A && cell ? renderChart(cell) : '';
+  const chart = sm ? tissueParts(sm, s.selection) : A && cell ? renderChart(cell) : B && pdb ? subunitList(pdb.id) : '';
   $('chart-body').innerHTML = chart || `<p class="muted">${html(C ? 'panel.chart.empty.c' : T ? 'panel.chart.empty.t' : O ? 'panel.chart.empty.o' : M ? 'panel.chart.empty.m' : !A ? 'panel.chart.empty.b' : compare ? 'chart.select' : 'panel.chart.empty')}</p>`;
 
   // Panel 2: selected object card
@@ -373,6 +387,7 @@ function render(s) {
   else if (compare) columnCells(s.muscle).forEach(c => c.data && ids.add(c.data));
   if (A && cell?.data) ids.add(cell.data);
   if (B && pdb?.cite) [].concat(pdb.cite).forEach(id => ids.add(id));
+  if (B && pdb && subunits.structures[pdb.id]?.length) ids.add(subunits.cite);
   if (B && pdb) Object.values(ploc.genes).filter(e => hasStructure(e, pdb.id) || (point && ploc.genes[point.subunit] === e)).forEach(e => ids.add(e.source === 'uniprot' ? ploc.citeUniprot : ploc.cite));
   if (A && !compare && cell?.id === 'hepatocyte') ids.add('bnid-105782');
   if (A && !compare && cell && atlasTable(cell, 'cell')) ids.add(atlas.citeTissue);
