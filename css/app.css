@@ -110,6 +110,10 @@ html[data-lang="both"] .ruler-bands button { line-height: 1.1; padding-top: 2px;
 .chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: var(--s2); }
 .chip { font: 12px/1 var(--font-label); padding: 6px 8px; border: 1px solid var(--rule); border-radius: var(--radius); color: var(--stain); text-decoration: none; }
 .chip[aria-disabled="true"] { color: var(--ink-soft); border-style: dashed; }
+.subunits { list-style: none; margin: var(--s3) 0 0; padding: 0; max-height: 340px; overflow-y: auto; font-size: 14px; }
+.subunits li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto; gap: var(--s2); align-items: baseline; padding: 5px 0; border-top: 1px solid var(--rule); }
+.subunits .su-n, .subunits .su-len { font: 12px/1.4 var(--font-label); white-space: nowrap; }
+.subunits .chip { margin: 0; padding: 4px 6px; }
 .sources { margin: 0; padding-left: 1.4em; font-size: 14px; }
 .sources li + li { margin-top: var(--s2); }
 .sources a { color: var(--stain); }
