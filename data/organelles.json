@@ -918,6 +918,436 @@
      }
     }
    ]
+  },
+  {
+   "id": "membranes",
+   "lazy": "data/membrane-model.json",
+   "cam": [
+    0.2,
+    0.3,
+    1
+   ],
+   "name": {
+    "en": "Membranes and membrane proteins",
+    "zh-Hant": "膜結構與膜蛋白"
+   },
+   "summary": {
+    "en": "Three bilayers side by side, from left to right: plasma membrane, mitochondrial outer and inner membranes, and the nuclear envelope around a nuclear pore. Dots are the deposited Cα positions of experimental structures, placed in the bilayer with the Orientations of Proteins in Membranes (OPM) frame, so each hydrophobic belt sits in the lipid core. The side of the membrane was checked for each protein from residues of known location. Schematic: copies are packed without overlap, not at measured densities, and lipids are drawn as plates.",
+    "zh-Hant": "三層脂雙層並列，由左至右：細胞膜、粒線體外膜同內膜，以及圍繞核孔嘅核膜。點為實驗結構已公布嘅 Cα 位置，按 OPM（Orientations of Proteins in Membranes）座標放入脂雙層，令每個疏水帶都落在脂質核心。每個蛋白質膜嘅哪一側，都由已知位置嘅殘基核對。示意圖：複本只係無重疊地排列，並非實測密度，脂質以平板表示。"
+   },
+   "parts": [
+    {
+     "id": "pm-bilayer",
+     "color": "#E8B04A",
+     "name": {
+      "en": "Plasma membrane bilayer",
+      "zh-Hant": "細胞膜脂雙層"
+     },
+     "text": {
+      "en": "Lipid bilayer drawn as two head-group layers around a hydrophobic core 31 Å thick (the OPM half-thickness of the placed proteins is 15.4 to 16.7 Å). Extracellular side up, cytosol below. Each protein cuts a hole in the core where it crosses it. Lipids are drawn as a plate, not as single molecules.",
+      "zh-Hant": "脂雙層以兩層親水頭部圍住一個厚 31 Å 嘅疏水核心表示（所放置蛋白質嘅 OPM 半厚度為 15.4 至 16.7 Å）。細胞外一側向上，胞質喺下方。每個蛋白質穿過核心嘅位置都切出一個孔。脂質以平板表示，並非逐個分子繪出。"
+     },
+     "cite": [
+      "lomize-2012"
+     ]
+    },
+    {
+     "id": "b2ar",
+     "color": "#C62828",
+     "name": {
+      "en": "β2 adrenergic receptor",
+      "zh-Hant": "β2 腎上腺素受體"
+     },
+     "text": {
+      "en": "G protein-coupled receptor with seven transmembrane helices (PDB 3SN6, 3.2 Å). The helix bundle fills the core, the agonist site opens to the extracellular side and Gs binds below on the cytosolic face. The T4 lysozyme fusion and the nanobody of the crystal are left out.",
+      "zh-Hant": "具七條跨膜螺旋嘅 G 蛋白偶聯受體（PDB 3SN6，3.2 Å）。螺旋束填滿疏水核心，激動劑位點朝向細胞外，Gs 結合喺下方嘅胞質面。晶體中嘅 T4 溶菌酶融合體同納米抗體已略去。"
+     },
+     "link": "pdb:3SN6",
+     "cite": [
+      "rasmussen-2011",
+      "lomize-2012"
+     ]
+    },
+    {
+     "id": "gs",
+     "color": "#2E7D9A",
+     "name": {
+      "en": "Gs heterotrimer (α, β, γ)",
+      "zh-Hant": "Gs 異源三聚體（α、β、γ）"
+     },
+     "text": {
+      "en": "Gαs (blue), Gβ1 (light blue) and Gγ2 (pale blue) sit on the cytosolic face under the receptor. The structure holds nucleotide-free Gs. Gαs does not cross the core, so it cuts no hole.",
+      "zh-Hant": "Gαs（藍）、Gβ1（淺藍）同 Gγ2（淡藍）位於受體下方嘅胞質面。此結構為無核苷酸嘅 Gs。Gαs 冇穿過疏水核心，所以冇切孔。"
+     },
+     "link": "pdb:3SN6",
+     "cite": [
+      "rasmussen-2011",
+      "lomize-2012"
+     ]
+    },
+    {
+     "id": "glut1",
+     "color": "#2E7D32",
+     "name": {
+      "en": "GLUT1 glucose transporter",
+      "zh-Hant": "GLUT1 葡萄糖轉運蛋白"
+     },
+     "text": {
+      "en": "Human GLUT1 (PDB 4PYP, 3.2 Å) with the major facilitator fold, captured inward-open. It moves glucose into erythrocytes and supplies the brain. Placed with its intracellular helical domain on the cytosolic side.",
+      "zh-Hant": "人類 GLUT1（PDB 4PYP，3.2 Å），主要協助轉運蛋白摺疊，處於向內開放狀態。將葡萄糖送入紅血球並供應腦部。胞內螺旋域放在胞質一側。"
+     },
+     "cite": [
+      "deng-2014",
+      "lomize-2012"
+     ]
+    },
+    {
+     "id": "sglt1",
+     "color": "#00897B",
+     "name": {
+      "en": "SGLT1 sodium-glucose cotransporter",
+      "zh-Hant": "SGLT1 鈉-葡萄糖協同轉運蛋白"
+     },
+     "text": {
+      "en": "Human SGLT1 (PDB 7SL8, 3.4 Å), which takes up glucose and galactose in the intestine together with Na+. Asn248, the N-glycosylation site, is on the extracellular side. The nanobody of the entry is left out.",
+      "zh-Hant": "人類 SGLT1（PDB 7SL8，3.4 Å），喺腸道連同 Na+ 吸收葡萄糖同半乳糖。N-糖基化位點 Asn248 位於細胞外一側。條目中嘅納米抗體已略去。"
+     },
+     "cite": [
+      "han-2022",
+      "lomize-2012"
+     ]
+    },
+    {
+     "id": "nka",
+     "color": "#6A1B9A",
+     "name": {
+      "en": "Na+,K+-ATPase",
+      "zh-Hant": "Na+,K+-ATP 酶"
+     },
+     "text": {
+      "en": "Pig kidney pump (PDB 3WGV, 2.8 Å) with α, β and γ (FXYD) subunits. It moves three Na+ out and two K+ in per ATP. The large α cytosolic head lies below the bilayer and the β ectodomain above it.",
+      "zh-Hant": "豬腎泵（PDB 3WGV，2.8 Å），含 α、β 同 γ（FXYD）亞基。每個 ATP 泵出三個 Na+、泵入兩個 K+。大型 α 胞質頭部位於脂雙層下方，β 胞外域位於上方。"
+     },
+     "cite": [
+      "kanai-2013",
+      "lomize-2012"
+     ]
+    },
+    {
+     "id": "imm",
+     "color": "#B0563A",
+     "name": {
+      "en": "Inner membrane bilayer",
+      "zh-Hant": "內膜脂雙層"
+     },
+     "text": {
+      "en": "Inner membrane drawn flat, with a hydrophobic core 29 Å thick (OPM half-thickness 13.9 to 14.9 Å). Intermembrane space above, matrix below. Real inner membranes fold into cristae; the arrangement of the complexes here is schematic and each complex keeps its own deposited structure.",
+      "zh-Hant": "內膜以平面表示，疏水核心厚 29 Å（OPM 半厚度 13.9 至 14.9 Å）。膜間隙喺上，基質喺下。真實內膜會摺成嵴；此處複合體嘅排列係示意，每個複合體保留各自已公布嘅結構。"
+     },
+     "cite": [
+      "lomize-2012"
+     ]
+    },
+    {
+     "id": "omm",
+     "color": "#D98A6B",
+     "name": {
+      "en": "Outer membrane bilayer",
+      "zh-Hant": "外膜脂雙層"
+     },
+     "text": {
+      "en": "Outer membrane with a thinner hydrophobic core, 23 Å (OPM half-thickness 11.4 to 11.5 Å for TOM and VDAC1). Cytosol above. It is drawn 9 nm above the inner membrane head group to head group, a schematic gap.",
+      "zh-Hant": "外膜疏水核心較薄，23 Å（TOM 同 VDAC1 嘅 OPM 半厚度為 11.4 至 11.5 Å）。胞質喺上方。與內膜頭部之間隔 9 nm，屬示意間距。"
+     },
+     "cite": [
+      "lomize-2012"
+     ]
+    },
+    {
+     "id": "tom",
+     "color": "#3F51B5",
+     "name": {
+      "en": "TOM core complex",
+      "zh-Hant": "TOM 核心複合體"
+     },
+     "text": {
+      "en": "Human TOM (PDB 7CK6, 3.4 Å): two Tom40 β-barrels (dark) joined by two Tom22 subunits, with Tom5, Tom6 and Tom7 (light) around the channels. It is the entry gate for mitochondrial precursor proteins. Its side is set by Tom22 residues 66 to 72 (cytosolic) lying above residues 112 to 118 (intermembrane space).",
+      "zh-Hant": "人類 TOM（PDB 7CK6，3.4 Å）：兩個 Tom40 β 桶（深色）由兩個 Tom22 連接，Tom5、Tom6、Tom7（淺色）圍繞通道。係粒線體前體蛋白嘅入口。方向按 Tom22 殘基 66 至 72（胞質）高於殘基 112 至 118（膜間隙）決定。"
+     },
+     "cite": [
+      "wang-2020-tom"
+     ]
+    },
+    {
+     "id": "vdac",
+     "color": "#4DB6AC",
+     "name": {
+      "en": "VDAC1 porin",
+      "zh-Hant": "VDAC1 孔蛋白"
+     },
+     "text": {
+      "en": "Mouse VDAC1 (PDB 3EMN, 2.3 Å): a 19-strand β-barrel, the major pathway for metabolites across the outer membrane. Mouse structure; the barrel is nearly symmetric, so the two faces are not told apart.",
+      "zh-Hant": "小鼠 VDAC1（PDB 3EMN，2.3 Å）：19 條 β 股嘅 β 桶，係代謝物穿過外膜嘅主要通道。屬小鼠結構；β 桶接近對稱，所以兩面未有區分。"
+     },
+     "cite": [
+      "ujwal-2008",
+      "lomize-2012"
+     ]
+    },
+    {
+     "id": "ci",
+     "color": "#4E6FB8",
+     "name": {
+      "en": "Complex I",
+      "zh-Hant": "複合體 I"
+     },
+     "text": {
+      "en": "Human complex I from the megacomplex entry (PDB 5XTD, 3.7 Å). The membrane arm lies in the bilayer and is about 22 nm long; the hydrophilic arm hangs into the matrix.",
+      "zh-Hant": "人類複合體 I，取自巨型複合體條目（PDB 5XTD，3.7 Å）。膜臂喺脂雙層內，長約 22 nm；親水臂垂入基質。"
+     },
+     "link": "pdb:5XTD",
+     "cite": [
+      "guo-2017",
+      "lomize-2012"
+     ]
+    },
+    {
+     "id": "cii",
+     "color": "#43A047",
+     "name": {
+      "en": "Complex II",
+      "zh-Hant": "複合體 II"
+     },
+     "text": {
+      "en": "Porcine heart succinate:ubiquinone oxidoreductase (PDB 1ZOY, 2.4 Å). Two small membrane subunits anchor the two catalytic subunits in the matrix.",
+      "zh-Hant": "豬心琥珀酸:泛醌氧化還原酶（PDB 1ZOY，2.4 Å）。兩個細小嘅膜亞基將兩個催化亞基固定於基質。"
+     },
+     "link": "pdb:1ZOY",
+     "cite": [
+      "sun-2005",
+      "lomize-2012"
+     ]
+    },
+    {
+     "id": "ciii",
+     "color": "#E08A2E",
+     "name": {
+      "en": "Complex III dimer",
+      "zh-Hant": "複合體 III 二聚體"
+     },
+     "text": {
+      "en": "Bovine bc1 dimer, 2 × 11 subunits (PDB 1BE3, 3.0 Å). The Rieske iron-sulfur head and cytochrome c1 face the intermembrane space; the core proteins lie in the matrix.",
+      "zh-Hant": "牛 bc1 二聚體，2 × 11 個亞基（PDB 1BE3，3.0 Å）。Rieske 鐵硫頭部同細胞色素 c1 朝向膜間隙；核心蛋白位於基質。"
+     },
+     "link": "pdb:1BE3",
+     "cite": [
+      "iwata-1998",
+      "lomize-2012"
+     ]
+    },
+    {
+     "id": "civ",
+     "color": "#C0398B",
+     "name": {
+      "en": "Complex IV",
+      "zh-Hant": "複合體 IV"
+     },
+     "text": {
+      "en": "One monomer of the bovine cytochrome c oxidase dimer (PDB 1OCC, 2.8 Å). The CuA domain of subunit II is in the intermembrane space.",
+      "zh-Hant": "牛細胞色素 c 氧化酶二聚體嘅其中一個單體（PDB 1OCC，2.8 Å）。亞基 II 嘅 CuA 域位於膜間隙。"
+     },
+     "link": "pdb:1OCC",
+     "cite": [
+      "tsukihara-1996",
+      "lomize-2012"
+     ]
+    },
+    {
+     "id": "atps",
+     "color": "#6D4C9F",
+     "name": {
+      "en": "ATP synthase",
+      "zh-Hant": "ATP 合成酶"
+     },
+     "text": {
+      "en": "One F1Fo monomer (PDB 6ZPO, 4.0 Å). The c-ring sits in the bilayer and the F1 head hangs 15 to 19 nm into the matrix. Dimers along cristae ridges are not drawn.",
+      "zh-Hant": "一個 F1Fo 單體（PDB 6ZPO，4.0 Å）。c 環位於脂雙層內，F1 頭部伸入基質 15 至 19 nm。嵴脊上嘅二聚體未有繪出。"
+     },
+     "cite": [
+      "pinke-2020",
+      "lomize-2012"
+     ]
+    },
+    {
+     "id": "aac",
+     "color": "#00838F",
+     "name": {
+      "en": "ADP/ATP carrier",
+      "zh-Hant": "ADP/ATP 載體"
+     },
+     "text": {
+      "en": "Bovine carrier with six transmembrane helices (PDB 1OKC, 2.2 Å). The cavity opens to the intermembrane space; the bound inhibitor sits at its bottom.",
+      "zh-Hant": "牛載體，具六條跨膜螺旋（PDB 1OKC，2.2 Å）。空腔向膜間隙開放；結合嘅抑制劑位於空腔底部。"
+     },
+     "cite": [
+      "pebay-peyroula-2003",
+      "lomize-2012"
+     ]
+    },
+    {
+     "id": "onm",
+     "color": "#8C97C4",
+     "name": {
+      "en": "Outer nuclear membrane",
+      "zh-Hant": "外核膜"
+     },
+     "text": {
+      "en": "Faces the cytoplasm and is continuous with the endoplasmic reticulum. The two nuclear membranes are drawn 25 nm apart, centre to centre, a schematic spacing. Cytoplasm above.",
+      "zh-Hant": "朝向胞質，與內質網相連。兩層核膜以中心對中心相距 25 nm 繪出，屬示意間距。胞質喺上方。"
+     },
+     "cite": [
+      "mosalaganti-2022"
+     ]
+    },
+    {
+     "id": "inm",
+     "color": "#6B77AE",
+     "name": {
+      "en": "Inner nuclear membrane",
+      "zh-Hant": "內核膜"
+     },
+     "text": {
+      "en": "Faces the nucleoplasm. The lamina and chromatin that sit against it are not drawn. Nucleoplasm below.",
+      "zh-Hant": "朝向核質。貼住它嘅核纖層同染色質未有繪出。核質喺下方。"
+     },
+     "cite": [
+      "mosalaganti-2022"
+     ]
+    },
+    {
+     "id": "pore-membrane",
+     "color": "#9AA3CE",
+     "name": {
+      "en": "Pore membrane",
+      "zh-Hant": "核孔膜"
+     },
+     "text": {
+      "en": "Inner and outer membranes fuse into a hairpin around each pore. The fused membrane wall is drawn at a radius of 43 nm from the pore axis, with the pore membrane proteins gp210 and NDC1 in it.",
+      "zh-Hant": "內外核膜喺每個核孔周圍融合成髮夾形。融合膜壁繪於距核孔軸 43 nm 半徑處，膜內有核孔膜蛋白 gp210 同 NDC1。"
+     },
+     "cite": [
+      "mosalaganti-2022"
+     ]
+    },
+    {
+     "id": "npc-cr",
+     "color": "#2E5E8C",
+     "name": {
+      "en": "Cytoplasmic ring",
+      "zh-Hant": "胞質環"
+     },
+     "text": {
+      "en": "Upper ring of the nuclear pore scaffold, with the cytoplasmic filament nucleoporins. One spoke of PDB 7R5K (constricted) repeated eight times, one Cα in eight shown. The whole complex is about 120 MDa.",
+      "zh-Hant": "核孔支架嘅上環，帶有胞質纖絲核孔蛋白。PDB 7R5K（收縮態）嘅一個輻條重複八次，每八個 Cα 顯示一個。整個複合體約 120 MDa。"
+     },
+     "cite": [
+      "mosalaganti-2022"
+     ]
+    },
+    {
+     "id": "npc-ir",
+     "color": "#C39A2E",
+     "name": {
+      "en": "Inner ring",
+      "zh-Hant": "內環"
+     },
+     "text": {
+      "en": "Ring of the scaffold that sits against the fused pore membrane (Nup155, Nup93, Nup205, Nup188 and others).",
+      "zh-Hant": "支架中貼住融合核孔膜嘅環（Nup155、Nup93、Nup205、Nup188 等）。"
+     },
+     "cite": [
+      "mosalaganti-2022"
+     ]
+    },
+    {
+     "id": "npc-nr",
+     "color": "#7A4A8C",
+     "name": {
+      "en": "Nuclear ring",
+      "zh-Hant": "核環"
+     },
+     "text": {
+      "en": "Lower ring of the scaffold on the nucleoplasmic side, including ELYS.",
+      "zh-Hant": "支架喺核質一側嘅下環，包括 ELYS。"
+     },
+     "cite": [
+      "mosalaganti-2022"
+     ]
+    },
+    {
+     "id": "npc-anchor",
+     "color": "#C0392B",
+     "name": {
+      "en": "Membrane nucleoporins (gp210, NDC1)",
+      "zh-Hant": "膜核孔蛋白（gp210、NDC1）"
+     },
+     "text": {
+      "en": "Integral membrane nucleoporins of the pore membrane: gp210 (NUP210) with its large luminal domain in the perinuclear space, and NDC1 with its transmembrane helices in the fused membrane.",
+      "zh-Hant": "核孔膜嘅整合膜核孔蛋白：gp210（NUP210）具伸入核周間隙嘅大型腔內域，NDC1 則以跨膜螺旋嵌於融合膜內。"
+     },
+     "cite": [
+      "mosalaganti-2022"
+     ]
+    },
+    {
+     "id": "npc-fg",
+     "color": "#E8D08A",
+     "name": {
+      "en": "Channel nucleoporins (p62, p54, p58, Nup98)",
+      "zh-Hant": "通道核孔蛋白（p62、p54、p58、Nup98）"
+     },
+     "text": {
+      "en": "Nucleoporins of the central channel that carry phenylalanine-glycine repeats. Only their folded parts are in PDB 7R5K; the disordered repeats are missing.",
+      "zh-Hant": "中央通道嘅核孔蛋白，帶苯丙胺酸-甘胺酸重複序列。PDB 7R5K 只含其摺疊部分，無序重複序列缺失。"
+     },
+     "cite": [
+      "mosalaganti-2022"
+     ]
+    },
+    {
+     "id": "sun2",
+     "color": "#2E7D32",
+     "name": {
+      "en": "SUN2 trimer",
+      "zh-Hant": "SUN2 三聚體"
+     },
+     "text": {
+      "en": "Inner nuclear membrane protein. The SUN domain trimer (dark green, PDB 4DXR) sits against the outer membrane and holds three KASH peptides. The light green coiled coil and transmembrane helices are sketches: the crystal lacks them.",
+      "zh-Hant": "內核膜蛋白。SUN 結構域三聚體（深綠，PDB 4DXR）緊貼外膜並結合三條 KASH 肽。淺綠嘅捲曲螺旋同跨膜螺旋係示意圖：晶體冇包含這些部分。"
+     },
+     "cite": [
+      "sosa-2012"
+     ]
+    },
+    {
+     "id": "kash",
+     "color": "#E65100",
+     "name": {
+      "en": "KASH peptides",
+      "zh-Hant": "KASH 肽"
+     },
+     "text": {
+      "en": "Outer nuclear membrane side of the LINC complex. The peptides (dark orange, PDB 4DXR) bind grooves between SUN domains; the light orange transmembrane helices through the outer membrane are sketches.",
+      "zh-Hant": "LINC 複合體喺外核膜一側。肽（深橙，PDB 4DXR）結合 SUN 結構域之間嘅凹槽；穿過外膜嘅淺橙跨膜螺旋為示意圖。"
+     },
+     "cite": [
+      "sosa-2012"
+     ]
+    }
+   ],
+   "cites": [
+    "lomize-2012"
+   ]
   }
  ]
 }

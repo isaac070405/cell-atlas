@@ -1399,6 +1399,126 @@
       "year": 2013,
       "url": "https://doi.org/10.1093/nar/gkt584",
       "status": "verified"
+    },
+    "lomize-2012": {
+      "source": "Lomize et al. (2012) Nucleic Acids Res 40:D370–D376",
+      "detail": {
+        "en": "OPM database: spatial position of each protein in the lipid bilayer, with membrane boundaries; used to set the bilayer centre, normal and hydrophobic thickness of each protein",
+        "zh-Hant": "OPM 資料庫：每個蛋白質喺脂雙層入面嘅空間位置同膜邊界；用嚟決定各蛋白質嘅膜中心、法線同疏水層厚度"
+      },
+      "species": "Various",
+      "method": "Computed positioning (PPM 2.0)",
+      "year": 2012,
+      "url": "https://doi.org/10.1093/nar/gkr703",
+      "status": "verified"
+    },
+    "deng-2014": {
+      "source": "Deng et al. (2014) Nature 510:121–125",
+      "detail": {
+        "en": "Crystal structure of human GLUT1 (PDB 4PYP, 3.2 Å), a major facilitator superfamily fold captured inward-open",
+        "zh-Hant": "人類 GLUT1 晶體結構（PDB 4PYP，3.2 Å），主要協助轉運蛋白超家族摺疊，處於向內開放狀態"
+      },
+      "species": "Human",
+      "method": "X-ray, 3.2 Å",
+      "year": 2014,
+      "url": "https://doi.org/10.1038/nature13306",
+      "status": "verified"
+    },
+    "kanai-2013": {
+      "source": "Kanai et al. (2013) Nature 502:201–206",
+      "detail": {
+        "en": "Pig kidney Na+,K+-ATPase with bound Na+, ADP and aluminium fluoride at 2.8 Å (PDB 3WGV): three Na+ out and two K+ in per ATP hydrolysed",
+        "zh-Hant": "豬腎 Na+,K+-ATP 酶，結合 Na+、ADP 同氟化鋁，2.8 Å（PDB 3WGV）：每水解一個 ATP 泵出三個 Na+、泵入兩個 K+"
+      },
+      "species": "Pig (kidney)",
+      "method": "X-ray, 2.8 Å",
+      "year": 2013,
+      "url": "https://doi.org/10.1038/nature12578",
+      "status": "verified"
+    },
+    "han-2022": {
+      "source": "Han et al. (2022) Nature 601:274–279",
+      "detail": {
+        "en": "Cryo-EM structure of human SGLT1 (PDB 7SL8, 3.4 Å) with a nanobody; SGLTs absorb glucose and galactose in the intestine and reabsorb glucose in the kidney",
+        "zh-Hant": "人類 SGLT1 冷凍電鏡結構（PDB 7SL8，3.4 Å），附納米抗體；SGLT 負責腸道吸收葡萄糖同半乳糖，同腎臟重吸收葡萄糖"
+      },
+      "species": "Human",
+      "method": "Cryo-EM, 3.4 Å",
+      "year": 2022,
+      "url": "https://doi.org/10.1038/s41586-021-04211-w",
+      "status": "verified"
+    },
+    "wang-2020-tom": {
+      "source": "Wang et al. (2020) Cell Discov 6:67",
+      "detail": {
+        "en": "Dimeric human TOM core complex (PDB 7CK6, 3.4 Å): two Tom40 β-barrels joined by two Tom22 subunits, with Tom5, Tom6 and Tom7 around the channel",
+        "zh-Hant": "人類 TOM 核心複合體二聚體（PDB 7CK6，3.4 Å）：兩個 Tom40 β 桶由兩個 Tom22 連接，Tom5、Tom6、Tom7 圍繞通道"
+      },
+      "species": "Human",
+      "method": "Cryo-EM, 3.4 Å",
+      "year": 2020,
+      "url": "https://doi.org/10.1038/s41421-020-00198-2",
+      "status": "verified"
+    },
+    "ujwal-2008": {
+      "source": "Ujwal et al. (2008) Proc Natl Acad Sci USA 105:17742–17747",
+      "detail": {
+        "en": "Crystal structure of mouse VDAC1 at 2.3 Å (PDB 3EMN): a 19-strand β-barrel, the major pathway for metabolites across the mitochondrial outer membrane",
+        "zh-Hant": "小鼠 VDAC1 晶體結構，2.3 Å（PDB 3EMN）：19 條 β 股嘅 β 桶，係代謝物穿過粒線體外膜嘅主要通道"
+      },
+      "species": "Mouse",
+      "method": "X-ray, 2.3 Å",
+      "year": 2008,
+      "url": "https://doi.org/10.1073/pnas.0809634105",
+      "status": "verified"
+    },
+    "pinke-2020": {
+      "source": "Pinke et al. (2020) Nat Struct Mol Biol 27:1077–1085",
+      "detail": {
+        "en": "Mammalian F1Fo ATP synthase by cryo-EM (PDB 6ZPO, 4.0 Å; the paper describes ovine enzyme, the entry lists bovine subunits)",
+        "zh-Hant": "哺乳類 F1Fo ATP 合成酶冷凍電鏡結構（PDB 6ZPO，4.0 Å；論文為綿羊酶，條目列牛亞基）"
+      },
+      "species": "Sheep / cattle",
+      "method": "Cryo-EM, 4.0 Å",
+      "year": 2020,
+      "url": "https://doi.org/10.1038/s41594-020-0503-8",
+      "status": "verified"
+    },
+    "pebay-peyroula-2003": {
+      "source": "Pebay-Peyroula et al. (2003) Nature 426:39–44",
+      "detail": {
+        "en": "Bovine mitochondrial ADP/ATP carrier with carboxyatractyloside at 2.2 Å (PDB 1OKC): six transmembrane helices around a cavity open to the intermembrane space",
+        "zh-Hant": "牛粒線體 ADP/ATP 載體結合羧基蒼朮苷，2.2 Å（PDB 1OKC）：六條跨膜螺旋圍成一個向膜間隙開放嘅空腔"
+      },
+      "species": "Cattle (heart)",
+      "method": "X-ray, 2.2 Å",
+      "year": 2003,
+      "url": "https://doi.org/10.1038/nature02056",
+      "status": "verified"
+    },
+    "mosalaganti-2022": {
+      "source": "Mosalaganti et al. (2022) Science 376:eabm9506",
+      "detail": {
+        "en": "Human nuclear pore complex scaffold (PDB 7R5K constricted, 7R5J dilated) fitted into in-cell cryo-ET maps, with the fused inner and outer nuclear membranes",
+        "zh-Hant": "人類核孔複合體支架（PDB 7R5K 收縮態、7R5J 擴張態），擬合入細胞內冷凍電子斷層掃描圖，連同融合嘅內外核膜"
+      },
+      "species": "Human (HeLa cells)",
+      "method": "Cryo-ET with integrative modelling",
+      "year": 2022,
+      "url": "https://doi.org/10.1126/science.abm9506",
+      "status": "verified"
+    },
+    "sosa-2012": {
+      "source": "Sosa et al. (2012) Cell 149:1035–1047",
+      "detail": {
+        "en": "Crystal structure of the human SUN2-KASH1 complex (PDB 4DXR, 2.3 Å): a SUN2 trimer binds three KASH peptides, linking the inner and outer nuclear membranes across the perinuclear space",
+        "zh-Hant": "人類 SUN2-KASH1 複合體晶體結構（PDB 4DXR，2.3 Å）：SUN2 三聚體結合三條 KASH 肽，跨越核周間隙連接內外核膜"
+      },
+      "species": "Human",
+      "method": "X-ray, 2.3 Å",
+      "year": 2012,
+      "url": "https://doi.org/10.1016/j.cell.2012.03.046",
+      "status": "verified"
     }
   }
 }
