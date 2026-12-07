@@ -50,7 +50,7 @@ async function applyCustomStructureTheme(viewer, pdbId) {
   if (pdbId?.toUpperCase() !== '4UG0') return;
   const structureRef = viewer.plugin.managers.structure.hierarchy.current.structures[0];
   if (structureRef) {
-    await applyRibosome4UG0Theme(viewer.plugin, structureRef);
+    try { await applyRibosome4UG0Theme(viewer.plugin, structureRef); } catch (e) { console.warn('Ribosome colour theme failed', e); }
   }
 }
 

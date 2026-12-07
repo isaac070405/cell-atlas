@@ -39,6 +39,7 @@
 
   --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px;
   --radius: 3px;
+  --ribo-60s-28s: #B0563A; --ribo-60s-5-8s: #C39A2E; --ribo-60s-5s: #D4824A; --ribo-60s-prot: #C99E8C; --ribo-40s-18s: #3B4F9C; --ribo-40s-prot: #8C97C4;
   color-scheme: light;
 }
 
