@@ -60,11 +60,6 @@ Coordinates for the three membrane models (`membrane-pm`, `membrane-mito`, `memb
 ## `organelles.json` and `atoms.json`
 
 `organelles.json` holds 15 schematic organelle models (mitochondrion, nucleus, rough ER, Golgi apparatus, lysosome, peroxisome, microfilament, intermediate filament, microtubule, centrosome). Each has clickable parts whose sizes and function text point to a compartment in `catalog.json`. `atoms.json` holds 10 ball-and-stick models and the element radii table (Cordero 2008 covalent, Bondi 1964 van der Waals). Computed conformers (ETKDG, MMFF94) are marked as such and are not experimental structures.
-Coordinates for the Membranes model in `organelles.json` (lazy loaded through its `lazy` key), built by `scripts/build-membrane-model.py` from Orientations of Proteins in Membranes (OPM) files (3SN6, 4PYP, 3WGV, 7SL8, 7CK6, 3EMN, 5XTD, 1ZOY, 1BE3, 1OCC, 6ZPO, 1OKC) and the RCSB entries 7R5K and 4DXR. OPM puts the membrane normal on z and the bilayer centre at z = 0 (angstrom), with positive z on the extracellular, cytosolic or intermembrane side. `types` holds one entry per protein: `half` (hydrophobic half-thickness), `fp` (footprint polygon used to cut the bilayer and pack copies), `zmin`, `zmax`, and `groups` of thinned Cα positions as flat x, y, z lists with part id, colour and sphere radius. `patches` lists the three flat patches (`pm`, `mito`, `ne`) with `inst` entries (`t` type, `b` bilayer, `x`, `y`, `rot`). `npc` holds one spoke of PDB 7R5K (every 8th Cα) in bands that the viewer repeats 8 times. `linc` holds the SUN2-KASH1 trimer from 4DXR. `ne` holds the envelope dimensions. `checks` records the side test of each protein (none had to be flipped). Copy numbers are packed, not measured.
-
-## `organelles.json` and `atoms.json`
-
-`organelles.json` holds 13 schematic organelle models (mitochondrion, nucleus, rough ER, Golgi apparatus, lysosome, peroxisome, microfilament, intermediate filament, microtubule, centrosome). Each has clickable parts whose sizes and function text point to a compartment in `catalog.json`. `atoms.json` holds 10 ball-and-stick models and the element radii table (Cordero 2008 covalent, Bondi 1964 van der Waals). Computed conformers (ETKDG, MMFF94) are marked as such and are not experimental structures.
 
 ## `anatomy.json` and `tissues.json`
 

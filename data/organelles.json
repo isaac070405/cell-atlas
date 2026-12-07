@@ -925,10 +925,6 @@
    "lazy": "data/membrane-model.json",
    "cam": [
     0.25,
-   "id": "membranes",
-   "lazy": "data/membrane-model.json",
-   "cam": [
-    0.2,
     0.3,
     1
    ],
@@ -939,12 +935,6 @@
    "summary": {
     "en": "One bilayer with the cytosol below and the extracellular space above. The β2 adrenergic receptor with its Gs complex, GLUT1, SGLT1 and Na⁺/K⁺-ATPase are drawn from the deposited Cα positions of experimental structures. Each is placed in the Orientations of Proteins in Membranes (OPM) frame, so its hydrophobic belt sits in the lipid core, and the side of the membrane was checked from residues of known location. Schematic: copies are packed without overlap, not at measured densities, and lipids are drawn as plates.",
     "zh-Hant": "一層脂雙層，下面係細胞質，上面係細胞外。β2 腎上腺素受體連 Gs 複合體、GLUT1、SGLT1 同鈉鉀 ATP 酶，用實驗結構已公布嘅 Cα 位置繪畫。每個蛋白質按 OPM（Orientations of Proteins in Membranes）座標放入脂雙層，令疏水帶落在脂質核心，而膜嘅哪一側由已知位置嘅殘基核對。示意圖：複本只係無重疊地排列，並非實測密度，脂質以平板表示。"
-    "en": "Membranes and membrane proteins",
-    "zh-Hant": "膜結構與膜蛋白"
-   },
-   "summary": {
-    "en": "Three bilayers side by side, from left to right: plasma membrane, mitochondrial outer and inner membranes, and the nuclear envelope around a nuclear pore. Dots are the deposited Cα positions of experimental structures, placed in the bilayer with the Orientations of Proteins in Membranes (OPM) frame, so each hydrophobic belt sits in the lipid core. The side of the membrane was checked for each protein from residues of known location. Schematic: copies are packed without overlap, not at measured densities, and lipids are drawn as plates.",
-    "zh-Hant": "三層脂雙層並列，由左至右：細胞膜、粒線體外膜同內膜，以及圍繞核孔嘅核膜。點為實驗結構已公布嘅 Cα 位置，按 OPM（Orientations of Proteins in Membranes）座標放入脂雙層，令每個疏水帶都落在脂質核心。每個蛋白質膜嘅哪一側，都由已知位置嘅殘基核對。示意圖：複本只係無重疊地排列，並非實測密度，脂質以平板表示。"
    },
    "parts": [
     {
@@ -1067,7 +1057,6 @@
     "zh-Hant": "內膜（下面係基質）同外膜（上面係細胞質），兩者之間係膜間腔。複合體 I 至 IV、ATP 合成酶同 ADP/ATP 載體位於內膜，TOM 同 VDAC 位於外膜，用實驗結構已公布嘅 Cα 位置按 OPM（Orientations of Proteins in Membranes）座標繪畫。每個蛋白質膜嘅哪一側都有核對。示意圖：複本只係無重疊地排列，並非實測密度，脂質以平板表示。"
    },
    "parts": [
-    },
     {
      "id": "imm",
      "color": "#B0563A",
@@ -1252,7 +1241,6 @@
     "zh-Hant": "外核膜同內核膜喺核孔周圍融合。核孔複合體（PDB 7R5K 嘅一個輻條，重複八次）位於孔膜，SUN2-KASH1 三聚體（PDB 4DXR）橫跨核周隙。點為已公布嘅 Cα 位置。示意圖：SUN2 嘅捲曲螺旋同跨膜螺旋只係草圖，脂質以平板表示。"
    },
    "parts": [
-    },
     {
      "id": "onm",
      "color": "#8C97C4",
