@@ -80,7 +80,6 @@
     {
       "from": "cell:enterocyte",
       "to": [
-        "diag:nutrient-absorption",
         "diag:nutrient-fate",
         "anat:Jejunum",
         "tis:simple-columnar",
