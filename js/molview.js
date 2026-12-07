@@ -24,7 +24,7 @@ function startRibosomeThemeObserver(viewer) {
     if (shown?.toUpperCase() !== '4UG0') return;
     const structureRef = viewer.plugin.managers.structure.hierarchy.current.structures[0];
     if (structureRef) {
-      await applyRibosome4UG0Theme(viewer.plugin, structureRef);
+      await applyRibosome4UG0Theme(viewer.plugin, structureRef, looked);
     }
   });
   observer.observe(document.documentElement, {
@@ -50,7 +50,7 @@ async function applyCustomStructureTheme(viewer, pdbId) {
   if (pdbId?.toUpperCase() !== '4UG0') return;
   const structureRef = viewer.plugin.managers.structure.hierarchy.current.structures[0];
   if (structureRef) {
-    try { await applyRibosome4UG0Theme(viewer.plugin, structureRef); } catch (e) { console.warn('Ribosome colour theme failed', e); }
+    try { await applyRibosome4UG0Theme(viewer.plugin, structureRef, looked); } catch (e) { console.warn('Ribosome colour theme failed', e); }
   }
 }
 
@@ -128,7 +128,7 @@ async function applyLook(viewer, on) {
       if (domains?.length) {
         for (const d of domains) await addSurface(plugin, ref, d.label.en, select(inRange(d)), hex(d.color));
         await addSurface(plugin, ref, 'Other residues', select(`(not (or ${domains.map(inRange).join(' ')}))`), GREY);
-      } else {
+      } else if (shown?.toUpperCase() !== '4UG0') {   // the ribosome palette (molstar-ribosome-preset.js) builds its own surfaces
         await addSurface(plugin, ref, 'Chains', select('(= 1 1)'), null);
       }
     } else {
