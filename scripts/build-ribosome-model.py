@@ -1,7 +1,8 @@
 """Read the coordinates of PDB 8QOI (human 80S ribosome, 1.9 A cryo-EM, Holvec et al. 2024) and write the schematic ribosome model data.
-Run: python3 scripts/build-ribosome-model.py path/to/8QOI.cif path/to/4UG0.cif path/to/8G61.cif
-     (https://files.rcsb.org/download/8QOI.cif, 4UG0.cif and 8G61.cif)
-8QOI holds no tRNA or mRNA, so the E-site tRNA of 4UG0 (Khatter et al. 2015) and the A-site tRNA, P-site tRNA and mRNA of 8G61 (Holm et al. 2023, codon recognition state) are moved into the 8QOI frame by fitting the rRNA C4' atoms of each particle.
+Run: python3 scripts/build-ribosome-model.py path/to/8QOI.cif path/to/4UG0.cif path/to/8G60.cif path/to/8G61.cif path/to/6Z6M.cif
+     (https://files.rcsb.org/download/8QOI.cif, 4UG0.cif, 8G60.cif, 8G61.cif and 6Z6M.cif)
+8QOI holds no tRNA or mRNA, so the E-site tRNA of 4UG0 (Khatter et al. 2015) and the A-site tRNA, P-site tRNA and mRNA of 8G60 (Holm et al. 2023, codon recognition state) are moved into the 8QOI frame by fitting the rRNA C4' atoms of each particle.
+Only entities whose PDB source organism is Homo sapiens are used, except the mRNA, which is a synthetic construct. Three translation factors are placed the same way, each from the structure that holds it: eEF1A (8G60, codon recognition state), eIF5A (8G61) and eEF2 (6Z6M, human 80S with EBP1 and SERBP1), as C-alpha positions.
 Writes data/ribosome-model.json: per subunit the centroid, principal axes and half-extents of its C4' (RNA) and Calpha (protein) positions,
 a thinned point cloud per component, and every ion and chemically modified nucleotide of 8QOI. Coordinates are in angstrom, centred on the whole 8QOI particle."""
 import json, re, sys
@@ -33,9 +34,9 @@ def load(path):
 
 def classify(d):
     """(subunit, component) of a polymer entity description, or None"""
-    if d == 'a-site trna': return ('trna', 'trnaA')                 # 8G61 chain At
-    if d.startswith('rna (77-mer)'): return ('trna', 'trnaP')       # 8G61 chain Pt, the P-site tRNA
-    if d == 'mrna': return ('mrna', 'mrna')                         # 8G61 chain mR
+    if d == 'a-site trna': return ('trna', 'trnaA')                 # 8G60 chain At
+    if d == 'p-site trna': return ('trna', 'trnaP')                 # 8G60 chain Pt
+    if d == 'mrna': return ('mrna', 'mrna')                         # 8G60 chain mR, synthetic
     if 'trna' in d: return ('trna', 'trna')
     for r, key in (('28s', ('large', 'rrna28')), ('5.8s', ('large', 'rrna58')), ('5s', ('large', 'rrna5')), ('18s', ('small', 'rrna18'))):
         if d.startswith(r + ' ') and 'rna' in d: return key
@@ -44,7 +45,15 @@ def classify(d):
     if '40s ribosomal protein' in d or d.startswith('small ribosomal subunit protein') or d.startswith('receptor of activated protein c kinase') or 'fubi-ribosomal protein es30' in d: return ('small', 'protein')
 
 
+_cache = {}
+
+
 def points(path):
+    if path not in _cache: _cache[path] = _points(path)
+    return _cache[path]
+
+
+def _points(path):
     """C4' and Calpha positions per (subunit, component); modified nucleotides and ions of the file"""
     ent, ix, rows, n = load(path)
     kind = {e: classify(d) for e, d in ent.items() if classify(d)}
@@ -102,6 +111,22 @@ def icp(src, dst, rounds=60):
     return best
 
 
+def factor(path, desc, pts8, keys=(('large', 'rrna28'), ('small', 'rrna18'))):
+    """C-alpha positions of the polymer entity called desc in the file, moved into the 8QOI frame by fitting that file's rRNA"""
+    ent, ix, rows, n = load(path)
+    e = [k for k, d in ent.items() if d == desc]
+    assert len(e) == 1, (path, desc, e)
+    ca = []
+    for l in rows:
+        f = l.split()
+        if len(f) < n or f[ix['pdbx_PDB_model_num']] != '1' or f[ix['label_entity_id']] != e[0]: continue
+        if f[ix['label_atom_id']].strip('"') == 'CA' and f[ix['label_alt_id']] in ('.', 'A'): ca.append([float(f[ix['Cartn_x']]), float(f[ix['Cartn_y']]), float(f[ix['Cartn_z']])])
+    src, _, _ = points(path)
+    r, t, rms = icp(rrna(src, keys=keys), rrna(pts8, keys=keys))
+    print(f'{desc} ({Path(path).stem}): {len(ca)} C-alpha, fit rms {rms:.1f} A')
+    return np.array(ca) @ r.T + t, rms
+
+
 def thin(a, n, origin):
     a = np.array(a) - origin
     return a[np.linspace(0, len(a) - 1, min(n, len(a))).astype(int)].round(1).tolist()
@@ -113,8 +138,8 @@ allp = np.vstack([np.array(v) for v in pts.values()])
 origin = allp.mean(axis=0)
 
 # E-site tRNA of 4UG0 into the 8QOI frame, fitted on 2,400 rRNA C4' atoms of each particle
-def rrna(p, n=2400):
-    a = np.vstack([np.array(p[k]) for k in (('large', 'rrna28'), ('small', 'rrna18'))])
+def rrna(p, n=2400, keys=(('large', 'rrna28'), ('small', 'rrna18'))):
+    a = np.vstack([np.array(p[k]) for k in keys])
     return a[np.linspace(0, len(a) - 1, n).astype(int)]
 r, t, rms = icp(rrna(old), rrna(pts))
 trna = np.array(old[('trna', 'trna')]) @ r.T + t
@@ -123,6 +148,11 @@ dec, _, _ = points(sys.argv[3])
 r2, t2, rms2 = icp(rrna(dec), rrna(pts))
 print(f'A/P tRNA and mRNA fit: rms {rms2:.1f} A over the thinned rRNA')
 moved = {k: np.array(dec[('trna' if k.startswith('trna') else 'mrna', k)]) @ r2.T + t2 for k in ('trnaA', 'trnaP', 'mrna')}
+
+FACTORS = {'eif5a': (4, 'eif5a1', 120), 'eef1a': (3, 'eef1a', 300), 'eef2': (5, 'elongation factor 2', 400, (('large', 'rrna28'),))}   # 6Z6M has the 40S rotated against the 60S (11.7 A on both, 3.1 A on each alone), so eEF2 follows the 60S
+fac, facrms = {}, {}
+for k, (arg, desc, n, *keys) in FACTORS.items():
+    fac[k], facrms[k] = factor(sys.argv[arg], desc, pts, *keys)
 
 def fit(arrs):
     a = np.vstack(arrs) - origin
@@ -135,14 +165,15 @@ def fit(arrs):
 def mod_cloud(name):
     return {s: (np.array([p for ss, p in mods[name] if ss == s]) - origin).round(1).tolist() for s in ('large', 'small')}
 
-doc = {'_schema': 'Schematic ribosome model from PDB 8QOI (Holvec 2024), model 1, angstrom, origin at the centroid of all C4 prime and C-alpha positions. subunits: centroid, principal axes (unit vectors, longest first) and half-extents of the C4 prime and C-alpha points. cloud: thinned points per component (rrna28, rrna58, rrna5 large subunit RNA, rrna18 small subunit RNA, protein, trna; trna and rrna5 are in chain order; trna is the E-site tRNA of 4UG0, trnaA and trnaP the A-site and P-site tRNAs and mrna the mRNA of 8G61, each fitted into this frame, in chain order). ions: every Mg, K and Zn ion. mods: C4 prime position of every 2-prime-O-methylated nucleotide (ome), pseudouridine (psi) and base-modified nucleotide (base), per subunit. Rebuild with scripts/build-ribosome-model.py.',
-       'pdb': '8QOI', 'cite': 'holvec-2024', 'citeTrna': 'khatter-2015', 'citeDecoding': 'holm-2023', 'origin': origin.round(1).tolist(),
+doc = {'_schema': 'Schematic ribosome model from PDB 8QOI (Holvec 2024), model 1, angstrom, origin at the centroid of all C4 prime and C-alpha positions. subunits: centroid, principal axes (unit vectors, longest first) and half-extents of the C4 prime and C-alpha points. cloud: thinned points per component (rrna28, rrna58, rrna5 large subunit RNA, rrna18 small subunit RNA, protein, trna; trna and rrna5 are in chain order; trna is the E-site tRNA of 4UG0, trnaA and trnaP the A-site and P-site tRNAs and mrna the mRNA of 8G60, each fitted into this frame, in chain order; eif5a, eef1a and eef2 are translation factors from 8G61, 8G60 and 6Z6M as C-alpha positions in sequence order). ions: every Mg, K and Zn ion. mods: C4 prime position of every 2-prime-O-methylated nucleotide (ome), pseudouridine (psi) and base-modified nucleotide (base), per subunit. Rebuild with scripts/build-ribosome-model.py.',
+       'pdb': '8QOI', 'cite': 'holvec-2024', 'citeTrna': 'khatter-2015', 'citeDecoding': 'holm-2023', 'citeFactors': {'eif5a': 'holm-2023', 'eef1a': 'holm-2023', 'eef2': 'wells-2020'}, 'factorFit': {k: round(float(v), 1) for k, v in facrms.items()}, 'origin': origin.round(1).tolist(),
        'counts': {**{f'{s}-{c}': len(v) for (s, c), v in pts.items()}, **{f'ion-{k}': len(v) for k, v in ions.items()},
                   **{f'mod-{k}-{s}': sum(1 for ss, _ in v if ss == s) for k, v in mods.items() for s in ('large', 'small')}},
        'subunits': {s: fit([np.array(v) for (ss, c), v in pts.items() if ss == s]) for s in ('large', 'small')},
        'cloud': {'large-rrna28': thin(pts[('large', 'rrna28')], 420, origin), 'large-rrna58': thin(pts[('large', 'rrna58')], 60, origin), 'large-rrna5': thin(pts[('large', 'rrna5')], 60, origin),
                  'large-protein': thin(pts[('large', 'protein')], 330, origin), 'small-rrna18': thin(pts[('small', 'rrna18')], 300, origin), 'small-protein': thin(pts[('small', 'protein')], 250, origin),
-                 'trna': thin(trna, 80, origin), 'trnaA': thin(moved['trnaA'], 80, origin), 'trnaP': thin(moved['trnaP'], 80, origin), 'mrna': thin(moved['mrna'], 80, origin)},
+                 'trna': thin(trna, 80, origin), 'trnaA': thin(moved['trnaA'], 80, origin), 'trnaP': thin(moved['trnaP'], 80, origin), 'mrna': thin(moved['mrna'], 80, origin),
+                 **{k: thin(fac[k], FACTORS[k][2], origin) for k in FACTORS}},
        'ions': {k: (np.array(v) - origin).round(1).tolist() for k, v in ions.items()},
        'mods': {k: mod_cloud(k) for k in mods}}
 out = Path(__file__).parent.parent / 'data/ribosome-model.json'

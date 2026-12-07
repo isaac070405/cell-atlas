@@ -465,6 +465,9 @@ export async function createTissueView(host, { onPick, elements }) {
       tube(rb.cloud.trnaP.map(p => p.map(x => x * K)), 0.045, '#8E44AD', 'trna-p');
       tube(rb.cloud.trna.map(p => p.map(x => x * K)), 0.045, '#C0392B', 'trna');
       tube(rb.cloud.mrna.map(p => p.map(x => x * K)), 0.04, '#27AE60', 'mrna');
+      dots(rb.cloud.eef1a, 0.035, '#E67E22', 'eef1a');   // translation factors, C-alpha positions
+      dots(rb.cloud.eef2,  0.035, '#16A085', 'eef2');
+      dots(rb.cloud.eif5a, 0.035, '#D4AC0D', 'eif5a');
       dots(rb.ions.mg, 0.035, '#3FA34D', 'ions');
       dots(rb.ions.k,  0.045, '#C2399B', 'ions');
       dots(rb.ions.zn, 0.055, '#D62828', 'ions');

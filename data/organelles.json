@@ -391,8 +391,8 @@
       "zh-Hant": "A 位點 tRNA"
      },
      "text": {
-      "en": "Aminoacyl-tRNA in the acceptor (A) site (76 nucleotides) pairing with the mRNA codon, from the codon recognition state of PDB 8G61 (2.94 Å, Holm et al. 2023) and fitted onto the 8QOI rRNA (4.8 Å root-mean-square on the C4′ atoms). In this state the tRNA is still being checked, so its acceptor end is not yet in the peptidyl transferase centre. The C4′ atoms of the codon and anticodon bases lie 9.3 Å apart.",
-      "zh-Hant": "受體（A）位點內嘅胺醯 tRNA（76 個核苷酸），與 mRNA 密碼子配對，取自 PDB 8G61 嘅密碼子識別狀態（2.94 Å，Holm 等人 2023），並擬合到 8QOI 嘅 rRNA 上（C4′ 原子均方根偏差 4.8 Å）。此狀態下 tRNA 仍在核對中，受體端尚未進入肽基轉移酶中心。密碼子與反密碼子鹼基嘅 C4′ 原子相距 9.3 Å。"
+      "en": "Aminoacyl-tRNA in the acceptor (A) site (76 nucleotides) pairing with the mRNA codon, from the codon recognition state of PDB 8G60 (2.9 Å, Holm et al. 2023, human tRNA) and fitted onto the 8QOI rRNA (4.4 Å root-mean-square on the C4′ atoms). In this state the tRNA is still being checked by eEF1A, so its acceptor end is not yet in the peptidyl transferase centre.",
+      "zh-Hant": "受體（A）位點內嘅胺醯 tRNA（76 個核苷酸），與 mRNA 密碼子配對，取自 PDB 8G60 嘅密碼子識別狀態（2.9 Å，Holm 等人 2023，人類 tRNA），並擬合到 8QOI 嘅 rRNA 上（C4′ 原子均方根偏差 4.4 Å）。此狀態下 tRNA 仍由 eEF1A 核對中，受體端尚未進入肽基轉移酶中心。"
      },
      "cite": [
       "holm-2023"
@@ -406,8 +406,8 @@
       "zh-Hant": "P 位點 tRNA"
      },
      "text": {
-      "en": "tRNA in the peptidyl (P) site (77 nucleotides) paired with the mRNA codon next to the A site, from PDB 8G61 and fitted onto the 8QOI rRNA in the same frame as the A-site tRNA. The C4′ atoms of the codon and anticodon bases lie 10.9 Å apart. The P-site tRNA is 3.7 Å from the E-site tRNA at its closest, because the two come from different particles.",
-      "zh-Hant": "肽基（P）位點內嘅 tRNA（77 個核苷酸），與 A 位點旁邊嘅 mRNA 密碼子配對，取自 PDB 8G61，並以同一座標系擬合到 8QOI 嘅 rRNA 上。密碼子與反密碼子鹼基嘅 C4′ 原子相距 10.9 Å。P 位點 tRNA 與 E 位點 tRNA 最近處相距 3.7 Å，因為兩者來自不同顆粒。"
+      "en": "tRNA in the peptidyl (P) site (77 nucleotides) paired with the mRNA codon next to the A site, from PDB 8G60 and fitted onto the 8QOI rRNA in the same frame as the A-site tRNA. The E-site tRNA comes from a different particle (PDB 4UG0), so the P-site and E-site tRNA lie close together.",
+      "zh-Hant": "肽基（P）位點內嘅 tRNA（77 個核苷酸），與 A 位點旁邊嘅 mRNA 密碼子配對，取自 PDB 8G60，並以同一座標系擬合到 8QOI 嘅 rRNA 上。E 位點 tRNA 來自另一顆粒（PDB 4UG0），所以 P 位點與 E 位點 tRNA 距離好近。"
      },
      "cite": [
       "holm-2023"
@@ -434,8 +434,53 @@
       "zh-Hant": "mRNA"
      },
      "text": {
-      "en": "10 modelled mRNA nucleotides that run through the A and P sites, from PDB 8G61 (60 nucleotides in the construct). The two codons read by the A-site and P-site tRNA are the only part of the message with a defined position.",
-      "zh-Hant": "10 個已建模嘅 mRNA 核苷酸，穿過 A 位點及 P 位點，取自 PDB 8G61（構建體共 60 個核苷酸）。A 位點與 P 位點 tRNA 所讀取嘅兩個密碼子，係訊息中唯一位置明確嘅部分。"
+      "en": "9 modelled mRNA nucleotides that run through the A and P sites, from PDB 8G60. The message is a synthetic construct, the only part of this model not from a human entity. Only the two codons read by the A-site and P-site tRNA have a defined position.",
+      "zh-Hant": "9 個已建模嘅 mRNA 核苷酸，穿過 A 位點及 P 位點，取自 PDB 8G60。此訊息係人工合成構建體，係模型中唯一唔係來自人類實體嘅部分。只有 A 位點與 P 位點 tRNA 所讀取嘅兩個密碼子位置明確。"
+     },
+     "cite": [
+      "holm-2023"
+     ]
+    },
+    {
+     "id": "eef1a",
+     "color": "#E67E22",
+     "name": {
+      "en": "eEF1A",
+      "zh-Hant": "eEF1A"
+     },
+     "text": {
+      "en": "GTPase that delivers aminoacyl-tRNA to the A site and checks codon–anticodon pairing (443 modelled residues). It is shown with the A-site tRNA of the same particle, PDB 8G60 (codon recognition state), and fitted onto the 8QOI rRNA.",
+      "zh-Hant": "把胺醯 tRNA 送到 A 位點並核對密碼子與反密碼子配對嘅 GTP 酶（443 個已建模殘基）。與同一顆粒嘅 A 位點 tRNA 一齊顯示，取自 PDB 8G60（密碼子識別狀態），並擬合到 8QOI 嘅 rRNA 上。"
+     },
+     "cite": [
+      "holm-2023"
+     ]
+    },
+    {
+     "id": "eef2",
+     "color": "#16A085",
+     "name": {
+      "en": "eEF2",
+      "zh-Hant": "eEF2"
+     },
+     "text": {
+      "en": "GTPase that moves the tRNAs and mRNA by one codon after each peptide bond (846 modelled residues). It comes from PDB 6Z6M, a hibernating human 80S with EBP1 and SERBP1, and is fitted onto the 8QOI 28S rRNA only (3.1 Å root-mean-square), because the 40S is rotated against the 60S in that particle. It binds in the A site, so it overlaps the A-site tRNA and eEF1A from other particles.",
+      "zh-Hant": "喺每次形成肽鍵後，令 tRNA 與 mRNA 移動一個密碼子嘅 GTP 酶（846 個已建模殘基）。取自 PDB 6Z6M（帶 EBP1 及 SERBP1 嘅休眠人類 80S），並只擬合到 8QOI 嘅 28S rRNA 上（均方根偏差 3.1 Å），因為該顆粒嘅 40S 相對 60S 有旋轉。它結合於 A 位點，所以與其他顆粒嘅 A 位點 tRNA 及 eEF1A 位置重疊。"
+     },
+     "cite": [
+      "wells-2020"
+     ]
+    },
+    {
+     "id": "eif5a",
+     "color": "#D4AC0D",
+     "name": {
+      "en": "eIF5A",
+      "zh-Hant": "eIF5A"
+     },
+     "text": {
+      "en": "Factor that carries hypusine and helps form peptide bonds and terminate translation (150 modelled residues). It sits next to the E site, taken from PDB 8G61 and fitted onto the 8QOI rRNA.",
+      "zh-Hant": "帶有 hypusine 並協助形成肽鍵及終止翻譯嘅因子（150 個已建模殘基）。位於 E 位點旁邊，取自 PDB 8G61，並擬合到 8QOI 嘅 rRNA 上。"
      },
      "cite": [
       "holm-2023"
@@ -446,7 +491,8 @@
     "holvec-2024",
     "khatter-2015",
     "holm-2023",
-    "vanden-broeck-2023"
+    "vanden-broeck-2023",
+    "wells-2020"
    ]
   },
   {
