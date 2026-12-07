@@ -53,6 +53,7 @@ This repo holds the site shell (roadmap stage 0), the data views (stages 2 and 3
 | `js/cellmodel.js`, `js/cell3d.js` | Re-exports of the package, so site imports keep working |
 | `spike/molstar.html` | Stage 1 Mol* spike page |
 | `scripts/check-data.mjs` | Stage 2 and 3 gate: citations resolve, none pending, model volumes within 2 points, organelle, atom and protein-location data consistent |
+| `scripts/build-subunits.py` | Builds `data/subunits.json` from the mmCIF header of each catalog structure plus UniProt |
 | `scripts/build-protein-location.py` | Builds `data/protein-location.json` from an HPA export plus UniProt |
 | `vendor/` | Self-hosted Three.js and Mol* builds |
 | `anatomy/` | Imported 3D Anatomy Model (stage 5), served at `/anatomy/`, no design system; see `anatomy/NOTICE.md` for licences. `anatomy/docs/` holds the model's wiki pages (Home, Interface, layers, 13 system pages) |
@@ -67,6 +68,7 @@ This repo holds the site shell (roadmap stage 0), the data views (stages 2 and 3
 | `data/anatomy.json`, `data/tissues.json` | System, organ and tissue lists for the anatomy levels |
 | `data/bcl2-compare.json` | Bcl-2 family table in Compare, built by `scripts/build-bcl2-compare.py` |
 | `data/atlas-tables.json` | Human Protein Atlas 26.0 gene counts per organelle location and genes of seven tissue categories with chromosome position, protein class, function and tissue and cell type |
+| `data/subunits.json` | Polymer entities of the 19 catalog structures (copies, length, UniProt accession, gene and name), shown in the Module B subunit list |
 | `data/protein-location.json` | HPA and UniProt subcellular location for 167 genes, 75 shown (Approved HPA and UniProt) |
 | `data/organelles.json`, `data/atoms.json` | Organelle and atom models for the Organelle and Atom levels |
 | `data/links.json` | Shared link keys `anat:` `tis:` `cell:` `pdb:` `spec:` `diag:` `ent:` `org:` `sys:` `atom:` |
@@ -97,7 +99,7 @@ Each stage has a pass condition. The next stage starts only after it passes.
 | 1. Technical spike | One page loads Mol* with 5XTD; test whether `<sr-mol>` and `<pdb-slot>` read 4UG0 | Displays on GitHub Pages and rotates on a phone. Built; needs a check on the live site and a phone (RCSB is unreachable from the build sandbox) |
 | 2. Data | Data tables for the four first-release cell types, cross-layer index, full links.json | "Pending check" count is zero. The 97 citations are verified; the open data items below stay open |
 | 3. Module A | Procedural Three.js cell, side-by-side compare, clipping plane, organelle pick, data card | Organelle volume ratios match the data table within 2 percentage points. Passes in `node scripts/check-data.mjs`; cardiomyocyte and plant outlines are too crowded to draw without overlap |
-| 4. Module B | Mol* viewer, preset tour points, mitochondrion → Complex I and rough ER → ribosome jumps | One full cell → atom → cell round trip without stutter. Viewer, tour points and jumps are built. Cards show protein location (Human Protein Atlas, UniProt) for 75 genes of the structures. Colouring modes and a subunit list with UniProt links are not built |
+| 4. Module B | Mol* viewer, preset tour points, mitochondrion → Complex I and rough ER → ribosome jumps | One full cell → atom → cell round trip without stutter. Viewer, tour points and jumps are built. Cards show protein location (Human Protein Atlas, UniProt) for 75 genes of the structures. The subunit list with UniProt links is built (`data/subunits.json`); colouring modes are not built |
 | 5. Platform integration | New section in the Human Biology home page; `?part=` deep link in the 3D model; jump buttons in Histology and Specimen Room | Body → tissue → cell → molecule chain works end to end. 3D model copied into `anatomy/`. Home page section and Histology / Specimen Room jumps dropped; only the 3D model and a `?part=` link from the cell views remain |
 | 6. Polish | HUD layout, light and dark modes, three language modes, mobile, source cards | Every number on every screen has a citation |
 

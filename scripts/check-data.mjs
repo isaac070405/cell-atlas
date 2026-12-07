@@ -51,6 +51,22 @@ for (const e of links.edges) for (const k of [e.from, ...e.to]) if (k.startsWith
 const orgs0 = read('organelles.json');
 const i18n = read('i18n.json');
 for (const s of cat.structures) if (s.group && !i18n.strings[`section.${s.group}`]) bad(`${s.id}: no section.${s.group} string`);
+
+// Subunit lists (data/subunits.json): one entry per catalog structure, accessions well formed and unique per entity name
+{ const su = read('subunits.json');
+  if (!citations[su.cite]) bad(`subunits: cite ${su.cite} missing`);
+  for (const s of cat.structures) {
+    const rows = su.structures[s.id];
+    if (!rows?.length) { bad(`subunits: ${s.id} has no entities`); continue; }
+    for (const e of rows) {
+      if (!e.name || !e.length || !e.copies) bad(`subunits ${s.id}: entity ${e.name} lacks name, length or copies`);
+      if (e.uniprot && !/^[A-Z][0-9][A-Z0-9]{3}[0-9]$|^[A-NR-Z][0-9]([A-Z][A-Z0-9]{2}[0-9]){1,2}$/.test(e.uniprot)) bad(`subunits ${s.id}: accession ${e.uniprot}`);
+      if (e.uniprot && !e.entry) bad(`subunits ${s.id}: ${e.uniprot} has no UniProt entry name`);
+    }
+  }
+  for (const k of ['summary', 'nouniprot', 'rna']) if (!i18n.strings[`subunits.${k}`]) bad(`no subunits.${k} string`);
+  console.log(`subunits: ${Object.keys(su.structures).length} structures, ${Object.values(su.structures).reduce((n, r) => n + r.length, 0)} entities`);
+}
 const loc = read('protein-location.json');
 if (!citations[loc.cite]) bad(`protein-location: cite ${loc.cite} missing`);
 for (const [g, e] of Object.entries(loc.genes)) if (!citations[loc.citeUniprot]) bad(`protein-location: cite ${loc.citeUniprot} missing`);

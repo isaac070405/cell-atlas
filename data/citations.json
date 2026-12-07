@@ -722,6 +722,19 @@
       "status": "verified",
       "note": "Fetched from rest.uniprot.org on 2026-11-22 (release not recorded). Licence CC BY 4.0."
     },
+    "uniprot-subunits": {
+      "source": "UniProtKB and RCSB PDB, subunit lists",
+      "detail": {
+        "en": "Polymer entities, chain counts and lengths read from each PDB entry; entry names, primary genes and protein names from UniProtKB",
+        "zh-Hant": "聚合物實體、鏈數及長度取自各 PDB 條目；條目名稱、主要基因及蛋白質名稱取自 UniProtKB"
+      },
+      "species": "n/a",
+      "cellType": "n/a",
+      "method": "Database lookup (PDB mmCIF header and UniProt REST)",
+      "url": "https://www.uniprot.org/",
+      "status": "verified",
+      "note": "Fetched from files.rcsb.org and rest.uniprot.org on 2026-12-07 (release not recorded). A merged UniProt accession is replaced by its successor (P0CW22 to P08708, P01922 to P69905, P02023 to P68871). Accessions UniProt deleted (X5BVZ3, B2XJG5 in 5XTD) have no link. Licence CC BY 4.0."
+    },
     "mohandas-2008": {
       "source": "Mohandas & Gallagher (2008) Blood 112:3939–3948",
       "detail": {
