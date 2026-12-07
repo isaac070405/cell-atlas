@@ -460,8 +460,11 @@ export async function createTissueView(host, { onPick, elements }) {
       dots(rb.cloud['large-rrna5'],   0.05, c5s,     'cp');
       dots(rb.cloud['large-rrna58'],  0.05, c5_8s,   'cp');
 
-      // E-site tRNA, ions (Mg, K, Zn), and RNA modifications (2'-O-methyl, pseudouridine) preserved
+      // A-site, P-site and E-site tRNA, mRNA, ions (Mg, K, Zn), and RNA modifications (2'-O-methyl, pseudouridine) preserved
+      tube(rb.cloud.trnaA.map(p => p.map(x => x * K)), 0.045, '#2E86C1', 'trna-a');
+      tube(rb.cloud.trnaP.map(p => p.map(x => x * K)), 0.045, '#8E44AD', 'trna-p');
       tube(rb.cloud.trna.map(p => p.map(x => x * K)), 0.045, '#C0392B', 'trna');
+      tube(rb.cloud.mrna.map(p => p.map(x => x * K)), 0.04, '#27AE60', 'mrna');
       dots(rb.ions.mg, 0.035, '#3FA34D', 'ions');
       dots(rb.ions.k,  0.045, '#C2399B', 'ions');
       dots(rb.ions.zn, 0.055, '#D62828', 'ions');

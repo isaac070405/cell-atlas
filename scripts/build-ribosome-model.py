@@ -1,7 +1,7 @@
 """Read the coordinates of PDB 8QOI (human 80S ribosome, 1.9 A cryo-EM, Holvec et al. 2024) and write the schematic ribosome model data.
-Run: python3 scripts/build-ribosome-model.py path/to/8QOI.cif path/to/4UG0.cif
-     (https://files.rcsb.org/download/8QOI.cif and https://files.rcsb.org/download/4UG0.cif)
-8QOI holds no tRNA or mRNA, so the E-site tRNA of 4UG0 (Khatter et al. 2015) is moved into the 8QOI frame by fitting the rRNA C4' atoms of the two particles.
+Run: python3 scripts/build-ribosome-model.py path/to/8QOI.cif path/to/4UG0.cif path/to/8G61.cif
+     (https://files.rcsb.org/download/8QOI.cif, 4UG0.cif and 8G61.cif)
+8QOI holds no tRNA or mRNA, so the E-site tRNA of 4UG0 (Khatter et al. 2015) and the A-site tRNA, P-site tRNA and mRNA of 8G61 (Holm et al. 2023, codon recognition state) are moved into the 8QOI frame by fitting the rRNA C4' atoms of each particle.
 Writes data/ribosome-model.json: per subunit the centroid, principal axes and half-extents of its C4' (RNA) and Calpha (protein) positions,
 a thinned point cloud per component, and every ion and chemically modified nucleotide of 8QOI. Coordinates are in angstrom, centred on the whole 8QOI particle."""
 import json, re, sys
@@ -33,6 +33,9 @@ def load(path):
 
 def classify(d):
     """(subunit, component) of a polymer entity description, or None"""
+    if d == 'a-site trna': return ('trna', 'trnaA')                 # 8G61 chain At
+    if d.startswith('rna (77-mer)'): return ('trna', 'trnaP')       # 8G61 chain Pt, the P-site tRNA
+    if d == 'mrna': return ('mrna', 'mrna')                         # 8G61 chain mR
     if 'trna' in d: return ('trna', 'trna')
     for r, key in (('28s', ('large', 'rrna28')), ('5.8s', ('large', 'rrna58')), ('5s', ('large', 'rrna5')), ('18s', ('small', 'rrna18'))):
         if d.startswith(r + ' ') and 'rna' in d: return key
@@ -78,18 +81,25 @@ def kabsch(a, b):
 
 
 def icp(src, dst, rounds=60):
-    """fit src onto dst by iterated nearest neighbours; returns the moved src and the (R, t) that did it"""
-    r, t = np.eye(3), np.zeros(3)
-    # start from the centroid offset, then refine
-    t = dst.mean(0) - src.mean(0)
-    cur = src + t
-    for _ in range(rounds):
-        nn = np.concatenate([np.argmin(((cur[k:k + 500, None, :] - dst[None]) ** 2).sum(2), axis=1) for k in range(0, len(cur), 500)])
-        dr, dt = kabsch(cur, dst[nn])
-        cur = cur @ dr.T + dt
-        r, t = dr @ r, dr @ t + dt
-    rms = np.sqrt(np.mean(np.min(((cur[:, None, :] - dst[None]) ** 2).sum(2), axis=1)))
-    return r, t, rms
+    """fit src onto dst by iterated nearest neighbours from the 4 principal-axis alignments; returns (R, t, rms) of the best start"""
+    def axes(a):
+        w, v = np.linalg.eigh(np.cov((a - a.mean(0)).T))
+        return v[:, np.argsort(w)[::-1]]
+    va, vb = axes(src), axes(dst)
+    best = None
+    for sx, sy in ((1, 1), (1, -1), (-1, 1), (-1, -1)):
+        flip = np.diag([sx, sy, sx * sy])
+        r = vb @ flip @ va.T                       # proper rotation (det +1) taking the axes of src onto those of dst
+        t = dst.mean(0) - r @ src.mean(0)
+        cur = src @ r.T + t
+        for _ in range(rounds):
+            nn = np.concatenate([np.argmin(((cur[k:k + 500, None, :] - dst[None]) ** 2).sum(2), axis=1) for k in range(0, len(cur), 500)])
+            dr, dt = kabsch(cur, dst[nn])
+            cur = cur @ dr.T + dt
+            r, t = dr @ r, dr @ t + dt
+        rms = np.sqrt(np.mean(np.min(((cur[:, None, :] - dst[None]) ** 2).sum(2), axis=1)))
+        if best is None or rms < best[2]: best = (r, t, rms)
+    return best
 
 
 def thin(a, n, origin):
@@ -108,7 +118,11 @@ def rrna(p, n=2400):
     return a[np.linspace(0, len(a) - 1, n).astype(int)]
 r, t, rms = icp(rrna(old), rrna(pts))
 trna = np.array(old[('trna', 'trna')]) @ r.T + t
-print(f'tRNA fit: rms {rms:.1f} A over the thinned rRNA')
+print(f'E-site tRNA fit: rms {rms:.1f} A over the thinned rRNA')
+dec, _, _ = points(sys.argv[3])
+r2, t2, rms2 = icp(rrna(dec), rrna(pts))
+print(f'A/P tRNA and mRNA fit: rms {rms2:.1f} A over the thinned rRNA')
+moved = {k: np.array(dec[('trna' if k.startswith('trna') else 'mrna', k)]) @ r2.T + t2 for k in ('trnaA', 'trnaP', 'mrna')}
 
 def fit(arrs):
     a = np.vstack(arrs) - origin
@@ -121,14 +135,14 @@ def fit(arrs):
 def mod_cloud(name):
     return {s: (np.array([p for ss, p in mods[name] if ss == s]) - origin).round(1).tolist() for s in ('large', 'small')}
 
-doc = {'_schema': 'Schematic ribosome model from PDB 8QOI (Holvec 2024), model 1, angstrom, origin at the centroid of all C4 prime and C-alpha positions. subunits: centroid, principal axes (unit vectors, longest first) and half-extents of the C4 prime and C-alpha points. cloud: thinned points per component (rrna28, rrna58, rrna5 large subunit RNA, rrna18 small subunit RNA, protein, trna; trna and rrna5 are in chain order; trna is the E-site tRNA of 4UG0 fitted into this frame). ions: every Mg, K and Zn ion. mods: C4 prime position of every 2-prime-O-methylated nucleotide (ome), pseudouridine (psi) and base-modified nucleotide (base), per subunit. Rebuild with scripts/build-ribosome-model.py.',
-       'pdb': '8QOI', 'cite': 'holvec-2024', 'citeTrna': 'khatter-2015', 'origin': origin.round(1).tolist(),
+doc = {'_schema': 'Schematic ribosome model from PDB 8QOI (Holvec 2024), model 1, angstrom, origin at the centroid of all C4 prime and C-alpha positions. subunits: centroid, principal axes (unit vectors, longest first) and half-extents of the C4 prime and C-alpha points. cloud: thinned points per component (rrna28, rrna58, rrna5 large subunit RNA, rrna18 small subunit RNA, protein, trna; trna and rrna5 are in chain order; trna is the E-site tRNA of 4UG0, trnaA and trnaP the A-site and P-site tRNAs and mrna the mRNA of 8G61, each fitted into this frame, in chain order). ions: every Mg, K and Zn ion. mods: C4 prime position of every 2-prime-O-methylated nucleotide (ome), pseudouridine (psi) and base-modified nucleotide (base), per subunit. Rebuild with scripts/build-ribosome-model.py.',
+       'pdb': '8QOI', 'cite': 'holvec-2024', 'citeTrna': 'khatter-2015', 'citeDecoding': 'holm-2023', 'origin': origin.round(1).tolist(),
        'counts': {**{f'{s}-{c}': len(v) for (s, c), v in pts.items()}, **{f'ion-{k}': len(v) for k, v in ions.items()},
                   **{f'mod-{k}-{s}': sum(1 for ss, _ in v if ss == s) for k, v in mods.items() for s in ('large', 'small')}},
        'subunits': {s: fit([np.array(v) for (ss, c), v in pts.items() if ss == s]) for s in ('large', 'small')},
        'cloud': {'large-rrna28': thin(pts[('large', 'rrna28')], 420, origin), 'large-rrna58': thin(pts[('large', 'rrna58')], 60, origin), 'large-rrna5': thin(pts[('large', 'rrna5')], 60, origin),
                  'large-protein': thin(pts[('large', 'protein')], 330, origin), 'small-rrna18': thin(pts[('small', 'rrna18')], 300, origin), 'small-protein': thin(pts[('small', 'protein')], 250, origin),
-                 'trna': thin(trna, 80, origin)},
+                 'trna': thin(trna, 80, origin), 'trnaA': thin(moved['trnaA'], 80, origin), 'trnaP': thin(moved['trnaP'], 80, origin), 'mrna': thin(moved['mrna'], 80, origin)},
        'ions': {k: (np.array(v) - origin).round(1).tolist() for k, v in ions.items()},
        'mods': {k: mod_cloud(k) for k in mods}}
 out = Path(__file__).parent.parent / 'data/ribosome-model.json'

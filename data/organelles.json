@@ -384,6 +384,36 @@
      ]
     },
     {
+     "id": "trna-a",
+     "color": "#2E86C1",
+     "name": {
+      "en": "A-site tRNA",
+      "zh-Hant": "A 位點 tRNA"
+     },
+     "text": {
+      "en": "Aminoacyl-tRNA in the acceptor (A) site (76 nucleotides) pairing with the mRNA codon, from the codon recognition state of PDB 8G61 (2.94 Å, Holm et al. 2023) and fitted onto the 8QOI rRNA (4.8 Å root-mean-square on the C4′ atoms). In this state the tRNA is still being checked, so its acceptor end is not yet in the peptidyl transferase centre. The C4′ atoms of the codon and anticodon bases lie 9.3 Å apart.",
+      "zh-Hant": "受體（A）位點內嘅胺醯 tRNA（76 個核苷酸），與 mRNA 密碼子配對，取自 PDB 8G61 嘅密碼子識別狀態（2.94 Å，Holm 等人 2023），並擬合到 8QOI 嘅 rRNA 上（C4′ 原子均方根偏差 4.8 Å）。此狀態下 tRNA 仍在核對中，受體端尚未進入肽基轉移酶中心。密碼子與反密碼子鹼基嘅 C4′ 原子相距 9.3 Å。"
+     },
+     "cite": [
+      "holm-2023"
+     ]
+    },
+    {
+     "id": "trna-p",
+     "color": "#8E44AD",
+     "name": {
+      "en": "P-site tRNA",
+      "zh-Hant": "P 位點 tRNA"
+     },
+     "text": {
+      "en": "tRNA in the peptidyl (P) site (77 nucleotides) paired with the mRNA codon next to the A site, from PDB 8G61 and fitted onto the 8QOI rRNA in the same frame as the A-site tRNA. The C4′ atoms of the codon and anticodon bases lie 10.9 Å apart. The P-site tRNA is 3.7 Å from the E-site tRNA at its closest, because the two come from different particles.",
+      "zh-Hant": "肽基（P）位點內嘅 tRNA（77 個核苷酸），與 A 位點旁邊嘅 mRNA 密碼子配對，取自 PDB 8G61，並以同一座標系擬合到 8QOI 嘅 rRNA 上。密碼子與反密碼子鹼基嘅 C4′ 原子相距 10.9 Å。P 位點 tRNA 與 E 位點 tRNA 最近處相距 3.7 Å，因為兩者來自不同顆粒。"
+     },
+     "cite": [
+      "holm-2023"
+     ]
+    },
+    {
      "id": "trna",
      "color": "#C0392B",
      "name": {
@@ -391,15 +421,31 @@
       "zh-Hant": "E 位點 tRNA"
      },
      "text": {
-      "en": "One initiator Met-tRNA in the exit (E) site, E/E state (75 nucleotides), taken from PDB 4UG0 and fitted onto the 8QOI rRNA (5 Å root-mean-square on the C4′ atoms). 8QOI itself has no tRNA and no mRNA.",
-      "zh-Hant": "E（出口）位點內有一條起始 Met-tRNA，E/E 狀態（75 個核苷酸），取自 PDB 4UG0 並擬合到 8QOI 嘅 rRNA 上（C4′ 原子均方根偏差 5 Å）。8QOI 本身冇 tRNA，亦冇 mRNA。"
+      "en": "One initiator Met-tRNA in the exit (E) site, E/E state (75 nucleotides), taken from PDB 4UG0 and fitted onto the 8QOI rRNA (4.7 Å root-mean-square on the C4′ atoms). 8QOI itself has no tRNA and no mRNA.",
+      "zh-Hant": "E（出口）位點內有一條起始 Met-tRNA，E/E 狀態（75 個核苷酸），取自 PDB 4UG0 並擬合到 8QOI 嘅 rRNA 上（C4′ 原子均方根偏差 4.7 Å）。8QOI 本身冇 tRNA，亦冇 mRNA。"
      },
      "link": "pdb:4UG0"
+    },
+    {
+     "id": "mrna",
+     "color": "#27AE60",
+     "name": {
+      "en": "mRNA",
+      "zh-Hant": "mRNA"
+     },
+     "text": {
+      "en": "10 modelled mRNA nucleotides that run through the A and P sites, from PDB 8G61 (60 nucleotides in the construct). The two codons read by the A-site and P-site tRNA are the only part of the message with a defined position.",
+      "zh-Hant": "10 個已建模嘅 mRNA 核苷酸，穿過 A 位點及 P 位點，取自 PDB 8G61（構建體共 60 個核苷酸）。A 位點與 P 位點 tRNA 所讀取嘅兩個密碼子，係訊息中唯一位置明確嘅部分。"
+     },
+     "cite": [
+      "holm-2023"
+     ]
     }
    ],
    "cites": [
     "holvec-2024",
     "khatter-2015",
+    "holm-2023",
     "vanden-broeck-2023"
    ]
   },

@@ -52,6 +52,18 @@
       "url": "https://www.rcsb.org/structure/4UG0",
       "status": "verified"
     },
+    "holm-2023": {
+      "source": "Holm et al. (2023) Nature 617:200–207",
+      "detail": {
+        "en": "Human 80S ribosome in the codon recognition state with A-site and P-site tRNA and mRNA, PDB 8G61",
+        "zh-Hant": "人類 80S 核糖體密碼子識別狀態，帶 A 位點及 P 位點 tRNA 與 mRNA，PDB 8G61"
+      },
+      "species": "Human",
+      "method": "Cryo-EM, average 2.94 Å",
+      "year": 2023,
+      "url": "https://www.rcsb.org/structure/8G61",
+      "status": "verified"
+    },
     "buschmann-1981": {
       "source": "Buschmann & Manke (1981) J Ultrastruct Res 76:1–14",
       "detail": {
