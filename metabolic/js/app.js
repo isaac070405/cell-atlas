@@ -1,11 +1,13 @@
 // Pathway Diagrams: one page that draws the diagrams in data/diagrams.json and shows a card and sources for the selected part.
-import { loadStrings, setLang, getLang, applyStatic, html, text, esc } from './i18n.js';
-import { drawDiagram, setShapes, setCentres, glideTo, followElectron, zoomOf, viewFor } from './diagram.js';
+import { loadStrings, setLang, getLang, applyStatic, html, text, esc } from './i18n.js?v=6288e154';
+import { drawDiagram, setShapes, setCentres, glideTo, followElectron, zoomOf, viewFor } from './diagram.js?v=6288e154';
 
 // Structures and cells open in the Cell Atlas, which holds the 3D models and the Mol* viewer
 const ATLAS = '../';
 
-const load = p => fetch(p).then(r => { if (!r.ok) throw new Error(`${p}: HTTP ${r.status}`); return r.json(); });
+// Data requests carry this module's own ?v=<hash>, so a new deploy never reads old JSON from the cache
+const V = new URL(import.meta.url).search;
+const load = p => fetch(p + V).then(r => { if (!r.ok) throw new Error(`${p}: HTTP ${r.status}`); return r.json(); });
 const $ = id => document.getElementById(id);
 function bootFailed(err) {
   console.error('Pathway Diagrams data failed to load', err);

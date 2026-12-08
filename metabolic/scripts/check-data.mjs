@@ -65,6 +65,9 @@ for (const d of diagrams) {
 }
 for (const id of Object.keys(citations)) if (!used.has(id)) bad(`citation ${id} is not used by any diagram`);
 for (const [k, v] of Object.entries(strings)) bi(v, `string ${k}`);
+import { spawnSync } from 'node:child_process';
+const stamps = spawnSync(process.execPath, [new URL('./stamp-assets.mjs', import.meta.url).pathname, '--check'], { encoding: 'utf8' });
+if (stamps.status) bad(stamps.stdout.trim());
 console.log(`diagrams: ${diagrams.length}, groups: ${groups.length}`);
 console.log(fail ? `${fail} problem(s)` : 'all checks pass');
 process.exit(fail ? 1 : 0);

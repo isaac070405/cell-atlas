@@ -24,7 +24,7 @@ Rules for `fractions[]`:
 
 One object per source, keyed by id (for example `guo-2017`). Fields: `source`, `detail` (`en`, `zh-Hant`), `species`, `method`, `year`, `url`, `status`.
 
-`status` is `verified` or `pending`. Set `verified` only after reading the source. The check script fails on `pending`. Every number on screen must resolve to an id here.
+`status` is `verified`, `abstract-only` or `pending`. Set `verified` only after reading the source; use `abstract-only` when only the abstract was read. The check script fails on `pending`. Every number on screen must resolve to an id here.
 
 ## `links.json`
 

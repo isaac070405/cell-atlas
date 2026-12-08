@@ -22,7 +22,7 @@ node scripts/check-data.mjs
 (cd packages/cell-3d && npm test)
 ```
 
-`check-data.mjs` fails when a citation does not resolve, a citation is `pending`, or a model volume differs from the data table by more than 2 percentage points.
+`check-data.mjs` fails when a citation does not resolve, a citation is `pending` (`abstract-only` passes), or a model volume differs from the data table by more than 2 percentage points.
 
 ## Data rules
 
@@ -63,3 +63,4 @@ Use the issue forms for a bug, a data or citation error, or a feature request. U
 4. Report vulnerabilities through `SECURITY.md`, not in a pull request.
 
 By contributing, you agree that your code is released under the MIT License (see `LICENSE`).
+- After editing anything in `metabolic/css`, `metabolic/js` or `metabolic/data`, run `node metabolic/scripts/stamp-assets.mjs`. It updates the `?v=` hashes that stop browsers serving old copies; `metabolic/scripts/check-data.mjs` fails when they are stale.

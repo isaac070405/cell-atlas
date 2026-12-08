@@ -4,7 +4,7 @@ let mode = 'en';
 const KEY = 'hb.lang';
 
 export async function loadStrings() {
-  const r = await fetch('data/i18n.json');
+  const r = await fetch('data/i18n.json' + new URL(import.meta.url).search);
   if (!r.ok) throw new Error(`data/i18n.json: HTTP ${r.status}`);
   strings = (await r.json()).strings;
   try { mode = localStorage.getItem(KEY) || 'en'; } catch { mode = 'en'; }
