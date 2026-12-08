@@ -81,7 +81,7 @@ code{font-family:var(--f-mono);font-size:.82em}
 .refs ol{padding-left:1.3em;margin:0}.refs li{margin-bottom:6px}
 .refs a,.card a,.note a{color:var(--accent)}
 svg text{font-family:var(--f-body)}
-html.embedded .backlink,html.embedded h1,html.embedded .sub{display:none}
+html.embedded .backlink,html.embedded h1,html.embedded .sub,html.embedded .secs{display:none}
 html.embedded body{padding-top:8px}
 </style>
 
@@ -1845,13 +1845,16 @@ const ORGANS=[
  {id:'organ-eye',name:'Eye',cx:500,cy:108,lx:700,ly:120,side:1,items:[['vitamin-a-downstream','va','Vitamin A','retinoid cycle and vision']]},
  {id:'organ-thyroid',name:'Thyroid',cx:500,cy:172,lx:700,ly:196,side:1,items:[
   ['iodine-downstream','io','Iodine','NIS, thyroperoxidase, hormone synthesis'],['selenium-downstream','se','Selenium','deiodinases and H₂O₂ defence']]},
- {id:'organ-heart',name:'Heart',cx:522,cy:262,lx:700,ly:276,side:1,items:[
+ {id:'organ-heart',name:'Cardiac muscle (heart)',cx:522,cy:262,lx:700,ly:276,side:1,items:[
   ['potassium-downstream','k','Potassium','resting membrane potential'],['calcium-downstream','ca','Calcium','muscle contraction'],
   ['magnesium-downstream','mg','Magnesium','muscle contraction, Mg-ATP'],['lipids-downstream','fa','Lipids','fatty acid oxidation as fuel']]},
  {id:'organ-muscle',name:'Skeletal muscle',cx:572,cy:648,lx:700,ly:640,side:1,items:[
   ['potassium-downstream','k','Potassium','resting membrane potential'],['calcium-downstream','ca','Calcium','muscle contraction'],
   ['magnesium-downstream','mg','Magnesium','muscle contraction, Mg-ATP'],['amino-acids-downstream','aaa','Amino acids','leucine, mTORC1, protein synthesis'],
   ['lipids-downstream','fa','Lipids','fatty acid oxidation as fuel'],['glucose-downstream','glucose','Glucose','insulin and GLUT4 uptake'],['fructose-downstream','fructose','Fructose','carbons used as glucose and lactate']]},
+ {id:'organ-smooth',name:'Smooth muscle (gut wall, vessels)',cx:500,cy:520,lx:300,ly:540,side:-1,items:[
+  ['potassium-downstream','k','Potassium','resting membrane potential'],['calcium-downstream','ca','Calcium','muscle contraction'],
+  ['magnesium-downstream','mg','Magnesium','muscle contraction, Mg-ATP']]},
  {id:'organ-liver',name:'Liver',cx:455,cy:335,lx:300,ly:335,side:-1,items:[
   ['vitamin-a-downstream','va','Vitamin A','stellate cell storage, RBP4 release'],['vitamin-d-downstream','vd','Vitamin D','25-hydroxylation'],
   ['vitamin-e-downstream','ve','Vitamin E','α-TTP selects α-tocopherol'],['vitamin-k-downstream','vk','Vitamin K','vitamin K cycle, clotting factors'],
@@ -1886,6 +1889,12 @@ const ART={
   el('path',{d:'M-14 -42 C-34 0 -38 52 -22 108',fill:'none',stroke:'#E9A0A0','stroke-width':3},g);
   el('path',{d:'M20 -34 C40 6 34 52 8 96',fill:'none',stroke:'#E9A0A0','stroke-width':3},g);
   el('path',{d:'M-60 40 C-30 20 10 22 50 30',fill:'none',stroke:'#7A2020','stroke-width':2,opacity:.6},g);
+ },
+ 'organ-smooth':g=>{
+  [[-34,'#D98FA0'],[-12,'#C97B8E'],[10,'#D98FA0'],[32,'#C97B8E']].forEach(([y,f],i)=>{
+   const sx=i%2?18:-18;
+   el('path',{d:`M${-92+sx} ${y} C${-52+sx} ${y-17} ${52+sx} ${y-17} ${92+sx} ${y} C${52+sx} ${y+17} ${-52+sx} ${y+17} ${-92+sx} ${y} Z`,fill:f,stroke:'#7A3A4A','stroke-width':2.2,'stroke-linejoin':'round'},g);
+   el('ellipse',{cx:sx,cy:y,rx:15,ry:5.5,fill:'#8E4A5E'},g);});
  },
  'organ-muscle':(g,detail)=>{
   const P=(d,f,w)=>el('path',{d,fill:f,stroke:'#6E2A25','stroke-width':w||2.2,'stroke-linejoin':'round'},g);
@@ -1971,7 +1980,7 @@ const ART={
   [[-70,-20,34],[0,-30,40],[72,-18,36],[-35,35,38],[40,36,34]].forEach(([a,b,r])=>{el('circle',{cx:a,cy:b,r,fill:'#F3DC8A',stroke:'#B8982A','stroke-width':2},g);el('circle',{cx:a,cy:b,r:r*.62,fill:'#F7E9A8',stroke:'#C9A92E','stroke-width':1.4},g);el('ellipse',{cx:a+r*.7,cy:b-r*.1,rx:r*.1,ry:r*.28,fill:'#B08A30'},g);});
  }
 };
-const ICONK={'organ-heart':1.25,'organ-muscle':1.15,'organ-brain':1.25,'organ-eye':1.5,'organ-thyroid':1.4,'organ-liver':1.25,'organ-pancreas':1.2,'organ-kidney':1.5,'organ-bone':1.45,'organ-adipose':1.2};
+const ICONK={'organ-heart':1.25,'organ-muscle':1.15,'organ-smooth':1.1,'organ-brain':1.25,'organ-eye':1.5,'organ-thyroid':1.4,'organ-liver':1.25,'organ-pancreas':1.2,'organ-kidney':1.5,'organ-bone':1.45,'organ-adipose':1.2};
 function organIcon(g,id,x,y,k){
   const G=el('g',{transform:`translate(${x} ${y}) scale(${k||ICONK[id]||1})`},g);
   ART[id](G,true);
@@ -1994,6 +2003,7 @@ function drawBody(){
    'organ-thyroid':g=>put(g,'organ-thyroid',500,176,.3),
    'organ-heart':g=>put(g,'organ-heart',522,262,.32),
    'organ-muscle':g=>put(g,'organ-muscle',572,648,.5),
+   'organ-smooth':g=>put(g,'organ-smooth',500,520,.4),
    'organ-liver':g=>put(g,'organ-liver',455,338,.36),
    'organ-pancreas':g=>put(g,'organ-pancreas',515,384,.27),
    'organ-kidney':g=>{put(g,'organ-kidney',440,420,.2);put(g,'organ-kidney',560,420,.2,true);},
@@ -2327,6 +2337,7 @@ function drawBand(key){
 }
 function render(id){
   const d=D.find(x=>x.id===id)||D.find(x=>x.id==='villus');CUR=d.id;
+  if(window.parent!==window)window.parent.postMessage({type:'nutrient-page',id:d.id,sec:SECTIONS.findIndex(x=>x.groups.some(g=>g.ids.includes(d.parent||d.id)))},location.origin);
   const navId=d.parent||d.id,si=SECTIONS.findIndex(x=>x.groups.some(g=>g.ids.includes(navId)));
   document.querySelectorAll('#tabs button[data-id]').forEach(b=>b.setAttribute('aria-selected',b.dataset.id===navId));
   document.querySelectorAll('#tabs button[data-sec]').forEach(b=>b.setAttribute('aria-selected',+b.dataset.sec===si));
@@ -2366,7 +2377,7 @@ ORGANS.forEach(o=>D.push({id:o.id,tab:o.name,title:o.name+': nutrient fate',orga
  note:'Select a nutrient for its cellular mechanism, reference list and Traditional Chinese note.',nz:'選擇營養素可查看其細胞層面機制、參考文獻及繁體中文註解。'}));
 D.find(x=>x.id==='body').cardsList=ORGAN_CARDS;
 const SECTIONS=[
- {name:'Absorption pathways',groups:[
+ {name:'Absorption',groups:[
   {name:'',ids:['villus','carb-lipid','amino-acids','synergy','vitamins','minerals']}]},
  {name:'Signal regulation',groups:[{name:'Gut hormones',ids:['hormones']},{name:'GLP-1 and insulin downstream',ids:['glp1-signalling','insulin-signalling']},{name:'GLP-1 and insulin: other organs',ids:['glp1-organs','insulin-organs']},{name:'Glucagon and leptin: other organs',ids:['glucagon-organs','leptin-organs']},{name:'Serotonin and CCK: other organs',ids:['serotonin-organs','cck-organs']},{name:'PYY and GLP-1: other organs',ids:['pyy-organs','glp1-organs']},{name:'CCK, PYY and serotonin downstream',ids:['cck-signalling','pyy-signalling','serotonin-signalling']},{name:'Leptin and glucagon downstream',ids:['leptin-signalling','glucagon-signalling']}]},
  {name:'Nutrient fate',groups:[{name:'Body model',ids:['body']},{name:'Amino acids downstream',ids:['amino-acids-downstream']},{name:'Sugars and bicarbonate downstream',ids:['glucose-downstream','fructose-downstream','galactose-downstream','bicarbonate-downstream']},{name:'Lipids and glycerol downstream',ids:['lipids-downstream','glycerol-downstream']},{name:'Vitamin B and folate downstream',ids:['vitamin-b-downstream','folate-downstream']},{name:'Vitamin C and iron downstream',ids:['vitamin-c-downstream','iron-downstream']},{name:'Vitamin A and D downstream',ids:['vitamin-a-downstream','vitamin-d-downstream']},{name:'Vitamin E and K downstream',ids:['vitamin-e-downstream','vitamin-k-downstream']},{name:'Zinc and copper downstream',ids:['zinc-downstream','copper-downstream']},{name:'Selenium and iodine downstream',ids:['selenium-downstream','iodine-downstream']},{name:'Magnesium and calcium downstream',ids:['magnesium-downstream','calcium-downstream']},{name:'Sodium, potassium and chloride downstream',ids:['sodium-downstream','potassium-downstream','chloride-downstream']},{name:'Phosphate and water downstream',ids:['phosphate-downstream','water-downstream']}]}];

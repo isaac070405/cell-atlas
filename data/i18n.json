@@ -253,13 +253,29 @@
       "en": "Compare",
       "zh-Hant": "並排比較"
     },
-    "view.nutrient": {
+    "view.absorption": {
+      "en": "Absorption",
+      "zh-Hant": "吸收"
+    },
+    "view.signal": {
+      "en": "Signal regulation",
+      "zh-Hant": "訊號調節"
+    },
+    "view.fate": {
       "en": "Nutrient fate",
       "zh-Hant": "營養素去向"
     },
-    "nutrient.title": {
-      "en": "Nutrient absorption and fate",
-      "zh-Hant": "營養素的吸收與去向"
+    "nutrient.title.absorption": {
+      "en": "Nutrient absorption in the small intestine",
+      "zh-Hant": "小腸的營養素吸收"
+    },
+    "nutrient.title.signal": {
+      "en": "Gut hormone signal regulation",
+      "zh-Hant": "腸道荷爾蒙訊號調節"
+    },
+    "nutrient.title.fate": {
+      "en": "Nutrient fate in the body",
+      "zh-Hant": "營養素在體內的去向"
     },
     "compare.title": {
       "en": "Six cell types side by side",
