@@ -27,8 +27,8 @@
       "deepLink": false
     },
     "diag": {
-      "label": "Pathway Diagrams",
-      "url": "https://isaac070405.github.io/Diagrams/pathways/?diagram={id}",
+      "label": "Metabolic Pathway Diagram",
+      "url": "./metabolic/?diagram={id}",
       "deepLink": true
     },
     "nut": {

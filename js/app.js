@@ -6,10 +6,10 @@ import { initCompare, renderCompare, renderChart, columnCells, resolve, valueTex
 import { buildModel, crowded } from './cellmodel.js';
 import { showStructure, setDomainMap } from './molview.js';
 
-// The pathway diagrams moved to Pathway Diagrams; an old ?diagram=<id>&sel=<part> link goes there
+// An old ?diagram=<id>&sel=<part> link opens the Metabolic Pathway Diagram site (metabolic/)
 const oldDiagram = new URLSearchParams(location.search);
 if (/^[a-z0-9-]+$/.test(oldDiagram.get('diagram') ?? '')) {
-  location.replace(`https://isaac070405.github.io/Diagrams/pathways/?diagram=${oldDiagram.get('diagram')}${/^[a-z0-9-]+$/.test(oldDiagram.get('sel') ?? '') ? `&sel=${oldDiagram.get('sel')}` : ''}`);
+  location.replace(oldDiagram.get('diagram') === 'nutrient-absorption' ? './?view=absorption' : `./metabolic/?diagram=${oldDiagram.get('diagram')}${/^[a-z0-9-]+$/.test(oldDiagram.get('sel') ?? '') ? `&sel=${oldDiagram.get('sel')}` : ''}`);
   await new Promise(() => {});
 }
 
