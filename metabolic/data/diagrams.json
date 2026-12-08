@@ -363,7 +363,105 @@
      "oy": 190,
      "lx": 200,
      "ly": 168,
-     "zoom": true
+     "zoom": true,
+     "tint": {
+      "parts": [
+       {
+        "id": "nd1",
+        "label": {
+         "en": "ND1",
+         "zh-Hant": "ND1"
+        },
+        "sub": {
+         "en": "Nqo8",
+         "zh-Hant": "Nqo8"
+        },
+        "at": "top",
+        "row": 0
+       },
+       {
+        "id": "ech",
+        "label": {
+         "en": "ND3 · ND4L · ND6",
+         "zh-Hant": "ND3 · ND4L · ND6"
+        },
+        "sub": {
+         "en": "E-channel",
+         "zh-Hant": "E 通道"
+        },
+        "at": "top",
+        "row": 1
+       },
+       {
+        "id": "nd2",
+        "label": {
+         "en": "ND2",
+         "zh-Hant": "ND2"
+        },
+        "sub": {
+         "en": "Nqo14",
+         "zh-Hant": "Nqo14"
+        },
+        "at": "top",
+        "row": 0
+       },
+       {
+        "id": "nd4",
+        "label": {
+         "en": "ND4",
+         "zh-Hant": "ND4"
+        },
+        "sub": {
+         "en": "Nqo13",
+         "zh-Hant": "Nqo13"
+        },
+        "at": "top",
+        "row": 0
+       },
+       {
+        "id": "nd5",
+        "label": {
+         "en": "ND5",
+         "zh-Hant": "ND5"
+        },
+        "sub": {
+         "en": "Nqo12",
+         "zh-Hant": "Nqo12"
+        },
+        "at": "top",
+        "row": 0
+       },
+       {
+        "id": "qmod",
+        "label": {
+         "en": "Q module",
+         "zh-Hant": "Q 模組"
+        },
+        "sub": {
+         "en": "NDUFS2, S3, S7, S8",
+         "zh-Hant": "NDUFS2、S3、S7、S8"
+        },
+        "at": "in"
+       },
+       {
+        "id": "nmod",
+        "label": {
+         "en": "N module",
+         "zh-Hant": "N 模組"
+        },
+        "sub": {
+         "en": "NDUFV1, V2, S1, V3",
+         "zh-Hant": "NDUFV1、V2、S1、V3"
+        },
+        "at": "in"
+       }
+      ],
+      "text": {
+       "en": "The core subunits of complex I, coloured as in the membrane arm figure: ND1 with ND6, ND3 and ND4L, then ND2, ND4 and ND5, which are the antiporter-like subunits (the bacterial Nqo names are given under each label). The four proton-pumping units lie along the membrane arm in the order ND1–ND6–ND3–ND4L, ND2, ND4, ND5, and the electron-carrying hydrophilic arm is split into the Q module, which holds N2, and the N module, which holds FMN. The 31 accessory subunits of the PDB 5XTD model are left out so that the core shows from the side.",
+       "zh-Hant": "複合體 I 的核心亞基，配色依膜臂圖：ND1 連同 ND6、ND3 與 ND4L，其後是 ND2、ND4 與 ND5（即類逆向轉運蛋白亞基；各標籤下方為細菌的 Nqo 名稱）。四個質子泵單元沿膜臂依 ND1–ND6–ND3–ND4L、ND2、ND4、ND5 排列；負責傳遞電子的親水臂分為含 N2 的 Q 模組與含 FMN 的 N 模組。為使核心亞基能從側面看到，圖中略去 PDB 5XTD 模型的 31 個附屬亞基。"
+      },
+      "cite": ["grba-2020", "beghiah-2026"]
+     }
     },
     {
      "id": "cII",
