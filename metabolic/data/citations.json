@@ -757,6 +757,44 @@
    "url": "https://doi.org/10.1007/s11011-021-00711-w",
    "status": "verified",
    "note": "Review about multiple sclerosis; used only for its electron transport chain figure legends and its text on coenzyme Q (read in the PDF supplied by the user, 2026-12-08). Its figures were not reproduced."
+  },
+  "johnson-2025": {
+   "source": "Johnson (2025) Nat Rev Mol Cell Biol 26:667–690",
+   "detail": {
+    "en": "Steps of the photosynthetic electron transport chain from the legend of Figure 3 and the text: in photosystem II (PDB 5XNM) ChlD1 to PheoD1 to QA to QB, with Tyr161 and the Mn₄CaO₅ cluster refilling P680⁺; in cytochrome b6f (6RQF) plastoquinol at Qp, the Rieske cluster and heme f to plastocyanin, and heme bp, bn and cn to Qn; in photosystem I (5L8R) ChlA, Chl0A, Phy1A, Fx, FA and FB to ferredoxin, with plastocyanin refilling P700⁺ and a B branch; the chloroplast ATP synthase (6FKF) with 14 H⁺ per 3 ATP.",
+    "zh-Hant": "圖 3 圖註與正文所述光合電子傳遞鏈的步驟：光系統 II（PDB 5XNM）中 ChlD1 到 PheoD1 到 QA 到 QB，由 Tyr161 與 Mn₄CaO₅ 簇補充 P680⁺ 的電子；細胞色素 b6f（6RQF）中 Qp 位點的質體醇、Rieske 簇與血基質 f 到質體藍素，以及血基質 bp、bn、cn 到 Qn；光系統 I（5L8R）中 ChlA、Chl0A、Phy1A、Fx、FA 與 FB 到鐵氧還蛋白，由質體藍素補充 P700⁺ 的電子，並有 B 分支；葉綠體 ATP 合酶（6FKF）每 3 個 ATP 需 14 個 H⁺。"
+   },
+   "species": "Plants (pea and spinach structures)",
+   "method": "Review; Figures 1 to 3 with their legends and the sections on the electron transport chain read",
+   "year": 2025,
+   "url": "https://doi.org/10.1038/s41580-025-00847-y",
+   "status": "verified",
+   "note": "Figure 3 legend, the text on pages 668 to 670 and the sections on the three complexes read in the PDF supplied by the user (2026-12-08). Distances in the diagram are measured from the PDB files by this site, not taken from the review."
+  },
+  "sheng-2019": {
+   "source": "Sheng et al. (2019) Nat Plants 5:1320–1330",
+   "detail": {
+    "en": "Cryo-EM structures of the C2S2M2L2 and C2S2 photosystem II–LHCII supercomplexes of Chlamydomonas reinhardtii. The strongly associated LHCII binds CP43 through two galactolipids, and a direct pathway carries excitation energy from the loosely associated LHCII to the reaction centre, besides several indirect routes.",
+    "zh-Hant": "萊茵衣藻 C2S2M2L2 與 C2S2 光系統 II–LHCII 超複合體的冷凍電鏡結構。強結合的 LHCII 透過兩個半乳糖脂與 CP43 結合；激發能由鬆散結合的 LHCII 經直接途徑傳到反應中心，另有數條間接途徑。"
+   },
+   "species": "Chlamydomonas reinhardtii",
+   "method": "Cryo-EM and structure-based excitation energy transfer calculation",
+   "year": 2019,
+   "url": "https://doi.org/10.1038/s41477-019-0543-4",
+   "status": "verified",
+   "note": "Abstract read in the PDF supplied by the user (2026-12-08). Used for the antenna of photosystem II only; the structure drawn on this site is the pea PDB 5XNM."
+  },
+  "rutherford-2012": {
+   "source": "Rutherford, Osyczka & Rappaport (2012) FEBS Lett",
+   "detail": {
+    "en": "Energy-converting redox enzymes keep forward reactions faster than competing energy-wasting reactions, which needs suitable cofactor spacing, driving forces and reorganisation energies. In aerobic life protective mechanisms such as back-reactions, short-circuits and side-paths trade some efficiency for protection, and the heterodimeric reaction centre of photosystem I is explained as providing a protective back-reaction pathway.",
+    "zh-Hant": "能量轉換的氧化還原酶讓正向反應快於相互競爭的耗能反應，這需要合適的輔因子間距、驅動力與重組能。在有氧生物中，逆向反應、短路與旁路等保護機制以部分效率換取保護；光系統 I 的異二聚體反應中心被解釋為提供了保護性的逆向反應途徑。"
+   },
+   "species": "Not applicable (review)",
+   "method": "Review of back-reactions and short-circuits in photosynthetic reaction centres, bc1 and b6f complexes",
+   "year": 2012,
+   "status": "verified",
+   "note": "Abstract read in the PDF supplied by the user (2026-12-08); the proof carries no volume or pages."
   }
  }
 }

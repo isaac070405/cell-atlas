@@ -18,7 +18,11 @@ try {
   diagrams = d; citations = c.citations;
 } catch (err) { bootFailed(err); throw err; }
 // The complex pictures are optional: without them the chain falls back to coloured boxes
-try { setShapes((await load('data/shapes.json')).shapes); setCentres(await load('data/centres.json')); } catch (err) { console.warn('Complex pictures unavailable', err); }
+try {
+  const [sh, ce, tsh, tce] = await Promise.all(['data/shapes.json', 'data/centres.json', 'data/thylakoid-shapes.json', 'data/thylakoid-centres.json'].map(load));
+  setShapes({ ...sh.shapes, ...tsh.shapes });
+  setCentres({ complexes: { ...ce.complexes, ...tce.complexes }, molecules: { ...ce.molecules, ...tce.molecules } });
+} catch (err) { console.warn('Complex pictures unavailable', err); }
 try { setLang(await loadStrings()); } catch (err) { bootFailed(err); throw err; }
 
 // Theme: follows the system until the person picks one
@@ -40,6 +44,7 @@ function readUrl() {
   if (diagrams.diagrams.some(d => d.id === id)) state.id = id;
   state.sel = q.get('sel');
   state.zoom = q.get('zoom');
+  state.tint = (q.get('tint') === '1' && !!nodeOf(state.zoom)?.tint) || !!nodeOf(state.zoom)?.tintOnly;
   state.tint = q.get('tint') === '1' && !!nodeOf(state.zoom)?.tint;
   if (state.sel && !state.zoom) state.zoom = zoomOf(diagrams.diagrams.find(d => d.id === state.id), state.sel);
   if (state.zoom && !nodeOf(state.zoom)) state.zoom = null;
@@ -53,6 +58,7 @@ function setState(patch) {
   // the subunit view belongs to one complex; picking a centre or another part returns to the centres
   if (!('tint' in patch) && (state.zoom !== was || (patch.sel && nodeOf(patch.sel)?.parent))) state.tint = false;
   if (!nodeOf(state.zoom)?.tint) state.tint = false;
+  if (nodeOf(state.zoom)?.tintOnly) state.tint = true;
   const q = new URLSearchParams({ diagram: state.id });
   if (state.sel) q.set('sel', state.sel);
   if (state.zoom) q.set('zoom', state.zoom);
@@ -127,6 +133,7 @@ function render() {
   const out = $('dg-zoomout'), play = $('dg-play'), hasRoute = !!dg.routes?.[state.zoom];
   if (out) { out.hidden = !state.zoom; out.textContent = text('diagram.zoomout'); }
   const tintBtn = $('dg-tint');
+  if (tintBtn) { tintBtn.hidden = !nodeOf(state.zoom)?.tint || !!nodeOf(state.zoom)?.tintOnly; tintBtn.textContent = text(state.tint ? 'diagram.tintoff' : 'diagram.tint'); tintBtn.setAttribute('aria-pressed', state.tint); }
   if (tintBtn) { tintBtn.hidden = !nodeOf(state.zoom)?.tint; tintBtn.textContent = text(state.tint ? 'diagram.tintoff' : 'diagram.tint'); tintBtn.setAttribute('aria-pressed', state.tint); }
   if (play) { play.hidden = !hasRoute || state.tint; play.textContent = text(reduceMotion() ? 'diagram.next' : 'diagram.play'); }
 

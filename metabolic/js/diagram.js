@@ -34,6 +34,7 @@ const center = n => n.lx != null ? [n.lx, n.ly] : art(n) ? [n.ox + (art(n).u[0] 
 
 // ---- zoom views -------------------------------------------------------------------------------------------------------------------------------
 // Element colours and ball radii (angstrom) of the ball-and-stick molecules
+const EL = { C: ['#c9ced6', 0.7], N: ['#5b84f0', 0.74], O: ['#ef5350', 0.72], S: ['#f3d34a', 1.0], H: ['#e6e9ef', 0.62], P: ['#f5a04a', 1.0], Fe: ['#e07a2f', 1.3], Cu: ['#d08a5a', 1.3], Mg: ['#8fd17e', 1.35], Mn: ['#a066d3', 1.35], Ca: ['#6ec86e', 1.45] };
 const EL = { C: ['#c9ced6', 0.8], N: ['#5b84f0', 0.74], O: ['#ef5350', 0.72], S: ['#f3d34a', 1.0], H: ['#e6e9ef', 0.62], P: ['#f5a04a', 1.0], Fe: ['#e07a2f', 1.3], Cu: ['#d08a5a', 1.3] };
 const elDef = e => EL[e] ?? ['#aaa', 0.8];
 const gradients = () => Object.entries(EL).map(([e, [c]]) => `<radialGradient id="dg-at-${e}" cx="0.35" cy="0.3" r="0.75"><stop offset="0" stop-color="#fff" stop-opacity="0.85"/><stop offset="0.35" stop-color="${c}"/><stop offset="1" stop-color="${c}" stop-opacity="1"/></radialGradient>`).join('');
@@ -67,6 +68,7 @@ export function viewFor(dg, zoomId, tint = false) {
   const z = zoomId && dg.nodes.find(n => n.id === zoomId);
   if (!z || !CENTRES) return whole;
   let box;
+  if ((tint || z.tintOnly) && z.tint && art(z)) {   // the whole complex, to show its subunits
   if (tint && z.tint && art(z)) {   // the whole complex, to show its subunits
     const a = art(z), y0 = a.v[0] - 46, y1 = a.v[1] + 12, h = y1 - y0, w = Math.max(a.u[1] - a.u[0] + 50, h * ZOOM_ASPECT);   // room above the arm for two rows of labels
     return [z.ox + (a.u[0] + a.u[1]) / 2 - w / 2, z.oy + y0, w, h].map(x => +x.toFixed(1));
@@ -80,6 +82,7 @@ export function viewFor(dg, zoomId, tint = false) {
     box = { u0: z.x - r, u1: z.x + r, v0: z.y - r * 0.8, v1: z.y + r * 0.8 };
   } else {
     const all = dg.nodes.filter(n => n.parent === z.id).flatMap(n => nodeMolecule(dg, n, z.id).atoms);
+    if (!all.length) return viewFor(dg, zoomId, true);
     const s = spanOf(all), h = s.v1 - s.v0 + 34, w = Math.max(s.u1 - s.u0 + 60, h * ZOOM_ASPECT);
     const mu = (s.u0 + s.u1) / 2, mv = (s.v0 + s.v1) / 2;
     return [z.ox + mu - w / 2, z.oy + mv - h / 2, w, h].map(x => +x.toFixed(1));
@@ -89,9 +92,11 @@ export function viewFor(dg, zoomId, tint = false) {
 }
 export const aspectOf = view => view[2] / view[3];
 
-const molSvg = (m, cls = '') => {
+const ccId = c => `dg-cc-${c.replace('#', '')}`;
+const ccGradients = dg => [...new Set(dg.nodes.map(n => n.cc).filter(Boolean))].map(c => `<radialGradient id="${ccId(c)}" cx="0.35" cy="0.3" r="0.75"><stop offset="0" stop-color="#fff" stop-opacity="0.8"/><stop offset="0.4" stop-color="${c}"/><stop offset="1" stop-color="${c}"/></radialGradient>`).join('');
+const molSvg = (m, cls = '', cc = null) => {
   const bonds = m.bonds.map(([i, j]) => `<line x1="${m.atoms[i].u.toFixed(2)}" y1="${m.atoms[i].v.toFixed(2)}" x2="${m.atoms[j].u.toFixed(2)}" y2="${m.atoms[j].v.toFixed(2)}"/>`).join('');
-  const balls = [...m.atoms].sort((a, b) => a.d - b.d).map(a => `<circle cx="${a.u.toFixed(2)}" cy="${a.v.toFixed(2)}" r="${elDef(a.el)[1]}" fill="url(#dg-at-${EL[a.el] ? a.el : 'C'})"/>`).join('');
+  const balls = [...m.atoms].sort((a, b) => a.d - b.d).map(a => `<circle cx="${a.u.toFixed(2)}" cy="${a.v.toFixed(2)}" r="${elDef(a.el)[1]}" fill="url(#${cc && a.el === 'C' ? ccId(cc) : `dg-at-${EL[a.el] ? a.el : 'C'}`})"/>`).join('');
   return `<g class="dg-mol ${cls}"><g class="dg-bonds">${bonds}</g>${balls}</g>`;
 };
 
@@ -138,7 +143,7 @@ function detailLayer(dg, z, selected, active) {
     const pad = 1.8, branch = steps.find(x => x.id === n.id)?.branch && !steps.some(x => x.id === n.id && !x.branch);
     body += `<g class="dg-node dg-centre${n.kind === 'ligand' ? ' dg-ligand' : ''}${n.approx ? ' dg-approx' : ''}${branch ? ' dg-sidecentre' : ''}" role="button" tabindex="0" data-node="${esc(n.id)}" data-parent="${esc(cid)}" aria-pressed="${n.id === selected}" aria-label="${esc(name.join(' / '))}">`
       + `<rect class="dg-hit" x="${(s.u0 - pad).toFixed(1)}" y="${(s.v0 - pad).toFixed(1)}" width="${(s.u1 - s.u0 + pad * 2).toFixed(1)}" height="${(s.v1 - s.v0 + pad * 2).toFixed(1)}" rx="${pad}"/>`
-      + molSvg(m) + txt + '</g>';
+      + molSvg(m, '', n.cc) + txt + '</g>';
   }
   // arrows between neighbours along the route, from the edge of one centre to the edge of the next
   const dist = cx?.dist ?? {}, done = new Set();
@@ -179,6 +184,8 @@ function detailLayer(dg, z, selected, active) {
   const mk = `<marker id="dg-arrow-electron-z${cid}" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="${(fs * 1.3).toFixed(2)}" markerHeight="${(fs * 1.3).toFixed(2)}" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" class="dg-head-electron"/></marker>`;
   // orientation: which way the intermembrane space and the matrix lie, and where the bilayer is when it is in view
   const hintX = (view[0] - tx + fs * 0.8).toFixed(1);
+  const hints = `<text class="dg-zhint" x="${hintX}" y="${(view[1] - ty + fs * 1.9).toFixed(1)}" style="font-size:${(fs * 0.9).toFixed(2)}px">▲ ${esc(text(dg.zoomHints?.up ?? 'diagram.ims'))}</text><text class="dg-zhint" x="${hintX}" y="${(view[1] + view[3] - ty - fs * 0.9).toFixed(1)}" style="font-size:${(fs * 0.9).toFixed(2)}px">▼ ${esc(text(dg.zoomHints?.down ?? 'diagram.matrix'))}</text>`
+    + (carrier || !(view[1] - ty < half && view[1] + view[3] - ty > -half) ? '' : `<text class="dg-zhint" x="${(view[0] + view[2] - tx - fs * 0.8).toFixed(1)}" y="${(half - 1.2).toFixed(1)}" text-anchor="end" style="font-size:${(fs * 0.9).toFixed(2)}px">${esc(text(dg.zoomHints?.membrane ?? 'diagram.membrane'))}</text>`);
   const hints = `<text class="dg-zhint" x="${hintX}" y="${(view[1] - ty + fs * 1.9).toFixed(1)}" style="font-size:${(fs * 0.9).toFixed(2)}px">▲ ${esc(text('diagram.ims'))}</text><text class="dg-zhint" x="${hintX}" y="${(view[1] + view[3] - ty - fs * 0.9).toFixed(1)}" style="font-size:${(fs * 0.9).toFixed(2)}px">▼ ${esc(text('diagram.matrix'))}</text>`
     + (carrier || !(view[1] - ty < half && view[1] + view[3] - ty > -half) ? '' : `<text class="dg-zhint" x="${(view[0] + view[2] - tx - fs * 0.8).toFixed(1)}" y="${(half - 1.2).toFixed(1)}" text-anchor="end" style="font-size:${(fs * 0.9).toFixed(2)}px">${esc(text('diagram.membrane'))}</text>`);
   // subunit labels of the tinted view: the membrane subunits above the arm with a tick down to them, the modules on the hydrophilic arm
@@ -228,6 +235,7 @@ export function drawDiagram(dg, selected, zoom = null, tint = false) {
   const hasZoom = layers !== '';
   const kids = dg.nodes.filter(n => n.parent);
   return `${hasZoom ? `<div class="dg-zoombar" id="dg-zoombar"><button class="chip" id="dg-zoomout" hidden></button><button class="chip" id="dg-tint" hidden aria-pressed="false"></button><button class="chip" id="dg-play" hidden></button><span class="dg-status" id="dg-status" role="status" aria-live="polite"></span></div>` : ''}<svg class="dg-svg${zoom && hasZoom ? ' is-zoom' : ''}${tint && zoom && hasZoom ? ' is-tint' : ''}" data-zoom="${zoom && hasZoom ? esc(zoom) : ''}" viewBox="${view.join(' ')}" style="--ar:${aspectOf(view).toFixed(4)}" role="group" aria-label="${esc(text('diagram.label'))}: ${esc(text(dg.name))}">
+    <defs>${[...new Set(dg.edges.map(e => e.type))].map(marker).join('')}${gradients()}${ccGradients(dg)}</defs>${bands}${labels}${edges}${nodes}${layers}</svg>
     <defs>${[...new Set(dg.edges.map(e => e.type))].map(marker).join('')}${gradients()}</defs>${bands}${labels}${edges}${nodes}${layers}</svg>
     <ul class="dg-legend">${(dg.legend ?? []).map(l => `<li><span class="dg-key dg-key-${esc(l.type)}"></span>${html(l.label)}</li>`).join('')}</ul>${kids.length ? '' : ''}`;
 }

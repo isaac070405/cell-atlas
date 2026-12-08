@@ -141,7 +141,7 @@ def sprite(u, z, depth, color, owner_colors=None, frame=None):
     return Image.fromarray(rgba, 'RGBA'), (u0, z1)
 
 
-def side_frame(xyz):
+def side_frame(xyz, swap=False):
     """Side view of a protein: returns project(points) -> (u, depth, z). u runs along the long lateral axis (left to right), depth along the short one (toward the viewer)."""
     xyz = np.asarray(xyz, float).reshape(-1, 3)
     mean = xyz[:, :2].mean(0)
@@ -150,7 +150,8 @@ def side_frame(xyz):
     def project(p):
         p = np.asarray(p, float).reshape(-1, 3)
         xy = p[:, :2] - mean
-        return xy @ v[:, 1], xy @ v[:, 0], p[:, 2]
+        a, b = xy @ v[:, 1], xy @ v[:, 0]
+        return (b, -a, p[:, 2]) if swap else (a, b, p[:, 2])   # swap: look along the long lateral axis instead
     return project
 
 
@@ -158,9 +159,10 @@ def groups_meta(groups):
     return {k: (v[0], v[1]) for k, v in groups.items()}
 
 
+def shape(pts, color=(128, 128, 128), name=None, subunits=None, swap=False):
 def shape(pts, color=(128, 128, 128), name=None, subunits=None):
     xyz = np.array(pts, float).reshape(-1, 3)
-    u, depth, z = side_frame(xyz)(xyz)
+    u, depth, z = side_frame(xyz, swap)(xyz)
     pad = 12
     u0, z0 = np.floor(u.min()) - pad, np.floor(z.min()) - pad
     W, H = int(np.ceil(u.max() - u0)) + pad, int(np.ceil(z.max() - z0)) + pad
@@ -182,6 +184,8 @@ def shape(pts, color=(128, 128, 128), name=None, subunits=None):
         img.save(ROOT / 'metabolic' / 'img' / f'{name}.png', optimize=True)
         out['img'] = {'src': f'img/{name}.png', 'x': float(iu0), 'y': float(-iz1), 'w': img.width / PX, 'h': img.height / PX}
         if subunits:
+            chains, groups = subunits[:2]
+            only = np.array(subunits[2]) if len(subunits) > 2 else np.ones(len(chains), bool)   # which atoms place the labels, for a complex with two copies of each subunit
             chains, groups = subunits
             core = np.array([c != 'acc' for c in chains])   # the accessory subunits flank the core and hide it from the side, so only the core is drawn
             cols = np.array([groups[g][0] for g in chains])[core]
@@ -189,6 +193,7 @@ def shape(pts, color=(128, 128, 128), name=None, subunits=None):
             simg.save(ROOT / 'metabolic' / 'img' / f'{name}-sub.png', optimize=True)
             parts = []
             for gid, (_, label) in groups_meta(groups).items():
+                m = np.array([c == gid for c in chains]) & only
                 m = np.array([c == gid for c in chains])
                 if m.any() and gid != 'acc':
                     parts.append({'id': gid, 'color': '#%02X%02X%02X' % tuple(groups[gid][0]), 'u': round(float(np.median(u[m])), 1), 'v': round(float(-np.median(z[m])), 1)})

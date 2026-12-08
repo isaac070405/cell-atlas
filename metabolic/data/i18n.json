@@ -74,8 +74,8 @@
    "zh-Hant": "教科書式的途徑示意圖。部件並非按比例繪製，亦不含量度數值。"
   },
   "diagram.zoomhint": {
-   "en": "Click a complex, coenzyme Q or cytochrome c to zoom in.",
-   "zh-Hant": "點擊複合體、輔酶 Q 或細胞色素 c 即可放大。"
+   "en": "Click a complex or a mobile carrier to zoom in.",
+   "zh-Hant": "點擊複合體或可移動載體即可放大。"
   },
   "diagram.zoomout": {
    "en": "← All complexes",
@@ -128,6 +128,18 @@
   "diagram.electron": {
    "en": "Electron",
    "zh-Hant": "電子"
+  },
+  "diagram.lumen": {
+   "en": "Thylakoid lumen",
+   "zh-Hant": "類囊體腔"
+  },
+  "diagram.stroma": {
+   "en": "Stroma",
+   "zh-Hant": "基質"
+  },
+  "diagram.thylakoid": {
+   "en": "Thylakoid membrane",
+   "zh-Hant": "類囊體膜"
   }
  }
 }

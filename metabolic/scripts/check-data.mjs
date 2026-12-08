@@ -4,7 +4,8 @@
 // 3. Zoom views: parts name real centres in centres.json, routes name parts of their complex and measured distances. Edge points stay inside the viewBox, and every interface string used by the page exists in en and zh-Hant.
 import { readFileSync, existsSync } from 'node:fs';
 const read = p => JSON.parse(readFileSync(new URL(`../data/${p}`, import.meta.url)));
-const { diagrams, groups } = read('diagrams.json'), { citations } = read('citations.json'), { strings } = read('i18n.json'), { shapes } = read('shapes.json'), centres = read('centres.json');
+const { diagrams, groups } = read('diagrams.json'), { citations } = read('citations.json'), { strings } = read('i18n.json'), { shapes: shapes0 } = read('shapes.json'), centres0 = read('centres.json'), { shapes: shapes1 } = read('thylakoid-shapes.json'), centres1 = read('thylakoid-centres.json');
+const shapes = { ...shapes0, ...shapes1 }, centres = { complexes: { ...centres0.complexes, ...centres1.complexes }, molecules: { ...centres0.molecules, ...centres1.molecules } };
 let fail = 0;
 const bad = m => { fail++; console.log('FAIL', m); };
 
@@ -49,6 +50,8 @@ for (const d of diagrams) {
     if (n.kind === 'ligand') { if (!centres.molecules[n.mol]) bad(`${d.id} ${n.id}: molecule ${n.mol} is not in centres.json`); if (!(n.at || cx.marks?.[n.mark])) bad(`${d.id} ${n.id}: no position`); }
     if (!['centre', 'ligand'].includes(n.kind)) bad(`${d.id} ${n.id}: kind ${n.kind} under a complex`);
   }
+  for (const n of d.nodes.filter(n => n.zoom)) if (!n.shape || !centres.complexes[n.id] || (!d.routes?.[n.id] && !n.tintOnly)) bad(`${d.id} ${n.id}: zoom needs a shape, centres and a route`);
+  for (const n of d.nodes.filter(n => n.tint)) { const sub = shapes[n.shape]?.sub; if (!sub) bad(`${d.id} ${n.id}: tint needs a subunit picture`); else { if (!existsSync(new URL(`../${sub.src}`, import.meta.url))) bad(`${d.id} ${n.id}: picture ${sub.src} is missing`); for (const t of n.tint.parts) if (!sub.parts.some(q => q.id === t.id)) bad(`${d.id} ${n.id}: tint part ${t.id} is not in the picture`); } }
   for (const n of d.nodes.filter(n => n.zoom)) if (!n.shape || !centres.complexes[n.id] || !d.routes?.[n.id]) bad(`${d.id} ${n.id}: zoom needs a shape, centres and a route`);
   for (const n of d.nodes.filter(n => n.kind === 'carrier' && n.mol)) for (const m of [n.mol, ...(n.forms ?? []).map(f => f.mol)]) if (!centres.molecules[m]) bad(`${d.id} ${n.id}: molecule ${m} is not in centres.json`);
   for (const [cid, e] of Object.entries(d.electrons ?? {})) { if (!d.routes?.[cid] || !(e.n >= 1)) bad(`${d.id} electrons ${cid}: needs a route and a count`); bi(e.end, `${d.id} electrons ${cid} end`); }
