@@ -16,10 +16,16 @@ function label(o, x, y, cls, anchor = 'middle', gap = 15) {
   const ls = lines(o);
   return `<text class="${cls}" x="${x}" text-anchor="${anchor}">${ls.map((t, i) => `<tspan x="${x}" y="${y + i * gap}">${esc(t)}</tspan>`).join('')}</text>`;
 }
-const shape = n => n.kind === 'carrier'
+// Pictures of the respiratory complexes (data/shapes.json, built by scripts/build-complexes.py): a lit side view of the structure with its outline as the click area
+let SHAPES = {};
+export const setShapes = o => { SHAPES = o ?? {}; };
+const art = n => SHAPES[n.shape];
+const shape = n => art(n)
+  ? `<g transform="translate(${n.ox} ${n.oy})"><image class="dg-art" href="${esc(art(n).img.src)}" x="${art(n).img.x}" y="${art(n).img.y}" width="${art(n).img.w}" height="${art(n).img.h}"/><path class="dg-outline" fill-rule="evenodd" d="${art(n).d}"/></g>`
+  : n.kind === 'carrier'
   ? `<ellipse cx="${n.x}" cy="${n.y}" rx="${n.rx}" ry="${n.ry}" fill="${n.color}"/>`
   : `<rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="${n.kind === 'region' ? 16 : 10}" fill="${n.color}"${n.kind === 'region' ? ' fill-opacity="0.16" stroke-opacity="0.7"' : ''}/>`;
-const center = n => n.kind === 'carrier' ? [n.x, n.y] : [n.x + n.w / 2, n.y + n.h / 2];
+const center = n => n.lx != null ? [n.lx, n.ly] : art(n) ? [n.ox + (art(n).u[0] + art(n).u[1]) / 2, n.oy + (art(n).v[0] + art(n).v[1]) / 2] : n.kind === 'carrier' ? [n.x, n.y] : [n.x + n.w / 2, n.y + n.h / 2];
 
 export function drawDiagram(dg, selected) {
   const [W, H] = dg.viewBox;
@@ -31,7 +37,7 @@ export function drawDiagram(dg, selected) {
     const name = lines(n.name), sub = lines(n.sub);
     // A region (a whole cell) is a backdrop: its name sits at the corner given by tx, ty and it needs no centre text
     if (n.kind === 'region') return `<g class="dg-node dg-region" role="button" tabindex="0" data-node="${esc(n.id)}" aria-pressed="${on}" aria-label="${esc(name.join(' / '))}">${shape(n)}${label(n.name, n.tx, n.ty, 'dg-region-name', 'start')}</g>`;
-    const maxW = (n.kind === 'carrier' ? 2 * n.rx : n.w) - 12, rows = name.length + sub.length;
+    const maxW = n.lw ?? ((n.kind === 'carrier' ? 2 * n.rx : art(n) ? art(n).u[1] - art(n).u[0] : n.w) - 12), rows = name.length + sub.length;
     const ty = cy - (rows - 1) * 7 + 4;
     const nameSvg = `<text class="dg-name" text-anchor="middle"${n.textColor ? ` style="fill:${n.textColor}"` : ''}>${name.map((t, i) => tspan(t, cx, ty + i * 14, 12, maxW)).join('')}</text>`;
     const subSvg = sub.length ? `<text class="dg-sub" text-anchor="middle"${n.textColor ? ` style="fill:${n.textColor}"` : ''}>${sub.map((t, i) => tspan(t, cx, ty + (name.length + i) * 14, 10, maxW)).join('')}</text>` : '';

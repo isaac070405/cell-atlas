@@ -1,0 +1,184 @@
+#!/usr/bin/env python3
+"""Pictures of the respiratory complexes for the Respiratory chain diagram.
+
+Reads the C-alpha positions in data/membrane-model.json (PDB 5XTD, 1ZOY, 1BE3, 1OCC and 6ZPO, already placed in the membrane frame
+of OPM: z = 0 at the bilayer centre, positive z toward the intermembrane space) and writes, for each complex of the diagram:
+
+- metabolic/img/<node>.png, a lit side view of the structure (RGBA, 2 pixels per angstrom). Every C-alpha is a sphere of 6 angstrom; the
+  height map of the spheres gives the normals, lit from the upper left and darkened with depth, in the colour of the node in diagrams.json.
+- one entry in metabolic/data/shapes.json: the outline path (angstrom, origin at the bilayer centre, y down, fill rule evenodd) used as the
+  click and selection area, the extent of the picture and the PDB id.
+
+The side view looks along the shorter lateral axis, so the long lateral axis runs left to right and the L of complex I shows.
+The outline is the contour of the C-alpha density projected on that plane (1 angstrom raster, Gaussian of sigma 4.5 angstrom, threshold
+0.45 of one atom's peak), simplified and rounded by two Chaikin passes.
+
+Needs numpy and Pillow. Run: python3 metabolic/scripts/build-complexes.py
+"""
+import json
+from pathlib import Path
+import numpy as np
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parents[2]
+TYPES = {'cI': 'ci', 'cII': 'cii', 'cIII': 'ciii', 'cIV': 'civ', 'cV': 'atps'}
+PX, BALL, LIGHT = 2, 6.0, np.array([-0.45, -0.55, 0.70])   # pixels per angstrom, sphere radius (angstrom), unit-ish light toward the viewer
+SIGMA, LEVEL, MIN_LOOP = 4.5, 0.45, 60   # angstrom, fraction of one atom's peak; loops smaller than MIN_LOOP square angstrom are dropped
+EPS = 0.7                                 # simplification tolerance, angstrom
+
+
+def blur(a, sigma):
+    k = int(np.ceil(3 * sigma))
+    g = np.exp(-0.5 * (np.arange(-k, k + 1) / sigma) ** 2)
+    g /= g.sum()
+    for ax in (0, 1):
+        a = np.apply_along_axis(lambda v: np.convolve(v, g, mode='same'), ax, a)
+    return a
+
+
+def chaikin(loop, n=2):
+    pts = [(float(i), float(j)) for i, j in loop]
+    for _ in range(n):
+        out = []
+        for k in range(len(pts)):
+            (x0, y0), (x1, y1) = pts[k], pts[(k + 1) % len(pts)]
+            out += [(0.75 * x0 + 0.25 * x1, 0.75 * y0 + 0.25 * y1), (0.25 * x0 + 0.75 * x1, 0.25 * y0 + 0.75 * y1)]
+        pts = out
+    return pts
+
+
+def loops_of(mask):
+    """Boundary edges between filled and empty cells, chained into closed loops of grid vertices."""
+    H, W = mask.shape
+    p = np.pad(mask, 1)
+    nxt = {}
+    for j in range(H):
+        for i in range(W):
+            if not mask[j, i]:
+                continue
+            if not p[j, i + 1]: nxt.setdefault((i, j), []).append((i + 1, j))              # top
+            if not p[j + 1, i + 2]: nxt.setdefault((i + 1, j), []).append((i + 1, j + 1))  # right
+            if not p[j + 2, i + 1]: nxt.setdefault((i + 1, j + 1), []).append((i, j + 1))  # bottom
+            if not p[j + 1, i]: nxt.setdefault((i, j + 1), []).append((i, j))              # left
+    loops = []
+    while nxt:
+        start = next(iter(nxt))
+        loop, cur = [start], start
+        while True:
+            outs = nxt[cur]
+            nx = outs.pop()
+            if not outs:
+                del nxt[cur]
+            if nx == start:
+                break
+            loop.append(nx)
+            cur = nx
+        loops.append(loop)
+    return loops
+
+
+def dp(pts, eps):
+    if len(pts) < 3:
+        return pts
+    a, b = np.array(pts[0], float), np.array(pts[-1], float)
+    ab = b - a
+    n = np.hypot(*ab)
+    d = [(abs(ab[0] * (q[1] - a[1]) - ab[1] * (q[0] - a[0])) / n if n else float(np.hypot(q[0] - a[0], q[1] - a[1]))) for q in pts[1:-1]]
+    k = int(np.argmax(d)) + 1
+    if d[k - 1] > eps:
+        return dp(pts[:k + 1], eps)[:-1] + dp(pts[k:], eps)
+    return [pts[0], pts[-1]]
+
+
+def simplify_closed(loop, eps):
+    a = np.array(loop, float)
+    far = int(np.argmax(np.hypot(*(a - a[0]).T)))
+    return dp(loop[:far + 1], eps)[:-1] + dp(loop[far:] + [loop[0]], eps)[:-1]
+
+
+def area(loop):
+    a = np.array(loop, float)
+    return 0.5 * abs(np.dot(a[:, 0], np.roll(a[:, 1], -1)) - np.dot(a[:, 1], np.roll(a[:, 0], -1)))
+
+
+def sprite(u, z, depth, color):
+    """Lit height-map picture. u right, z up (angstrom), depth toward the viewer. Returns (image, (umin, zmax)) at PX pixels per angstrom."""
+    pad = 8
+    u0, z1 = np.floor(u.min()) - pad, np.ceil(z.max()) + pad
+    W, H = int((np.ceil(u.max()) + pad - u0) * PX), int((z1 - (np.floor(z.min()) - pad)) * PX)
+    h = np.full((H, W), -1e9)
+    R = int(np.ceil(BALL * PX))
+    yy, xx = np.mgrid[-R:R + 1, -R:R + 1]
+    r2 = (xx ** 2 + yy ** 2) / PX ** 2
+    cap = np.where(r2 <= BALL ** 2, np.sqrt(np.maximum(BALL ** 2 - r2, 0)), -1e9)
+    for ui, zi, di in zip(u, z, depth):
+        cx, cy = int(round((ui - u0) * PX)), int(round((z1 - zi) * PX))
+        y0, y1, x0, x1 = max(cy - R, 0), min(cy + R + 1, H), max(cx - R, 0), min(cx + R + 1, W)
+        patch = cap[y0 - cy + R:y1 - cy + R, x0 - cx + R:x1 - cx + R] + di
+        h[y0:y1, x0:x1] = np.maximum(h[y0:y1, x0:x1], patch)
+    mask = h > -1e8
+    lo, hi = h[mask].min(), h[mask].max()
+    hh = np.where(mask, h, lo)
+    gy, gx = np.gradient(hh * PX)                        # height per pixel step, in pixels
+    n = np.stack([-gx, -gy, np.ones_like(gx)], -1)
+    n /= np.linalg.norm(n, axis=-1, keepdims=True)
+    L = LIGHT / np.linalg.norm(LIGHT)
+    lam = np.clip(n @ L, 0, 1)
+    fog = (hh - lo) / max(hi - lo, 1)                    # 0 far, 1 near
+    shade = (0.34 + 0.72 * lam) * (0.72 + 0.28 * fog)
+    rgb = np.clip(np.array(color)[None, None, :] * shade[..., None], 0, 255)
+    # soft edge: blur the mask a little so the outline is not stair-stepped
+    a = blur(mask.astype(float), 0.9)
+    rgba = np.dstack([rgb, np.clip(a * 255 * 1.15, 0, 255)]).astype(np.uint8)
+    return Image.fromarray(rgba, 'RGBA'), (u0, z1)
+
+
+def shape(pts, color=(128, 128, 128), name=None):
+    xyz = np.array(pts, float).reshape(-1, 3)
+    xy = xyz[:, :2] - xyz[:, :2].mean(0)
+    w, v = np.linalg.eigh(np.cov(xy.T))
+    u = xy @ v[:, 1]                       # long lateral axis, left to right
+    depth = xy @ v[:, 0]                   # short lateral axis, toward the viewer
+    z = xyz[:, 2]
+    pad = 12
+    u0, z0 = np.floor(u.min()) - pad, np.floor(z.min()) - pad
+    W, H = int(np.ceil(u.max() - u0)) + pad, int(np.ceil(z.max() - z0)) + pad
+    c = np.zeros((H, W))
+    np.add.at(c, (np.round(z - z0).astype(int), np.round(u - u0).astype(int)), 1.0)
+    m = blur(c, SIGMA) > LEVEL / (2 * np.pi * SIGMA ** 2)
+    d = []
+    for loop in loops_of(m):
+        s = simplify_closed(loop, EPS)
+        if area(s) < MIN_LOOP:
+            continue
+        s = chaikin(s)
+        # grid (i, j) -> angstrom (u = i + u0, y = -(j + z0)); the cell centre convention shifts by half a cell
+        d.append('M' + 'L'.join(f'{i + u0 - 0.5:.1f} {-(j + z0 - 0.5):.1f}'.replace('.0 ', ' ').replace('.0', '') for i, j in s) + 'Z')
+    ys = [(-(z.max())), (-(z.min()))]
+    out = {'d': ''.join(d), 'u': [round(float(u.min())), round(float(u.max()))], 'v': [round(float(ys[0])), round(float(ys[1]))]}
+    if name:
+        img, (iu0, iz1) = sprite(u, z, depth, color)
+        img.save(ROOT / 'metabolic' / 'img' / f'{name}.png', optimize=True)
+        out['img'] = {'src': f'img/{name}.png', 'x': float(iu0), 'y': float(-iz1), 'w': img.width / PX, 'h': img.height / PX}
+    return out
+
+
+def main():
+    model = json.loads((ROOT / 'data' / 'membrane-model.json').read_text(encoding='utf-8'))
+    (ROOT / 'metabolic' / 'img').mkdir(exist_ok=True)
+    dg = json.loads((ROOT / 'metabolic' / 'data' / 'diagrams.json').read_text(encoding='utf-8'))['diagrams'][0]
+    hexes = {n['id']: n['color'] for n in dg['nodes']}
+    out = {'_note': 'Side-view silhouettes (angstrom, origin at the bilayer centre, y down) of the C-alpha clouds in data/membrane-model.json. Built by metabolic/scripts/build-complexes.py.', 'shapes': {}}
+    for node, t in TYPES.items():
+        T = model['types'][t]
+        pts = [x for g in T['groups'] for x in g['pts']]
+        col = tuple(int(hexes[node][i:i + 2], 16) for i in (1, 3, 5))
+        s = shape(pts, col, node)
+        s['pdb'] = T['pdb']
+        out['shapes'][node] = s
+        print(node, T['pdb'], 'u', s['u'], 'v', s['v'], 'path chars', len(s['d']))
+    (ROOT / 'metabolic' / 'data' / 'shapes.json').write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
+
+
+if __name__ == '__main__':
+    main()

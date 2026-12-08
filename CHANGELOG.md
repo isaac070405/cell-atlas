@@ -7,6 +7,7 @@ Pull request numbers refer to https://github.com/isaac070405/cell-atlas/pull/.
 ## Unreleased
 
 ### Added
+- The Electron transport chain diagram shows complexes I to V as lit side views of their structures (PDB 5XTD, 1ZOY, 1BE3, 1OCC, 6ZPO) instead of coloured boxes. The pictures (`metabolic/img/`) and click outlines (`metabolic/data/shapes.json`) are built from the C-alpha positions in `data/membrane-model.json` by `metabolic/scripts/build-complexes.py`. The diagram is relaid at about 1 unit per angstrom (viewBox 1120 by 470). Coenzyme Q and cytochrome c stay as ellipses, not to scale. The structures are from human, pig and cow, as the caption says.
 - Six verified citations for the enterocyte sugar transporter review (issue 16): `ait-omar-2011`, `gouyon-2003`, `blakemore-1995`, `afshar-2021`, `jss-2011` and `caco2-2003`. They cover apical GLUT2 recruitment and its dispute, basolateral GLUT5 in human jejunum, and the apical SGLT1 and basolateral GLUT2 absorption model. Seven further sources were added as `pending` until read in full. `chaudhry-2012`, `paulussen-2023` and `physiome-2023` are now `verified`. `castello-1995`, `le-gall-2007` and `de-vito-2024` (renamed from `joim-2024-duodenal`; it reports GLUT5 higher in NAFLD and GLUT2 unchanged) are `verified` from the full text. Only `tarpey-1995` stays `pending` until its full text is read. `check-data.mjs` fails while they are pending.
 
 ### Removed
