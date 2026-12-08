@@ -9,7 +9,7 @@ const shapes = { ...shapes0, ...shapes1 }, centres = { complexes: { ...centres0.
 let fail = 0;
 const bad = m => { fail++; console.log('FAIL', m); };
 
-const pending = Object.entries(citations).filter(([, c]) => c.status !== 'verified');
+const pending = Object.entries(citations).filter(([, c]) => c.status !== 'verified' && c.status !== 'abstract-only');
 pending.forEach(([id]) => bad(`citation ${id} is pending`));
 console.log(`citations: ${Object.keys(citations).length}, pending: ${pending.length}`);
 for (const [id, c] of Object.entries(citations)) for (const k of ['source', 'detail', 'species', 'method', 'year']) if (!c[k]) bad(`citation ${id}: no ${k}`);

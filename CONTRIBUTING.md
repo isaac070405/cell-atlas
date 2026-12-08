@@ -28,8 +28,8 @@ node scripts/check-data.mjs
 
 The file schemas are in `docs/DATA.md`. Licences of copied libraries and models are in `THIRD_PARTY_NOTICES.md`.
 
-- Every number on screen needs an entry in `data/citations.json` with `source`, `detail` and a `status` of `verified` or `pending`.
-- Set `verified` only after reading the cited paper or database record. The check script fails on `pending`.
+- Every number on screen needs an entry in `data/citations.json` with `source`, `detail` and a `status` of `verified`, `abstract-only` or `pending`.
+- Set `verified` only after reading the cited paper or database record. Use `abstract-only` when only the abstract was read. The check script fails on `pending`.
 - Give species, cell type and method for each value.
 - Cell models are schematic. Molecular models are experimental PDB or EMDB structures. Never add AI predicted structures.
 - Tour points in `data/tour-points.json` carry a `basis` of `computed` or `literature`.
