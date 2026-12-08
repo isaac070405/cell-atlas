@@ -1606,13 +1606,13 @@
         "en": "Proposes rapid posttranslational recruitment of GLUT2 to the apical membrane when luminal glucose exceeds about 50 mM.",
         "zh-Hant": "提出當腸腔葡萄糖濃度超過約50 mM時，GLUT2會經轉譯後機制快速募集至頂膜。"
       },
-      "species": "Not stated in retrieved abstract",
+      "species": "Rat (anaesthetised, jejunum perfused in vivo)",
       "cellType": "Enterocytes",
-      "method": "Not stated; hypothesis paper",
+      "method": "In vivo perfusion of isolated jejunal segments (n=6 rats per glucose concentration) with selective SGLT1 and GLUT2 inhibitors",
       "year": 2012,
       "url": "https://doi.org/10.1007/s11605-011-1752-y",
-      "status": "pending",
-      "note": "Abstract or excerpt only. Read the full text before setting verified."
+      "status": "verified",
+      "note": "Full text read (PMC3265642, 2026-12-08). Apical GLUT2 recruitment is inferred from inhibitor-sensitive uptake, not imaged. The paper states it as a hypothesis (>50 mM)."
     },
     "tarpey-1995": {
       "source": "Tarpey et al. (1995) Biochemical Journal",
@@ -1626,7 +1626,7 @@
       "year": 1995,
       "url": "https://doi.org/10.1042/bj3120293",
       "status": "pending",
-      "note": "Abstract or excerpt only. Read the full text before setting verified."
+      "note": "Abstract read (PMC1136258, 2026-12-08): parotid acinar SGLT1 basolateral, enterocyte SGLT1 apical, identical sequences. Full text not available. Later rat work (Am J Physiol Cell Physiol 2009, 10.1152/ajpcell.00180.2008) disputes the basolateral acinar location. Keep pending until the full text is read."
     },
     "castello-1995": {
       "source": "Castelló et al. (1995) Biochemical Journal",
@@ -1634,13 +1634,13 @@
         "en": "GLUT5 mRNA was highest in the upper small intestine of rats. Expression also varied with circadian rhythm, development and diabetes.",
         "zh-Hant": "大鼠GLUT5 mRNA在上段小腸表達最高，並隨晝夜節律、發育及糖尿病而變化。"
       },
-      "species": "Rat",
+      "species": "Rat (mRNA also studied in rabbit)",
       "cellType": "Small intestinal mucosa (not enterocyte-specific)",
       "method": "Not stated in retrieved text",
       "year": 1995,
       "url": "https://doi.org/10.1042/bj3090271",
       "status": "pending",
-      "note": "Abstract or excerpt only. Read the full text before setting verified."
+      "note": "Abstract read (PMC1135830, 2026-12-08): GLUT5 mRNA higher in duodenum and proximal jejunum, circadian rhythm, perinatal development, 80% rise in streptozotocin diabetes. Full text not available. Keep pending until the full text is read."
     },
     "le-gall-2007": {
       "source": "Le Gall et al. (2007) Journal of Cellular Physiology",
@@ -1648,13 +1648,13 @@
         "en": "Apical and basolateral fructose both increased GLUT5 expression. Basolateral sugar stimulated GLUT2 expression in cultured enterocytes.",
         "zh-Hant": "頂端及基底外側果糖均可提高GLUT5表達，基底外側糖則刺激培養腸上皮細胞中GLUT2的表達。"
       },
-      "species": "Not stated in retrieved abstract",
+      "species": "Mouse (wild-type and GLUT2-null); human Caco2/TC7 cells",
       "cellType": "Cultured enterocytes",
-      "method": "Cell culture",
+      "method": "GLUT2-null mice and cultured Caco2/TC7 enterocytes",
       "year": 2007,
       "url": "https://doi.org/10.1002/jcp.21245",
       "status": "pending",
-      "note": "Abstract or excerpt only. Read the full text before setting verified."
+      "note": "Abstract read (2026-12-08): apical and basolateral fructose raise GLUT5; basolateral sugar raises GLUT2 in cultured enterocytes. Full text not available. Keep pending until the full text is read."
     },
     "paulussen-2023": {
       "source": "Paulussen et al. (2023) Frontiers in Cell and Developmental Biology",
@@ -1662,26 +1662,13 @@
         "en": "States that apical SGLT1 is the main glucose uptake route at low luminal glucose. Studies the β2-adrenergic receptor as an apical sugar sensor.",
         "zh-Hant": "指出在低腸腔葡萄糖濃度下，頂端SGLT1是主要葡萄糖攝取途徑，並研究β2腎上腺素受體作為頂端糖感受器的作用。"
       },
-      "species": "Not stated in retrieved text",
+      "species": "Rat (everted intestinal sacs, oral glucose test); heterologous cell lines (HEK)",
       "cellType": "Enterocytes",
-      "method": "Not stated in retrieved text",
+      "method": "Receptor reporter assays in cells, STD-NMR, everted-sac glucose uptake, oral glucose test with a non-bioavailable β2-AR antagonist",
       "year": 2023,
       "url": "https://doi.org/10.3389/fcell.2022.1041930",
-      "status": "pending",
-      "note": "Abstract or excerpt only. Read the full text before setting verified."
-    },
-    "joim-2024-duodenal": {
-      "source": "Journal of Internal Medicine (duodenal GLUT-2 and metabolic disease)",
-      "detail": {
-        "en": "Duodenal GLUT2 protein was not related to NAFLD or other metabolic disturbances. This contrasts with reports of GLUT2 translocation in obesity and type 2 diabetes.",
-        "zh-Hant": "十二指腸GLUT2蛋白與NAFLD或其他代謝紊亂無關，與肥胖及2型糖尿病中GLUT2轉移的報告相左。"
-      },
-      "species": "Human",
-      "cellType": "Duodenal mucosa",
-      "method": "Not stated in retrieved text",
-      "url": "https://doi.org/10.1111/joim.13729",
-      "status": "pending",
-      "note": "Abstract or excerpt only. Read the full text before setting verified. Year not retrieved."
+      "status": "verified",
+      "note": "Full text read (PMC9869975, 2026-12-08). Introduction: most glucose uptake, at least at lower luminal glucose, is by apical SGLT1. Year 2023 per Scite; the DOI carries 2022."
     },
     "physiome-2023": {
       "source": "Physiome (2023) Reproducibility study of glucose uptake by SGLT1 and GLUT2 in the enterocyte",
@@ -1691,11 +1678,25 @@
       },
       "species": "Not applicable (computational model)",
       "cellType": "Modelled enterocyte",
-      "method": "Computational modelling (reproduction)",
+      "method": "Computational reproduction of the Afshar et al. (2021) CellML enterocyte model (OpenCOR, SED-ML, Python scripts)",
       "year": 2023,
       "url": "https://doi.org/10.36903/physiome.21708179",
+      "status": "verified",
+      "note": "Full text read (2026-12-08). Reproduces the main figures of Afshar et al. (2021) without changing equations or parameters. It does not add new measurements."
+    },
+    "joim-2023-duodenal-glut5": {
+      "source": "Journal of Internal Medicine (2023) Association between higher duodenal levels of the fructose carrier GLUT-5 and nonalcoholic fatty liver disease and liver fibrosis",
+      "detail": {
+        "en": "Duodenal GLUT2 protein did not differ between people with and without NAFLD (31 biopsies). Duodenal GLUT5 protein was higher in NAFLD.",
+        "zh-Hant": "有及沒有NAFLD的受試者之間，十二指腸GLUT2蛋白沒有差異（31份活檢）；NAFLD患者的十二指腸GLUT5蛋白則較高。"
+      },
+      "species": "Human",
+      "cellType": "Duodenal mucosa",
+      "method": "GLUT5 and GLUT2 protein levels on duodenal mucosa biopsies from 31 people grouped by ultrasound-defined NAFLD",
+      "url": "https://doi.org/10.1111/joim.13729",
       "status": "pending",
-      "note": "Abstract or excerpt only. Read the full text before setting verified."
+      "note": "Abstract read (2026-12-08). Earlier entry said GLUT2 'contrasts with translocation reports'; the abstract gives GLUT5 as the finding and says only that raised GLUT5 and GLUT2 abundance was reported in obesity and type 2 diabetes. Full text restricted. Keep pending until the full text is read.",
+      "year": 2023
     }
   }
 }
