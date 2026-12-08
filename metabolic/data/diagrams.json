@@ -647,6 +647,32 @@
      "ly": 330,
      "zoom": true,
      "tintOnly": true,
+     "states": [
+      {
+       "id": "1",
+       "label": {
+        "en": "State 1",
+        "zh-Hant": "狀態 1"
+       },
+       "shape": "cV"
+      },
+      {
+       "id": "3a",
+       "label": {
+        "en": "State 3a",
+        "zh-Hant": "狀態 3a"
+       },
+       "shape": "cV3a"
+      },
+      {
+       "id": "3b",
+       "label": {
+        "en": "State 3b",
+        "zh-Hant": "狀態 3b"
+       },
+       "shape": "cV3b"
+      }
+     ],
      "tint": {
       "parts": [
        {

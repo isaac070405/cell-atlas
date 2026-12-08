@@ -13,7 +13,7 @@ The side view looks along the shorter lateral axis, so the long lateral axis run
 The outline is the contour of the C-alpha density projected on that plane (1 angstrom raster, Gaussian of sigma 4.5 angstrom, threshold
 0.45 of one atom's peak), simplified and rounded by two Chaikin passes.
 
-Needs numpy and Pillow. Run: python3 metabolic/scripts/build-complexes.py [path/to/opm] [--human-atps=path/to/8h9s.cif.gz]
+Needs numpy and Pillow. Run: python3 metabolic/scripts/build-complexes.py [path/to/opm] [--human-atps=folder/with/8h9s.cif.gz,8h9u.cif.gz,8h9v.cif.gz]
 With --human-atps the ATP synthase picture is built from the C-alpha atoms of the human enzyme (PDB 8H9S, Lai et al. 2023) instead of 6ZPO: the bilayer
 centre is the middle of the c-ring, +z points from the F1 head to the c-ring (toward the intermembrane space) and the peripheral stalk lies on the right.
 With the folder of OPM files (https://opm-assets.storage.googleapis.com/pdb/5xtd.pdb) it also writes metabolic/img/cI-sub.png, complex I tinted by subunit group (core subunits only), and the group centres in shapes.json.
@@ -243,7 +243,12 @@ def atps_group(desc):
 
 
 def human_atps(path):
-    """C-alpha atoms of the human ATP synthase (mmCIF) in the membrane frame: (points, group of each atom)."""
+    """The human ATP synthase (mmCIF) in the membrane frame: C-alpha points, the group of each atom and the view from the matrix.
+
+    The view gives angles in degrees, measured around the c-ring axis from subunit a and increasing clockwise when seen from the matrix: gamma is the direction of
+    the part of the central stalk inside the F1 head (C-alpha atoms deeper than 45 angstrom below the bilayer centre), sites are the three beta subunits with
+    whether an ADP is bound to them (the beta subunit with no nucleotide is the open one).
+    """
     lines = gzip.open(path, 'rt').read().splitlines()
     ent = {}
     for l in lines:
@@ -252,28 +257,50 @@ def human_atps(path):
             ent[m.group(1)] = m.group(2) or m.group(3) or m.group(4)
     cols = [l.split('.')[1].strip() for l in lines if l.startswith('_atom_site.')]
     ix = {c: i for i, c in enumerate(cols)}
-    pts, grp = [], []
+    pts, grp, chain, name, adp = [], [], [], [], []
     for l in lines:
-        if l.startswith('ATOM') and l.split()[ix['label_atom_id']] == 'CA':
-            f = l.split()
-            pts.append([float(f[ix['Cartn_x']]), float(f[ix['Cartn_y']]), float(f[ix['Cartn_z']])])
-            grp.append(atps_group(ent[f[ix['label_entity_id']]]))
-    p, g = np.array(pts), np.array(grp)
+        if not l.startswith(('ATOM', 'HETATM')):
+            continue
+        f = l.split()
+        xyz = [float(f[ix['Cartn_x']]), float(f[ix['Cartn_y']]), float(f[ix['Cartn_z']])]
+        if l.startswith('ATOM') and f[ix['label_atom_id']] == 'CA':
+            pts.append(xyz)
+            d = ent[f[ix['label_entity_id']]]
+            grp.append(atps_group(d))
+            chain.append(f[ix['label_asym_id']])
+            name.append(d)
+        elif f[ix['label_comp_id']] == 'ADP' and f[ix['label_atom_id']] == 'PA':
+            adp.append(xyz)
+    p, g, ch, nm, adp = np.array(pts), np.array(grp), np.array(chain), np.array(name), np.array(adp)
     c = p[g == 'cring'].mean(0)
     up = c - p[g == 'f1'].mean(0)
     up /= np.linalg.norm(up)
     e1 = np.cross(up, [1, 0, 0] if abs(up[0]) < 0.9 else [0, 1, 0])
     e1 /= np.linalg.norm(e1)
-    q = (p - c) @ np.stack([e1, np.cross(up, e1), up]).T
+    e2 = np.cross(up, e1)
+    ref = None
+    def angle(v):
+        w = v - c
+        return float(np.degrees(np.arctan2(w @ e2, w @ e1)))
+    ref = angle(p[g == 'a'].mean(0))
+    rel = lambda v: round((angle(v) - ref + 180) % 360 - 180)
+    z = (p - c) @ up
+    gam = (nm == 'ATP synthase subunit gamma, mitochondrial') & (z < -45)
+    betas = sorted(set(ch[nm == 'ATP synthase subunit beta, mitochondrial']))
+    cent = {b: p[ch == b].mean(0) for b in betas}
+    bound = {b: False for b in betas}
+    for a in adp:
+        bound[min(betas, key=lambda b: np.linalg.norm(a - cent[b]))] = True
+    view = {'gamma': rel(p[gam].mean(0)), 'sites': sorted(({'at': rel(cent[b]), 'adp': bound[b]} for b in betas), key=lambda t: t['at'])}
+    q = (p - c) @ np.stack([e1, e2, up]).T
     q[:, 2] -= (q[g == 'cring', 2].min() + q[g == 'cring', 2].max()) / 2
-    s = q[g == 'stator'][:, :2].mean(0)
-    th = -np.arctan2(s[1], s[0])
+    sv = q[g == 'stator'][:, :2].mean(0)
+    th = -np.arctan2(sv[1], sv[0])
     q[:, :2] = q[:, :2] @ np.array([[np.cos(th), -np.sin(th)], [np.sin(th), np.cos(th)]]).T
     u = side_frame(q)(q)[0]
     if u[g == 'stator'].mean() < u[g == 'f1'].mean():   # the principal axis has no sign: turn the enzyme half a turn so that the stalk is on the right
         q[:, :2] *= -1
-    return q, g
-
+    return q, g, view
 
 def main():
     model = json.loads((ROOT / 'data' / 'membrane-model.json').read_text(encoding='utf-8'))
@@ -283,7 +310,7 @@ def main():
     out = {'_note': 'Side-view silhouettes (angstrom, origin at the bilayer centre, y down) of the C-alpha clouds in data/membrane-model.json. Built by metabolic/scripts/build-complexes.py.', 'shapes': {}}
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     opm = args[0] if args else None
-    atps = next((a.split('=', 1)[1] for a in sys.argv[1:] if a.startswith('--human-atps=')), None)
+    atps = next((a.split('=', 1)[1] for a in sys.argv[1:] if a.startswith('--human-atps=')), None)   # folder with 8h9s, 8h9u and 8h9v .cif.gz
     prev = json.loads((ROOT / 'metabolic' / 'data' / 'shapes.json').read_text(encoding='utf-8'))['shapes'] if (ROOT / 'metabolic' / 'data' / 'shapes.json').exists() else {}
     for node, t in TYPES.items():
         T = model['types'][t]
@@ -296,9 +323,18 @@ def main():
             subs = (chains, CI_GROUPS)
         pdb = T['pdb']
         if node == 'cV' and atps:
-            q, g = human_atps(atps)
+            q, g, view = human_atps(Path(atps) / '8h9s.cif.gz')
             pts, subs, pdb = q.ravel().tolist(), (list(g), ATPS_GROUPS), '8H9S'
         s = shape(pts, col, node, subs)
+        if node == 'cV' and atps:
+            s['fview'] = view
+            out['shapes'][node] = s
+            for st, code in (('3a', '8h9u'), ('3b', '8h9v')):   # the same enzyme in two later rotational states (Lai et al. 2023)
+                q, g, view = human_atps(Path(atps) / f'{code}.cif.gz')
+                x = shape(q.ravel().tolist(), col, f'cV{st}', (list(g), ATPS_GROUPS))
+                x['fview'], x['pdb'] = view, code.upper()
+                out['shapes'][f'cV{st}'] = x
+                print(f'cV{st}', code.upper(), 'u', x['u'], 'v', x['v'], view)
         if 'sub' not in s and 'sub' in prev.get(node, {}) and node != 'cV':
             s['sub'] = prev[node]['sub']   # without the OPM folder the complex I subunit picture and its labels are kept
         s['pdb'] = pdb

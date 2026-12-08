@@ -1,6 +1,6 @@
 // Pathway Diagrams: one page that draws the diagrams in data/diagrams.json and shows a card and sources for the selected part.
-import { loadStrings, setLang, getLang, applyStatic, html, text, esc } from './i18n.js?v=9bddc29a';
-import { drawDiagram, setShapes, setCentres, glideTo, followElectron, zoomOf, viewFor } from './diagram.js?v=9bddc29a';
+import { loadStrings, setLang, getLang, applyStatic, html, text, esc } from './i18n.js?v=89071583';
+import { drawDiagram, setPose, setShapes, setCentres, glideTo, followElectron, zoomOf, viewFor } from './diagram.js?v=89071583';
 
 // Structures and cells open in the Cell Atlas, which holds the 3D models and the Mol* viewer
 const ATLAS = '../';
@@ -37,7 +37,7 @@ $('theme-btn').addEventListener('click', () => {
 });
 
 // State: ?diagram=<id>&sel=<part id>&zoom=<complex id>. Choosing a part of a complex zooms to that complex.
-const state = { id: diagrams.diagrams[0].id, sel: null, zoom: null, tint: false };
+const state = { id: diagrams.diagrams[0].id, sel: null, zoom: null, tint: false, st: '1' };
 const nodeOf = id => diagrams.diagrams.find(d => d.id === state.id)?.nodes.find(n => n.id === id);
 function readUrl() {
   const q = new URLSearchParams(location.search);
@@ -49,6 +49,7 @@ function readUrl() {
   state.tint = (q.get('tint') === '1' && !!nodeOf(state.zoom)?.tint) || !!nodeOf(state.zoom)?.tintOnly;
   if (state.sel && !state.zoom) state.zoom = zoomOf(diagrams.diagrams.find(d => d.id === state.id), state.sel);
   if (state.zoom && !nodeOf(state.zoom)) state.zoom = null;
+  state.st = nodeOf(state.zoom)?.states?.some(s => s.id === q.get('st')) ? q.get('st') : '1';
 }
 function setState(patch) {
   if ('id' in patch && patch.id !== state.id) { patch.zoom = null; if (!('sel' in patch)) patch.sel = null; }
@@ -60,10 +61,12 @@ function setState(patch) {
   if (!('tint' in patch) && (state.zoom !== was || (patch.sel && nodeOf(patch.sel)?.parent))) state.tint = false;
   if (!nodeOf(state.zoom)?.tint) state.tint = false;
   if (nodeOf(state.zoom)?.tintOnly) state.tint = true;
+  if (!nodeOf(state.zoom)?.states?.some(s => s.id === state.st)) state.st = '1';   // a rotational state belongs to one complex
   const q = new URLSearchParams({ diagram: state.id });
   if (state.sel) q.set('sel', state.sel);
   if (state.zoom) q.set('zoom', state.zoom);
   if (state.tint) q.set('tint', '1');
+  if (state.st !== '1') q.set('st', state.st);
   history.replaceState(null, '', `?${q}`);
   render();
 }
@@ -112,6 +115,7 @@ function render() {
   stopFollow();
   applyStatic();
   document.querySelectorAll('[data-lang-set]').forEach(b => b.setAttribute('aria-checked', b.dataset.langSet === getLang()));
+  setPose(state.st);
   const dg = diagrams.diagrams.find(d => d.id === state.id);
   const group = diagrams.groups.find(g => g.id === dg.group);
   dg.zoomable = dg.nodes.some(n => n.zoom);
@@ -154,6 +158,8 @@ $('vp-diagram').addEventListener('keydown', e => {
   if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); g.dispatchEvent(new MouseEvent('click', { bubbles: true })); }
 });
 $('vp-diagram').addEventListener('click', e => {
+  const sb = e.target.closest('[data-state]');
+  if (sb) { stopFollow(); setState({ st: sb.dataset.state }); return; }
   if (e.target.closest('#dg-zoomout')) { stopFollow(); setState({ zoom: null, sel: null, tint: false }); return; }
   if (e.target.closest('#dg-tint')) { stopFollow(); setState({ tint: !state.tint, sel: state.tint ? state.sel : state.zoom }); return; }
   const pb = e.target.closest('#dg-play');

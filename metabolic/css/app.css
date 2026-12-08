@@ -366,6 +366,15 @@ body.workspace .dg-svg { --hmax: 70vh; }
 .dg-zoombar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); margin: 0 0 var(--s2); min-height: 34px; }
 .dg-zoombar .chip[hidden] { display: none; }
 .dg-status { font: 12px var(--font-label); color: var(--ink-soft); }
+.dg-states { display: inline-flex; gap: var(--s1); }
+.dg-fview .dg-flab { fill: var(--ink-soft); font-family: var(--font-label); }
+.dg-fring { fill: none; stroke: var(--rule); stroke-width: 1.5; }
+.dg-fsite { fill: var(--paper); stroke: #B8941F; stroke-width: 1.5; stroke-dasharray: 3 2; }
+.dg-fsite.is-adp { fill: #E8C547; stroke-dasharray: none; }
+.dg-fview .dg-fsite.is-adp + .dg-flab { fill: #3a3000; }
+.dg-frotor { stroke: #E8944A; stroke-width: 5; stroke-linecap: round; }
+.dg-fdot { fill: #E8944A; }
+.dg-fa { fill: #D95FA8; }
 .dg-svg > .dg-node, .dg-svg > .dg-edge, .dg-svg > .dg-label { transition: opacity .45s ease; }
 .dg-svg.is-zoom > .dg-node:not(.is-zoomed), .dg-svg.is-zoom > .dg-edge, .dg-svg.is-zoom > .dg-label { opacity: 0; pointer-events: none; }
 .dg-svg.is-zoom > .dg-node.is-zoomed .dg-art { opacity: 0.4; }
