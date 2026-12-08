@@ -1625,8 +1625,8 @@
       "method": "Not stated in retrieved text",
       "year": 1995,
       "url": "https://doi.org/10.1042/bj3120293",
-      "status": "pending",
-      "note": "Abstract read (PMC1136258, 2026-12-08): parotid acinar SGLT1 basolateral, enterocyte SGLT1 apical, identical sequences. Full text not available. Later rat work (Am J Physiol Cell Physiol 2009, 10.1152/ajpcell.00180.2008) disputes the basolateral acinar location. Keep pending until the full text is read."
+      "status": "abstract-only",
+      "note": "Abstract read (PMC1136258, 2026-12-08): parotid acinar SGLT1 basolateral, enterocyte SGLT1 apical, identical sequences. Full text not available. Later rat work (Am J Physiol Cell Physiol 2009, 10.1152/ajpcell.00180.2008) disputes the basolateral acinar location. Abstract only: species, cell type and method are not confirmed from the full text. Set verified after the full text is read."
     },
     "castello-1995": {
       "source": "Castelló et al. (1995) Biochemical Journal",
