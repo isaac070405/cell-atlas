@@ -2,7 +2,7 @@
 // Nodes are buttons (click or Enter/Space picks one); edges are arrows. Colours for parts come from the data, lines use the tokens.
 // The Electron transport chain also holds a zoom view per complex: the redox centres are drawn as ball-and-stick molecules at their positions in the
 // structure (data/centres.json, built by scripts/build-redox-centres.py), with the edge to edge distance between neighbours and an electron that can be followed.
-import { text, html, esc, getLang } from './i18n.js?v=9bddc29a';
+import { text, html, esc, getLang } from './i18n.js?v=89071583';
 
 const PAD = 6;
 const ZOOM_ASPECT = 1.45;   // width over height of the zoom view
@@ -21,10 +21,11 @@ function label(o, x, y, cls, anchor = 'middle', gap = 15) {
 }
 
 // Pictures of the respiratory complexes (data/shapes.json, built by scripts/build-complexes.py): a lit side view of the structure with its outline as the click area
-let SHAPES = {}, CENTRES = null;
+let SHAPES = {}, CENTRES = null, POSE = '1';
 export const setShapes = o => { SHAPES = o ?? {}; };
+export const setPose = s => { POSE = s || '1'; };   // the rotational state shown for a complex that has several (n.states)
 export const setCentres = o => { CENTRES = o ?? null; };
-const art = n => SHAPES[n.shape];
+const art = n => SHAPES[n.states?.find(s => s.id === POSE)?.shape ?? n.shape];
 const shape = n => art(n)
   ? `<g transform="translate(${n.ox} ${n.oy})"><image class="dg-art" href="${esc(art(n).img.src)}" x="${art(n).img.x}" y="${art(n).img.y}" width="${art(n).img.w}" height="${art(n).img.h}"/>${art(n).sub ? `<image class="dg-art dg-art-sub" href="${esc(art(n).sub.src)}" x="${art(n).img.x}" y="${art(n).img.y}" width="${art(n).img.w}" height="${art(n).img.h}"/>` : ''}<path class="dg-outline" fill-rule="evenodd" d="${art(n).d}"/></g>`
   : n.kind === 'carrier'
@@ -199,6 +200,18 @@ function detailLayer(dg, z, selected, active) {
         sublabels += `<text class="dg-sublab" text-anchor="middle" style="font-size:${tf.toFixed(2)}px;fill:#fff">${lines2.map((t, i) => `<tspan x="${c.u}" y="${(c.v - (lines2.length - 1) * tf * 0.6 + i * tf * 1.2 + tf * 0.35).toFixed(1)}"${i ? ` class="dg-dsub" style="font-size:${(tf * 0.82).toFixed(2)}px;opacity:1"` : ''}>${esc(t)}</tspan>`).join('')}</text>`;
       }
     }
+    // View from the matrix (measured from the C-alpha atoms of the deposited states): the three beta sites, which hold ADP, and the direction of the central stalk
+    const fv = art(z).fview;
+    if (fv) {
+      const R = 44, x0 = a.u[1] + 64, y0 = (a.v[0] + a.v[1]) / 2 + 10, at = (g, r) => [x0 + r * Math.cos(g * Math.PI / 180), y0 + r * Math.sin(g * Math.PI / 180)];
+      const f = (n, k = 1) => (n * k).toFixed(2), [gx, gy] = at(fv.gamma, 22), [ax, ay] = at(0, R + 8);
+      sublabels += `<g class="dg-fview" aria-hidden="true"><text class="dg-flab" text-anchor="middle" x="${f(x0)}" y="${f(y0 - R - 14)}" style="font-size:${f(tf, 0.9)}px">${esc(text('diagram.fview'))}</text>`
+        + `<circle class="dg-fring" cx="${f(x0)}" cy="${f(y0)}" r="${R}"/>`
+        + fv.sites.map(s => { const [sx, sy] = at(s.at, 28); return `<circle class="dg-fsite${s.adp ? ' is-adp' : ''}" cx="${f(sx)}" cy="${f(sy)}" r="11"/><text class="dg-flab" text-anchor="middle" x="${f(sx)}" y="${f(sy + tf * 0.3)}" style="font-size:${f(tf, 0.75)}px">${s.adp ? 'ADP' : '–'}</text>`; }).join('')
+        + `<line class="dg-frotor" x1="${f(x0)}" y1="${f(y0)}" x2="${f(gx)}" y2="${f(gy)}"/><circle class="dg-fdot" cx="${f(x0)}" cy="${f(y0)}" r="3.5"/>`
+        + `<circle class="dg-fa" cx="${f(ax)}" cy="${f(ay)}" r="4"/><text class="dg-flab" x="${f(ax + 7)}" y="${f(ay + tf * 0.3)}" style="font-size:${f(tf, 0.8)}px">a</text>`
+        + ['diagram.fnote1', 'diagram.fnote2', 'diagram.fnote3'].map((k, i) => `<text class="dg-flab" text-anchor="middle" x="${f(x0)}" y="${f(y0 + R + 14 + i * tf * 1.15)}" style="font-size:${f(tf, 0.8)}px">${esc(text(k))}</text>`).join('') + '</g>';
+    }
     sublabels = `<g class="dg-sublabels">${sublabels}</g>`;
   }
   return { mk, svg: `<g class="dg-detail${active ? ' is-active' : ''}" data-detail="${esc(cid)}" transform="translate(${tx} ${ty})" style="--fs:${fs}px"><defs>${mk}</defs>${band}${faint}${edges}${body}${hints}${sublabels}<circle class="dg-edot" r="${(fs * 0.55).toFixed(2)}" cx="0" cy="0"/></g>` };
@@ -229,8 +242,9 @@ export function drawDiagram(dg, selected, zoom = null, tint = false) {
     layers += detailLayer(dg, z, selected, z.id === zoom).svg;
   }
   const hasZoom = layers !== '';
+  const zn = zoom && dg.nodes.find(n => n.id === zoom), stateBar = zn?.states ? `<span class="dg-states" role="group" aria-label="${esc(text('diagram.states'))}">${zn.states.map(s => `<button class="chip" data-state="${esc(s.id)}" aria-pressed="${s.id === POSE}">${esc(text(s.label))}</button>`).join('')}</span>` : '';
   const kids = dg.nodes.filter(n => n.parent);
-  return `${hasZoom ? `<div class="dg-zoombar" id="dg-zoombar"><button class="chip" id="dg-zoomout" hidden></button><button class="chip" id="dg-tint" hidden aria-pressed="false"></button><button class="chip" id="dg-play" hidden></button><span class="dg-status" id="dg-status" role="status" aria-live="polite"></span></div>` : ''}<svg class="dg-svg${zoom && hasZoom ? ' is-zoom' : ''}${tint && zoom && hasZoom ? ' is-tint' : ''}" data-zoom="${zoom && hasZoom ? esc(zoom) : ''}" viewBox="${view.join(' ')}" style="--ar:${aspectOf(view).toFixed(4)}" role="group" aria-label="${esc(text('diagram.label'))}: ${esc(text(dg.name))}">
+  return `${hasZoom ? `<div class="dg-zoombar" id="dg-zoombar"><button class="chip" id="dg-zoomout" hidden></button><button class="chip" id="dg-tint" hidden aria-pressed="false"></button><button class="chip" id="dg-play" hidden></button>${stateBar}<span class="dg-status" id="dg-status" role="status" aria-live="polite"></span></div>` : ''}<svg class="dg-svg${zoom && hasZoom ? ' is-zoom' : ''}${tint && zoom && hasZoom ? ' is-tint' : ''}" data-zoom="${zoom && hasZoom ? esc(zoom) : ''}" viewBox="${view.join(' ')}" style="--ar:${aspectOf(view).toFixed(4)}" role="group" aria-label="${esc(text('diagram.label'))}: ${esc(text(dg.name))}">
     <defs>${[...new Set(dg.edges.map(e => e.type))].map(marker).join('')}${gradients()}${ccGradients(dg)}</defs>${bands}${labels}${edges}${nodes}${layers}</svg>
     <ul class="dg-legend">${(dg.legend ?? []).map(l => `<li><span class="dg-key dg-key-${esc(l.type)}"></span>${html(l.label)}</li>`).join('')}</ul>${kids.length ? '' : ''}`;
 }
