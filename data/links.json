@@ -31,6 +31,11 @@
       "url": "https://isaac070405.github.io/Diagrams/pathways/?diagram={id}",
       "deepLink": true
     },
+    "nut": {
+      "label": "Cell Atlas · Nutrient fate",
+      "url": "./nutrient-fate/",
+      "deepLink": true
+    },
     "org": {
       "label": "Cell Atlas · Organelle",
       "url": "./?level=organelle&part={id}",
@@ -80,8 +85,7 @@
     {
       "from": "cell:enterocyte",
       "to": [
-        "diag:nutrient-absorption",
-        "diag:nutrient-fate",
+        "nut:nutrient-fate",
         "anat:Jejunum",
         "tis:simple-columnar",
         "ent:NUT-01",
@@ -92,7 +96,7 @@
       "from": "cell:hepatocyte",
       "to": [
         "anat:Liver",
-        "diag:nutrient-fate",
+        "nut:nutrient-fate",
         "ent:CVS-03",
         "ent:TOP-01",
         "spec:aldh2"
@@ -102,7 +106,7 @@
       "from": "cell:skeletal-myocyte",
       "to": [
         "anat:Vastus lateralis",
-        "diag:nutrient-fate",
+        "nut:nutrient-fate",
         "pdb:5XTD"
       ]
     },
@@ -111,7 +115,7 @@
       "to": [
         "anat:Myocardium",
         "anat:Heart",
-        "diag:nutrient-fate",
+        "nut:nutrient-fate",
         "pdb:5XTD"
       ]
     },
