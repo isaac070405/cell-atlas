@@ -138,23 +138,25 @@ document.addEventListener('click', e => {
 });
 
 // 3D cell: Three.js loads the first time a cell is shown
-let view = null, viewFailed = false, shown = null;
+let view = null, viewInit = null, viewFailed = false, shown = null;
 const orgColours = () => Object.fromEntries(catalog.compartments.map(c => [c.id, getComputedStyle(document.documentElement).getPropertyValue(c.token).trim()]));
 async function sync3d(cell, selection) {
   const vp = $('vp-cell');
   if (viewFailed) return;
   try {
-    if (!view) {
+    // One creation shared by every call that arrives while Three.js loads; a second call would append a second canvas.
+    view ??= await (viewInit ??= (async () => {
       $('cell3d-note').textContent = text('cell3d.loading');
       const { createCellView } = await import('./cell3d.js');
       const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-      view = await createCellView($('cell3d'), { membraneColor: css('--org-cytosol') || undefined, selectColor: css('--select') || undefined, onPick: org => setState({ selection: org === getState().selection ? null : org }) });
-      view.attachSlice($('xsec-canvas'), { background: css('--paper-raised') || undefined });
-      const cutNow = () => view.setClip(+$('cut').value, $('xsec-3d').checked);
+      const v = await createCellView($('cell3d'), { membraneColor: css('--org-cytosol') || undefined, selectColor: css('--select') || undefined, onPick: org => setState({ selection: org === getState().selection ? null : org }) });
+      v.attachSlice($('xsec-canvas'), { background: css('--paper-raised') || undefined });
+      const cutNow = () => v.setClip(+$('cut').value, $('xsec-3d').checked);
       $('cut').addEventListener('input', cutNow);
       $('xsec-3d').addEventListener('change', cutNow);
       $('cell-reset').addEventListener('click', () => { shown = null; $('cut').value = 50; $('xsec-3d').checked = true; sync3d(catalog.cells.find(c => c.id === getState().cell), getState().selection); });
-    }
+      return v;
+    })());
     if (shown !== cell.id) {
       const m = buildModel(cell);
       const warn = crowded(m);
@@ -198,14 +200,11 @@ const tissueOf = s => ['tissue', 'organelle', 'atom'].includes(s.level) ? partsF
 // Schematic cells (no volume data, e.g. the bacterial cell) use the same viewer, parts list and card as tissues
 const schematicOf = (s, cell) => levelInfo(s.level).module === 'A' && s.view !== 'compare' && cell?.schematic ? tissues.cellModels.find(m => m.id === cell.id) : null;
 const modelOf = (s, cell) => tissueOf(s) ?? schematicOf(s, cell);
-let tview = null, tshown = null, tfailed = false;
+let tview = null, tviewInit = null, tshown = null, tfailed = false;
 async function syncTissue(t, sel) {
   if (tfailed) return;
   try {
-    if (!tview) {
-      const { createTissueView } = await import('./tissue3d.js');
-      tview = await createTissueView($('tissue3d'), { elements: atoms.elements, onPick: part => setState({ selection: part === getState().selection ? null : part }) });
-    }
+    tview ??= await (tviewInit ??= import('./tissue3d.js').then(m => m.createTissueView($('tissue3d'), { elements: atoms.elements, onPick: part => setState({ selection: part === getState().selection ? null : part }) })));
     if (t.lazy && !t.cloud) t.cloud = await (lazyFiles[t.lazy] ??= load(t.lazy));   // large coordinate files load when the model is first opened
     const key = `${getState().level}:${t.id}`;
     wireTissueTools();
