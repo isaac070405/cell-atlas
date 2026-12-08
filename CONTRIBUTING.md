@@ -22,7 +22,7 @@ node scripts/check-data.mjs
 (cd packages/cell-3d && npm test)
 ```
 
-`check-data.mjs` fails when a citation does not resolve, a citation is `pending`, or a model volume differs from the data table by more than 2 percentage points.
+`check-data.mjs` fails when a citation does not resolve, a citation is `pending` (`abstract-only` passes), or a model volume differs from the data table by more than 2 percentage points.
 
 ## Data rules
 
