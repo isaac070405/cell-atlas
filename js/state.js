@@ -15,7 +15,8 @@ export const LEVELS = [
 
 const bus = new EventTarget();
 export const MUSCLES = ['skeletal-myocyte', 'cardiomyocyte', 'smooth-myocyte'];
-const state = { level: 'cell', cell: null, pdb: null, tour: null, selection: null, anat: null, lang: 'en', view: 'cells', cmp: 'cells', muscle: MUSCLES[0] };
+export const NUT_VIEWS = ['absorption', 'signal', 'fate'];   // the three parts of the embedded Nutrient fate page
+const state = { level: 'cell', cell: null, pdb: null, tour: null, selection: null, anat: null, lang: 'en', view: 'cells', nutPage: null, cmp: 'cells', muscle: MUSCLES[0] };
 
 export const getState = () => ({ ...state });
 export const levelInfo = (id = state.level) => LEVELS.find(l => l.id === id);
@@ -48,6 +49,7 @@ export function readUrl() {
   if (q.get('tour')) patch.tour = q.get('tour');
   if (LEVELS.some(l => l.id === q.get('level'))) patch.level = q.get('level');
   if (q.get('view') === 'compare') patch.view = 'compare';
+  if (NUT_VIEWS.includes(q.get('view'))) { patch.view = q.get('view'); if (/^[a-z0-9-]+$/.test(q.get('nut') ?? '')) patch.nutPage = q.get('nut'); }
   if (q.get('cmp') === 'bcl2') patch.cmp = 'bcl2';
   if (q.get('part')) patch.anat = q.get('part');
   if (q.get('org') && q.get('level') !== 'organelle') patch.selection = q.get('org');
@@ -71,6 +73,7 @@ function writeUrl() {
     if (state.cmp === 'bcl2') q.set('cmp', 'bcl2');
     else if (state.muscle !== MUSCLES[0]) q.set('muscle', state.muscle);
   }
+  if (NUT_VIEWS.includes(state.view) && levelInfo().module === 'A') { q.set('view', state.view); if (state.nutPage) q.set('nut', state.nutPage); }
   const s = q.toString();
   history.replaceState(null, '', s ? `?${s}` : location.pathname);
 }

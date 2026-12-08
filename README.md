@@ -20,8 +20,8 @@ This repo holds the site shell (roadmap stage 0), the data views (stages 2 and 3
 - Language switch EN / 繁 / 雙語, remembered per browser. Strings live in `data/i18n.json`.
 - Light and dark themes from `css/tokens.css`, with fixed organelle colours shared across the platform.
 - Deep links `?cell=enterocyte`, `?pdb=5XTD`, `?level=organelle`.
-- **Pathway diagrams** moved to the [Pathway Diagrams](https://isaac070405.github.io/Diagrams/pathways/) site (12 diagrams). The `diag:` link keys, the 5XTD, 4UG0, Bcl-2 family and 3SN6 structures and the enterocyte card open it in a new tab, and an old `?diagram=<id>` link redirects there.
-- **Nutrient fate** (`nutrient-fate/index.html`): a standalone page on intestinal nutrient absorption and signal regulation, in its own palette and type. It has an interactive villus map that zooms into the microvilli, 85 enterocyte and flow views with one shape per nutrient, gut hormone signalling, a body model with 10 organs, and 104 PubMed-checked references. The enterocyte, hepatocyte, skeletal myocyte and cardiomyocyte cards link to it with the `nut:nutrient-fate` key. It replaces the Digestion diagram that was in Pathway Diagrams.
+- **Metabolic Pathway Diagram** (`metabolic/`, header button): 11 clickable maps of metabolic and signalling reactions (electron transport and respiration, photosynthesis, chemosynthesis, protein synthesis, apoptosis, adrenergic signalling), each part with a card and a source chip. Run `node metabolic/scripts/check-data.mjs` to check them. The `diag:` link keys, the 5XTD, 4UG0, Bcl-2 family and 3SN6 structures and the enterocyte card open it, and an old `?diagram=<id>` link redirects there. The Digestion diagram is replaced by the Absorption part (see below).
+- **Nutrient absorption, signal regulation and nutrient fate** (`?view=absorption`, `?view=signal`, `?view=fate`, optional `&nut=<part>`; drawn by `js/nutrient.js` from `data/nutrient-fate.json` with `css/nutrient.css`, no separate page): three parts in the Cell level switch, each showing one section in its own palette and type. Absorption has an interactive villus map that zooms into the microvilli and 85 enterocyte views with one shape per nutrient. Signal regulation covers gut hormones and the GLP-1, insulin and leptin pathways. Nutrient fate has a body model with 11 organs, with cardiac, skeletal and smooth muscle as three separate groups, and 110 PubMed-checked references. The enterocyte card opens Absorption and Signal regulation, and the hepatocyte, skeletal myocyte, cardiomyocyte and smooth myocyte cards open their own organ (`nut:organ-liver`, `nut:organ-muscle`, `nut:organ-heart`, `nut:organ-smooth`). It replaces the Digestion diagram that was in Pathway Diagrams.
 - Module B pane with the first-release queue; the Mol* viewer loads in it (see tour points below).
 - **Compare view** (`?view=compare`): hepatocyte, enterocyte, muscle (skeletal, cardiac or smooth via `&muscle=`) and plant mesophyll side by side, one row per compartment, on one 0–100% scale. Species on every column; ranges drawn as spans; unmeasured compartments shown as a dash. A switch in the view opens the Bcl-2 family table (`?view=compare&cmp=bcl2`): BCL-2, BCL-XL, MCL-1, BID, BIM, BIK, BAX, BAK and BOK with PDB entries by method, BH3-peptide-only entries, best resolution and release years; members with a structure link to Module B.
 - Volume-fraction chart for the selected cell, from `data/catalog.json`.
@@ -33,6 +33,13 @@ This repo holds the site shell (roadmap stage 0), the data views (stages 2 and 3
 - **`@isaac070405/cell-3d`** (`packages/cell-3d/`): the 3D cell model and view as an npm package, published to GitHub Packages by `.github/workflows/publish-cell-3d.yml`.
 - **Protein subcellular location** (`data/protein-location.json`): Human Protein Atlas location, reliability and GO terms for 75 genes of the Module B structures, shown in the Module B cards. A gene can list a second structure (`also`, for example CYP3A4 on 1TQN and 1W0E). Only genes with reliability Approved in the HPA export are used (59 genes); 16 genes missing from the export (ALDH2, ATP4A, ATP5F1C, ATP5F1E, ATP5MC1 to ATP5MC3, BAK1, GNAS, LCT, NDUFS7, NUP93, NUP98, NUP205, NUP214, UCP1) come from UniProt and are labelled as such. Genes the export lists with a lower reliability stay in the file with `used: false` and are not shown (92 genes). Rebuilt with `scripts/build-protein-location.py`; HPA data is CC BY-SA 4.0 (`THIRD_PARTY_NOTICES.md`).
 - Two-way links: each card lists its own `links.json` edges grouped by site, plus every item that links to it. Mitochondria and rough ER rows jump to PDB 5XTD and 4UG0.
+
+## Terms used in this project
+
+| Term | Repository | Meaning |
+| --- | --- | --- |
+| Metabolic Pathway Diagram | cell-atlas (`metabolic/`) | A set of maps of the metabolic reactions that happen in the body, with a card and a source for each part. |
+| Pathway diagram | Diagrams | The editor for making and editing your own biological pathway diagram and saving it as an image. |
 
 ## Files
 
@@ -48,6 +55,7 @@ This repo holds the site shell (roadmap stage 0), the data views (stages 2 and 3
 | `js/ruler.js` | Scale navigator |
 | `js/compare.js` | Four-cell comparison and fraction chart |
 | `js/molview.js` | Module B: Mol* loader and tour-point focus |
+| `js/nutrient.js`, `data/nutrient-fate.json`, `css/nutrient.css` | Absorption, Signal regulation and Nutrient fate: SVG drawing code, the text, flows and 110 references, and the styles scoped to `.nf` |
 | `js/tissue3d.js` | Schematic tissue, organelle and atom models (27 tissues, 10 organelles, 10 atoms) |
 | `packages/cell-3d/` | Reusable npm package `@isaac070405/cell-3d`: cell layout (`src/model.js`, pure maths) and Three.js view (`src/view.js`) |
 | `js/cellmodel.js`, `js/cell3d.js` | Re-exports of the package, so site imports keep working |

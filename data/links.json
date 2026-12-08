@@ -27,13 +27,13 @@
       "deepLink": false
     },
     "diag": {
-      "label": "Pathway Diagrams",
-      "url": "https://isaac070405.github.io/Diagrams/pathways/?diagram={id}",
+      "label": "Metabolic Pathway Diagram",
+      "url": "./metabolic/?diagram={id}",
       "deepLink": true
     },
     "nut": {
       "label": "Cell Atlas · Nutrient fate",
-      "url": "./nutrient-fate/",
+      "url": "./?view=fate",
       "deepLink": true
     },
     "org": {
@@ -85,7 +85,8 @@
     {
       "from": "cell:enterocyte",
       "to": [
-        "nut:nutrient-fate",
+        "nut:absorption",
+        "nut:signal",
         "anat:Jejunum",
         "tis:simple-columnar",
         "ent:NUT-01",
@@ -96,7 +97,7 @@
       "from": "cell:hepatocyte",
       "to": [
         "anat:Liver",
-        "nut:nutrient-fate",
+        "nut:organ-liver",
         "ent:CVS-03",
         "ent:TOP-01",
         "spec:aldh2"
@@ -106,7 +107,7 @@
       "from": "cell:skeletal-myocyte",
       "to": [
         "anat:Vastus lateralis",
-        "nut:nutrient-fate",
+        "nut:organ-muscle",
         "pdb:5XTD"
       ]
     },
@@ -115,7 +116,7 @@
       "to": [
         "anat:Myocardium",
         "anat:Heart",
-        "nut:nutrient-fate",
+        "nut:organ-heart",
         "pdb:5XTD"
       ]
     },
@@ -123,7 +124,8 @@
       "from": "cell:smooth-myocyte",
       "to": [
         "anat:Taenia libera",
-        "tis:smooth-muscle"
+        "tis:smooth-muscle",
+        "nut:organ-smooth"
       ]
     },
     {

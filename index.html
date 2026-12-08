@@ -7,10 +7,11 @@
   <meta name="description" content="Zoom from a whole cell to the atomic structure of a protein complex. Every number carries its source.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Noto+Serif+TC:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Noto+Serif+TC:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
   <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/controls/OrbitControls.js":"./vendor/three/OrbitControls.js","three/addons/":"./vendor/three/"}}</script>
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/nutrient.css">
 </head>
 <body>
   <a class="skip" href="#viewer">Skip to viewer</a>
@@ -30,7 +31,7 @@
       <div><dt data-i18n="hud.viewing">Viewing</dt><dd id="ro-view" data-i18n="hud.nothing">Nothing selected</dd></div>
     </dl>
     <div class="hud-controls">
-      <a class="hud-link" id="pathways-link" href="https://isaac070405.github.io/Diagrams/pathways/" target="_blank" rel="noopener" data-i18n="nav.pathways">Pathway Diagrams</a>
+      <a class="hud-link" id="pathways-link" href="metabolic/" data-i18n="nav.pathways">Metabolic Pathway Diagram</a>
       <div class="seg" role="radiogroup" aria-label="Language">
         <button role="radio" data-lang-set="en" data-i18n="lang.en">EN</button>
         <button role="radio" data-lang-set="zh-Hant" data-i18n="lang.zh">繁</button>
@@ -56,6 +57,9 @@
           <div class="seg" role="radiogroup" id="vp-switch" data-i18n-attr="aria-label:view.label">
             <button role="radio" data-view="cells" data-i18n="view.cells"></button>
             <button role="radio" data-view="compare" data-i18n="view.compare"></button>
+            <button role="radio" data-view="absorption" data-i18n="view.absorption"></button>
+            <button role="radio" data-view="signal" data-i18n="view.signal"></button>
+            <button role="radio" data-view="fate" data-i18n="view.fate"></button>
           </div>
         </div>
         <p class="viewport-empty" id="vp-empty"></p>
@@ -104,6 +108,21 @@
         </div>
         <iframe id="vp-anatomy" class="anatomy-frame" title="3D Anatomy Model" loading="lazy" hidden></iframe>
         <div id="vp-compare" hidden></div>
+        <div id="vp-nutrient" class="nf" hidden>
+          <div class="tabs" role="tablist" id="nf-tabs"></div>
+          <button class="back" id="nf-back" type="button" hidden>← Villus map</button>
+          <h2 id="nf-ptitle"></h2>
+          <p class="note" id="nf-hint" hidden></p>
+          <div class="fig" id="nf-fig"></div>
+          <div class="legend" id="nf-legend"></div>
+          <div class="cards" id="nf-cards"></div>
+          <p class="note" id="nf-pnote"></p>
+          <div class="refs">
+            <h2>References</h2>
+            <ol id="nf-refs"></ol>
+            <p>Transporter assignments for Ca²⁺, phosphate, K⁺, HCO₃⁻, glycerol and water follow standard epithelial-transport physiology. They have not yet been checked against a primary citation, so items marked "?" are unresolved or debated.</p>
+          </div>
+        </div>
       </div>
       <p class="schematic" data-i18n="notice.schematic"></p>
     </section>
