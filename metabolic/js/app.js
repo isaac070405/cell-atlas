@@ -45,6 +45,7 @@ function readUrl() {
   state.sel = q.get('sel');
   state.zoom = q.get('zoom');
   state.tint = (q.get('tint') === '1' && !!nodeOf(state.zoom)?.tint) || !!nodeOf(state.zoom)?.tintOnly;
+  state.tint = q.get('tint') === '1' && !!nodeOf(state.zoom)?.tint;
   if (state.sel && !state.zoom) state.zoom = zoomOf(diagrams.diagrams.find(d => d.id === state.id), state.sel);
   if (state.zoom && !nodeOf(state.zoom)) state.zoom = null;
 }
@@ -133,6 +134,7 @@ function render() {
   if (out) { out.hidden = !state.zoom; out.textContent = text('diagram.zoomout'); }
   const tintBtn = $('dg-tint');
   if (tintBtn) { tintBtn.hidden = !nodeOf(state.zoom)?.tint || !!nodeOf(state.zoom)?.tintOnly; tintBtn.textContent = text(state.tint ? 'diagram.tintoff' : 'diagram.tint'); tintBtn.setAttribute('aria-pressed', state.tint); }
+  if (tintBtn) { tintBtn.hidden = !nodeOf(state.zoom)?.tint; tintBtn.textContent = text(state.tint ? 'diagram.tintoff' : 'diagram.tint'); tintBtn.setAttribute('aria-pressed', state.tint); }
   if (play) { play.hidden = !hasRoute || state.tint; play.textContent = text(reduceMotion() ? 'diagram.next' : 'diagram.play'); }
 
   const kids = new Map();

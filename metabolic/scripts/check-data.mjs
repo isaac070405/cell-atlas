@@ -52,6 +52,7 @@ for (const d of diagrams) {
   }
   for (const n of d.nodes.filter(n => n.zoom)) if (!n.shape || !centres.complexes[n.id] || (!d.routes?.[n.id] && !n.tintOnly)) bad(`${d.id} ${n.id}: zoom needs a shape, centres and a route`);
   for (const n of d.nodes.filter(n => n.tint)) { const sub = shapes[n.shape]?.sub; if (!sub) bad(`${d.id} ${n.id}: tint needs a subunit picture`); else { if (!existsSync(new URL(`../${sub.src}`, import.meta.url))) bad(`${d.id} ${n.id}: picture ${sub.src} is missing`); for (const t of n.tint.parts) if (!sub.parts.some(q => q.id === t.id)) bad(`${d.id} ${n.id}: tint part ${t.id} is not in the picture`); } }
+  for (const n of d.nodes.filter(n => n.zoom)) if (!n.shape || !centres.complexes[n.id] || !d.routes?.[n.id]) bad(`${d.id} ${n.id}: zoom needs a shape, centres and a route`);
   for (const n of d.nodes.filter(n => n.kind === 'carrier' && n.mol)) for (const m of [n.mol, ...(n.forms ?? []).map(f => f.mol)]) if (!centres.molecules[m]) bad(`${d.id} ${n.id}: molecule ${m} is not in centres.json`);
   for (const [cid, e] of Object.entries(d.electrons ?? {})) { if (!d.routes?.[cid] || !(e.n >= 1)) bad(`${d.id} electrons ${cid}: needs a route and a count`); bi(e.end, `${d.id} electrons ${cid} end`); }
   for (const [cid, routes] of Object.entries(d.routes ?? {})) for (const r of routes) {

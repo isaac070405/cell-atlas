@@ -160,6 +160,7 @@ def groups_meta(groups):
 
 
 def shape(pts, color=(128, 128, 128), name=None, subunits=None, swap=False):
+def shape(pts, color=(128, 128, 128), name=None, subunits=None):
     xyz = np.array(pts, float).reshape(-1, 3)
     u, depth, z = side_frame(xyz, swap)(xyz)
     pad = 12
@@ -185,6 +186,7 @@ def shape(pts, color=(128, 128, 128), name=None, subunits=None, swap=False):
         if subunits:
             chains, groups = subunits[:2]
             only = np.array(subunits[2]) if len(subunits) > 2 else np.ones(len(chains), bool)   # which atoms place the labels, for a complex with two copies of each subunit
+            chains, groups = subunits
             core = np.array([c != 'acc' for c in chains])   # the accessory subunits flank the core and hide it from the side, so only the core is drawn
             cols = np.array([groups[g][0] for g in chains])[core]
             simg, _ = sprite(u[core], z[core], depth[core], color, cols, frame=(u, z))
@@ -192,6 +194,7 @@ def shape(pts, color=(128, 128, 128), name=None, subunits=None, swap=False):
             parts = []
             for gid, (_, label) in groups_meta(groups).items():
                 m = np.array([c == gid for c in chains]) & only
+                m = np.array([c == gid for c in chains])
                 if m.any() and gid != 'acc':
                     parts.append({'id': gid, 'color': '#%02X%02X%02X' % tuple(groups[gid][0]), 'u': round(float(np.median(u[m])), 1), 'v': round(float(-np.median(z[m])), 1)})
             out['sub'] = {'src': f'img/{name}-sub.png', 'parts': parts}

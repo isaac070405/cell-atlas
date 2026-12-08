@@ -35,6 +35,7 @@ const center = n => n.lx != null ? [n.lx, n.ly] : art(n) ? [n.ox + (art(n).u[0] 
 // ---- zoom views -------------------------------------------------------------------------------------------------------------------------------
 // Element colours and ball radii (angstrom) of the ball-and-stick molecules
 const EL = { C: ['#c9ced6', 0.7], N: ['#5b84f0', 0.74], O: ['#ef5350', 0.72], S: ['#f3d34a', 1.0], H: ['#e6e9ef', 0.62], P: ['#f5a04a', 1.0], Fe: ['#e07a2f', 1.3], Cu: ['#d08a5a', 1.3], Mg: ['#8fd17e', 1.35], Mn: ['#a066d3', 1.35], Ca: ['#6ec86e', 1.45] };
+const EL = { C: ['#c9ced6', 0.8], N: ['#5b84f0', 0.74], O: ['#ef5350', 0.72], S: ['#f3d34a', 1.0], H: ['#e6e9ef', 0.62], P: ['#f5a04a', 1.0], Fe: ['#e07a2f', 1.3], Cu: ['#d08a5a', 1.3] };
 const elDef = e => EL[e] ?? ['#aaa', 0.8];
 const gradients = () => Object.entries(EL).map(([e, [c]]) => `<radialGradient id="dg-at-${e}" cx="0.35" cy="0.3" r="0.75"><stop offset="0" stop-color="#fff" stop-opacity="0.85"/><stop offset="0.35" stop-color="${c}"/><stop offset="1" stop-color="${c}" stop-opacity="1"/></radialGradient>`).join('');
 
@@ -68,6 +69,7 @@ export function viewFor(dg, zoomId, tint = false) {
   if (!z || !CENTRES) return whole;
   let box;
   if ((tint || z.tintOnly) && z.tint && art(z)) {   // the whole complex, to show its subunits
+  if (tint && z.tint && art(z)) {   // the whole complex, to show its subunits
     const a = art(z), y0 = a.v[0] - 46, y1 = a.v[1] + 12, h = y1 - y0, w = Math.max(a.u[1] - a.u[0] + 50, h * ZOOM_ASPECT);   // room above the arm for two rows of labels
     return [z.ox + (a.u[0] + a.u[1]) / 2 - w / 2, z.oy + y0, w, h].map(x => +x.toFixed(1));
   }
@@ -184,6 +186,8 @@ function detailLayer(dg, z, selected, active) {
   const hintX = (view[0] - tx + fs * 0.8).toFixed(1);
   const hints = `<text class="dg-zhint" x="${hintX}" y="${(view[1] - ty + fs * 1.9).toFixed(1)}" style="font-size:${(fs * 0.9).toFixed(2)}px">▲ ${esc(text(dg.zoomHints?.up ?? 'diagram.ims'))}</text><text class="dg-zhint" x="${hintX}" y="${(view[1] + view[3] - ty - fs * 0.9).toFixed(1)}" style="font-size:${(fs * 0.9).toFixed(2)}px">▼ ${esc(text(dg.zoomHints?.down ?? 'diagram.matrix'))}</text>`
     + (carrier || !(view[1] - ty < half && view[1] + view[3] - ty > -half) ? '' : `<text class="dg-zhint" x="${(view[0] + view[2] - tx - fs * 0.8).toFixed(1)}" y="${(half - 1.2).toFixed(1)}" text-anchor="end" style="font-size:${(fs * 0.9).toFixed(2)}px">${esc(text(dg.zoomHints?.membrane ?? 'diagram.membrane'))}</text>`);
+  const hints = `<text class="dg-zhint" x="${hintX}" y="${(view[1] - ty + fs * 1.9).toFixed(1)}" style="font-size:${(fs * 0.9).toFixed(2)}px">▲ ${esc(text('diagram.ims'))}</text><text class="dg-zhint" x="${hintX}" y="${(view[1] + view[3] - ty - fs * 0.9).toFixed(1)}" style="font-size:${(fs * 0.9).toFixed(2)}px">▼ ${esc(text('diagram.matrix'))}</text>`
+    + (carrier || !(view[1] - ty < half && view[1] + view[3] - ty > -half) ? '' : `<text class="dg-zhint" x="${(view[0] + view[2] - tx - fs * 0.8).toFixed(1)}" y="${(half - 1.2).toFixed(1)}" text-anchor="end" style="font-size:${(fs * 0.9).toFixed(2)}px">${esc(text('diagram.membrane'))}</text>`);
   // subunit labels of the tinted view: the membrane subunits above the arm with a tick down to them, the modules on the hydrophilic arm
   let sublabels = '';
   if (z.tint && art(z)?.sub) {
@@ -232,6 +236,7 @@ export function drawDiagram(dg, selected, zoom = null, tint = false) {
   const kids = dg.nodes.filter(n => n.parent);
   return `${hasZoom ? `<div class="dg-zoombar" id="dg-zoombar"><button class="chip" id="dg-zoomout" hidden></button><button class="chip" id="dg-tint" hidden aria-pressed="false"></button><button class="chip" id="dg-play" hidden></button><span class="dg-status" id="dg-status" role="status" aria-live="polite"></span></div>` : ''}<svg class="dg-svg${zoom && hasZoom ? ' is-zoom' : ''}${tint && zoom && hasZoom ? ' is-tint' : ''}" data-zoom="${zoom && hasZoom ? esc(zoom) : ''}" viewBox="${view.join(' ')}" style="--ar:${aspectOf(view).toFixed(4)}" role="group" aria-label="${esc(text('diagram.label'))}: ${esc(text(dg.name))}">
     <defs>${[...new Set(dg.edges.map(e => e.type))].map(marker).join('')}${gradients()}${ccGradients(dg)}</defs>${bands}${labels}${edges}${nodes}${layers}</svg>
+    <defs>${[...new Set(dg.edges.map(e => e.type))].map(marker).join('')}${gradients()}</defs>${bands}${labels}${edges}${nodes}${layers}</svg>
     <ul class="dg-legend">${(dg.legend ?? []).map(l => `<li><span class="dg-key dg-key-${esc(l.type)}"></span>${html(l.label)}</li>`).join('')}</ul>${kids.length ? '' : ''}`;
 }
 
