@@ -744,6 +744,19 @@
    "url": "https://doi.org/10.1038/s41467-026-74767-6",
    "status": "verified",
    "note": "Introduction read in the PDF supplied by the user (2026-12-08). Used for the electron path only, not for its proton-pumping findings."
+  },
+  "van-rensburg-2021": {
+   "source": "van Rensburg et al. (2021) Metab Brain Dis 36:1151–1167",
+   "detail": {
+    "en": "Figure legends and text on the electron transport chain: FMN receives 2 electrons from NADH and passes them on one by one along the Fe–S groups; ubiquinone receives 2 electrons one by one plus 2 protons from the matrix to form ubiquinol; FAD in complex II accepts 2 electrons from succinate, which pass one at a time through three Fe–S clusters; two copper atoms (CuA) accept electrons from cytochrome c; oxygen accepts 4 electrons and 4 protons and is reduced to water. Coenzyme Q has three forms: ubiquinone, ubisemiquinone and ubiquinol.",
+    "zh-Hant": "電子傳遞鏈的圖註與正文：FMN 從 NADH 接收 2 個電子，並逐個沿鐵硫基團傳遞；泛醌逐個接收 2 個電子，再加上來自基質的 2 個質子而形成泛醇；複合體 II 的 FAD 從琥珀酸接受 2 個電子，逐個經三個鐵硫簇；兩個銅原子（CuA）從細胞色素 c 接受電子；氧接受 4 個電子與 4 個質子被還原為水。輔酶 Q 有泛醌、半泛醌與泛醇三種形式。"
+   },
+   "species": "Not applicable (review)",
+   "method": "Review of multiple sclerosis and mitochondrial energy production; Figures 1 to 3 and their text on pages 1156 to 1158 read",
+   "year": 2021,
+   "url": "https://doi.org/10.1007/s11011-021-00711-w",
+   "status": "verified",
+   "note": "Review about multiple sclerosis; used only for its electron transport chain figure legends and its text on coenzyme Q (read in the PDF supplied by the user, 2026-12-08). Its figures were not reproduced."
   }
  }
 }
