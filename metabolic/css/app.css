@@ -293,6 +293,7 @@ body.bare .panels { display: none; }
 .diagram { padding: var(--s3) 0; }
 .dg-svg { --hmax: 62vh; width: min(100%, calc(var(--hmax) * var(--ar, 2))); height: auto; aspect-ratio: var(--ar, auto); display: block; margin: 0 auto; }
 .dg-band { fill: var(--paper-raised); stroke: none; }
+.dg-hcap { font: 11px var(--font-label); fill: var(--ink-soft); }
 .dg-band-mem { fill: var(--rule); opacity: 0.55; }
 .dg-band-lumen { fill: var(--paper-raised); } .dg-band-cell { fill: var(--paper); } .dg-band-lamina { fill: var(--paper-raised); }
 .dg-region rect { stroke: var(--ink-soft); stroke-width: 1.5; }
@@ -404,8 +405,8 @@ body.workspace .dg-svg { --hmax: 70vh; }
 .dg-centre:hover .dg-dsub, .dg-centre[aria-pressed="true"] .dg-dsub, .dg-centre.is-on .dg-dsub { opacity: 1; }
 .dg-zhint { font-family: var(--font-label); fill: var(--ink-soft); pointer-events: none; opacity: 0.85; }
 .dg-molsrc { opacity: 1; fill: var(--ink-soft); }
-.dg-svg.is-zoom > .dg-band { opacity: 0; }
-.dg-svg > .dg-band { transition: opacity .45s ease; }
+.dg-svg.is-zoom > .dg-band, .dg-svg.is-zoom > .dg-hbar { opacity: 0; }
+.dg-svg > .dg-band, .dg-svg > .dg-hbar { transition: opacity .45s ease; }
 .dg-art-sub { opacity: 0; transition: opacity .45s ease; pointer-events: none; }
 .dg-svg.is-tint > .dg-node.is-zoomed .dg-art:not(.dg-art-sub) { opacity: 0; }
 .dg-svg.is-tint > .dg-node.is-zoomed .dg-art-sub { opacity: 1; }

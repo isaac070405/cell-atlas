@@ -2,7 +2,7 @@
 // Nodes are buttons (click or Enter/Space picks one); edges are arrows. Colours for parts come from the data, lines use the tokens.
 // The Electron transport chain also holds a zoom view per complex: the redox centres are drawn as ball-and-stick molecules at their positions in the
 // structure (data/centres.json, built by scripts/build-redox-centres.py), with the edge to edge distance between neighbours and an electron that can be followed.
-import { text, html, esc, getLang } from './i18n.js?v=d705a0ce';
+import { text, html, esc, getLang } from './i18n.js?v=818e4777';
 
 const PAD = 6;
 const ZOOM_ASPECT = 1.45;   // width over height of the zoom view
@@ -208,6 +208,14 @@ export function drawDiagram(dg, selected, zoom = null, tint = false) {
   const [W, H] = dg.viewBox;
   const view = viewFor(dg, zoom, tint);
   const bands = dg.bands.map(b => `<rect class="dg-band dg-band-${b.id}" x="0" y="${b.y}" width="${W}" height="${b.h}"/>`).join('');
+  // Scale bar for hydrogen ions: a vertical bar down the right edge, darkest in the compartment that holds more H+ (no values, only which side is higher)
+  const hg = dg.hGradient, band = id => dg.bands.find(b => b.id === id);
+  const hbar = !hg ? '' : (() => {
+    const hi = band(hg.high), lo = band(hg.low), bx = W - 14, tx = W - 22, mid = b => (b.y + b.h / 2).toFixed(1);
+    const y0 = Math.min(hi.y, lo.y) + 6, y1 = Math.max(hi.y + hi.h, lo.y + lo.h) - 6, up = hi.y < lo.y;
+    const cap = (b, k) => `<text class="dg-hcap" transform="translate(${tx} ${mid(b)}) rotate(-90)" text-anchor="middle">${esc(text(k))}</text>`;
+    return `<g class="dg-hbar" aria-hidden="true"><defs><linearGradient id="dg-hgrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--stain);stop-opacity:${up ? 0.8 : 0.08}"/><stop offset="1" style="stop-color:var(--stain);stop-opacity:${up ? 0.08 : 0.8}"/></linearGradient></defs><rect x="${bx}" y="${y0}" width="8" height="${y1 - y0}" rx="4" fill="url(#dg-hgrad)"/>${cap(hi, 'diagram.hhigh')}${cap(lo, 'diagram.hlow')}</g>`;
+  })();
   const edges = dg.edges.map(e => `<polyline class="dg-edge dg-${e.type}" points="${e.pts.map(p => p.join(',')).join(' ')}" marker-end="url(#dg-arrow-${e.type})"/>`).join('');
   const labels = dg.labels.map(l => label(l.text, l.x, l.y, 'dg-label', l.anchor)).join('');
   const nodes = [...dg.nodes].filter(n => !n.parent).sort((a, b) => (b.kind === 'region') - (a.kind === 'region')).map(n => {
@@ -231,7 +239,7 @@ export function drawDiagram(dg, selected, zoom = null, tint = false) {
   const hasZoom = layers !== '';
   const kids = dg.nodes.filter(n => n.parent);
   return `${hasZoom ? `<div class="dg-zoombar" id="dg-zoombar"><button class="chip" id="dg-zoomout" hidden></button><button class="chip" id="dg-tint" hidden aria-pressed="false"></button><button class="chip" id="dg-play" hidden></button><span class="dg-status" id="dg-status" role="status" aria-live="polite"></span></div>` : ''}<svg class="dg-svg${zoom && hasZoom ? ' is-zoom' : ''}${tint && zoom && hasZoom ? ' is-tint' : ''}" data-zoom="${zoom && hasZoom ? esc(zoom) : ''}" viewBox="${view.join(' ')}" style="--ar:${aspectOf(view).toFixed(4)}" role="group" aria-label="${esc(text('diagram.label'))}: ${esc(text(dg.name))}">
-    <defs>${[...new Set(dg.edges.map(e => e.type))].map(marker).join('')}${gradients()}${ccGradients(dg)}</defs>${bands}${labels}${edges}${nodes}${layers}</svg>
+    <defs>${[...new Set(dg.edges.map(e => e.type))].map(marker).join('')}${gradients()}${ccGradients(dg)}</defs>${bands}${hbar}${labels}${edges}${nodes}${layers}</svg>
     <ul class="dg-legend">${(dg.legend ?? []).map(l => `<li><span class="dg-key dg-key-${esc(l.type)}"></span>${html(l.label)}</li>`).join('')}</ul>${kids.length ? '' : ''}`;
 }
 
