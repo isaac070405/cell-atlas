@@ -105,6 +105,14 @@
    "en": "Dashed arrows and molecules are placed schematically.",
    "zh-Hant": "虛線箭嘴與分子為示意位置。"
   },
+  "diagram.hhigh": {
+   "en": "Higher [H⁺]",
+   "zh-Hant": "[H⁺] 較高"
+  },
+  "diagram.hlow": {
+   "en": "Lower [H⁺]",
+   "zh-Hant": "[H⁺] 較低"
+  },
   "diagram.ims": {
    "en": "Intermembrane space",
    "zh-Hant": "膜間腔"
