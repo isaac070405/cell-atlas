@@ -1,6 +1,6 @@
 // Pathway Diagrams: one page that draws the diagrams in data/diagrams.json and shows a card and sources for the selected part.
 import { loadStrings, setLang, getLang, applyStatic, html, text, esc } from './i18n.js';
-import { drawDiagram, setShapes } from './diagram.js';
+import { drawDiagram, setShapes, setCentres, glideTo, followElectron, zoomOf, viewFor } from './diagram.js';
 
 // Structures and cells open in the Cell Atlas, which holds the 3D models and the Mol* viewer
 const ATLAS = '../';
@@ -18,7 +18,7 @@ try {
   diagrams = d; citations = c.citations;
 } catch (err) { bootFailed(err); throw err; }
 // The complex pictures are optional: without them the chain falls back to coloured boxes
-try { setShapes((await load('data/shapes.json')).shapes); } catch (err) { console.warn('Complex pictures unavailable', err); }
+try { setShapes((await load('data/shapes.json')).shapes); setCentres(await load('data/centres.json')); } catch (err) { console.warn('Complex pictures unavailable', err); }
 try { setLang(await loadStrings()); } catch (err) { bootFailed(err); throw err; }
 
 // Theme: follows the system until the person picks one
@@ -30,19 +30,27 @@ $('theme-btn').addEventListener('click', () => {
   try { localStorage.setItem(THEME, next); } catch {}
 });
 
-// State: ?diagram=<id>&sel=<part id>
-const state = { id: diagrams.diagrams[0].id, sel: null };
+// State: ?diagram=<id>&sel=<part id>&zoom=<complex id>. Choosing a part of a complex zooms to that complex.
+const state = { id: diagrams.diagrams[0].id, sel: null, zoom: null };
+const nodeOf = id => diagrams.diagrams.find(d => d.id === state.id)?.nodes.find(n => n.id === id);
 function readUrl() {
   const q = new URLSearchParams(location.search);
   if (q.get('diagram') === 'nutrient-absorption') { location.replace('../?view=absorption'); return; }   // the old Digestion diagram is now this page
-  if (diagrams.diagrams.some(d => d.id === q.get('diagram'))) state.id = q.get('diagram');
+  const id = q.get('diagram') === 'electron-path' ? 'etc-pathway' : q.get('diagram');   // the electron flow page is now the zoom views of the chain
+  if (diagrams.diagrams.some(d => d.id === id)) state.id = id;
   state.sel = q.get('sel');
+  state.zoom = q.get('zoom');
+  if (state.sel && !state.zoom) state.zoom = zoomOf(diagrams.diagrams.find(d => d.id === state.id), state.sel);
+  if (state.zoom && !nodeOf(state.zoom)) state.zoom = null;
 }
 function setState(patch) {
-  if ('id' in patch && patch.id !== state.id && !('sel' in patch)) patch.sel = null;
+  if ('id' in patch && patch.id !== state.id) { patch.zoom = null; if (!('sel' in patch)) patch.sel = null; }
   Object.assign(state, patch);
+  // picking a part zooms to its complex; picking another complex or carrier moves the zoom there
+  if (patch.sel) state.zoom = zoomOf(diagrams.diagrams.find(d => d.id === state.id), patch.sel);
   const q = new URLSearchParams({ diagram: state.id });
   if (state.sel) q.set('sel', state.sel);
+  if (state.zoom) q.set('zoom', state.zoom);
   history.replaceState(null, '', `?${q}`);
   render();
 }
@@ -68,28 +76,57 @@ function source(c) {
     <span class="muted">${esc([c.species === 'n/a' ? '' : c.species, c.method].filter(Boolean).join(', '))}</span></li>`;
 }
 
+// Where the view box was after the last render, so the next render can glide from there to its own
+let shownView = null, follow = null;
+const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+function stopFollow() { if (follow) { const f = follow; follow = null; f(); } }
+
+// Card and sources of one part (or of the whole diagram when none is chosen)
+function renderInfo(dg, selId) {
+  const n = dg.nodes.find(x => x.id === selId);
+  const nl = n?.links ?? (n?.link ? [n.link] : []);
+  const out = nl.length ? `<h4 class="card-sub">${html('card.links')}</h4><div class="chips">${nl.map(linkChip).join('')}</div>` : '';
+  const approx = n?.approx ? `<p class="muted" style="font-size:12.5px">${html('diagram.approx')}</p>` : '';
+  $('card-body').innerHTML = n ? `<p><strong>${html(n.name)}</strong>${n.sub?.en ? ` <span class="muted">${html(n.sub)}</span>` : ''}</p><p>${html(n.text)}</p>${approx}${out}`
+    : `<p><strong>${html(dg.name)}</strong></p><p>${html(dg.summary)}</p><p class="muted" style="font-size:12.5px">${html(dg.zoomable ? 'diagram.zoomhint' : 'diagram.pick')}</p>`;
+  const ids = n ? n.cite ?? [] : dg.cite ?? [];
+  $('sources-body').innerHTML = ids.map(id => source(citations[id])).join('') || `<li class="muted" style="list-style:none;margin-left:-1.4em">${html('status.nodata')}</li>`;
+}
+
 function render() {
+  stopFollow();
   applyStatic();
   document.querySelectorAll('[data-lang-set]').forEach(b => b.setAttribute('aria-checked', b.dataset.langSet === getLang()));
   const dg = diagrams.diagrams.find(d => d.id === state.id);
   const group = diagrams.groups.find(g => g.id === dg.group);
+  dg.zoomable = dg.nodes.some(n => n.zoom);
   $('vp-title').innerHTML = html(dg.name);
   $('ro-view').innerHTML = html(dg.name);
   $('ro-group').innerHTML = html(group.name);
   document.title = `${text(dg.name)} · ${text('site.title')}`;
 
   $('dg-menu').innerHTML = diagrams.groups.map(g => `<div class="dg-group"><span>${html(g.name)}</span>${diagrams.diagrams.filter(d => d.group === g.id).map(d => `<button class="chip" data-diagram-open="${esc(d.id)}" aria-pressed="${d.id === state.id}">${html(d.name)}</button>`).join('')}${(g.pages ?? []).map(p => `<a class="chip" href="${esc(p.href)}">${html(p.name)} →</a>`).join('')}</div>`).join('');
-  $('vp-diagram').innerHTML = `${drawDiagram(dg, state.sel)}<p class="muted cell3d-note">${html('diagram.pick')}</p>`;
-  $('dg-note').innerHTML = html('diagram.note');
+  $('vp-diagram').innerHTML = `${drawDiagram(dg, state.sel, state.zoom)}<p class="muted cell3d-note">${html(dg.zoomable ? 'diagram.zoomhint' : 'diagram.pick')}</p>`;
+  $('dg-note').innerHTML = dg.note ? html(dg.note) : html('diagram.note');
+  const svg = $('vp-diagram').querySelector('svg.dg-svg');
+  // glide from the previous view to this one when only the zoom changed
+  if (svg && shownView && shownView.id === dg.id && shownView.zoom !== state.zoom) {
+    svg.setAttribute('viewBox', shownView.view.join(' ')); svg.style.setProperty('--ar', (shownView.view[2] / shownView.view[3]).toFixed(4));
+    glideTo(svg, dg, state.zoom);
+  }
+  shownView = { id: dg.id, zoom: state.zoom, view: viewFor(dg, state.zoom) };
+  if (svg) svg.querySelectorAll('.dg-node[data-zoomable]').forEach(g => g.classList.toggle('is-zoomed', g.dataset.node === state.zoom));
+  const out = $('dg-zoomout'), play = $('dg-play'), hasRoute = !!dg.routes?.[state.zoom];
+  if (out) { out.hidden = !state.zoom; out.textContent = text('diagram.zoomout'); }
+  if (play) { play.hidden = !hasRoute; play.textContent = text(reduceMotion() ? 'diagram.next' : 'diagram.play'); }
 
-  $('chart-body').innerHTML = `<ul class="queue parts">${dg.nodes.map(n => `<li><button data-id="${esc(n.id)}" aria-pressed="${n.id === state.sel}"><span>${html(n.name)}</span></button></li>`).join('')}</ul>`;
-  const n = dg.nodes.find(x => x.id === state.sel);
-  const nl = n?.links ?? (n?.link ? [n.link] : []);
-  const out = nl.length ? `<h4 class="card-sub">${html('card.links')}</h4><div class="chips">${nl.map(linkChip).join('')}</div>` : '';
-  $('card-body').innerHTML = n ? `<p><strong>${html(n.name)}</strong>${n.sub?.en ? ` <span class="muted">${html(n.sub)}</span>` : ''}</p><p>${html(n.text)}</p>${out}`
-    : `<p><strong>${html(dg.name)}</strong></p><p>${html(dg.summary)}</p><p class="muted" style="font-size:12.5px">${html('diagram.pick')}</p>`;
-  const ids = n ? n.cite ?? [] : dg.cite ?? [];
-  $('sources-body').innerHTML = ids.map(id => source(citations[id])).join('') || `<li class="muted" style="list-style:none;margin-left:-1.4em">${html('status.nodata')}</li>`;
+  const kids = new Map();
+  dg.nodes.filter(n => n.parent).forEach(n => kids.set(n.parent, [...(kids.get(n.parent) ?? []), n]));
+  const item = (n, child) => `<li${child ? ' class="part-child"' : ''}><button data-id="${esc(n.id)}" aria-pressed="${n.id === state.sel}"><span>${html(n.name)}</span></button></li>`;
+  // zoomed in: only the zoomed complex and its own parts; otherwise every top-level part with its children under it
+  const shown = state.zoom && dg.nodes.some(n => n.id === state.zoom) ? dg.nodes.filter(n => n.id === state.zoom) : dg.nodes.filter(n => !n.parent);
+  $('chart-body').innerHTML = `<ul class="queue parts">${shown.map(n => item(n) + (kids.get(n.id) ?? []).map(k => item(k, true)).join('')).join('')}</ul>`;
+  renderInfo(dg, state.sel);
 }
 
 // Events
@@ -99,6 +136,27 @@ $('vp-diagram').addEventListener('keydown', e => {
   const g = e.target.closest('[data-node]');
   if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); g.dispatchEvent(new MouseEvent('click', { bubbles: true })); }
 });
+$('vp-diagram').addEventListener('click', e => {
+  if (e.target.closest('#dg-zoomout')) { stopFollow(); setState({ zoom: null, sel: null }); return; }
+  const pb = e.target.closest('#dg-play');
+  if (pb) playElectron();
+});
+addEventListener('keydown', e => { if (e.key === 'Escape' && state.zoom) { stopFollow(); setState({ zoom: null, sel: null }); } });
+function playElectron() {
+  const dg = diagrams.diagrams.find(d => d.id === state.id), svg = $('vp-diagram').querySelector('svg.dg-svg'), play = $('dg-play'), status = $('dg-status');
+  if (!svg || !state.zoom) return;
+  if (follow) {   // in step mode a second press moves to the next centre; otherwise it stops the run
+    if (reduceMotion()) { follow.advance(); return; }
+    stopFollow(); play.textContent = text('diagram.play'); status.textContent = ''; return;
+  }
+  const manual = reduceMotion();
+  follow = followElectron(svg, dg, state.zoom, {
+    manual,
+    onStep: st => { const n = dg.nodes.find(x => x.id === st.id); status.textContent = `${text('diagram.at')}: ${text(n.name)}`; renderInfo(dg, st.id); },
+    onEnd: () => { follow = null; if ($('dg-play')) $('dg-play').textContent = text(reduceMotion() ? 'diagram.next' : 'diagram.play'); },
+  });
+  if (!manual) play.textContent = text('diagram.stop');
+}
 $('chart-body').addEventListener('click', e => { const b = e.target.closest('button[data-id]'); if (b) setState({ sel: state.sel === b.dataset.id ? null : b.dataset.id }); });
 $('card-body').addEventListener('click', e => {
   const a = e.target.closest('a[data-diagram]');
@@ -109,4 +167,5 @@ $('card-body').addEventListener('click', e => {
 document.querySelectorAll('[data-lang-set]').forEach(b => b.addEventListener('click', () => { setLang(b.dataset.langSet); render(); }));
 
 readUrl();
+history.replaceState(null, '', `?${new URLSearchParams({ diagram: state.id, ...(state.sel ? { sel: state.sel } : {}), ...(state.zoom ? { zoom: state.zoom } : {}) })}`);   // an old ?diagram=electron-path link becomes the chain URL
 render();

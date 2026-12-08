@@ -1,12 +1,15 @@
 // Pathway diagram view: draws one entry of data/diagrams.json as inline SVG.
 // Nodes are buttons (click or Enter/Space picks one); edges are arrows. Colours for parts come from the data, lines use the tokens.
+// The Electron transport chain also holds a zoom view per complex: the redox centres are drawn as ball-and-stick molecules at their positions in the
+// structure (data/centres.json, built by scripts/build-redox-centres.py), with the edge to edge distance between neighbours and an electron that can be followed.
 import { text, html, esc, getLang } from './i18n.js';
 
 const PAD = 6;
+const ZOOM_ASPECT = 1.45;   // width over height of the zoom view
 // SVG text for the current language mode: one line, or two lines (English over Chinese) in bilingual mode
 function lines(o) {
   if (!o) return [];
-  if (getLang() === 'both') return [o.en, o['zh-Hant']].filter(Boolean);
+  if (getLang() === 'both') return [...new Set([o.en, o['zh-Hant']].filter(Boolean))];   // a name that is the same in both languages shows once
   return [text(o)].filter(Boolean);
 }
 // Estimated width of a line in the monospace label font; a line wider than its box is squeezed to fit with textLength
@@ -16,9 +19,11 @@ function label(o, x, y, cls, anchor = 'middle', gap = 15) {
   const ls = lines(o);
   return `<text class="${cls}" x="${x}" text-anchor="${anchor}">${ls.map((t, i) => `<tspan x="${x}" y="${y + i * gap}">${esc(t)}</tspan>`).join('')}</text>`;
 }
+
 // Pictures of the respiratory complexes (data/shapes.json, built by scripts/build-complexes.py): a lit side view of the structure with its outline as the click area
-let SHAPES = {};
+let SHAPES = {}, CENTRES = null;
 export const setShapes = o => { SHAPES = o ?? {}; };
+export const setCentres = o => { CENTRES = o ?? null; };
 const art = n => SHAPES[n.shape];
 const shape = n => art(n)
   ? `<g transform="translate(${n.ox} ${n.oy})"><image class="dg-art" href="${esc(art(n).img.src)}" x="${art(n).img.x}" y="${art(n).img.y}" width="${art(n).img.w}" height="${art(n).img.h}"/><path class="dg-outline" fill-rule="evenodd" d="${art(n).d}"/></g>`
@@ -27,12 +32,140 @@ const shape = n => art(n)
   : `<rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="${n.kind === 'region' ? 16 : 10}" fill="${n.color}"${n.kind === 'region' ? ' fill-opacity="0.16" stroke-opacity="0.7"' : ''}/>`;
 const center = n => n.lx != null ? [n.lx, n.ly] : art(n) ? [n.ox + (art(n).u[0] + art(n).u[1]) / 2, n.oy + (art(n).v[0] + art(n).v[1]) / 2] : n.kind === 'carrier' ? [n.x, n.y] : [n.x + n.w / 2, n.y + n.h / 2];
 
-export function drawDiagram(dg, selected) {
+// ---- zoom views -------------------------------------------------------------------------------------------------------------------------------
+// Element colours and ball radii (angstrom) of the ball-and-stick molecules
+const EL = { C: ['#c9ced6', 0.8], N: ['#5b84f0', 0.74], O: ['#ef5350', 0.72], S: ['#f3d34a', 1.0], P: ['#f5a04a', 1.0], Fe: ['#e07a2f', 1.3], Cu: ['#d08a5a', 1.3] };
+const elDef = e => EL[e] ?? ['#aaa', 0.8];
+const gradients = () => Object.entries(EL).map(([e, [c]]) => `<radialGradient id="dg-at-${e}" cx="0.35" cy="0.3" r="0.75"><stop offset="0" stop-color="#fff" stop-opacity="0.85"/><stop offset="0.35" stop-color="${c}"/><stop offset="1" stop-color="${c}" stop-opacity="1"/></radialGradient>`).join('');
+
+const isZoomable = n => n.zoom || (n.kind === 'carrier' && n.mol);
+const complexOf = (dg, id) => { const n = dg.nodes.find(x => x.id === id); return n ? (n.parent ?? (isZoomable(n) ? n.id : null)) : null; };
+export const zoomOf = complexOf;
+
+// Atoms and bonds of a node of a zoom view, in the frame of its complex (angstrom, u right, v down)
+function nodeMolecule(dg, n, cid) {
+  const cx = CENTRES?.complexes?.[cid];
+  if (n.kind === 'centre') {
+    const atoms = [], bonds = [];
+    for (const r of n.refs) {
+      const c = cx.centres[r], o = atoms.length;
+      c.atoms.forEach(a => atoms.push({ el: a[0], u: a[1], v: a[2], d: a[3] }));
+      c.bonds.forEach(([i, j]) => bonds.push([i + o, j + o]));
+    }
+    return { atoms, bonds };
+  }
+  const m = CENTRES?.molecules?.[n.mol];
+  const at = n.mark ? cx.marks[n.mark] : n.at, rot = ((n.rot ?? 0) * Math.PI) / 180;
+  return { atoms: m.atoms.map(a => ({ el: a[0], u: at[0] + a[1] * Math.cos(rot) - a[2] * Math.sin(rot), v: at[1] + a[1] * Math.sin(rot) + a[2] * Math.cos(rot), d: a[3] })), bonds: m.bonds };
+}
+const meanOf = atoms => [atoms.reduce((s, a) => s + a.u, 0) / atoms.length, atoms.reduce((s, a) => s + a.v, 0) / atoms.length];
+const spanOf = atoms => ({ u0: Math.min(...atoms.map(a => a.u)), u1: Math.max(...atoms.map(a => a.u)), v0: Math.min(...atoms.map(a => a.v)), v1: Math.max(...atoms.map(a => a.v)) });
+
+// The view box of the whole diagram, or of the zoom view of one complex or carrier, in the coordinates of the diagram
+export function viewFor(dg, zoomId) {
+  const [W, H] = dg.viewBox, whole = [0, -PAD, W, H + PAD * 2];
+  const z = zoomId && dg.nodes.find(n => n.id === zoomId);
+  if (!z || !CENTRES) return whole;
+  let box;
+  if (z.kind === 'carrier') {
+    const r = 11;
+    box = { u0: z.x - r, u1: z.x + r, v0: z.y - r * 0.8, v1: z.y + r * 0.8 };
+  } else {
+    const all = dg.nodes.filter(n => n.parent === z.id).flatMap(n => nodeMolecule(dg, n, z.id).atoms);
+    const s = spanOf(all), h = s.v1 - s.v0 + 34, w = Math.max(s.u1 - s.u0 + 60, h * ZOOM_ASPECT);
+    const mu = (s.u0 + s.u1) / 2, mv = (s.v0 + s.v1) / 2;
+    return [z.ox + mu - w / 2, z.oy + mv - h / 2, w, h].map(x => +x.toFixed(1));
+  }
+  const h = box.v1 - box.v0, w = h * ZOOM_ASPECT;
+  return [(box.u0 + box.u1) / 2 - w / 2, (box.v0 + box.v1) / 2 - h / 2, w, h].map(x => +x.toFixed(1));
+}
+export const aspectOf = view => view[2] / view[3];
+
+const molSvg = (m, cls = '') => {
+  const bonds = m.bonds.map(([i, j]) => `<line x1="${m.atoms[i].u.toFixed(2)}" y1="${m.atoms[i].v.toFixed(2)}" x2="${m.atoms[j].u.toFixed(2)}" y2="${m.atoms[j].v.toFixed(2)}"/>`).join('');
+  const balls = [...m.atoms].sort((a, b) => a.d - b.d).map(a => `<circle cx="${a.u.toFixed(2)}" cy="${a.v.toFixed(2)}" r="${elDef(a.el)[1]}" fill="url(#dg-at-${EL[a.el] ? a.el : 'C'})"/>`).join('');
+  return `<g class="dg-mol ${cls}"><g class="dg-bonds">${bonds}</g>${balls}</g>`;
+};
+
+// Electron path of a zoom view: the order the centres are visited and the edges between them
+export function routeSteps(dg, cid) {
+  const out = [];
+  for (const r of dg.routes?.[cid] ?? []) for (let i = 0; i < r.nodes.length; i++) {
+    const id = r.nodes[i];
+    out.push({ id, route: r.id, branch: !!r.branch, from: i ? r.nodes[i - 1] : null, key: i ? r.keys?.[`${r.nodes[i - 1]}>${id}`] : null });
+  }
+  return out;
+}
+
+function detailLayer(dg, z, selected, active) {
+  const cid = z.id, carrier = z.kind === 'carrier';
+  const view = viewFor(dg, cid), fs = +(view[3] / 36).toFixed(2), tx = carrier ? z.x : z.ox, ty = carrier ? z.y : z.oy;
+  const kids = carrier ? [] : dg.nodes.filter(n => n.parent === cid);
+  const mol = new Map(kids.map(n => [n.id, nodeMolecule(dg, n, cid)]));
+  const ctr = id => meanOf(mol.get(id).atoms);
+  const cx = CENTRES.complexes?.[cid];
+  // the other half of the complex III dimer and other unnamed centres, drawn faint
+  const named = new Set(kids.flatMap(n => n.refs ?? []));
+  const faint = cx ? Object.entries(cx.centres).filter(([k]) => !named.has(k)).map(([, c]) => molSvg({ atoms: c.atoms.map(a => ({ el: a[0], u: a[1], v: a[2], d: a[3] })), bonds: c.bonds }, 'dg-faint')).join('') : '';
+  // membrane band, when the complex sits across it
+  const half = cx?.half ?? 14.7;
+  const band = carrier ? '' : `<rect class="dg-zband" x="${view[0] - tx}" y="${-half}" width="${view[2]}" height="${half * 2}"/>`;
+  let body = '', edges = '';
+  const steps = carrier ? [] : routeSteps(dg, cid);
+  for (const n of kids) {
+    const m = mol.get(n.id), [mu, mv] = meanOf(m.atoms), s = spanOf(m.atoms);
+    const side = n.lab ?? 'r', name = lines(n.name), sub = lines(n.sub);
+    const lx = side === 'l' ? s.u0 - 2.6 : s.u1 + 2.6, anchor = side === 'l' ? 'end' : 'start';
+    const rows = name.length + sub.length, ly = mv - (rows - 1) * fs * 0.62 + fs * 0.35 + (n.ldy ?? 0);
+    const txt = `<text class="dg-dname" x="${lx.toFixed(1)}" text-anchor="${anchor}" style="font-size:${fs}px">${name.map((t, i) => `<tspan x="${lx.toFixed(1)}" y="${(ly + i * fs * 1.25).toFixed(1)}">${esc(t)}</tspan>`).join('')}${sub.map((t, i) => `<tspan class="dg-dsub" x="${lx.toFixed(1)}" y="${(ly + (name.length + i) * fs * 1.25).toFixed(1)}" style="font-size:${(fs * 0.78).toFixed(2)}px">${esc(t)}</tspan>`).join('')}</text>`;
+    const pad = 1.8, branch = steps.find(x => x.id === n.id)?.branch && !steps.some(x => x.id === n.id && !x.branch);
+    body += `<g class="dg-node dg-centre${n.kind === 'ligand' ? ' dg-ligand' : ''}${n.approx ? ' dg-approx' : ''}${branch ? ' dg-sidecentre' : ''}" role="button" tabindex="0" data-node="${esc(n.id)}" data-parent="${esc(cid)}" aria-pressed="${n.id === selected}" aria-label="${esc(name.join(' / '))}">`
+      + `<rect class="dg-hit" x="${(s.u0 - pad).toFixed(1)}" y="${(s.v0 - pad).toFixed(1)}" width="${(s.u1 - s.u0 + pad * 2).toFixed(1)}" height="${(s.v1 - s.v0 + pad * 2).toFixed(1)}" rx="${pad}"/>`
+      + molSvg(m) + txt + '</g>';
+  }
+  // arrows between neighbours along the route, from the edge of one centre to the edge of the next
+  const dist = cx?.dist ?? {}, done = new Set();
+  for (const st of steps) {
+    if (!st.from) continue;
+    const key = `${st.from}>${st.id}`;
+    if (done.has(key)) continue;
+    done.add(key);
+    const A = mol.get(st.from).atoms, B = mol.get(st.id).atoms;
+    let best = [1e9, A[0], B[0]];
+    for (const a of A) for (const b of B) { const d = Math.hypot(a.u - b.u, a.v - b.v); if (d < best[0]) best = [d, a, b]; }
+    const [, a, b] = best, L = Math.hypot(b.u - a.u, b.v - a.v) || 1, ux = (b.u - a.u) / L, uy = (b.v - a.v) / L;
+    const g0 = elDef(a.el)[1] + 0.5, g1 = elDef(b.el)[1] + 0.8;
+    const x0 = a.u + ux * g0, y0 = a.v + uy * g0, x1 = b.u - ux * g1, y1 = b.v - uy * g1, t = st.branch ? 0.66 : 0.5;
+    const d3 = dist[st.key];
+    // the distance sits beside the arrow on the side that points right (above, for a flat arrow)
+    const mx = x0 + (x1 - x0) * t, my = y0 + (y1 - y0) * t;
+    let nx = -uy, ny = ux;
+    if (nx < -0.05 || (Math.abs(nx) <= 0.3 && ny > 0)) { nx = -nx; ny = -ny; }
+    const off = 2.4 + fs * 0.2;
+    const lab = d3 != null ? `<text class="dg-dist" x="${(mx + nx * off).toFixed(1)}" y="${(my + ny * off + fs * 0.3).toFixed(1)}" text-anchor="${nx > 0.3 ? 'start' : nx < -0.3 ? 'end' : 'middle'}" style="font-size:${(fs * 0.82).toFixed(2)}px">${d3.toFixed(1)} Å</text>` : '';
+    edges += `<g class="dg-step${st.branch ? ' dg-stepside' : ''}${kids.find(k => k.id === st.id)?.approx || kids.find(k => k.id === st.from)?.approx ? ' dg-stepapprox' : ''}" data-from="${esc(st.from)}" data-to="${esc(st.id)}"><polyline class="dg-edge dg-electron" points="${x0.toFixed(1)},${y0.toFixed(1)} ${x1.toFixed(1)},${y1.toFixed(1)}" marker-end="url(#dg-arrow-electron-z${cid})"/>${lab}</g>`;
+  }
+  if (carrier) {
+    const m = CENTRES.molecules[z.mol];
+    body = `<g class="dg-node dg-centre" role="button" tabindex="0" data-node="${esc(z.id)}" aria-pressed="${z.id === selected}" aria-label="${esc(lines(z.name).join(' / '))}"><rect class="dg-hit" x="-16" y="-13" width="32" height="26" rx="2"/>${molSvg({ atoms: m.atoms.map(a => ({ el: a[0], u: a[1], v: a[2], d: a[3] })), bonds: m.bonds })}</g>`
+      + `<text class="dg-dname" x="${(fs * 0).toFixed(1)}" text-anchor="middle" style="font-size:${(fs * 1.25).toFixed(2)}px"><tspan x="0" y="${(-view[3] / 2 + fs * 3).toFixed(1)}">${esc(lines(z.name).join(' / '))}</tspan>${lines(z.sub).length ? `<tspan class="dg-dsub" x="0" y="${(-view[3] / 2 + fs * 4.6).toFixed(1)}" style="font-size:${(fs * 0.9).toFixed(2)}px;opacity:1">${esc(lines(z.sub).join(' / '))}</tspan>` : ''}</text>`
+      + `<text class="dg-dsub dg-molsrc" x="0" y="${(view[3] / 2 - fs * 0.9).toFixed(1)}" text-anchor="middle" style="font-size:${(fs * 0.8).toFixed(2)}px">${esc(text('diagram.structure'))}: ${esc(m.src)}</text>`;
+  }
+  const mk = `<marker id="dg-arrow-electron-z${cid}" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="${(fs * 1.3).toFixed(2)}" markerHeight="${(fs * 1.3).toFixed(2)}" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" class="dg-head-electron"/></marker>`;
+  // orientation: which way the intermembrane space and the matrix lie, and where the bilayer is when it is in view
+  const hintX = (view[0] - tx + fs * 0.8).toFixed(1);
+  const hints = `<text class="dg-zhint" x="${hintX}" y="${(view[1] - ty + fs * 1.9).toFixed(1)}" style="font-size:${(fs * 0.9).toFixed(2)}px">▲ ${esc(text('diagram.ims'))}</text><text class="dg-zhint" x="${hintX}" y="${(view[1] + view[3] - ty - fs * 0.9).toFixed(1)}" style="font-size:${(fs * 0.9).toFixed(2)}px">▼ ${esc(text('diagram.matrix'))}</text>`
+    + (carrier || !(view[1] - ty < half && view[1] + view[3] - ty > -half) ? '' : `<text class="dg-zhint" x="${(view[0] + view[2] - tx - fs * 0.8).toFixed(1)}" y="${(half - 1.2).toFixed(1)}" text-anchor="end" style="font-size:${(fs * 0.9).toFixed(2)}px">${esc(text('diagram.membrane'))}</text>`);
+  return { mk, svg: `<g class="dg-detail${active ? ' is-active' : ''}" data-detail="${esc(cid)}" transform="translate(${tx} ${ty})" style="--fs:${fs}px"><defs>${mk}</defs>${band}${faint}${edges}${body}${hints}<circle class="dg-edot" r="${(fs * 0.55).toFixed(2)}" cx="0" cy="0"/></g>` };
+}
+
+export function drawDiagram(dg, selected, zoom = null) {
   const [W, H] = dg.viewBox;
+  const view = viewFor(dg, zoom);
   const bands = dg.bands.map(b => `<rect class="dg-band dg-band-${b.id}" x="0" y="${b.y}" width="${W}" height="${b.h}"/>`).join('');
   const edges = dg.edges.map(e => `<polyline class="dg-edge dg-${e.type}" points="${e.pts.map(p => p.join(',')).join(' ')}" marker-end="url(#dg-arrow-${e.type})"/>`).join('');
   const labels = dg.labels.map(l => label(l.text, l.x, l.y, 'dg-label', l.anchor)).join('');
-  const nodes = [...dg.nodes].sort((a, b) => (b.kind === 'region') - (a.kind === 'region')).map(n => {
+  const nodes = [...dg.nodes].filter(n => !n.parent).sort((a, b) => (b.kind === 'region') - (a.kind === 'region')).map(n => {
     const [cx, cy] = center(n), on = n.id === selected;
     const name = lines(n.name), sub = lines(n.sub);
     // A region (a whole cell) is a backdrop: its name sits at the corner given by tx, ty and it needs no centre text
@@ -41,10 +174,88 @@ export function drawDiagram(dg, selected) {
     const ty = cy - (rows - 1) * 7 + 4;
     const nameSvg = `<text class="dg-name" text-anchor="middle"${n.textColor ? ` style="fill:${n.textColor}"` : ''}>${name.map((t, i) => tspan(t, cx, ty + i * 14, 12, maxW)).join('')}</text>`;
     const subSvg = sub.length ? `<text class="dg-sub" text-anchor="middle"${n.textColor ? ` style="fill:${n.textColor}"` : ''}>${sub.map((t, i) => tspan(t, cx, ty + (name.length + i) * 14, 10, maxW)).join('')}</text>` : '';
-    return `<g class="dg-node" role="button" tabindex="0" data-node="${esc(n.id)}" aria-pressed="${on}" aria-label="${esc(lines(n.name).join(' / '))}">${shape(n)}${nameSvg}${subSvg}</g>`;
+    return `<g class="dg-node" role="button" tabindex="0" data-node="${esc(n.id)}" aria-pressed="${on}" aria-label="${esc(lines(n.name).join(' / '))}"${isZoomable(n) ? ' data-zoomable="true"' : ''}>${shape(n)}${nameSvg}${subSvg}</g>`;
   }).join('');
-  const marker = t => t === 'inhibit' ? `<marker id="dg-arrow-inhibit" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path d="M5,0 L5,10" class="dg-head-inhibit"/></marker>` : `<marker id="dg-arrow-${t}" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-head dg-head-${t}"/></marker>`;
-  return `<svg class="dg-svg" viewBox="0 ${-PAD} ${W} ${H + PAD * 2}" role="group" aria-label="${esc(text('diagram.label'))}: ${esc(text(dg.name))}">
-    <defs>${[...new Set(dg.edges.map(e => e.type))].map(marker).join('')}</defs>${bands}${labels}${edges}${nodes}</svg>
-    <ul class="dg-legend">${(dg.legend ?? []).map(l => `<li><span class="dg-key dg-key-${esc(l.type)}"></span>${html(l.label)}</li>`).join('')}</ul>`;
+  const marker = t => t === 'inhibit' ? `<marker id="dg-arrow-inhibit" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path d="M5,0 L5,10" class="dg-head-inhibit"/></marker>` : `<marker id="dg-arrow-${t}" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" class="dg-head-${t}"/></marker>`;
+  // zoom layers: one per complex and carrier that has a picture and centres
+  let layers = '';
+  if (CENTRES) for (const z of dg.nodes.filter(n => !n.parent && isZoomable(n))) {
+    if (z.kind !== 'carrier' && !(CENTRES.complexes?.[z.id] && SHAPES[z.shape])) continue;
+    layers += detailLayer(dg, z, selected, z.id === zoom).svg;
+  }
+  const hasZoom = layers !== '';
+  const kids = dg.nodes.filter(n => n.parent);
+  return `${hasZoom ? `<div class="dg-zoombar" id="dg-zoombar"><button class="chip" id="dg-zoomout" hidden></button><button class="chip" id="dg-play" hidden></button><span class="dg-status" id="dg-status" role="status" aria-live="polite"></span></div>` : ''}<svg class="dg-svg${zoom && hasZoom ? ' is-zoom' : ''}" data-zoom="${zoom && hasZoom ? esc(zoom) : ''}" viewBox="${view.join(' ')}" style="--ar:${aspectOf(view).toFixed(4)}" role="group" aria-label="${esc(text('diagram.label'))}: ${esc(text(dg.name))}">
+    <defs>${[...new Set(dg.edges.map(e => e.type))].map(marker).join('')}${gradients()}</defs>${bands}${labels}${edges}${nodes}${layers}</svg>
+    <ul class="dg-legend">${(dg.legend ?? []).map(l => `<li><span class="dg-key dg-key-${esc(l.type)}"></span>${html(l.label)}</li>`).join('')}</ul>${kids.length ? '' : ''}`;
+}
+
+// Moves the view box of a drawn diagram to the one for `zoomId` (null for the whole diagram), easing from where it is now
+let anim = 0;
+export function glideTo(svg, dg, zoomId, instant = false) {
+  const to = viewFor(dg, zoomId), from = (svg.getAttribute('viewBox') || to.join(' ')).split(/\s+/).map(Number);
+  svg.dataset.zoom = zoomId ?? '';
+  svg.classList.toggle('is-zoom', !!zoomId);
+  svg.querySelectorAll('.dg-detail').forEach(g => g.classList.toggle('is-active', g.dataset.detail === zoomId));
+  cancelAnimationFrame(anim);
+  const set = v => { svg.setAttribute('viewBox', v.map(x => +x.toFixed(2)).join(' ')); svg.style.setProperty('--ar', (v[2] / v[3]).toFixed(4)); };
+  if (instant || matchMedia('(prefers-reduced-motion: reduce)').matches || from.every((x, i) => Math.abs(x - to[i]) < 0.01)) return set(to);
+  const t0 = performance.now(), D = 650, ease = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const step = now => {
+    const k = Math.min(1, (now - t0) / D), e = ease(k);
+    // interpolate the centre and the size, so the view keeps its shape while it zooms
+    const cx = (from[0] + from[2] / 2) + ((to[0] + to[2] / 2) - (from[0] + from[2] / 2)) * e, cy = (from[1] + from[3] / 2) + ((to[1] + to[3] / 2) - (from[1] + from[3] / 2)) * e;
+    const w = from[2] * Math.pow(to[2] / from[2], e), h = from[3] * Math.pow(to[3] / from[3], e);
+    set([cx - w / 2, cy - h / 2, w, h]);
+    if (k < 1) anim = requestAnimationFrame(step);
+  };
+  anim = requestAnimationFrame(step);
+}
+
+// Follow the electron: a dot runs along the route of the zoomed complex, centre by centre. Returns a function that stops it.
+export function followElectron(svg, dg, cid, { onStep, onEnd, manual = false } = {}) {
+  const layer = svg.querySelector(`.dg-detail[data-detail="${cid}"]`);
+  if (!layer) return () => {};
+  const dot = layer.querySelector('.dg-edot');
+  const steps = routeSteps(dg, cid);
+  const pos = id => { const g = layer.querySelector(`.dg-centre[data-node="${CSS.escape(id)}"] .dg-hit`); return g ? [+g.getAttribute('x') + g.getAttribute('width') / 2, +g.getAttribute('y') + g.getAttribute('height') / 2] : null; };
+  const edge = (a, b) => { const pl = layer.querySelector(`.dg-step[data-from="${CSS.escape(a)}"][data-to="${CSS.escape(b)}"] polyline`); return pl ? pl.getAttribute('points').split(' ').map(p => p.split(',').map(Number)) : null; };
+  let i = -1, raf = 0, timer = 0, stopped = false, last = null;
+  const clear = () => layer.querySelectorAll('.dg-centre.is-on').forEach(g => g.classList.remove('is-on'));
+  const arrive = k => {
+    clear();
+    const st = steps[k];
+    layer.querySelector(`.dg-centre[data-node="${CSS.escape(st.id)}"]`)?.classList.add('is-on');
+    onStep?.(st, k, steps.length);
+    last = pos(st.id);
+    if (!manual) timer = setTimeout(next, 650);
+  };
+  function next() {
+    if (stopped) return;
+    i++;
+    if (i >= steps.length) { stop(); onEnd?.(); return; }
+    const st = steps[i];
+    if (!st.from || !pos(st.from)) { dot.setAttribute('cx', (pos(st.id) ?? [0, 0])[0]); dot.setAttribute('cy', (pos(st.id) ?? [0, 0])[1]); layer.classList.add('is-following'); arrive(i); return; }
+    // a new route starts again from its first centre
+    const path = edge(st.from, st.id);
+    const a = pos(st.from), b = pos(st.id), pts = path ? [a, ...path, b] : [a, b];
+    if (manual) { dot.setAttribute('cx', b[0]); dot.setAttribute('cy', b[1]); arrive(i); return; }
+    const total = pts.slice(1).reduce((s, p, j) => s + Math.hypot(p[0] - pts[j][0], p[1] - pts[j][1]), 0), D = 450 + total * 14, t0 = performance.now();
+    const run = now => {
+      if (stopped) return;
+      const k = Math.min(1, (now - t0) / D);
+      let d = k * total;
+      for (let j = 1; j < pts.length; j++) {
+        const L = Math.hypot(pts[j][0] - pts[j - 1][0], pts[j][1] - pts[j - 1][1]);
+        if (d <= L || j === pts.length - 1) { const f = L ? Math.min(1, d / L) : 1; dot.setAttribute('cx', pts[j - 1][0] + (pts[j][0] - pts[j - 1][0]) * f); dot.setAttribute('cy', pts[j - 1][1] + (pts[j][1] - pts[j - 1][1]) * f); break; }
+        d -= L;
+      }
+      if (k < 1) raf = requestAnimationFrame(run); else arrive(i);
+    };
+    raf = requestAnimationFrame(run);
+  }
+  function stop() { stopped = true; cancelAnimationFrame(raf); clearTimeout(timer); layer.classList.remove('is-following'); clear(); }
+  layer.classList.add('is-following');
+  next();
+  return Object.assign(() => { stop(); onEnd?.(); }, { advance: next });
 }

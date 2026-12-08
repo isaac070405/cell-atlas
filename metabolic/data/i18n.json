@@ -72,6 +72,50 @@
   "diagram.note": {
    "en": "Textbook-style schematic of the pathway. Parts are not to scale and show no measured values.",
    "zh-Hant": "教科書式的途徑示意圖。部件並非按比例繪製，亦不含量度數值。"
+  },
+  "diagram.zoomhint": {
+   "en": "Click a complex, coenzyme Q or cytochrome c to zoom in.",
+   "zh-Hant": "點擊複合體、輔酶 Q 或細胞色素 c 即可放大。"
+  },
+  "diagram.zoomout": {
+   "en": "← All complexes",
+   "zh-Hant": "← 所有複合體"
+  },
+  "diagram.play": {
+   "en": "▶ Follow the electron",
+   "zh-Hant": "▶ 跟隨電子"
+  },
+  "diagram.stop": {
+   "en": "■ Stop",
+   "zh-Hant": "■ 停止"
+  },
+  "diagram.next": {
+   "en": "Next centre →",
+   "zh-Hant": "下一個中心 →"
+  },
+  "diagram.at": {
+   "en": "Electron at",
+   "zh-Hant": "電子位於"
+  },
+  "diagram.structure": {
+   "en": "Structure",
+   "zh-Hant": "結構"
+  },
+  "diagram.approx": {
+   "en": "Dashed arrows and molecules are placed schematically.",
+   "zh-Hant": "虛線箭嘴與分子為示意位置。"
+  },
+  "diagram.ims": {
+   "en": "Intermembrane space",
+   "zh-Hant": "膜間腔"
+  },
+  "diagram.matrix": {
+   "en": "Matrix",
+   "zh-Hant": "基質"
+  },
+  "diagram.membrane": {
+   "en": "Inner membrane",
+   "zh-Hant": "內膜"
   }
  }
 }
