@@ -6,6 +6,9 @@ Pull request numbers refer to https://github.com/isaac070405/cell-atlas/pull/.
 
 ## Unreleased
 
+### Added
+- Six verified citations for the enterocyte sugar transporter review (issue 16): `ait-omar-2011`, `gouyon-2003`, `blakemore-1995`, `afshar-2021`, `jss-2011` and `caco2-2003`. They cover apical GLUT2 recruitment and its dispute, basolateral GLUT5 in human jejunum, and the apical SGLT1 and basolateral GLUT2 absorption model. Seven further sources stay out until read in full, because `check-data.mjs` fails on `pending`.
+
 ### Removed
 - The Diagram view (`js/diagram.js`, `data/diagrams.json`, the diagram menu and its styles and strings) and the citations only the diagrams used. The 12 pathway diagrams now live in [Pathway Diagrams](https://isaac070405.github.io/Diagrams/pathways/). `diag:` link chips open the new site in a new tab, and an old `?diagram=<id>&sel=<part>` URL redirects there.
 
