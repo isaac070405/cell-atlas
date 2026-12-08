@@ -1,10 +1,10 @@
 // Data gate. Run: node scripts/check-data.mjs
 // 1. Every cited source exists in data/citations.json and none is pending.
 // 2. Node ids are unique, groups exist, link keys use a known prefix and diag: links name a diagram.
-// 3. Edge points stay inside the viewBox, and every interface string used by the page exists in en and zh-Hant.
+// 3. Zoom views: parts name real centres in centres.json, routes name parts of their complex and measured distances. Edge points stay inside the viewBox, and every interface string used by the page exists in en and zh-Hant.
 import { readFileSync, existsSync } from 'node:fs';
 const read = p => JSON.parse(readFileSync(new URL(`../data/${p}`, import.meta.url)));
-const { diagrams, groups } = read('diagrams.json'), { citations } = read('citations.json'), { strings } = read('i18n.json'), { shapes } = read('shapes.json');
+const { diagrams, groups } = read('diagrams.json'), { citations } = read('citations.json'), { strings } = read('i18n.json'), { shapes } = read('shapes.json'), centres = read('centres.json');
 let fail = 0;
 const bad = m => { fail++; console.log('FAIL', m); };
 
@@ -39,6 +39,21 @@ for (const d of diagrams) {
     if (!existsSync(new URL(`../${sh.img.src}`, import.meta.url))) bad(`${d.id} ${n.id}: picture ${sh.img.src} is missing`);
     const [x0, x1, y0, y1] = [n.ox + sh.u[0], n.ox + sh.u[1], n.oy + sh.v[0], n.oy + sh.v[1]];
     if (x0 < 0 || y0 < 0 || x1 > d.viewBox[0] || y1 > d.viewBox[1]) bad(`${d.id} ${n.id}: picture leaves the viewBox`);
+  }
+  // zoom views: every part of a complex names real centres or a molecule, and every route step has a measured distance when it joins two centres
+  const byId = Object.fromEntries(d.nodes.map(n => [n.id, n]));
+  for (const n of d.nodes.filter(n => n.parent)) {
+    const par = byId[n.parent], cx = centres.complexes[n.parent];
+    if (!par?.zoom || !cx) { bad(`${d.id} ${n.id}: parent ${n.parent} is not a zoomable complex`); continue; }
+    if (n.kind === 'centre') for (const r of n.refs ?? []) if (!cx.centres[r]) bad(`${d.id} ${n.id}: centre ${r} is not in centres.json for ${n.parent}`);
+    if (n.kind === 'ligand') { if (!centres.molecules[n.mol]) bad(`${d.id} ${n.id}: molecule ${n.mol} is not in centres.json`); if (!(n.at || cx.marks?.[n.mark])) bad(`${d.id} ${n.id}: no position`); }
+    if (!['centre', 'ligand'].includes(n.kind)) bad(`${d.id} ${n.id}: kind ${n.kind} under a complex`);
+  }
+  for (const n of d.nodes.filter(n => n.zoom)) if (!n.shape || !centres.complexes[n.id] || !d.routes?.[n.id]) bad(`${d.id} ${n.id}: zoom needs a shape, centres and a route`);
+  for (const n of d.nodes.filter(n => n.kind === 'carrier' && n.mol)) if (!centres.molecules[n.mol]) bad(`${d.id} ${n.id}: molecule ${n.mol} is not in centres.json`);
+  for (const [cid, routes] of Object.entries(d.routes ?? {})) for (const r of routes) {
+    for (const id of r.nodes) if (byId[id]?.parent !== cid) bad(`${d.id} route ${cid}/${r.id}: ${id} is not a part of ${cid}`);
+    for (const [k, dk] of Object.entries(r.keys ?? {})) { if (!(dk in (centres.complexes[cid]?.dist ?? {}))) bad(`${d.id} route ${cid}/${r.id}: no distance ${dk}`); const [a, b] = k.split('>'); if (!r.nodes.includes(a) || !r.nodes.includes(b)) bad(`${d.id} route ${cid}/${r.id}: step ${k} is not on the route`); }
   }
   for (const e of d.edges) for (const [x, y] of e.pts) if (x < 0 || y < 0 || x > d.viewBox[0] || y > d.viewBox[1]) bad(`${d.id}: edge point ${x},${y} outside the viewBox`);
   for (const l of d.labels) bi(l.text, `${d.id} label`);

@@ -694,6 +694,56 @@
    "year": 2011,
    "status": "verified",
    "url": "https://doi.org/10.1111/j.1462-2920.2011.02464.x"
+  },
+  "iwata-1998": {
+   "source": "Iwata et al. (1998) Science 281:64–71",
+   "detail": {
+    "en": "Crystal structures of the 11-subunit bovine bc1 complex (PDB 1BE3 is the 3.0 Å one). The Rieske iron-sulfur protein shows significant conformational changes in different crystal forms, which suggests a new electron transport mechanism",
+    "zh-Hant": "11 個次單位的牛 bc1 複合體晶體結構（PDB 1BE3 為 3.0 Å 的一個）。Rieske 鐵硫蛋白在不同晶型中有顯著的構象變化，提示一種新的電子傳遞機制"
+   },
+   "species": "Cattle",
+   "method": "X-ray crystallography, 3.0 Å",
+   "year": 1998,
+   "url": "https://doi.org/10.1126/science.281.5373.64",
+   "status": "verified"
+  },
+  "tsukihara-1996": {
+   "source": "Tsukihara et al. (1996) Science 272:1136–1144",
+   "detail": {
+    "en": "Structure of bovine heart cytochrome c oxidase at 2.8 Å (PDB 1OCC): two hemes A, three copper, with a hydrogen-bonded path including a heme a propionate and a CuA ligand that could carry electrons from CuA to heme a",
+    "zh-Hant": "牛心細胞色素 c 氧化酶 2.8 Å 結構（PDB 1OCC）：兩個血基質 A 與三個銅，其中由血基質 a 的丙酸基與 CuA 配位體組成的氫鍵系統，可能是 CuA 到血基質 a 的電子傳遞路徑"
+   },
+   "species": "Cattle",
+   "method": "X-ray crystallography, 2.8 Å",
+   "year": 1996,
+   "url": "https://doi.org/10.1126/science.272.5265.1136",
+   "status": "verified"
+  },
+  "grba-2020": {
+   "source": "Grba & Hirst (2020) Nat Struct Mol Biol 27:892–900",
+   "detail": {
+    "en": "NADH is oxidised at the top of the hydrophilic domain by flavin mononucleotide, which passes electrons down a chain of iron–sulfur clusters to the terminal 4Fe–4S cluster N2 and on to ubiquinone. Ubiquinone is thought to reach its site through a channel at the interface of NDUFS2, NDUFS7, ND1 and ND3, and its headgroup is held by a conserved tyrosine and histidine.",
+    "zh-Hant": "NADH 在親水域頂端由黃素單核苷酸氧化，電子沿鐵硫簇鏈傳至末端的 4Fe–4S 簇 N2，再傳給泛醌。據推測，泛醌經 NDUFS2、NDUFS7、ND1 與 ND3 交界處的通道到達其位點，頭基由保守的酪胺酸與組胺酸固定。"
+   },
+   "species": "Yarrowia lipolytica complex I, compared with mammalian complex I",
+   "method": "Cryo-EM at 2.7 Å (42 subunits, 275 structured water molecules)",
+   "year": 2020,
+   "url": "https://doi.org/10.1038/s41594-020-0473-x",
+   "status": "verified",
+   "note": "Introduction and the ordered-water section read in the PDF supplied by the user (2026-12-08). The tyrosine and histidine are named as a conserved pair; their numbers in the 5XTD file were matched by sequence, not taken from this paper."
+  },
+  "beghiah-2026": {
+   "source": "Beghiah et al. (2026) Nat Commun 17:5737",
+   "detail": {
+    "en": "Complex I moves electrons from NADH (Em −320 mV) to ubiquinone (Em +90 mV). Eight to nine iron–sulfur centres in the hydrophilic domain carry the electrons over about 100 Å, and quinone is reduced to quinol at the interface of the hydrophilic and membrane domains.",
+    "zh-Hant": "複合體 I 把電子由 NADH（Em −320 mV）傳給泛醌（Em +90 mV）。親水域中的 8 至 9 個鐵硫中心把電子傳遞約 100 Å，醌在親水域與膜域的交界處被還原為醌醇。"
+   },
+   "species": "Not stated in the passages read",
+   "method": "Introduction read; the paper combines mutagenesis, cryo-EM and multiscale simulations",
+   "year": 2026,
+   "url": "https://doi.org/10.1038/s41467-026-74767-6",
+   "status": "verified",
+   "note": "Introduction read in the PDF supplied by the user (2026-12-08). Used for the electron path only, not for its proton-pumping findings."
   }
  }
 }

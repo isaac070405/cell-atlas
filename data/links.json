@@ -151,19 +151,19 @@
     {
       "from": "pdb:1ZOY",
       "to": [
-        "diag:electron-path"
+        "diag:etc-pathway"
       ]
     },
     {
       "from": "pdb:1BE3",
       "to": [
-        "diag:electron-path"
+        "diag:etc-pathway"
       ]
     },
     {
       "from": "pdb:1OCC",
       "to": [
-        "diag:electron-path"
+        "diag:etc-pathway"
       ]
     },
     {

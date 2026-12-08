@@ -133,13 +133,22 @@ def sprite(u, z, depth, color):
     return Image.fromarray(rgba, 'RGBA'), (u0, z1)
 
 
+def side_frame(xyz):
+    """Side view of a protein: returns project(points) -> (u, depth, z). u runs along the long lateral axis (left to right), depth along the short one (toward the viewer)."""
+    xyz = np.asarray(xyz, float).reshape(-1, 3)
+    mean = xyz[:, :2].mean(0)
+    w, v = np.linalg.eigh(np.cov((xyz[:, :2] - mean).T))
+
+    def project(p):
+        p = np.asarray(p, float).reshape(-1, 3)
+        xy = p[:, :2] - mean
+        return xy @ v[:, 1], xy @ v[:, 0], p[:, 2]
+    return project
+
+
 def shape(pts, color=(128, 128, 128), name=None):
     xyz = np.array(pts, float).reshape(-1, 3)
-    xy = xyz[:, :2] - xyz[:, :2].mean(0)
-    w, v = np.linalg.eigh(np.cov(xy.T))
-    u = xy @ v[:, 1]                       # long lateral axis, left to right
-    depth = xy @ v[:, 0]                   # short lateral axis, toward the viewer
-    z = xyz[:, 2]
+    u, depth, z = side_frame(xyz)(xyz)
     pad = 12
     u0, z0 = np.floor(u.min()) - pad, np.floor(z.min()) - pad
     W, H = int(np.ceil(u.max() - u0)) + pad, int(np.ceil(z.max() - z0)) + pad

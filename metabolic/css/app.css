@@ -90,7 +90,7 @@ html[data-lang="both"] .ruler-bands button { line-height: 1.1; padding-top: 2px;
 .queue button[aria-pressed="true"] > span:last-child { text-decoration: underline; text-underline-offset: 3px; }
 .queue button[aria-pressed="true"] { border-color: var(--select); box-shadow: inset 3px 0 0 var(--select); }
 .queue .id { font: 500 13px/1 var(--font-label); color: var(--stain); }
-.schematic { position: absolute; right: calc(var(--s5) + var(--s3)); bottom: calc(var(--s5) + var(--s2)); margin: 0; font: 11px/1 var(--font-label); color: var(--ink-soft); }
+.schematic { position: absolute; right: calc(var(--s5) + var(--s3)); bottom: calc(var(--s5) + var(--s2)); margin: 0; max-width: min(78ch, 70%); text-align: right; font: 11px/1.4 var(--font-label); color: var(--ink-soft); }
 
 /* Panels */
 .panels { display: grid; grid-template-columns: 1fr 1fr 1.2fr; border-top: 1px solid var(--rule); }
@@ -291,7 +291,7 @@ body.bare .panels { display: none; }
 
 /* Pathway diagram (js/diagram.js): part colours come from data/diagrams.json, lines and bands use tokens */
 .diagram { padding: var(--s3) 0; }
-.dg-svg { width: 100%; height: auto; max-height: 62vh; display: block; }
+.dg-svg { --hmax: 62vh; width: min(100%, calc(var(--hmax) * var(--ar, 2))); height: auto; aspect-ratio: var(--ar, auto); display: block; margin: 0 auto; }
 .dg-band { fill: var(--paper-raised); stroke: none; }
 .dg-band-mem { fill: var(--rule); opacity: 0.55; }
 .dg-band-lumen { fill: var(--paper-raised); } .dg-band-cell { fill: var(--paper); } .dg-band-lamina { fill: var(--paper-raised); }
@@ -306,8 +306,8 @@ body.bare .panels { display: none; }
 .dg-node:hover rect, .dg-node:hover ellipse { stroke: var(--ink); stroke-width: 2; }
 .dg-outline { fill: transparent; stroke: none; stroke-linejoin: round; }
 .dg-art { pointer-events: none; }
-.dg-node:hover .dg-outline { stroke: var(--ink); stroke-width: 2; }
-.dg-node:focus-visible .dg-outline, .dg-node[aria-pressed="true"] .dg-outline { stroke: var(--select); stroke-width: 4; }
+.dg-node:hover .dg-outline { stroke: var(--ink); stroke-width: 2px; }
+.dg-node:focus-visible .dg-outline, .dg-node[aria-pressed="true"] .dg-outline { stroke: var(--select); stroke-width: 4px; }
 .dg-node:focus-visible { outline: none; }
 .dg-node:focus-visible rect, .dg-node:focus-visible ellipse, .dg-node[aria-pressed="true"] rect, .dg-node[aria-pressed="true"] ellipse { stroke: var(--select); stroke-width: 4; }
 .dg-edge { fill: none; stroke-width: 2; pointer-events: none; }
@@ -353,7 +353,7 @@ body.bare .panels { display: none; }
 .dg-group { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); font: 12px var(--font-label); color: var(--ink-soft); }
 .dg-group > span { min-width: 9em; }
 .dg-menu button[aria-pressed="true"] { border-color: var(--select); box-shadow: inset 3px 0 0 var(--select); }
-body.workspace .dg-svg { max-height: 70vh; }
+body.workspace .dg-svg { --hmax: 70vh; }
 
 /* Edge types added in Pathway Diagrams: cyclic flow, oxygenase side reaction, reverse electron flow */
 .dg-cyc { stroke: #7A4DB0; stroke-dasharray: 6 4; } .dg-ox { stroke: #B3261E; stroke-dasharray: 6 4; } .dg-rev { stroke: #3B4F9C; stroke-dasharray: 6 4; }
@@ -361,3 +361,48 @@ body.workspace .dg-svg { max-height: 70vh; }
 .dg-key-cyc { border-top-style: dashed; border-color: #7A4DB0; } .dg-key-ox { border-top-style: dashed; border-color: #B3261E; } .dg-key-rev { border-top-style: dashed; border-color: #3B4F9C; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .dg-cyc { stroke: #B896E6; } :root:not([data-theme="light"]) .dg-head-cyc { fill: #B896E6; } :root:not([data-theme="light"]) .dg-ox { stroke: #F07A72; } :root:not([data-theme="light"]) .dg-head-ox { fill: #F07A72; } :root:not([data-theme="light"]) .dg-rev { stroke: #8FA6EE; } :root:not([data-theme="light"]) .dg-head-rev { fill: #8FA6EE; } }
 :root[data-theme="dark"] .dg-cyc { stroke: #B896E6; } :root[data-theme="dark"] .dg-head-cyc { fill: #B896E6; } :root[data-theme="dark"] .dg-ox { stroke: #F07A72; } :root[data-theme="dark"] .dg-head-ox { fill: #F07A72; } :root[data-theme="dark"] .dg-rev { stroke: #8FA6EE; } :root[data-theme="dark"] .dg-head-rev { fill: #8FA6EE; }
+
+/* Zoom views of the Electron transport chain: ball-and-stick centres drawn in angstrom units, so line widths here scale with the zoom */
+.dg-zoombar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); margin: 0 0 var(--s2); min-height: 34px; }
+.dg-zoombar .chip[hidden] { display: none; }
+.dg-status { font: 12px var(--font-label); color: var(--ink-soft); }
+.dg-svg > .dg-node, .dg-svg > .dg-edge, .dg-svg > .dg-label { transition: opacity .45s ease; }
+.dg-svg.is-zoom > .dg-node:not(.is-zoomed), .dg-svg.is-zoom > .dg-edge, .dg-svg.is-zoom > .dg-label { opacity: 0; pointer-events: none; }
+.dg-svg.is-zoom > .dg-node.is-zoomed .dg-art { opacity: 0.4; }
+.dg-svg.is-zoom > .dg-node.is-zoomed > text { opacity: 0; }
+.dg-svg.is-zoom > .dg-node.is-zoomed ellipse { fill-opacity: 0.1; }
+.dg-svg .dg-art { transition: opacity .45s ease; }
+.dg-detail { opacity: 0; pointer-events: none; transition: opacity .5s ease .3s; }
+.dg-detail * { pointer-events: none; }
+.dg-detail.is-active { opacity: 1; }
+.dg-detail.is-active .dg-centre, .dg-detail.is-active .dg-centre * { pointer-events: all; }
+.dg-zband { fill: var(--rule); opacity: 0.22; }
+.dg-mol line { stroke: #8d96a3; stroke-width: 0.4; stroke-linecap: round; }
+.dg-mol circle { stroke: rgba(0, 0, 0, 0.35); stroke-width: 0.1; }
+.dg-faint { opacity: 0.3; }
+.dg-hit { fill: transparent; stroke: none; }
+.dg-centre { cursor: pointer; }
+.dg-centre:hover .dg-hit { stroke: var(--ink); stroke-width: 0.3; stroke-dasharray: 1 0.7; }
+.dg-centre:focus-visible { outline: none; }
+.dg-centre:focus-visible .dg-hit, .dg-centre[aria-pressed="true"] .dg-hit { stroke: var(--select); stroke-width: 0.5; stroke-dasharray: none; }
+.dg-centre.is-on .dg-hit { stroke: #E8A33D; stroke-width: 0.5; stroke-dasharray: none; fill: rgba(232, 163, 61, 0.14); }
+.dg-detail .dg-edge { stroke-width: 0.5; stroke-linecap: round; }
+.dg-stepside .dg-edge, .dg-stepapprox .dg-edge { stroke-dasharray: 1.4 1; }
+.dg-approx .dg-mol { opacity: 0.85; }
+.dg-approx .dg-hit { stroke: var(--ink-soft); stroke-width: 0.2; stroke-dasharray: 0.9 0.7; }
+.dg-sidecentre .dg-mol { opacity: 0.9; }
+.dg-dname { font-family: var(--font-label); font-weight: 600; fill: var(--ink); paint-order: stroke; stroke: var(--paper); stroke-width: 0.55; stroke-linejoin: round; }
+.dg-dsub { font-weight: 400; fill: var(--ink-soft); }
+.dg-dist { font-family: var(--font-label); fill: var(--ink-soft); paint-order: stroke; stroke: var(--paper); stroke-width: 0.45; stroke-linejoin: round; pointer-events: none; }
+.dg-molsrc { font-family: var(--font-label); }
+.dg-edot { fill: #fff; stroke: #E8A33D; stroke-width: 0.3; opacity: 0; filter: drop-shadow(0 0 1.4px #E8A33D); pointer-events: none; }
+.dg-detail.is-following .dg-edot { opacity: 1; }
+.parts .part-child button { padding-left: 1.7em; }
+@media (prefers-reduced-motion: reduce) { .dg-svg > .dg-node, .dg-svg > .dg-edge, .dg-svg > .dg-label, .dg-detail { transition: none; } }
+.dg-outline { vector-effect: non-scaling-stroke; }
+.dg-dsub { opacity: 0; transition: opacity .2s ease; }
+.dg-centre:hover .dg-dsub, .dg-centre[aria-pressed="true"] .dg-dsub, .dg-centre.is-on .dg-dsub { opacity: 1; }
+.dg-zhint { font-family: var(--font-label); fill: var(--ink-soft); pointer-events: none; opacity: 0.85; }
+.dg-molsrc { opacity: 1; fill: var(--ink-soft); }
+.dg-svg.is-zoom > .dg-band { opacity: 0; }
+.dg-svg > .dg-band { transition: opacity .45s ease; }
