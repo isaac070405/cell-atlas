@@ -2,7 +2,7 @@
 // Nodes are buttons (click or Enter/Space picks one); edges are arrows. Colours for parts come from the data, lines use the tokens.
 // The Electron transport chain also holds a zoom view per complex: the redox centres are drawn as ball-and-stick molecules at their positions in the
 // structure (data/centres.json, built by scripts/build-redox-centres.py), with the edge to edge distance between neighbours and an electron that can be followed.
-import { text, html, esc, getLang } from './i18n.js?v=6288e154';
+import { text, html, esc, getLang } from './i18n.js?v=d705a0ce';
 
 const PAD = 6;
 const ZOOM_ASPECT = 1.45;   // width over height of the zoom view
@@ -232,7 +232,6 @@ export function drawDiagram(dg, selected, zoom = null, tint = false) {
   const kids = dg.nodes.filter(n => n.parent);
   return `${hasZoom ? `<div class="dg-zoombar" id="dg-zoombar"><button class="chip" id="dg-zoomout" hidden></button><button class="chip" id="dg-tint" hidden aria-pressed="false"></button><button class="chip" id="dg-play" hidden></button><span class="dg-status" id="dg-status" role="status" aria-live="polite"></span></div>` : ''}<svg class="dg-svg${zoom && hasZoom ? ' is-zoom' : ''}${tint && zoom && hasZoom ? ' is-tint' : ''}" data-zoom="${zoom && hasZoom ? esc(zoom) : ''}" viewBox="${view.join(' ')}" style="--ar:${aspectOf(view).toFixed(4)}" role="group" aria-label="${esc(text('diagram.label'))}: ${esc(text(dg.name))}">
     <defs>${[...new Set(dg.edges.map(e => e.type))].map(marker).join('')}${gradients()}${ccGradients(dg)}</defs>${bands}${labels}${edges}${nodes}${layers}</svg>
-    <defs>${[...new Set(dg.edges.map(e => e.type))].map(marker).join('')}${gradients()}</defs>${bands}${labels}${edges}${nodes}${layers}</svg>
     <ul class="dg-legend">${(dg.legend ?? []).map(l => `<li><span class="dg-key dg-key-${esc(l.type)}"></span>${html(l.label)}</li>`).join('')}</ul>${kids.length ? '' : ''}`;
 }
 

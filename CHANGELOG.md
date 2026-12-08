@@ -7,6 +7,7 @@ Pull request numbers refer to https://github.com/isaac070405/cell-atlas/pull/.
 ## Unreleased
 
 ### Fixed
+- The diagrams drew a second, unstyled copy of their markup (raw text and empty boxes) below the SVG, because `drawDiagram` in `metabolic/js/diagram.js` ended with two `<defs>` to `</svg>` blocks left by a merge.
 - The Metabolic Pathway Diagram page stayed blank because `diagram.js` and `app.js` held duplicate declarations (`EL`, `hints`, a `viewFor` branch, `state.tint`) left by a merge (#118).
 
 ### Added
