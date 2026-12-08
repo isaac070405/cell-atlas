@@ -104,9 +104,10 @@ $('vp-compare').addEventListener('click', e => {
 });
 // Card and compare chips that point inside this site change state instead of reloading
 document.addEventListener('click', e => {
-  const a = e.target.closest('a[data-pdb], a[data-cell], a[data-anat], a[data-tissue], a[data-org], a[data-sys], a[data-atom]');
+  const a = e.target.closest('a[data-pdb], a[data-cell], a[data-anat], a[data-tissue], a[data-org], a[data-sys], a[data-atom], a[data-view-go]');
   if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
   e.preventDefault();
+  if (a.dataset.viewGo) return setState({ level: 'cell', view: a.dataset.viewGo });
   if (a.dataset.anat) return setState({ level: 'organ', anat: a.dataset.anat });
   if (a.dataset.org) return setState({ level: 'organelle', anat: a.dataset.org, selection: null });
   if (a.dataset.atom) return setState({ level: 'atom', anat: a.dataset.atom, selection: null });
@@ -312,6 +313,7 @@ function render(s) {
   const B = lv.module === 'B';
   const P = T || O || M;  // schematic part models
   const compare = A && s.view === 'compare';
+  const nutrient = A && s.view === 'nutrient';   // the Nutrient fate page embedded in the viewport
 
   // Cell kind sets the colour of the Cell band: animal red, plant green, bacterial purple
   if (cell && lv.id === 'cell') document.documentElement.dataset.kind = cell.kind ?? 'animal'; else delete document.documentElement.dataset.kind;
@@ -320,14 +322,14 @@ function render(s) {
   $('ro-view').innerHTML = P ? (tissueOf(s) ? html(tissueOf(s).name) : html('hud.nothing')) : C ? (partsFor(s.level).find(p => p.id === s.anat) ? html(partsFor(s.level).find(p => p.id === s.anat).name) : html('hud.anatomy')) : !A && pdb ? `PDB ${esc(pdb.id)}` : compare ? html('view.compare') : cell && A ? html(cell.name) : html('hud.nothing');
 
   // Viewport: queue or comparison for module A, queue for module B
-  $('vp-title').innerHTML = html(compare ? (s.cmp === 'bcl2' ? 'compare.bcl2.title' : 'compare.title') : A ? 'moduleA.title' : C ? 'moduleC.title' : T ? 'moduleT.title' : O ? 'moduleO.title' : M ? 'moduleM.title' : 'moduleB.title');
+  $('vp-title').innerHTML = html(nutrient ? 'nutrient.title' : compare ? (s.cmp === 'bcl2' ? 'compare.bcl2.title' : 'compare.title') : A ? 'moduleA.title' : C ? 'moduleC.title' : T ? 'moduleT.title' : O ? 'moduleO.title' : M ? 'moduleM.title' : 'moduleB.title');
   $('vp-switch').hidden = !A;
-  $('vp-switch').querySelectorAll('button').forEach(b => b.setAttribute('aria-checked', b.dataset.view === (compare ? 'compare' : 'cells')));
+  $('vp-switch').querySelectorAll('button').forEach(b => b.setAttribute('aria-checked', b.dataset.view === (nutrient ? 'nutrient' : compare ? 'compare' : 'cells')));
   const points = B && pdb ? tours.structures[pdb.id]?.points ?? [] : [];
   const point = points.find(p => p.id === s.tour);
   const showMol = B && !!pdb;
-  $('vp-empty').hidden = compare || showMol || C;
-  $('onboard-try').hidden = !(A && !s.cell && !compare);
+  $('vp-empty').hidden = compare || nutrient || showMol || C;
+  $('onboard-try').hidden = !(A && !s.cell && !compare && !nutrient);
   document.body.classList.toggle('level-c', C);
   const fr = $('vp-anatomy');
   fr.hidden = !C;
@@ -338,21 +340,24 @@ function render(s) {
   $('vp-mol').hidden = !showMol;
   const sm = modelOf(s, cell);
   // Tissue level with no tissue picked: hide the three empty panels
-  document.body.classList.toggle('bare', P && !sm);
+  document.body.classList.toggle('bare', (P && !sm) || nutrient);
   $('tissue-note').innerHTML = html(O ? 'organelle.note' : M ? 'atom.note' : 'tissue.note');
   $('vp-tissue').hidden = !sm;
   renderDirections(sm);
   renderTissueTools(T && !!sm);
   if (sm) syncTissue(sm, s.selection);
-  $('vp-queue').hidden = compare;
-  const showLegend = A && !(compare && s.cmp === 'bcl2');   // the cell colours mean nothing in the Bcl-2 table
+  $('vp-queue').hidden = compare || nutrient;
+  const showLegend = A && !nutrient && !(compare && s.cmp === 'bcl2');   // the cell colours mean nothing in the Bcl-2 table
   $('kind-legend').hidden = !showLegend;
   if (showLegend) $('kind-legend').innerHTML = kindLegend();
   $('vp-compare').hidden = !compare;
-  const show3d = A && !compare && !cell?.schematic && !!cell?.fractions?.length;
+  const nf = $('vp-nutrient');
+  nf.hidden = !nutrient;
+  if (nutrient && !nf.getAttribute('src')) nf.src = 'nutrient-fate/index.html';
+  const show3d = A && !compare && !nutrient && !cell?.schematic && !!cell?.fractions?.length;
   $('vp-cell').hidden = !show3d;
   if (show3d) sync3d(cell, s.selection);
-  document.querySelector('.schematic').hidden = compare || showMol || C || P || !!sm;
+  document.querySelector('.schematic').hidden = compare || nutrient || showMol || C || P || !!sm;
   if (showMol) {
     $('tour-bar').innerHTML = [{ id: '', label: { en: text('tour.whole') } }, ...points].map(p =>
       `<li><button data-tour="${esc(p.id)}" aria-pressed="${(p.id || null) === (s.tour || null) || (!p.id && !point)}">${p.id ? html(p.label) : html('tour.whole')}</button></li>`).join('');
@@ -407,6 +412,7 @@ function render(s) {
 function linkChip(k) {
   const i = k.indexOf(':');
   const p = k.slice(0, i), id = k.slice(i + 1);
+  if (p === 'nut') return `<a class="chip" href="?view=nutrient" data-view-go="nutrient">${esc(k)}</a>`;
   if (p === 'pdb') return `<a class="chip" href="?pdb=${encodeURIComponent(id)}" data-pdb="${esc(id)}">${esc(k)}</a>`;
   if (p === 'cell') return `<a class="chip" href="?cell=${encodeURIComponent(id)}" data-cell="${esc(id)}">${esc(k)}</a>`;
   if (p === 'tis') {   // tissue models in the Tissue level; an alias points at one part of a tissue

@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Nutrient fate · Cell Atlas</title>
 <meta name="description" content="Intestinal absorption of macro- and micronutrients: a villus map that zooms into the microvilli, one enterocyte per nutrient pair, gut hormone signalling and the downstream fate of each nutrient in the body.">
+<script>if(window.self!==window.top)document.documentElement.classList.add("embedded")</script>
 </head>
 <body>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
@@ -80,10 +81,12 @@ code{font-family:var(--f-mono);font-size:.82em}
 .refs ol{padding-left:1.3em;margin:0}.refs li{margin-bottom:6px}
 .refs a,.card a,.note a{color:var(--accent)}
 svg text{font-family:var(--f-body)}
+html.embedded .backlink,html.embedded h1,html.embedded .sub{display:none}
+html.embedded body{padding-top:8px}
 </style>
 
 <div class="wrap">
-  <p class="note" style="margin:0 0 10px"><a href="../">&larr; Cell Atlas</a></p>
+  <p class="note backlink" style="margin:0 0 10px"><a href="../">&larr; Cell Atlas</a></p>
   <h1>Intestinal absorption and signal regulation</h1>
   <p class="sub">Each enterocyte shows two nutrients: the apical entry route, the basolateral exit route and where the nutrient goes next, capillary or lacteal. Signal regulation follows the gut hormones that this absorption triggers.</p>
   <div class="tabs" role="tablist" id="tabs"></div>

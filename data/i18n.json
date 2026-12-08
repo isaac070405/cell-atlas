@@ -253,6 +253,14 @@
       "en": "Compare",
       "zh-Hant": "並排比較"
     },
+    "view.nutrient": {
+      "en": "Nutrient fate",
+      "zh-Hant": "營養素去向"
+    },
+    "nutrient.title": {
+      "en": "Nutrient absorption and fate",
+      "zh-Hant": "營養素的吸收與去向"
+    },
     "compare.title": {
       "en": "Six cell types side by side",
       "zh-Hant": "六類細胞並排比較"

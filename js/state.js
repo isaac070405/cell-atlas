@@ -48,6 +48,7 @@ export function readUrl() {
   if (q.get('tour')) patch.tour = q.get('tour');
   if (LEVELS.some(l => l.id === q.get('level'))) patch.level = q.get('level');
   if (q.get('view') === 'compare') patch.view = 'compare';
+  if (q.get('view') === 'nutrient') patch.view = 'nutrient';
   if (q.get('cmp') === 'bcl2') patch.cmp = 'bcl2';
   if (q.get('part')) patch.anat = q.get('part');
   if (q.get('org') && q.get('level') !== 'organelle') patch.selection = q.get('org');
@@ -71,6 +72,7 @@ function writeUrl() {
     if (state.cmp === 'bcl2') q.set('cmp', 'bcl2');
     else if (state.muscle !== MUSCLES[0]) q.set('muscle', state.muscle);
   }
+  if (state.view === 'nutrient' && levelInfo().module === 'A') q.set('view', 'nutrient');
   const s = q.toString();
   history.replaceState(null, '', s ? `?${s}` : location.pathname);
 }

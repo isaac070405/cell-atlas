@@ -33,7 +33,7 @@
     },
     "nut": {
       "label": "Cell Atlas · Nutrient fate",
-      "url": "./nutrient-fate/",
+      "url": "./?view=nutrient",
       "deepLink": true
     },
     "org": {
