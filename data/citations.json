@@ -1634,13 +1634,13 @@
         "en": "GLUT5 mRNA was highest in the upper small intestine of rats. Expression also varied with circadian rhythm, development and diabetes.",
         "zh-Hant": "大鼠GLUT5 mRNA在上段小腸表達最高，並隨晝夜節律、發育及糖尿病而變化。"
       },
-      "species": "Rat (mRNA also studied in rabbit)",
+      "species": "Rat (male and female Wistar); rabbit for tissue distribution",
       "cellType": "Small intestinal mucosa (not enterocyte-specific)",
-      "method": "Not stated in retrieved text",
+      "method": "Northern blots of intestinal mucosa RNA; Western blot of brush-border membranes for GLUT5 protein; streptozotocin diabetes model",
       "year": 1995,
       "url": "https://doi.org/10.1042/bj3090271",
-      "status": "pending",
-      "note": "Abstract read (PMC1135830, 2026-12-08): GLUT5 mRNA higher in duodenum and proximal jejunum, circadian rhythm, perinatal development, 80% rise in streptozotocin diabetes. Full text not available. Keep pending until the full text is read."
+      "status": "verified",
+      "note": "Full text read (PDF supplied by the user, 2026-12-08). Abstract claims match the Results. Tissue is whole intestinal mucosa, not enterocyte-specific."
     },
     "le-gall-2007": {
       "source": "Le Gall et al. (2007) Journal of Cellular Physiology",
@@ -1648,13 +1648,13 @@
         "en": "Apical and basolateral fructose both increased GLUT5 expression. Basolateral sugar stimulated GLUT2 expression in cultured enterocytes.",
         "zh-Hant": "頂端及基底外側果糖均可提高GLUT5表達，基底外側糖則刺激培養腸上皮細胞中GLUT2的表達。"
       },
-      "species": "Mouse (wild-type and GLUT2-null); human Caco2/TC7 cells",
+      "species": "Mouse (wild-type and GLUT2-null) jejunum; human Caco-2/TC7 cells",
       "cellType": "Cultured enterocytes",
-      "method": "GLUT2-null mice and cultured Caco2/TC7 enterocytes",
+      "method": "Dietary sugar feeding in wild-type and GLUT2-null mice (RT-PCR); Caco-2/TC7 cells on solid or porous support with hGLUT5, hGLUT2 and hSI promoter-luciferase reporters, sugar added apically or basolaterally",
       "year": 2007,
       "url": "https://doi.org/10.1002/jcp.21245",
-      "status": "pending",
-      "note": "Abstract read (2026-12-08): apical and basolateral fructose raise GLUT5; basolateral sugar raises GLUT2 in cultured enterocytes. Full text not available. Keep pending until the full text is read."
+      "status": "verified",
+      "note": "Full text read (PDF supplied by the user, 2026-12-08). Fructose raised hGLUT5 promoter activity about twofold on solid or porous support. The hGLUT2 promoter responded to basolateral glucose only; strict apical sugar did not activate it."
     },
     "paulussen-2023": {
       "source": "Paulussen et al. (2023) Frontiers in Cell and Developmental Biology",
@@ -1684,19 +1684,19 @@
       "status": "verified",
       "note": "Full text read (2026-12-08). Reproduces the main figures of Afshar et al. (2021) without changing equations or parameters. It does not add new measurements."
     },
-    "joim-2023-duodenal-glut5": {
-      "source": "Journal of Internal Medicine (2023) Association between higher duodenal levels of the fructose carrier GLUT-5 and nonalcoholic fatty liver disease and liver fibrosis",
+    "de-vito-2024": {
+      "source": "De Vito et al. (2024) Journal of Internal Medicine 295:171–180",
       "detail": {
-        "en": "Duodenal GLUT2 protein did not differ between people with and without NAFLD (31 biopsies). Duodenal GLUT5 protein was higher in NAFLD.",
-        "zh-Hant": "有及沒有NAFLD的受試者之間，十二指腸GLUT2蛋白沒有差異（31份活檢）；NAFLD患者的十二指腸GLUT5蛋白則較高。"
+        "en": "Duodenal GLUT5 protein was 1.32-fold higher in people with ultrasound-defined NAFLD than without (31 subjects). Duodenal GLUT2 protein did not differ, which contrasts with reports of GLUT2 translocation to the apical membrane in obesity and type 2 diabetes.",
+        "zh-Hant": "有超聲波診斷NAFLD者的十二指腸GLUT5蛋白比沒有NAFLD者高1.32倍（31名受試者）；十二指腸GLUT2蛋白則沒有差異，與肥胖及2型糖尿病中GLUT2轉移至頂膜的報告相左。"
       },
       "species": "Human",
       "cellType": "Duodenal mucosa",
-      "method": "GLUT5 and GLUT2 protein levels on duodenal mucosa biopsies from 31 people grouped by ultrasound-defined NAFLD",
+      "method": "Western blot of duodenal mucosa biopsy lysates (second part of duodenum) from 31 subjects, 16 male, mean age 45 years, mean BMI 30.3; NAFLD defined by ultrasonography",
       "url": "https://doi.org/10.1111/joim.13729",
-      "status": "pending",
-      "note": "Abstract read (2026-12-08). Earlier entry said GLUT2 'contrasts with translocation reports'; the abstract gives GLUT5 as the finding and says only that raised GLUT5 and GLUT2 abundance was reported in obesity and type 2 diabetes. Full text restricted. Keep pending until the full text is read.",
-      "year": 2023
+      "status": "verified",
+      "note": "Full text read (PDF supplied by the user, 2026-12-08). Published online 2023, in print 2024 (volume 295). Small cross-sectional sample; GLUT2 shows no difference, not proven absence of one.",
+      "year": 2024
     }
   }
 }
