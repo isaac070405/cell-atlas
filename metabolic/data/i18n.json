@@ -117,6 +117,14 @@
    "en": "Inner membrane",
    "zh-Hant": "內膜"
   },
+  "diagram.tint": {
+   "en": "Show subunits",
+   "zh-Hant": "顯示亞基"
+  },
+  "diagram.tintoff": {
+   "en": "Show redox centres",
+   "zh-Hant": "顯示氧化還原中心"
+  },
   "diagram.electron": {
    "en": "Electron",
    "zh-Hant": "電子"

@@ -26,7 +26,7 @@ export const setShapes = o => { SHAPES = o ?? {}; };
 export const setCentres = o => { CENTRES = o ?? null; };
 const art = n => SHAPES[n.shape];
 const shape = n => art(n)
-  ? `<g transform="translate(${n.ox} ${n.oy})"><image class="dg-art" href="${esc(art(n).img.src)}" x="${art(n).img.x}" y="${art(n).img.y}" width="${art(n).img.w}" height="${art(n).img.h}"/><path class="dg-outline" fill-rule="evenodd" d="${art(n).d}"/></g>`
+  ? `<g transform="translate(${n.ox} ${n.oy})"><image class="dg-art" href="${esc(art(n).img.src)}" x="${art(n).img.x}" y="${art(n).img.y}" width="${art(n).img.w}" height="${art(n).img.h}"/>${art(n).sub ? `<image class="dg-art dg-art-sub" href="${esc(art(n).sub.src)}" x="${art(n).img.x}" y="${art(n).img.y}" width="${art(n).img.w}" height="${art(n).img.h}"/>` : ''}<path class="dg-outline" fill-rule="evenodd" d="${art(n).d}"/></g>`
   : n.kind === 'carrier'
   ? `<ellipse cx="${n.x}" cy="${n.y}" rx="${n.rx}" ry="${n.ry}" fill="${n.color}"/>`
   : `<rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="${n.kind === 'region' ? 16 : 10}" fill="${n.color}"${n.kind === 'region' ? ' fill-opacity="0.16" stroke-opacity="0.7"' : ''}/>`;
@@ -62,11 +62,15 @@ const meanOf = atoms => [atoms.reduce((s, a) => s + a.u, 0) / atoms.length, atom
 const spanOf = atoms => ({ u0: Math.min(...atoms.map(a => a.u)), u1: Math.max(...atoms.map(a => a.u)), v0: Math.min(...atoms.map(a => a.v)), v1: Math.max(...atoms.map(a => a.v)) });
 
 // The view box of the whole diagram, or of the zoom view of one complex or carrier, in the coordinates of the diagram
-export function viewFor(dg, zoomId) {
+export function viewFor(dg, zoomId, tint = false) {
   const [W, H] = dg.viewBox, whole = [0, -PAD, W, H + PAD * 2];
   const z = zoomId && dg.nodes.find(n => n.id === zoomId);
   if (!z || !CENTRES) return whole;
   let box;
+  if (tint && z.tint && art(z)) {   // the whole complex, to show its subunits
+    const a = art(z), y0 = a.v[0] - 46, y1 = a.v[1] + 12, h = y1 - y0, w = Math.max(a.u[1] - a.u[0] + 50, h * ZOOM_ASPECT);   // room above the arm for two rows of labels
+    return [z.ox + (a.u[0] + a.u[1]) / 2 - w / 2, z.oy + y0, w, h].map(x => +x.toFixed(1));
+  }
   if (z.kind === 'carrier' && z.forms) {   // the redox forms side by side
     const w = z.forms.length * 22 + 12, h = w / ZOOM_ASPECT;
     return [z.x - w / 2, z.y - h / 2, w, h].map(x => +x.toFixed(1));
@@ -177,12 +181,29 @@ function detailLayer(dg, z, selected, active) {
   const hintX = (view[0] - tx + fs * 0.8).toFixed(1);
   const hints = `<text class="dg-zhint" x="${hintX}" y="${(view[1] - ty + fs * 1.9).toFixed(1)}" style="font-size:${(fs * 0.9).toFixed(2)}px">▲ ${esc(text('diagram.ims'))}</text><text class="dg-zhint" x="${hintX}" y="${(view[1] + view[3] - ty - fs * 0.9).toFixed(1)}" style="font-size:${(fs * 0.9).toFixed(2)}px">▼ ${esc(text('diagram.matrix'))}</text>`
     + (carrier || !(view[1] - ty < half && view[1] + view[3] - ty > -half) ? '' : `<text class="dg-zhint" x="${(view[0] + view[2] - tx - fs * 0.8).toFixed(1)}" y="${(half - 1.2).toFixed(1)}" text-anchor="end" style="font-size:${(fs * 0.9).toFixed(2)}px">${esc(text('diagram.membrane'))}</text>`);
-  return { mk, svg: `<g class="dg-detail${active ? ' is-active' : ''}" data-detail="${esc(cid)}" transform="translate(${tx} ${ty})" style="--fs:${fs}px"><defs>${mk}</defs>${band}${faint}${edges}${body}${hints}<circle class="dg-edot" r="${(fs * 0.55).toFixed(2)}" cx="0" cy="0"/></g>` };
+  // subunit labels of the tinted view: the membrane subunits above the arm with a tick down to them, the modules on the hydrophilic arm
+  let sublabels = '';
+  if (z.tint && art(z)?.sub) {
+    const tv = viewFor(dg, cid, true), tf = tv[3] / 48, a = art(z), top = a.v[0] - 7;
+    for (const pt of z.tint.parts) {
+      const c = art(z).sub.parts.find(q => q.id === pt.id);
+      if (!c) continue;
+      const lines2 = [lines(pt.label).join(' / '), lines(pt.sub).join(' / ')].filter(Boolean);
+      if (pt.at === 'top') {
+        const y = top - (pt.row ?? 0) * tf * 2.9;
+        sublabels += `<line class="dg-subtick" x1="${c.u}" y1="${(y + tf * 0.6).toFixed(1)}" x2="${c.u}" y2="${(c.v - 4).toFixed(1)}"/><text class="dg-sublab" text-anchor="middle" style="font-size:${tf.toFixed(2)}px;fill:${c.color}">${lines2.map((t, i) => `<tspan x="${c.u}" y="${(y - (lines2.length - 1 - i) * tf * 1.2).toFixed(1)}"${i ? ` class="dg-dsub" style="font-size:${(tf * 0.82).toFixed(2)}px;opacity:1"` : ''}>${esc(t)}</tspan>`).join('')}</text>`;
+      } else {
+        sublabels += `<text class="dg-sublab" text-anchor="middle" style="font-size:${tf.toFixed(2)}px;fill:#fff">${lines2.map((t, i) => `<tspan x="${c.u}" y="${(c.v - (lines2.length - 1) * tf * 0.6 + i * tf * 1.2 + tf * 0.35).toFixed(1)}"${i ? ` class="dg-dsub" style="font-size:${(tf * 0.82).toFixed(2)}px;opacity:1"` : ''}>${esc(t)}</tspan>`).join('')}</text>`;
+      }
+    }
+    sublabels = `<g class="dg-sublabels">${sublabels}</g>`;
+  }
+  return { mk, svg: `<g class="dg-detail${active ? ' is-active' : ''}" data-detail="${esc(cid)}" transform="translate(${tx} ${ty})" style="--fs:${fs}px"><defs>${mk}</defs>${band}${faint}${edges}${body}${hints}${sublabels}<circle class="dg-edot" r="${(fs * 0.55).toFixed(2)}" cx="0" cy="0"/></g>` };
 }
 
-export function drawDiagram(dg, selected, zoom = null) {
+export function drawDiagram(dg, selected, zoom = null, tint = false) {
   const [W, H] = dg.viewBox;
-  const view = viewFor(dg, zoom);
+  const view = viewFor(dg, zoom, tint);
   const bands = dg.bands.map(b => `<rect class="dg-band dg-band-${b.id}" x="0" y="${b.y}" width="${W}" height="${b.h}"/>`).join('');
   const edges = dg.edges.map(e => `<polyline class="dg-edge dg-${e.type}" points="${e.pts.map(p => p.join(',')).join(' ')}" marker-end="url(#dg-arrow-${e.type})"/>`).join('');
   const labels = dg.labels.map(l => label(l.text, l.x, l.y, 'dg-label', l.anchor)).join('');
@@ -206,17 +227,18 @@ export function drawDiagram(dg, selected, zoom = null) {
   }
   const hasZoom = layers !== '';
   const kids = dg.nodes.filter(n => n.parent);
-  return `${hasZoom ? `<div class="dg-zoombar" id="dg-zoombar"><button class="chip" id="dg-zoomout" hidden></button><button class="chip" id="dg-play" hidden></button><span class="dg-status" id="dg-status" role="status" aria-live="polite"></span></div>` : ''}<svg class="dg-svg${zoom && hasZoom ? ' is-zoom' : ''}" data-zoom="${zoom && hasZoom ? esc(zoom) : ''}" viewBox="${view.join(' ')}" style="--ar:${aspectOf(view).toFixed(4)}" role="group" aria-label="${esc(text('diagram.label'))}: ${esc(text(dg.name))}">
+  return `${hasZoom ? `<div class="dg-zoombar" id="dg-zoombar"><button class="chip" id="dg-zoomout" hidden></button><button class="chip" id="dg-tint" hidden aria-pressed="false"></button><button class="chip" id="dg-play" hidden></button><span class="dg-status" id="dg-status" role="status" aria-live="polite"></span></div>` : ''}<svg class="dg-svg${zoom && hasZoom ? ' is-zoom' : ''}${tint && zoom && hasZoom ? ' is-tint' : ''}" data-zoom="${zoom && hasZoom ? esc(zoom) : ''}" viewBox="${view.join(' ')}" style="--ar:${aspectOf(view).toFixed(4)}" role="group" aria-label="${esc(text('diagram.label'))}: ${esc(text(dg.name))}">
     <defs>${[...new Set(dg.edges.map(e => e.type))].map(marker).join('')}${gradients()}</defs>${bands}${labels}${edges}${nodes}${layers}</svg>
     <ul class="dg-legend">${(dg.legend ?? []).map(l => `<li><span class="dg-key dg-key-${esc(l.type)}"></span>${html(l.label)}</li>`).join('')}</ul>${kids.length ? '' : ''}`;
 }
 
 // Moves the view box of a drawn diagram to the one for `zoomId` (null for the whole diagram), easing from where it is now
 let anim = 0;
-export function glideTo(svg, dg, zoomId, instant = false) {
-  const to = viewFor(dg, zoomId), from = (svg.getAttribute('viewBox') || to.join(' ')).split(/\s+/).map(Number);
+export function glideTo(svg, dg, zoomId, instant = false, tint = false) {
+  const to = viewFor(dg, zoomId, tint), from = (svg.getAttribute('viewBox') || to.join(' ')).split(/\s+/).map(Number);
   svg.dataset.zoom = zoomId ?? '';
   svg.classList.toggle('is-zoom', !!zoomId);
+  svg.classList.toggle('is-tint', !!zoomId && tint);
   svg.querySelectorAll('.dg-detail').forEach(g => g.classList.toggle('is-active', g.dataset.detail === zoomId));
   cancelAnimationFrame(anim);
   const set = v => { svg.setAttribute('viewBox', v.map(x => +x.toFixed(2)).join(' ')); svg.style.setProperty('--ar', (v[2] / v[3]).toFixed(4)); };
