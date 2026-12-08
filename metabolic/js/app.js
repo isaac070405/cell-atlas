@@ -123,7 +123,9 @@ function render() {
   const kids = new Map();
   dg.nodes.filter(n => n.parent).forEach(n => kids.set(n.parent, [...(kids.get(n.parent) ?? []), n]));
   const item = (n, child) => `<li${child ? ' class="part-child"' : ''}><button data-id="${esc(n.id)}" aria-pressed="${n.id === state.sel}"><span>${html(n.name)}</span></button></li>`;
-  $('chart-body').innerHTML = `<ul class="queue parts">${dg.nodes.filter(n => !n.parent).map(n => item(n) + (kids.get(n.id) ?? []).map(k => item(k, true)).join('')).join('')}</ul>`;
+  // zoomed in: only the zoomed complex and its own parts; otherwise every top-level part with its children under it
+  const shown = state.zoom && dg.nodes.some(n => n.id === state.zoom) ? dg.nodes.filter(n => n.id === state.zoom) : dg.nodes.filter(n => !n.parent);
+  $('chart-body').innerHTML = `<ul class="queue parts">${shown.map(n => item(n) + (kids.get(n.id) ?? []).map(k => item(k, true)).join('')).join('')}</ul>`;
   renderInfo(dg, state.sel);
 }
 
