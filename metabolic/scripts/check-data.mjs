@@ -2,9 +2,9 @@
 // 1. Every cited source exists in data/citations.json and none is pending.
 // 2. Node ids are unique, groups exist, link keys use a known prefix and diag: links name a diagram.
 // 3. Edge points stay inside the viewBox, and every interface string used by the page exists in en and zh-Hant.
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 const read = p => JSON.parse(readFileSync(new URL(`../data/${p}`, import.meta.url)));
-const { diagrams, groups } = read('diagrams.json'), { citations } = read('citations.json'), { strings } = read('i18n.json');
+const { diagrams, groups } = read('diagrams.json'), { citations } = read('citations.json'), { strings } = read('i18n.json'), { shapes } = read('shapes.json');
 let fail = 0;
 const bad = m => { fail++; console.log('FAIL', m); };
 
@@ -32,6 +32,13 @@ for (const d of diagrams) {
       if (!PREFIXES.includes(p)) bad(`${d.id} ${n.id}: link ${l}`);
       if (p === 'diag' && !ids.has(rest)) bad(`${d.id} ${n.id}: link ${l} names no diagram`);
     }
+  }
+  for (const n of d.nodes.filter(n => n.shape)) {
+    const sh = shapes[n.shape];
+    if (!sh) { bad(`${d.id} ${n.id}: shape ${n.shape} is not in shapes.json`); continue; }
+    if (!existsSync(new URL(`../${sh.img.src}`, import.meta.url))) bad(`${d.id} ${n.id}: picture ${sh.img.src} is missing`);
+    const [x0, x1, y0, y1] = [n.ox + sh.u[0], n.ox + sh.u[1], n.oy + sh.v[0], n.oy + sh.v[1]];
+    if (x0 < 0 || y0 < 0 || x1 > d.viewBox[0] || y1 > d.viewBox[1]) bad(`${d.id} ${n.id}: picture leaves the viewBox`);
   }
   for (const e of d.edges) for (const [x, y] of e.pts) if (x < 0 || y < 0 || x > d.viewBox[0] || y > d.viewBox[1]) bad(`${d.id}: edge point ${x},${y} outside the viewBox`);
   for (const l of d.labels) bi(l.text, `${d.id} label`);

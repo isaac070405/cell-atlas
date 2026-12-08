@@ -304,6 +304,10 @@ body.bare .panels { display: none; }
 .dg-sub { font: 10px var(--font-label); fill: #fff; opacity: 0.92; pointer-events: none; }
 .dg-node { cursor: pointer; }
 .dg-node:hover rect, .dg-node:hover ellipse { stroke: var(--ink); stroke-width: 2; }
+.dg-outline { fill: transparent; stroke: none; stroke-linejoin: round; }
+.dg-art { pointer-events: none; }
+.dg-node:hover .dg-outline { stroke: var(--ink); stroke-width: 2; }
+.dg-node:focus-visible .dg-outline, .dg-node[aria-pressed="true"] .dg-outline { stroke: var(--select); stroke-width: 4; }
 .dg-node:focus-visible { outline: none; }
 .dg-node:focus-visible rect, .dg-node:focus-visible ellipse, .dg-node[aria-pressed="true"] rect, .dg-node[aria-pressed="true"] ellipse { stroke: var(--select); stroke-width: 4; }
 .dg-edge { fill: none; stroke-width: 2; pointer-events: none; }

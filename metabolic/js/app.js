@@ -1,6 +1,6 @@
 // Pathway Diagrams: one page that draws the diagrams in data/diagrams.json and shows a card and sources for the selected part.
 import { loadStrings, setLang, getLang, applyStatic, html, text, esc } from './i18n.js';
-import { drawDiagram } from './diagram.js';
+import { drawDiagram, setShapes } from './diagram.js';
 
 // Structures and cells open in the Cell Atlas, which holds the 3D models and the Mol* viewer
 const ATLAS = '../';
@@ -17,6 +17,8 @@ try {
   const [d, c] = await Promise.all([load('data/diagrams.json'), load('data/citations.json')]);
   diagrams = d; citations = c.citations;
 } catch (err) { bootFailed(err); throw err; }
+// The complex pictures are optional: without them the chain falls back to coloured boxes
+try { setShapes((await load('data/shapes.json')).shapes); } catch (err) { console.warn('Complex pictures unavailable', err); }
 try { setLang(await loadStrings()); } catch (err) { bootFailed(err); throw err; }
 
 // Theme: follows the system until the person picks one
