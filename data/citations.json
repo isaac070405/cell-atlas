@@ -1599,6 +1599,103 @@
       "url": "https://doi.org/10.1152/ajpcell.00041.2003",
       "status": "verified",
       "note": "Only the title was read, so the extent of the finding is unknown. Authors not captured."
+    },
+    "chaudhry-2012": {
+      "source": "Chaudhry et al. (2012) Journal of Gastrointestinal Surgery",
+      "detail": {
+        "en": "Proposes rapid posttranslational recruitment of GLUT2 to the apical membrane when luminal glucose exceeds about 50 mM.",
+        "zh-Hant": "提出當腸腔葡萄糖濃度超過約50 mM時，GLUT2會經轉譯後機制快速募集至頂膜。"
+      },
+      "species": "Not stated in retrieved abstract",
+      "cellType": "Enterocytes",
+      "method": "Not stated; hypothesis paper",
+      "year": 2012,
+      "url": "https://doi.org/10.1007/s11605-011-1752-y",
+      "status": "pending",
+      "note": "Abstract or excerpt only. Read the full text before setting verified."
+    },
+    "tarpey-1995": {
+      "source": "Tarpey et al. (1995) Biochemical Journal",
+      "detail": {
+        "en": "Reports the cellular location of SGLT1 in ovine enterocytes and parotid acinar cells. Parotid acinar SGLT1 was reported on basolateral membranes.",
+        "zh-Hant": "報告綿羊腸上皮細胞及腮腺腺泡細胞中SGLT1的細胞定位，腮腺腺泡的SGLT1報告位於基底外側膜。"
+      },
+      "species": "Sheep (ovine)",
+      "cellType": "Enterocytes; parotid acinar cells",
+      "method": "Not stated in retrieved text",
+      "year": 1995,
+      "url": "https://doi.org/10.1042/bj3120293",
+      "status": "pending",
+      "note": "Abstract or excerpt only. Read the full text before setting verified."
+    },
+    "castello-1995": {
+      "source": "Castelló et al. (1995) Biochemical Journal",
+      "detail": {
+        "en": "GLUT5 mRNA was highest in the upper small intestine of rats. Expression also varied with circadian rhythm, development and diabetes.",
+        "zh-Hant": "大鼠GLUT5 mRNA在上段小腸表達最高，並隨晝夜節律、發育及糖尿病而變化。"
+      },
+      "species": "Rat",
+      "cellType": "Small intestinal mucosa (not enterocyte-specific)",
+      "method": "Not stated in retrieved text",
+      "year": 1995,
+      "url": "https://doi.org/10.1042/bj3090271",
+      "status": "pending",
+      "note": "Abstract or excerpt only. Read the full text before setting verified."
+    },
+    "le-gall-2007": {
+      "source": "Le Gall et al. (2007) Journal of Cellular Physiology",
+      "detail": {
+        "en": "Apical and basolateral fructose both increased GLUT5 expression. Basolateral sugar stimulated GLUT2 expression in cultured enterocytes.",
+        "zh-Hant": "頂端及基底外側果糖均可提高GLUT5表達，基底外側糖則刺激培養腸上皮細胞中GLUT2的表達。"
+      },
+      "species": "Not stated in retrieved abstract",
+      "cellType": "Cultured enterocytes",
+      "method": "Cell culture",
+      "year": 2007,
+      "url": "https://doi.org/10.1002/jcp.21245",
+      "status": "pending",
+      "note": "Abstract or excerpt only. Read the full text before setting verified."
+    },
+    "paulussen-2023": {
+      "source": "Paulussen et al. (2023) Frontiers in Cell and Developmental Biology",
+      "detail": {
+        "en": "States that apical SGLT1 is the main glucose uptake route at low luminal glucose. Studies the β2-adrenergic receptor as an apical sugar sensor.",
+        "zh-Hant": "指出在低腸腔葡萄糖濃度下，頂端SGLT1是主要葡萄糖攝取途徑，並研究β2腎上腺素受體作為頂端糖感受器的作用。"
+      },
+      "species": "Not stated in retrieved text",
+      "cellType": "Enterocytes",
+      "method": "Not stated in retrieved text",
+      "year": 2023,
+      "url": "https://doi.org/10.3389/fcell.2022.1041930",
+      "status": "pending",
+      "note": "Abstract or excerpt only. Read the full text before setting verified."
+    },
+    "joim-2024-duodenal": {
+      "source": "Journal of Internal Medicine (duodenal GLUT-2 and metabolic disease)",
+      "detail": {
+        "en": "Duodenal GLUT2 protein was not related to NAFLD or other metabolic disturbances. This contrasts with reports of GLUT2 translocation in obesity and type 2 diabetes.",
+        "zh-Hant": "十二指腸GLUT2蛋白與NAFLD或其他代謝紊亂無關，與肥胖及2型糖尿病中GLUT2轉移的報告相左。"
+      },
+      "species": "Human",
+      "cellType": "Duodenal mucosa",
+      "method": "Not stated in retrieved text",
+      "url": "https://doi.org/10.1111/joim.13729",
+      "status": "pending",
+      "note": "Abstract or excerpt only. Read the full text before setting verified. Year not retrieved."
+    },
+    "physiome-2023": {
+      "source": "Physiome (2023) Reproducibility study of glucose uptake by SGLT1 and GLUT2 in the enterocyte",
+      "detail": {
+        "en": "Reproducibility study of the enterocyte glucose uptake model for SGLT1 and GLUT2.",
+        "zh-Hant": "SGLT1與GLUT2腸上皮細胞葡萄糖攝取模型的可重現性研究。"
+      },
+      "species": "Not applicable (computational model)",
+      "cellType": "Modelled enterocyte",
+      "method": "Computational modelling (reproduction)",
+      "year": 2023,
+      "url": "https://doi.org/10.36903/physiome.21708179",
+      "status": "pending",
+      "note": "Abstract or excerpt only. Read the full text before setting verified."
     }
   }
 }
