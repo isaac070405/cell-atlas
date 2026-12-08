@@ -13,10 +13,14 @@ The side view looks along the shorter lateral axis, so the long lateral axis run
 The outline is the contour of the C-alpha density projected on that plane (1 angstrom raster, Gaussian of sigma 4.5 angstrom, threshold
 0.45 of one atom's peak), simplified and rounded by two Chaikin passes.
 
-Needs numpy and Pillow. Run: python3 metabolic/scripts/build-complexes.py [path/to/opm]
+Needs numpy and Pillow. Run: python3 metabolic/scripts/build-complexes.py [path/to/opm] [--human-atps=path/to/8h9s.cif.gz]
+With --human-atps the ATP synthase picture is built from the C-alpha atoms of the human enzyme (PDB 8H9S, Lai et al. 2023) instead of 6ZPO: the bilayer
+centre is the middle of the c-ring, +z points from the F1 head to the c-ring (toward the intermembrane space) and the peripheral stalk lies on the right.
 With the folder of OPM files (https://opm-assets.storage.googleapis.com/pdb/5xtd.pdb) it also writes metabolic/img/cI-sub.png, complex I tinted by subunit group (core subunits only), and the group centres in shapes.json.
 """
+import gzip
 import json
+import re
 import sys
 from pathlib import Path
 import numpy as np
@@ -160,7 +164,6 @@ def groups_meta(groups):
 
 
 def shape(pts, color=(128, 128, 128), name=None, subunits=None, swap=False):
-def shape(pts, color=(128, 128, 128), name=None, subunits=None):
     xyz = np.array(pts, float).reshape(-1, 3)
     u, depth, z = side_frame(xyz, swap)(xyz)
     pad = 12
@@ -186,7 +189,6 @@ def shape(pts, color=(128, 128, 128), name=None, subunits=None):
         if subunits:
             chains, groups = subunits[:2]
             only = np.array(subunits[2]) if len(subunits) > 2 else np.ones(len(chains), bool)   # which atoms place the labels, for a complex with two copies of each subunit
-            chains, groups = subunits
             core = np.array([c != 'acc' for c in chains])   # the accessory subunits flank the core and hide it from the side, so only the core is drawn
             cols = np.array([groups[g][0] for g in chains])[core]
             simg, _ = sprite(u[core], z[core], depth[core], color, cols, frame=(u, z))
@@ -194,7 +196,6 @@ def shape(pts, color=(128, 128, 128), name=None, subunits=None):
             parts = []
             for gid, (_, label) in groups_meta(groups).items():
                 m = np.array([c == gid for c in chains]) & only
-                m = np.array([c == gid for c in chains])
                 if m.any() and gid != 'acc':
                     parts.append({'id': gid, 'color': '#%02X%02X%02X' % tuple(groups[gid][0]), 'u': round(float(np.median(u[m])), 1), 'v': round(float(-np.median(z[m])), 1)})
             out['sub'] = {'src': f'img/{name}-sub.png', 'parts': parts}
@@ -219,25 +220,90 @@ def ci_chains(opm):
     return out
 
 
+# Human ATP synthase (PDB 8H9S) subunit groups by entity name, with the colours of the chloroplast enzyme in build-thylakoid.py
+ATPS_GROUPS = {
+    'f1': ((232, 197, 71), 'F1 head'), 'rotor': ((232, 148, 74), 'central stalk'), 'stator': ((74, 144, 217), 'peripheral stalk'), 'a': ((217, 95, 168), 'subunit a'),
+    'cring': ((126, 200, 126), 'c-ring'), 'acc': ((150, 150, 158), 'accessory'),
+}
+
+
+def atps_group(desc):
+    d = desc.lower()
+    if 'subunit alpha' in d or 'subunit beta' in d:
+        return 'f1'
+    if 'subunit gamma' in d or 'subunit delta' in d or 'subunit epsilon' in d:
+        return 'rotor'
+    if 'subunit c1' in d:
+        return 'cring'
+    if d.strip() == 'atp synthase subunit a':
+        return 'a'
+    if 'subunit b1' in d or 'coupling factor 6' in d or 'subunit d,' in d or 'subunit o,' in d:
+        return 'stator'
+    return 'acc'   # IF1, e, f, g, A6L, 6.8PL
+
+
+def human_atps(path):
+    """C-alpha atoms of the human ATP synthase (mmCIF) in the membrane frame: (points, group of each atom)."""
+    lines = gzip.open(path, 'rt').read().splitlines()
+    ent = {}
+    for l in lines:
+        m = re.match(r"^(\d+)\s+polymer\s+\w+\s+(?:'([^']*)'|\"([^\"]*)\"|(\S+))", l)
+        if m:
+            ent[m.group(1)] = m.group(2) or m.group(3) or m.group(4)
+    cols = [l.split('.')[1].strip() for l in lines if l.startswith('_atom_site.')]
+    ix = {c: i for i, c in enumerate(cols)}
+    pts, grp = [], []
+    for l in lines:
+        if l.startswith('ATOM') and l.split()[ix['label_atom_id']] == 'CA':
+            f = l.split()
+            pts.append([float(f[ix['Cartn_x']]), float(f[ix['Cartn_y']]), float(f[ix['Cartn_z']])])
+            grp.append(atps_group(ent[f[ix['label_entity_id']]]))
+    p, g = np.array(pts), np.array(grp)
+    c = p[g == 'cring'].mean(0)
+    up = c - p[g == 'f1'].mean(0)
+    up /= np.linalg.norm(up)
+    e1 = np.cross(up, [1, 0, 0] if abs(up[0]) < 0.9 else [0, 1, 0])
+    e1 /= np.linalg.norm(e1)
+    q = (p - c) @ np.stack([e1, np.cross(up, e1), up]).T
+    q[:, 2] -= (q[g == 'cring', 2].min() + q[g == 'cring', 2].max()) / 2
+    s = q[g == 'stator'][:, :2].mean(0)
+    th = -np.arctan2(s[1], s[0])
+    q[:, :2] = q[:, :2] @ np.array([[np.cos(th), -np.sin(th)], [np.sin(th), np.cos(th)]]).T
+    u = side_frame(q)(q)[0]
+    if u[g == 'stator'].mean() < u[g == 'f1'].mean():   # the principal axis has no sign: turn the enzyme half a turn so that the stalk is on the right
+        q[:, :2] *= -1
+    return q, g
+
+
 def main():
     model = json.loads((ROOT / 'data' / 'membrane-model.json').read_text(encoding='utf-8'))
     (ROOT / 'metabolic' / 'img').mkdir(exist_ok=True)
     dg = json.loads((ROOT / 'metabolic' / 'data' / 'diagrams.json').read_text(encoding='utf-8'))['diagrams'][0]
     hexes = {n['id']: n['color'] for n in dg['nodes'] if 'color' in n}
     out = {'_note': 'Side-view silhouettes (angstrom, origin at the bilayer centre, y down) of the C-alpha clouds in data/membrane-model.json. Built by metabolic/scripts/build-complexes.py.', 'shapes': {}}
+    args = [a for a in sys.argv[1:] if not a.startswith('--')]
+    opm = args[0] if args else None
+    atps = next((a.split('=', 1)[1] for a in sys.argv[1:] if a.startswith('--human-atps=')), None)
+    prev = json.loads((ROOT / 'metabolic' / 'data' / 'shapes.json').read_text(encoding='utf-8'))['shapes'] if (ROOT / 'metabolic' / 'data' / 'shapes.json').exists() else {}
     for node, t in TYPES.items():
         T = model['types'][t]
         pts = [x for g in T['groups'] for x in g['pts']]
         col = tuple(int(hexes[node][i:i + 2], 16) for i in (1, 3, 5))
         subs = None
-        if node == 'cI' and len(sys.argv) > 1:
-            chains = ci_chains(sys.argv[1])
+        if node == 'cI' and opm:
+            chains = ci_chains(opm)
             assert len(chains) * 3 == len(pts), (len(chains), len(pts))
             subs = (chains, CI_GROUPS)
+        pdb = T['pdb']
+        if node == 'cV' and atps:
+            q, g = human_atps(atps)
+            pts, subs, pdb = q.ravel().tolist(), (list(g), ATPS_GROUPS), '8H9S'
         s = shape(pts, col, node, subs)
-        s['pdb'] = T['pdb']
+        if 'sub' not in s and 'sub' in prev.get(node, {}) and node != 'cV':
+            s['sub'] = prev[node]['sub']   # without the OPM folder the complex I subunit picture and its labels are kept
+        s['pdb'] = pdb
         out['shapes'][node] = s
-        print(node, T['pdb'], 'u', s['u'], 'v', s['v'], 'path chars', len(s['d']))
+        print(node, s['pdb'], 'u', s['u'], 'v', s['v'], 'path chars', len(s['d']))
     (ROOT / 'metabolic' / 'data' / 'shapes.json').write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
 
 

@@ -795,6 +795,20 @@
    "year": 2012,
    "status": "verified",
    "note": "Abstract read in the PDF supplied by the user (2026-12-08); the proof carries no volume or pages."
+  },
+  "lai-2023": {
+   "source": "Lai et al. (2023) Molecular Cell 83:2137–2147",
+   "detail": {
+    "en": "Structure of the human ATP synthase in four rotational states (PDB 8H9S, 8H9T, 8H9U, 8H9V; 2.53 to 3.02 Å). The F1 head has 3-fold symmetry and the c-ring has 8 c subunits; protons enter through an inlet half-channel of subunit a, ride the c-ring, and leave through an outlet half-channel. Subunits γ, δ, ε form the central stalk and F6, b, d and OSCP the peripheral stalk",
+    "zh-Hant": "人類 ATP 合酶在四個旋轉狀態下的結構（PDB 8H9S、8H9T、8H9U、8H9V；2.53 至 3.02 Å）。F1 頭部為三重對稱，c 環有 8 個 c 亞基；質子經 a 亞基的入口半通道進入，由 c 環攜帶，再經出口半通道離開。γ、δ、ε 亞基組成中央柄，F6、b、d 及 OSCP 組成周邊柄"
+   },
+   "species": "Human (HEK 293F cell mitochondria)",
+   "cellType": "HEK 293F",
+   "method": "Cryo-EM",
+   "year": 2023,
+   "url": "https://doi.org/10.1016/j.molcel.2023.04.029",
+   "status": "verified",
+   "note": "Full text read (16 pages, 2026-12-08): overall structure, rotational states, symmetry mismatch, proton half-channels, Tables 1 to 4 and the key resources table (PDB ids)."
   }
  }
 }

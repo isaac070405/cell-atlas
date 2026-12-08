@@ -1,6 +1,6 @@
 // Pathway Diagrams: one page that draws the diagrams in data/diagrams.json and shows a card and sources for the selected part.
-import { loadStrings, setLang, getLang, applyStatic, html, text, esc } from './i18n.js?v=d705a0ce';
-import { drawDiagram, setShapes, setCentres, glideTo, followElectron, zoomOf, viewFor } from './diagram.js?v=d705a0ce';
+import { loadStrings, setLang, getLang, applyStatic, html, text, esc } from './i18n.js?v=9bddc29a';
+import { drawDiagram, setShapes, setCentres, glideTo, followElectron, zoomOf, viewFor } from './diagram.js?v=9bddc29a';
 
 // Structures and cells open in the Cell Atlas, which holds the 3D models and the Mol* viewer
 const ATLAS = '../';
@@ -135,7 +135,6 @@ function render() {
   if (out) { out.hidden = !state.zoom; out.textContent = text('diagram.zoomout'); }
   const tintBtn = $('dg-tint');
   if (tintBtn) { tintBtn.hidden = !nodeOf(state.zoom)?.tint || !!nodeOf(state.zoom)?.tintOnly; tintBtn.textContent = text(state.tint ? 'diagram.tintoff' : 'diagram.tint'); tintBtn.setAttribute('aria-pressed', state.tint); }
-  if (tintBtn) { tintBtn.hidden = !nodeOf(state.zoom)?.tint; tintBtn.textContent = text(state.tint ? 'diagram.tintoff' : 'diagram.tint'); tintBtn.setAttribute('aria-pressed', state.tint); }
   if (play) { play.hidden = !hasRoute || state.tint; play.textContent = text(reduceMotion() ? 'diagram.next' : 'diagram.play'); }
 
   const kids = new Map();
