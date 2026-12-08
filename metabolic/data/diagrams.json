@@ -640,12 +640,107 @@
       "en": "F1 sits in the matrix and Fo in the inner membrane. Protons flow back through it from the intermembrane space, and the energy of this proton gradient drives the phosphorylation of ADP to ATP.",
       "zh-Hant": "F1 位於基質，Fo 位於內膜。質子由膜間腔經它流回基質，此質子梯度的能量驅動 ADP 磷酸化成 ATP。"
      },
-     "cite": ["jonckheere-2012"],
+     "cite": ["jonckheere-2012", "lai-2023"],
      "shape": "cV",
-     "ox": 979,
+     "ox": 994,
      "oy": 190,
-     "lx": 968,
-     "ly": 330
+     "lx": 985,
+     "ly": 330,
+     "zoom": true,
+     "tintOnly": true,
+     "states": [
+      {
+       "id": "1",
+       "label": {
+        "en": "State 1",
+        "zh-Hant": "狀態 1"
+       },
+       "shape": "cV"
+      },
+      {
+       "id": "3a",
+       "label": {
+        "en": "State 3a",
+        "zh-Hant": "狀態 3a"
+       },
+       "shape": "cV3a"
+      },
+      {
+       "id": "3b",
+       "label": {
+        "en": "State 3b",
+        "zh-Hant": "狀態 3b"
+       },
+       "shape": "cV3b"
+      }
+     ],
+     "tint": {
+      "parts": [
+       {
+        "id": "cring",
+        "label": {
+         "en": "c-ring",
+         "zh-Hant": "c 環"
+        },
+        "sub": {
+         "en": "8 c subunits",
+         "zh-Hant": "8 個 c 亞基"
+        },
+        "at": "in"
+       },
+       {
+        "id": "a",
+        "label": {
+         "en": "Subunit a",
+         "zh-Hant": "a 亞基"
+        },
+        "at": "top"
+       },
+       {
+        "id": "rotor",
+        "label": {
+         "en": "Central stalk",
+         "zh-Hant": "中央柄"
+        },
+        "sub": {
+         "en": "γ, δ, ε",
+         "zh-Hant": "γ、δ、ε"
+        },
+        "at": "in"
+       },
+       {
+        "id": "f1",
+        "label": {
+         "en": "F1 head",
+         "zh-Hant": "F1 頭部"
+        },
+        "sub": {
+         "en": "α₃β₃",
+         "zh-Hant": "α₃β₃"
+        },
+        "at": "in"
+       },
+       {
+        "id": "stator",
+        "label": {
+         "en": "Peripheral stalk",
+         "zh-Hant": "周邊柄"
+        },
+        "sub": {
+         "en": "b, d, F6, OSCP",
+         "zh-Hant": "b、d、F6、OSCP"
+        },
+        "at": "in"
+       }
+      ],
+      "text": {
+       "en": "The subunits of the human ATP synthase of PDB 8H9S (rotational state 1). The c-ring has 8 c subunits and turns as protons cross the membrane through the two half-channels of subunit a. The central stalk turns with it inside the F1 head, and the peripheral stalk holds the head still. Subunits e, f, g, A6L, 6.8PL and the inhibitor IF1 are left out of this view.",
+       "zh-Hant": "人類 ATP 合酶（PDB 8H9S，旋轉狀態 1）的各亞基。質子經 a 亞基的兩條半通道穿過膜時，由 8 個 c 亞基組成的 c 環隨之轉動；中央柄在 F1 頭部內與之同轉，周邊柄則把頭部固定不動。此視圖不顯示 e、f、g、A6L、6.8PL 亞基及抑制蛋白 IF1。"
+      },
+      "cite": [
+       "lai-2023"
+      ]
+     }
     },
     {
      "id": "nadh",
@@ -1411,8 +1506,8 @@
     ]
    },
    "note": {
-    "en": "Pictures and centre positions come from deposited structures (PDB 5XTD, 1ZOY, 1BE3, 1OCC and 6ZPO, from human, pig and cow). Coenzyme Q and cytochrome c are not to scale; items drawn dashed are placed schematically. Distances are edge to edge between the closest atoms.",
-    "zh-Hant": "圖像與中心位置取自已發表的結構（PDB 5XTD、1ZOY、1BE3、1OCC 及 6ZPO，來自人、豬及牛）。輔酶 Q 與細胞色素 c 未按比例；虛線項目為示意位置。距離為最接近原子之間邊到邊的距離。"
+    "en": "Pictures and centre positions come from deposited structures (PDB 5XTD, 1ZOY, 1BE3, 1OCC and 8H9S, from human, pig and cow). Coenzyme Q and cytochrome c are not to scale; items drawn dashed are placed schematically. Distances are edge to edge between the closest atoms.",
+    "zh-Hant": "圖像與中心位置取自已發表的結構（PDB 5XTD、1ZOY、1BE3、1OCC 及 8H9S，來自人、豬及牛）。輔酶 Q 與細胞色素 c 未按比例；虛線項目為示意位置。距離為最接近原子之間邊到邊的距離。"
    },
    "electrons": {
     "cI": {
