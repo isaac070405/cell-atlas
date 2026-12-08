@@ -45,7 +45,6 @@ function readUrl() {
   state.sel = q.get('sel');
   state.zoom = q.get('zoom');
   state.tint = (q.get('tint') === '1' && !!nodeOf(state.zoom)?.tint) || !!nodeOf(state.zoom)?.tintOnly;
-  state.tint = q.get('tint') === '1' && !!nodeOf(state.zoom)?.tint;
   if (state.sel && !state.zoom) state.zoom = zoomOf(diagrams.diagrams.find(d => d.id === state.id), state.sel);
   if (state.zoom && !nodeOf(state.zoom)) state.zoom = null;
 }
