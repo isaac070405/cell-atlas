@@ -211,8 +211,6 @@ body.level-c .viewport-frame { padding: 0; border: 0; background: none; gap: 0; 
 body.level-c .queue { padding: var(--s3) var(--s5); border-bottom: 1px solid var(--rule); }
 body.level-c .queue:empty { display: none; }
 .anatomy-frame[hidden] { display: none; }
-.nutrient-frame { display: block; width: 100%; height: calc(100vh - 260px); min-height: 640px; border: 0; background: var(--paper); }
-.nutrient-frame[hidden] { display: none; }
 
 /* Tissue models: part swatches in the parts list */
 .queue.parts { flex-direction: column; gap: 4px; }

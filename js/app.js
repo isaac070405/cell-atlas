@@ -88,18 +88,28 @@ $('chart-body').addEventListener('click', e => {
 const nutViewOf = id => ['absorption', 'signal', 'fate'].includes(id) ? id : /^(villus|carb-lipid|amino-acids|synergy|vitamins|minerals)$/.test(id) ? 'absorption' : /^(hormones|glp1|insulin|leptin)/.test(id) ? 'signal' : 'fate';   // the page reports the exact section once it loads
 const NUT_START = { absorption: 'villus', signal: 'hormones', fate: 'body' };   // first part of each section of the page
 const NUT_SEC = ['absorption', 'signal', 'fate'];
-let nutFrameAt = null;
+let nutView = null, nutLoading = false, nutAt = null;   // the Nutrient fate module loads the first time one of its parts opens
 $('vp-switch').addEventListener('click', e => {
   const b = e.target.closest('button[data-view]');
   if (b) setState({ view: b.dataset.view, nutPage: null });
 });
-// the page reports each part it shows, so the switch follows a click inside it
-window.addEventListener('message', e => {
-  if (e.origin !== location.origin || e.data?.type !== 'nutrient-page' || !/^[a-z0-9-]+$/.test(e.data.id ?? '')) return;
-  nutFrameAt = e.data.id;
-  const view = NUT_SEC[e.data.sec] ?? 'absorption';
-  if (getState().nutPage !== e.data.id || getState().view !== view) setState({ view, nutPage: e.data.id });
-});
+// the module reports each part it shows, so the switch follows a click inside it
+function onNutrientPage({ id, sec }) {
+  nutAt = id;
+  const view = NUT_SEC[sec] ?? 'absorption';
+  if (getState().nutPage !== id || getState().view !== view) setState({ view, nutPage: id });
+}
+async function showNutrient(id) {
+  if (!nutView && !nutLoading) {
+    nutLoading = true;
+    try {
+      const [mod, data] = await Promise.all([import('./nutrient.js'), load('data/nutrient-fate.json')]);
+      nutView = mod.mount($('vp-nutrient'), data, onNutrientPage);
+    } catch (err) { console.error('Nutrient fate failed to load', err); nutLoading = false; return; }
+    nutLoading = false;
+  }
+  if (nutView) { nutAt = id; nutView.show(id); }
+}
 $('vp-compare').addEventListener('click', e => {
   const k = e.target.closest('button[data-cmp]');
   if (k) return setState({ cmp: k.dataset.cmp });
@@ -362,11 +372,10 @@ function render(s) {
   $('kind-legend').hidden = !showLegend;
   if (showLegend) $('kind-legend').innerHTML = kindLegend();
   $('vp-compare').hidden = !compare;
-  const nf = $('vp-nutrient');
-  nf.hidden = !nutrient;
-  if (nutrient) {   // the part inside the page is its URL hash; a page the frame itself reported is not reloaded
+  $('vp-nutrient').hidden = !nutrient;
+  if (nutrient) {   // a part the module itself reported is already showing
     const want = s.nutPage || NUT_START[s.view];
-    if (nutFrameAt !== want) { nutFrameAt = want; nf.src = `nutrient-fate/index.html#${want}`; }
+    if (nutAt !== want || !nutView) showNutrient(want);
   }
   const show3d = A && !compare && !nutrient && !cell?.schematic && !!cell?.fractions?.length;
   $('vp-cell').hidden = !show3d;

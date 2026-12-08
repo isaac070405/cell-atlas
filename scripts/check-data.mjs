@@ -48,6 +48,13 @@ for (const [id, st] of Object.entries(tp)) {
   }
 }
 for (const e of links.edges) for (const k of [e.from, ...e.to]) if (k.startsWith('diag:') && !/^[a-z0-9-]+$/.test(k.slice(5))) bad(`link ${k}: bad diagram id`);
+{ const nf = read('nutrient-fate.json');   // Nutrient fate: every part has a tab, a title and references that exist
+  if (nf.REFS.length !== nf.REFDOI.length) bad(`nutrient-fate: ${nf.REFS.length} references but ${nf.REFDOI.length} DOIs`);
+  const ids = new Set(nf.D.map(d => d.id));
+  if (ids.size !== nf.D.length) bad('nutrient-fate: duplicate part id');
+  for (const d of nf.D) for (const n of d.refs ?? []) if (!(n >= 1 && n <= nf.REFS.length)) bad(`nutrient-fate ${d.id}: reference ${n} missing`);
+  for (const s of nf.SECTIONS) for (const g of s.groups) for (const id of g.ids) if (!ids.has(id)) bad(`nutrient-fate: tab ${id} has no part`);
+}
 const orgs0 = read('organelles.json');
 const i18n = read('i18n.json');
 for (const s of cat.structures) if (s.group && !i18n.strings[`section.${s.group}`]) bad(`${s.id}: no section.${s.group} string`);
