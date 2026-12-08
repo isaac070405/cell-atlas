@@ -224,6 +224,8 @@ html[data-kind="animal"] { --k-now: var(--kind-animal); --k-on-now: var(--kind-o
 .compare-wide { width: max-content; min-width: 100%; }
 .compare-wide .corner { width: 200px; min-width: 200px; }
 .compare-wide thead th:not(.corner) { width: 240px; min-width: 240px; }
+/* Sticky label column: stays visible while the value columns scroll under it */
+.compare-wide thead th.corner, .compare-wide tbody th[scope="row"] { position: sticky; left: 0; z-index: 2; background: var(--paper); padding-right: var(--s3); box-shadow: 1px 0 0 var(--rule); }
 .compare-wide .seg-sm { flex-wrap: nowrap; margin-top: var(--s3); }
 .compare-wide .seg-sm button { padding: 8px 14px; font-size: 13px; line-height: 1.2; white-space: nowrap; }
 
