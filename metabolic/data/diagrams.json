@@ -4436,44 +4436,44 @@
     "zh-Hant": "光合作用：光反應"
    },
    "summary": {
-    "en": "In the thylakoid membrane, light energises photosystem II (680 nm) and photosystem I (700 nm). Electrons from water pass through plastoquinone, cytochrome b6f and plastocyanin to PSI, then to ferredoxin and NADPH. Protons pumped into the lumen drive ATP synthase. Ferredoxin can also return electrons to plastoquinone (cyclic flow).",
-    "zh-Hant": "在類囊體膜上，光激發光系統 II（680 nm）與光系統 I（700 nm）。來自水的電子經質體醌、細胞色素 b6f 與質體藍素到達 PSI，再傳給鐵氧還蛋白與 NADPH。泵入腔內的質子驅動 ATP 合酶。鐵氧還蛋白亦可把電子送回質體醌（循環電子流）。"
+    "en": "In the thylakoid membrane, light energises photosystem II (680 nm) and photosystem I (700 nm). Electrons from water pass through plastoquinone, cytochrome b6f and plastocyanin to PSI, then to ferredoxin and NADPH. Protons pumped into the lumen drive ATP synthase. Ferredoxin can also return electrons to plastoquinone (cyclic flow). Click a complex, plastoquinone, plastocyanin or ferredoxin to zoom in: the redox centres are drawn at their positions in the structure, with the edge to edge distances between neighbours, and the electron can be followed from centre to centre.",
+    "zh-Hant": "在類囊體膜上，光激發光系統 II（680 nm）與光系統 I（700 nm）。來自水的電子經質體醌、細胞色素 b6f 與質體藍素到達 PSI，再傳給鐵氧還蛋白與 NADPH。泵入腔內的質子驅動 ATP 合酶。鐵氧還蛋白亦可把電子送回質體醌（循環電子流）。點擊複合體、質體醌、質體藍素或鐵氧還蛋白即可放大：氧化還原中心按結構中的位置繪出，並標示相鄰中心之間邊到邊的距離，亦可逐個中心跟隨電子。"
    },
-   "cite": ["chan-2003", "nelson-2006", "hanke-2013"],
+   "cite": ["chan-2003", "nelson-2006", "hanke-2013", "johnson-2025"],
    "viewBox": [
-    1100,
-    560
+    1120,
+    520
    ],
    "bands": [
     {
      "id": "lumen",
      "y": 0,
-     "h": 180
+     "h": 201
     },
     {
      "id": "mem",
-     "y": 180,
-     "h": 120
+     "y": 201,
+     "h": 30
     },
     {
      "id": "cell",
-     "y": 300,
-     "h": 260
+     "y": 231,
+     "h": 289
     }
    ],
    "labels": [
     {
-     "x": 40,
+     "x": 20,
      "y": 24,
      "anchor": "start",
      "text": {
       "en": "Lumen",
-      "zh-Hant": "類囊體腔"
+      "zh-Hant": "腔"
      }
     },
     {
      "x": 20,
-     "y": 326,
+     "y": 262,
      "anchor": "start",
      "text": {
       "en": "Stroma",
@@ -4481,8 +4481,8 @@
      }
     },
     {
-     "x": 640,
-     "y": 368,
+     "x": 1020,
+     "y": 452,
      "anchor": "middle",
      "text": {
       "en": "ADP + Pi → ATP",
@@ -4491,11 +4491,29 @@
     },
     {
      "x": 560,
-     "y": 346,
+     "y": 366,
      "anchor": "middle",
      "text": {
       "en": "cyclic flow",
       "zh-Hant": "循環電子流"
+     }
+    },
+    {
+     "x": 120,
+     "y": 140,
+     "anchor": "middle",
+     "text": {
+      "en": "hν 680 nm",
+      "zh-Hant": "hν 680 nm"
+     }
+    },
+    {
+     "x": 766,
+     "y": 140,
+     "anchor": "start",
+     "text": {
+      "en": "hν 700 nm",
+      "zh-Hant": "hν 700 nm"
      }
     }
    ],
@@ -4504,12 +4522,12 @@
      "type": "electron",
      "pts": [
       [
-       135,
+       159,
        84
       ],
       [
-       135,
-       180
+       159,
+       142
       ]
      ]
     },
@@ -4517,12 +4535,12 @@
      "type": "electron",
      "pts": [
       [
-       210,
-       240
+       334,
+       226
       ],
       [
-       270,
-       240
+       351,
+       222
       ]
      ]
     },
@@ -4530,12 +4548,12 @@
      "type": "electron",
      "pts": [
       [
-       380,
-       240
+       409,
+       220
       ],
       [
-       430,
-       240
+       432,
+       222
       ]
      ]
     },
@@ -4543,16 +4561,16 @@
      "type": "electron",
      "pts": [
       [
-       505,
-       180
+       532,
+       152
       ],
       [
-       505,
-       95
+       532,
+       100
       ],
       [
-       740,
-       95
+       597,
+       100
       ]
      ]
     },
@@ -4560,16 +4578,16 @@
      "type": "electron",
      "pts": [
       [
-       860,
-       95
+       683,
+       100
       ],
       [
-       875,
-       95
+       772,
+       100
       ],
       [
-       875,
-       180
+       772,
+       170
       ]
      ]
     },
@@ -4577,16 +4595,12 @@
      "type": "electron",
      "pts": [
       [
-       950,
-       260
+       767,
+       278
       ],
       [
-       1030,
-       260
-      ],
-      [
-       1030,
-       330
+       767,
+       311
       ]
      ]
     },
@@ -4594,12 +4608,20 @@
      "type": "electron",
      "pts": [
       [
-       1030,
-       380
+       803,
+       335
       ],
       [
-       1030,
-       420
+       826,
+       335
+      ],
+      [
+       826,
+       385
+      ],
+      [
+       848,
+       385
       ]
      ]
     },
@@ -4607,12 +4629,12 @@
      "type": "electron",
      "pts": [
       [
-       1030,
-       470
+       900,
+       411
       ],
       [
-       1030,
-       500
+       900,
+       448
       ]
      ]
     },
@@ -4620,16 +4642,33 @@
      "type": "cyc",
      "pts": [
       [
-       980,
-       355
+       767,
+       353
       ],
       [
-       325,
-       355
+       767,
+       372
       ],
       [
-       325,
-       265
+       380,
+       372
+      ],
+      [
+       380,
+       235
+      ]
+     ]
+    },
+    {
+     "type": "proton",
+     "pts": [
+      [
+       300,
+       172
+      ],
+      [
+       300,
+       118
       ]
      ]
     },
@@ -4638,11 +4677,11 @@
      "pts": [
       [
        470,
-       400
+       150
       ],
       [
        470,
-       130
+       108
       ]
      ]
     },
@@ -4650,12 +4689,12 @@
      "type": "proton",
      "pts": [
       [
-       665,
-       130
+       1020,
+       112
       ],
       [
-       665,
-       180
+       1020,
+       184
       ]
      ]
     },
@@ -4663,12 +4702,12 @@
      "type": "flow",
      "pts": [
       [
-       665,
-       300
+       1020,
+       410
       ],
       [
-       665,
-       345
+       1020,
+       432
       ]
      ]
     }
@@ -4700,7 +4739,7 @@
     {
      "id": "h2o",
      "kind": "box",
-     "x": 60,
+     "x": 100,
      "y": 40,
      "w": 150,
      "h": 44,
@@ -4721,7 +4760,7 @@
     },
     {
      "id": "ps2",
-     "kind": "box",
+     "kind": "complex",
      "x": 60,
      "y": 180,
      "w": 150,
@@ -4736,16 +4775,99 @@
       "zh-Hant": "P680，680 nm 光"
      },
      "text": {
-      "en": "The reaction centre holds chlorophyll a that absorbs light at 680 nm. When it is energised, the electron goes to pheophytin (a Mg-deficient chlorophyll) and then to plastoquinone. PSII makes an oxidant strong enough to oxidise water.",
-      "zh-Hant": "反應中心含吸收 680 nm 光的葉綠素 a。受激發後，電子傳給脫鎂葉綠素（缺鎂的葉綠素），再傳給質體醌。PSII 產生足以氧化水的氧化劑。"
+      "en": "The reaction centre holds chlorophyll a that absorbs light at 680 nm. When it is energised, the electron goes to pheophytin (a Mg-deficient chlorophyll) and then to plastoquinone. PSII makes an oxidant strong enough to oxidise water. In the structure drawn (PDB 5XNM, pea) the dimeric core is surrounded by light-harvesting complex II trimers and minor antenna proteins. Light absorbed by the antenna reaches the reaction centre; in the green alga Chlamydomonas the loosely associated LHCII has a direct pathway to the reaction centre as well as several indirect routes (cryo-EM of the C2S2M2L2 supercomplex).",
+      "zh-Hant": "反應中心含吸收 680 nm 光的葉綠素 a。受激發後，電子傳給脫鎂葉綠素（缺鎂的葉綠素），再傳給質體醌。PSII 產生足以氧化水的氧化劑。圖中的結構（PDB 5XNM，豌豆）以二聚體核心為中心，周圍有捕光複合體 II 三聚體與次要天線蛋白。天線吸收的光傳到反應中心；在綠藻衣藻中，鬆散結合的 LHCII 有直接通往反應中心的途徑，亦有多條間接途徑（C2S2M2L2 超複合體的冷凍電鏡）。"
      },
-     "cite": ["chan-2003", "nelson-2006"]
+     "cite": ["chan-2003", "nelson-2006", "johnson-2025", "sheng-2019"],
+     "shape": "ps2",
+     "ox": 180,
+     "oy": 216,
+     "zoom": true,
+     "tint": {
+      "parts": [
+       {
+        "id": "oee",
+        "label": {
+         "en": "Oxygen-evolving",
+         "zh-Hant": "放氧"
+        },
+        "sub": {
+         "en": "PsbO, PsbTn",
+         "zh-Hant": "PsbO、PsbTn"
+        },
+        "at": "top",
+        "row": 1
+       },
+       {
+        "id": "cp43",
+        "label": {
+         "en": "CP43",
+         "zh-Hant": "CP43"
+        },
+        "at": "top",
+        "row": 0
+       },
+       {
+        "id": "core",
+        "label": {
+         "en": "Reaction centre",
+         "zh-Hant": "反應中心"
+        },
+        "sub": {
+         "en": "D1, D2, cyt b559",
+         "zh-Hant": "D1、D2、cyt b559"
+        },
+        "at": "top",
+        "row": 0
+       },
+       {
+        "id": "lhcii",
+        "label": {
+         "en": "LHCII trimers",
+         "zh-Hant": "LHCII 三聚體"
+        },
+        "sub": {
+         "en": "Lhcb1–3",
+         "zh-Hant": "Lhcb1–3"
+        },
+        "at": "top",
+        "row": 1
+       },
+       {
+        "id": "cp47",
+        "label": {
+         "en": "CP47",
+         "zh-Hant": "CP47"
+        },
+        "at": "top",
+        "row": 0
+       },
+       {
+        "id": "minor",
+        "label": {
+         "en": "Minor antenna",
+         "zh-Hant": "次要天線"
+        },
+        "sub": {
+         "en": "CP24, CP26, CP29",
+         "zh-Hant": "CP24、CP26、CP29"
+        },
+        "at": "top",
+        "row": 1
+       }
+      ],
+      "text": {
+       "en": "The subunits of the PSII–LHCII supercomplex of PDB 5XNM. The reaction centre (D1, D2 and cytochrome b559) is flanked by the core antennae CP47 and CP43, and by LHCII trimers and the minor antennae CP24, CP26 and CP29, which pass the energy of absorbed light inwards to the reaction centre. The luminal oxygen-evolving subunits sit on top. One half of the dimer is labelled.",
+       "zh-Hant": "PDB 5XNM 的 PSII–LHCII 超複合體各亞基。反應中心（D1、D2 與細胞色素 b559）兩旁是核心天線 CP47 與 CP43，外圍有 LHCII 三聚體及次要天線 CP24、CP26、CP29，把吸收的光能向內傳給反應中心。放氧的腔側亞基在頂部。圖中標示二聚體的其中一半。"
+      },
+      "cite": ["johnson-2025", "sheng-2019"]
+     }
     },
     {
      "id": "pq",
-     "kind": "box",
-     "x": 270,
-     "y": 215,
+     "kind": "carrier",
+     "x": 380,
+     "y": 216,
      "w": 110,
      "h": 50,
      "color": "#55662B",
@@ -4758,14 +4880,45 @@
       "zh-Hant": "PQ → PQH₂"
      },
      "text": {
-      "en": "A mobile quinone in the thylakoid membrane. It takes electrons from PSII and passes them to the cytochrome b6f complex.",
-      "zh-Hant": "類囊體膜內可移動的醌，從 PSII 接收電子並傳給細胞色素 b6f 複合體。"
+      "en": "A mobile quinone in the thylakoid membrane. It takes electrons from PSII and passes them to the cytochrome b6f complex. PSII uses two electrons from water and two protons from the stroma to reduce plastoquinone to plastoquinol, which diffuses through the membrane to cytochrome b6f and is oxidised there.",
+      "zh-Hant": "類囊體膜內可移動的醌，從 PSII 接收電子並傳給細胞色素 b6f 複合體。PSII 利用來自水的 2 個電子與來自基質的 2 個質子，把質體醌還原為質體醇；質體醇在膜內擴散到細胞色素 b6f 並在該處被氧化。"
      },
-     "cite": ["chan-2003"]
+     "cite": ["chan-2003", "johnson-2025"],
+     "rx": 28,
+     "ry": 17,
+     "mol": "pq",
+     "forms": [
+      {
+       "mol": "pq",
+       "name": {
+        "en": "Plastoquinone",
+        "zh-Hant": "質體醌"
+       },
+       "sub": {
+        "en": "PQ",
+        "zh-Hant": "PQ"
+       }
+      },
+      {
+       "mol": "pqh2",
+       "name": {
+        "en": "Plastoquinol",
+        "zh-Hant": "質體醇"
+       },
+       "sub": {
+        "en": "PQH₂",
+        "zh-Hant": "PQH₂"
+       }
+      }
+     ],
+     "formStep": {
+      "en": "+ 2 e⁻ + 2 H⁺",
+      "zh-Hant": "+ 2 e⁻ + 2 H⁺"
+     }
     },
     {
      "id": "b6f",
-     "kind": "box",
+     "kind": "complex",
      "x": 430,
      "y": 180,
      "w": 150,
@@ -4783,13 +4936,17 @@
       "en": "The cytochrome b6f complex takes electrons from plastoquinone and passes them to plastocyanin. The transfer is coupled to a proton gradient across the thylakoid membrane, which is the proton motive force that drives ATP synthesis.",
       "zh-Hant": "細胞色素 b6f 複合體從質體醌接收電子並傳給質體藍素。這一步與跨類囊體膜的質子梯度偶聯，此質子梯度即驅動 ATP 合成的質子動力。"
      },
-     "cite": ["chan-2003", "nelson-2006"]
+     "cite": ["chan-2003", "nelson-2006", "johnson-2025"],
+     "shape": "b6f",
+     "ox": 490,
+     "oy": 216,
+     "zoom": true
     },
     {
      "id": "pc",
-     "kind": "box",
-     "x": 740,
-     "y": 70,
+     "kind": "carrier",
+     "x": 640,
+     "y": 100,
      "w": 120,
      "h": 50,
      "color": "#2F6F6F",
@@ -4802,37 +4959,45 @@
       "zh-Hant": "可移動，在腔內"
      },
      "text": {
-      "en": "A small copper protein in the lumen. It carries an electron from cytochrome b6f to the electron-deficient chlorophyll a of photosystem I.",
-      "zh-Hant": "腔內的小型銅蛋白，把電子由細胞色素 b6f 帶到光系統 I 中缺電子的葉綠素 a。"
+      "en": "A small copper protein in the lumen. It carries an electron from cytochrome b6f to the electron-deficient chlorophyll a of photosystem I. Its Cu²⁺ is reduced to Cu⁺ by heme f of cytochrome b6f, and the Cu⁺ gives the electron to P700⁺ of PSI.",
+      "zh-Hant": "腔內的小型銅蛋白，把電子由細胞色素 b6f 帶到光系統 I 中缺電子的葉綠素 a。它的 Cu²⁺ 被細胞色素 b6f 的血基質 f 還原為 Cu⁺，Cu⁺ 再把電子交給 PSI 的 P700⁺。"
      },
-     "cite": ["chan-2003"]
-    },
-    {
-     "id": "atps",
-     "kind": "box",
-     "x": 600,
-     "y": 180,
-     "w": 130,
-     "h": 120,
-     "color": "#3B4F9C",
-     "name": {
-      "en": "ATP synthase",
-      "zh-Hant": "ATP 合酶"
-     },
-     "sub": {
-      "en": "H⁺ flows back",
-      "zh-Hant": "H⁺ 流回"
-     },
-     "text": {
-      "en": "Protons flow back from the lumen to the stroma through ATP synthase, and the energy of this proton motive force makes ATP from ADP and phosphate.",
-      "zh-Hant": "質子經 ATP 合酶由類囊體腔流回基質，此質子動力的能量使 ADP 與磷酸合成 ATP。"
-     },
-     "cite": ["chan-2003", "nelson-2006"],
-     "links": ["diag:etc-pathway"]
+     "cite": ["chan-2003", "johnson-2025"],
+     "rx": 42,
+     "ry": 20,
+     "mol": "plastocyanin",
+     "forms": [
+      {
+       "mol": "plastocyanin",
+       "name": {
+        "en": "Oxidised",
+        "zh-Hant": "氧化態"
+       },
+       "sub": {
+        "en": "Cu²⁺",
+        "zh-Hant": "Cu²⁺"
+       }
+      },
+      {
+       "mol": "plastocyanin",
+       "name": {
+        "en": "Reduced",
+        "zh-Hant": "還原態"
+       },
+       "sub": {
+        "en": "Cu⁺",
+        "zh-Hant": "Cu⁺"
+       }
+      }
+     ],
+     "formStep": {
+      "en": "+ e⁻",
+      "zh-Hant": "+ e⁻"
+     }
     },
     {
      "id": "ps1",
-     "kind": "box",
+     "kind": "complex",
      "x": 800,
      "y": 180,
      "w": 150,
@@ -4850,13 +5015,110 @@
       "en": "The reaction centre holds chlorophyll a that absorbs light at 700 nm. The energised chlorophyll is oxidised by phylloquinone, which passes the electron to Fe–S proteins and then to ferredoxin. PSI makes the most negative redox potential in nature.",
       "zh-Hant": "反應中心含吸收 700 nm 光的葉綠素 a。受激發的葉綠素被葉醌氧化，電子再傳給鐵硫蛋白，然後傳給鐵氧還蛋白。PSI 產生自然界最負的氧化還原電位。"
      },
-     "cite": ["chan-2003", "nelson-2006"]
+     "cite": ["chan-2003", "nelson-2006", "johnson-2025", "rutherford-2012"],
+     "shape": "ps1",
+     "ox": 760,
+     "oy": 216,
+     "zoom": true
+    },
+    {
+     "id": "atps",
+     "kind": "complex",
+     "x": 600,
+     "y": 180,
+     "w": 130,
+     "h": 120,
+     "color": "#3B4F9C",
+     "name": {
+      "en": "ATP synthase",
+      "zh-Hant": "ATP 合酶"
+     },
+     "sub": {
+      "en": "H⁺ flows back",
+      "zh-Hant": "H⁺ 流回"
+     },
+     "text": {
+      "en": "Protons flow back from the lumen to the stroma through ATP synthase, and the energy of this proton motive force makes ATP from ADP and phosphate. The F1 head holds three catalytic β subunits that cycle between open (ATP released, ADP and Pi taken up), loose (ADP and Pi bound) and tight (ATP formed). The c-ring has 14 c subunits in PDB 6FKF and the chloroplast enzyme needs 4.7 H⁺ per ATP (14 H⁺ per 3 ATP): each c subunit carries one proton on Glu61, which is released to the stroma near Arg189 of subunit a, and each full turn of the ring makes three ATP.",
+      "zh-Hant": "質子經 ATP 合酶由類囊體腔流回基質，此質子動力的能量使 ADP 與磷酸合成 ATP。F1 頭部有三個催化性 β 亞基，在開放（釋出 ATP、結合 ADP 與 Pi）、鬆弛（結合 ADP 與 Pi）與緊密（生成 ATP）三種狀態之間循環。在 PDB 6FKF 中 c 環有 14 個 c 亞基；葉綠體的酶每合成一個 ATP 需要 4.7 個 H⁺（每 3 個 ATP 需 14 個 H⁺）：每個 c 亞基以 Glu61 攜帶一個質子，在 a 亞基的 Arg189 附近釋放到基質，環每轉一整圈製造三個 ATP。"
+     },
+     "cite": ["chan-2003", "nelson-2006", "johnson-2025"],
+     "links": ["diag:etc-pathway"],
+     "shape": "atps",
+     "ox": 1020,
+     "oy": 216,
+     "zoom": true,
+     "tintOnly": true,
+     "tint": {
+      "parts": [
+       {
+        "id": "cring",
+        "label": {
+         "en": "c-ring",
+         "zh-Hant": "c 環"
+        },
+        "sub": {
+         "en": "14 c subunits",
+         "zh-Hant": "14 個 c 亞基"
+        },
+        "at": "in"
+       },
+       {
+        "id": "a",
+        "label": {
+         "en": "Subunit a",
+         "zh-Hant": "a 亞基"
+        },
+        "at": "in"
+       },
+       {
+        "id": "rotor",
+        "label": {
+         "en": "Central stalk",
+         "zh-Hant": "中央柄"
+        },
+        "sub": {
+         "en": "γ, ε",
+         "zh-Hant": "γ、ε"
+        },
+        "at": "in"
+       },
+       {
+        "id": "f1",
+        "label": {
+         "en": "F1 head",
+         "zh-Hant": "F1 頭部"
+        },
+        "sub": {
+         "en": "α₃β₃",
+         "zh-Hant": "α₃β₃"
+        },
+        "at": "in"
+       },
+       {
+        "id": "stator",
+        "label": {
+         "en": "Peripheral stalk",
+         "zh-Hant": "周邊柄"
+        },
+        "sub": {
+         "en": "b, b′, δ",
+         "zh-Hant": "b、b′、δ"
+        },
+        "at": "in"
+       }
+      ],
+      "text": {
+       "en": "The subunits of the chloroplast ATP synthase of PDB 6FKF. The c-ring turns as protons cross the membrane through the two half-channels of subunit a; the central stalk turns with it inside the F1 head, and the peripheral stalk holds the head still.",
+       "zh-Hant": "PDB 6FKF 的葉綠體 ATP 合酶各亞基。質子經 a 亞基的兩條半通道穿過膜時，c 環隨之轉動；中央柄在 F1 頭部內與之同轉，周邊柄則把頭部固定不動。"
+      },
+      "cite": ["johnson-2025"]
+     }
     },
     {
      "id": "fd",
-     "kind": "box",
-     "x": 980,
-     "y": 330,
+     "kind": "carrier",
+     "x": 767,
+     "y": 335,
      "w": 100,
      "h": 50,
      "color": "#A8481A",
@@ -4869,16 +5131,47 @@
       "zh-Hant": "[2Fe–2S]"
      },
      "text": {
-      "en": "A small [2Fe–2S] protein, the first soluble acceptor of electrons on the stromal side. Its main electron sink is NADPH production for CO2 fixation. It can also pass the electron back to plastoquinone (cyclic flow) to make more proton motive force and no NADPH.",
-      "zh-Hant": "小型 [2Fe–2S] 蛋白，是基質側第一個可溶電子受體，主要去向是產生 NADPH 以固定 CO2。它也可把電子傳回質體醌（循環電子流），產生更多質子動力而不產生 NADPH。"
+      "en": "A small [2Fe–2S] protein, the first soluble acceptor of electrons on the stromal side. Its main electron sink is NADPH production for CO2 fixation. It can also pass the electron back to plastoquinone (cyclic flow) to make more proton motive force and no NADPH. One electron at a time: two electrons from two ferredoxin proteins and one proton from the stroma reduce NADP⁺ to NADPH.",
+      "zh-Hant": "小型 [2Fe–2S] 蛋白，是基質側第一個可溶電子受體，主要去向是產生 NADPH 以固定 CO2。它也可把電子傳回質體醌（循環電子流），產生更多質子動力而不產生 NADPH。一次一個電子：來自兩個鐵氧還蛋白的 2 個電子與來自基質的 1 個質子把 NADP⁺ 還原為 NADPH。"
      },
-     "cite": ["hanke-2013", "chan-2003"]
+     "cite": ["hanke-2013", "chan-2003", "johnson-2025"],
+     "rx": 36,
+     "ry": 18,
+     "mol": "ferredoxin",
+     "forms": [
+      {
+       "mol": "ferredoxin",
+       "name": {
+        "en": "Oxidised",
+        "zh-Hant": "氧化態"
+       },
+       "sub": {
+        "en": "[2Fe–2S]",
+        "zh-Hant": "[2Fe–2S]"
+       }
+      },
+      {
+       "mol": "ferredoxin",
+       "name": {
+        "en": "Reduced",
+        "zh-Hant": "還原態"
+       },
+       "sub": {
+        "en": "[2Fe–2S]",
+        "zh-Hant": "[2Fe–2S]"
+       }
+      }
+     ],
+     "formStep": {
+      "en": "+ e⁻",
+      "zh-Hant": "+ e⁻"
+     }
     },
     {
      "id": "fnr",
      "kind": "box",
-     "x": 980,
-     "y": 420,
+     "x": 850,
+     "y": 360,
      "w": 100,
      "h": 50,
      "color": "#8A6A12",
@@ -4899,8 +5192,8 @@
     {
      "id": "nadph",
      "kind": "box",
-     "x": 980,
-     "y": 500,
+     "x": 850,
+     "y": 450,
      "w": 100,
      "h": 40,
      "color": "#555B66",
@@ -4918,8 +5211,794 @@
      },
      "cite": ["chan-2003"],
      "links": ["diag:calvin-c3"]
+    },
+    {
+     "id": "wat",
+     "kind": "ligand",
+     "parent": "ps2",
+     "mol": "water",
+     "at": [
+      -22,
+      -41
+     ],
+     "lab": "l",
+     "name": {
+      "en": "2 H₂O",
+      "zh-Hant": "2 H₂O"
+     },
+     "sub": {
+      "en": "→ O₂ + 4 H⁺ + 4 e⁻",
+      "zh-Hant": "→ O₂ + 4 H⁺ + 4 e⁻"
+     },
+     "text": {
+      "en": "Water is the electron donor. Four light-powered turnovers of PSII give one O₂ and two PQH₂, and the oxygen-evolving complex releases four protons into the lumen, adding to the proton motive force.",
+      "zh-Hant": "水是電子供體。PSII 每經四次光驅動的循環便產生一個 O₂ 與兩個 PQH₂，放氧複合體並向腔內釋出四個質子，增加質子動力。"
+     },
+     "cite": ["johnson-2025"]
+    },
+    {
+     "id": "oec",
+     "kind": "centre",
+     "parent": "ps2",
+     "refs": ["oec"],
+     "lab": "l",
+     "name": {
+      "en": "Mn₄CaO₅ cluster",
+      "zh-Hant": "Mn₄CaO₅ 簇"
+     },
+     "sub": {
+      "en": "oxygen-evolving complex",
+      "zh-Hant": "放氧複合體"
+     },
+     "text": {
+      "en": "It is bound to the lumenal side of D1 and CP43 together with the peripheral subunits PsbO, PsbP and PsbQ. After each light-powered turnover it gives an electron to D1 Tyr161. Once four electron holes have collected, a double bond forms between two oxygens from the oxidised waters, O₂ is released and the cluster is reset. Its closest atoms are 4.9 Å from the Tyr161 ring (edge to edge, PDB 5XNM).",
+      "zh-Hant": "它與周邊亞基 PsbO、PsbP、PsbQ 一起結合在 D1 與 CP43 的腔側。每次光驅動循環後，它把一個電子交給 D1 的 Tyr161。累積四個電子空位後，來自被氧化的兩個水分子的氧原子之間形成雙鍵，釋出 O₂ 並使簇復位。其最近的原子與 Tyr161 環相距 4.9 Å（邊到邊，PDB 5XNM）。"
+     },
+     "cite": ["johnson-2025"]
+    },
+    {
+     "id": "yz",
+     "kind": "centre",
+     "parent": "ps2",
+     "refs": ["yz"],
+     "lab": "l",
+     "name": {
+      "en": "Tyr161",
+      "zh-Hant": "Tyr161"
+     },
+     "sub": {
+      "en": "D1 tyrosine (YZ)",
+      "zh-Hant": "D1 酪胺酸（YZ）"
+     },
+     "text": {
+      "en": "A tyrosine of the D1 subunit. It gives an electron to P680⁺ and is then reduced by the Mn₄CaO₅ cluster. Its ring is 9.0 Å from P680 and 4.9 Å from the cluster (edge to edge, PDB 5XNM).",
+      "zh-Hant": "D1 亞基上的酪胺酸。它把電子交給 P680⁺，再由 Mn₄CaO₅ 簇還原。其環與 P680 相距 9.0 Å，與錳簇相距 4.9 Å（邊到邊，PDB 5XNM）。"
+     },
+     "cite": ["johnson-2025"],
+     "cc": "#f08cb5"
+    },
+    {
+     "id": "p680",
+     "kind": "centre",
+     "parent": "ps2",
+     "refs": ["pd1", "pd2"],
+     "lab": "l",
+     "name": {
+      "en": "P680",
+      "zh-Hant": "P680"
+     },
+     "sub": {
+      "en": "special pair, 680 nm",
+      "zh-Hant": "特殊對，680 nm"
+     },
+     "text": {
+      "en": "Two chlorophyll a molecules form the P680 special pair, flanked on each branch by ChlD1 and ChlD2. The two rings stack 3.7 Å apart (edge to edge, PDB 5XNM). The pair absorbs at 680 nm, a little shorter than P700 of PSI, so the funnel of the antenna into it is shallow. Forward reactions have to stay faster than the energy-wasting back-reactions, which the spacing of the cofactors and their redox potentials arrange.",
+      "zh-Hant": "兩個葉綠素 a 分子組成 P680 特殊對，兩側各有 ChlD1 與 ChlD2。兩個環相疊，相距 3.7 Å（邊到邊，PDB 5XNM）。這一對吸收 680 nm，比 PSI 的 P700 稍短，因此天線通往它的能量漏斗較淺。正向反應必須比耗能的逆向反應快，這由輔因子的間距及其氧化還原電位來安排。"
+     },
+     "cite": ["johnson-2025", "rutherford-2012"],
+     "cc": "#6fd08c"
+    },
+    {
+     "id": "chld1",
+     "kind": "centre",
+     "parent": "ps2",
+     "refs": ["chld1"],
+     "lab": "l",
+     "name": {
+      "en": "ChlD1",
+      "zh-Hant": "ChlD1"
+     },
+     "sub": {
+      "en": "chlorophyll a",
+      "zh-Hant": "葉綠素 a"
+     },
+     "text": {
+      "en": "Light-driven excitation of ChlD1 sends an electron to PheoD1, forming the ChlD1⁺/PheoD1⁻ pair. P680 then gives an electron to ChlD1⁺ and becomes P680⁺. ChlD1 is 4.9 Å from P680 and 4.8 Å from PheoD1 (edge to edge, PDB 5XNM).",
+      "zh-Hant": "光驅動使 ChlD1 受激發，把電子送給 PheoD1，形成 ChlD1⁺/PheoD1⁻ 對；P680 隨後把電子交給 ChlD1⁺，自身變為 P680⁺。ChlD1 與 P680 相距 4.9 Å，與 PheoD1 相距 4.8 Å（邊到邊，PDB 5XNM）。"
+     },
+     "cite": ["johnson-2025"],
+     "cc": "#b5e05a"
+    },
+    {
+     "id": "pheod1",
+     "kind": "centre",
+     "parent": "ps2",
+     "refs": ["pheod1"],
+     "lab": "l",
+     "name": {
+      "en": "PheoD1",
+      "zh-Hant": "PheoD1"
+     },
+     "sub": {
+      "en": "pheophytin a",
+      "zh-Hant": "脫鎂葉綠素 a"
+     },
+     "text": {
+      "en": "A pheophytin is like chlorophyll a, but two protons take the place of the central Mg²⁺. PheoD1⁻ gives its electron to the plastoquinone QA. It is 9.4 Å from QA (edge to edge, PDB 5XNM).",
+      "zh-Hant": "脫鎂葉綠素與葉綠素 a 相似，只是中心的 Mg²⁺ 換成兩個質子。PheoD1⁻ 把電子交給質體醌 QA，兩者相距 9.4 Å（邊到邊，PDB 5XNM）。"
+     },
+     "cite": ["johnson-2025"],
+     "cc": "#f2c94c"
+    },
+    {
+     "id": "qa",
+     "kind": "centre",
+     "parent": "ps2",
+     "refs": ["qa"],
+     "lab": "l",
+     "name": {
+      "en": "QA",
+      "zh-Hant": "QA"
+     },
+     "sub": {
+      "en": "plastoquinone, tightly bound",
+      "zh-Hant": "質體醌，緊密結合"
+     },
+     "text": {
+      "en": "A tightly bound plastoquinone. QA⁻ passes its electron on to QB, which is 13.7 Å away (edge to edge, PDB 5XNM).",
+      "zh-Hant": "緊密結合的質體醌。QA⁻ 把電子交給 QB，兩者相距 13.7 Å（邊到邊，PDB 5XNM）。"
+     },
+     "cite": ["johnson-2025"],
+     "cc": "#6ec1ee"
+    },
+    {
+     "id": "fe",
+     "kind": "centre",
+     "parent": "ps2",
+     "refs": ["fe"],
+     "lab": "l",
+     "ldy": 6,
+     "name": {
+      "en": "Fe²⁺",
+      "zh-Hant": "Fe²⁺"
+     },
+     "sub": {
+      "en": "non-heme iron",
+      "zh-Hant": "非血基質鐵"
+     },
+     "text": {
+      "en": "A non-heme iron between QA and QB. Together with bicarbonate it helps QB take up two protons from the stroma. It is 6.4 Å from QA and 7.6 Å from QB (PDB 5XNM). It lies off the electron route.",
+      "zh-Hant": "位於 QA 與 QB 之間的非血基質鐵。它與碳酸氫根一起協助 QB 從基質取得兩個質子。它與 QA 相距 6.4 Å，與 QB 相距 7.6 Å（PDB 5XNM）。它不在電子路徑上。"
+     },
+     "cite": ["johnson-2025"]
+    },
+    {
+     "id": "qb",
+     "kind": "centre",
+     "parent": "ps2",
+     "refs": ["qb"],
+     "lab": "r",
+     "name": {
+      "en": "QB",
+      "zh-Hant": "QB"
+     },
+     "sub": {
+      "en": "plastoquinone, loosely bound",
+      "zh-Hant": "質體醌，鬆散結合"
+     },
+     "text": {
+      "en": "A loosely bound plastoquinone. Reducing it takes two electrons, so the steps from light capture to QA are repeated once. QB²⁻ then takes up two protons from the stroma and becomes plastoquinol (PQH₂), which can leave and join the membrane pool.",
+      "zh-Hant": "鬆散結合的質體醌。還原它需要兩個電子，所以由光捕獲到 QA 的步驟要重複一次。QB²⁻ 隨後從基質取得兩個質子，成為質體醇（PQH₂），可離開並加入膜中的質體醌庫。"
+     },
+     "cite": ["johnson-2025"],
+     "cc": "#8aa4f2"
+    },
+    {
+     "id": "pqo",
+     "kind": "ligand",
+     "parent": "ps2",
+     "mol": "pqh2",
+     "at": [
+      14,
+      30
+     ],
+     "approx": true,
+     "lab": "r",
+     "name": {
+      "en": "Plastoquinol",
+      "zh-Hant": "質體醇"
+     },
+     "sub": {
+      "en": "PQH₂ leaves",
+      "zh-Hant": "PQH₂ 離開"
+     },
+     "text": {
+      "en": "Plastoquinol is exchanged with the plastoquinone pool of the membrane and diffuses to cytochrome b6f. It is drawn schematically next to QB.",
+      "zh-Hant": "質體醇與膜中的質體醌庫交換，並擴散到細胞色素 b6f。圖中以示意方式畫在 QB 旁。"
+     },
+     "cite": ["johnson-2025"]
+    },
+    {
+     "id": "chld2",
+     "kind": "centre",
+     "parent": "ps2",
+     "refs": ["chld2"],
+     "lab": "r",
+     "name": {
+      "en": "ChlD2",
+      "zh-Hant": "ChlD2"
+     },
+     "sub": {
+      "en": "inactive branch",
+      "zh-Hant": "不活躍分支"
+     },
+     "text": {
+      "en": "ChlD2 and PheoD2 do not take part in forward electron transfer, but they may help prevent harmful side-reactions of PSII that make reactive oxygen species. ChlD2 is 5.0 Å from P680 (edge to edge, PDB 5XNM).",
+      "zh-Hant": "ChlD2 與 PheoD2 不參與正向電子傳遞，但可能有助防止 PSII 產生活性氧的有害副反應。ChlD2 與 P680 相距 5.0 Å（邊到邊，PDB 5XNM）。"
+     },
+     "cite": ["johnson-2025"],
+     "cc": "#9aa5b1"
+    },
+    {
+     "id": "pheod2",
+     "kind": "centre",
+     "parent": "ps2",
+     "refs": ["pheod2"],
+     "lab": "r",
+     "name": {
+      "en": "PheoD2",
+      "zh-Hant": "PheoD2"
+     },
+     "sub": {
+      "en": "inactive branch",
+      "zh-Hant": "不活躍分支"
+     },
+     "text": {
+      "en": "The pheophytin of the D2 branch. It is 5.0 Å from ChlD2 (edge to edge, PDB 5XNM) and, like ChlD2, is not part of the forward route.",
+      "zh-Hant": "D2 分支的脫鎂葉綠素。它與 ChlD2 相距 5.0 Å（邊到邊，PDB 5XNM），與 ChlD2 一樣不在正向路徑上。"
+     },
+     "cite": ["johnson-2025"],
+     "cc": "#9aa5b1"
+    },
+    {
+     "id": "qh2",
+     "kind": "ligand",
+     "parent": "b6f",
+     "mol": "pqh2",
+     "at": [
+      28,
+      -21
+     ],
+     "approx": true,
+     "lab": "r",
+     "name": {
+      "en": "Plastoquinol",
+      "zh-Hant": "質體醇"
+     },
+     "sub": {
+      "en": "oxidised at Qp",
+      "zh-Hant": "在 Qp 被氧化"
+     },
+     "text": {
+      "en": "Plastoquinol (PQH₂) is oxidised at the oxidising site Qp, which releases 2 H⁺ into the lumen. The two electrons then bifurcate: the first goes into the high-potential chain, the second into the low-potential chain. The quinone is drawn schematically between heme bp and the Rieske cluster.",
+      "zh-Hant": "質體醇（PQH₂）在氧化位點 Qp 被氧化，向腔內釋出 2 個 H⁺。兩個電子隨後分叉：第一個進入高電位鏈，第二個進入低電位鏈。圖中把醌以示意方式畫在血基質 bp 與 Rieske 簇之間。"
+     },
+     "cite": ["johnson-2025"]
+    },
+    {
+     "id": "risk",
+     "kind": "centre",
+     "parent": "b6f",
+     "refs": ["rieske"],
+     "lab": "l",
+     "name": {
+      "en": "Rieske [2Fe–2S]",
+      "zh-Hant": "Rieske [2Fe–2S]"
+     },
+     "sub": {
+      "en": "high-potential chain",
+      "zh-Hant": "高電位鏈"
+     },
+     "text": {
+      "en": "The Rieske iron-sulfur protein carries an Fe₂S₂ cluster that takes the first electron from plastoquinol. Its membrane-extrinsic head domain moves between a position near cytochrome b6 and one near cytochrome f, which carries the electron to heme f. In PDB 6RQF the cluster is 25.2 Å from heme f (edge to edge), so the head is not docked on cytochrome f there.",
+      "zh-Hant": "Rieske 鐵硫蛋白帶有一個 Fe₂S₂ 簇，從質體醇接收第一個電子。其膜外頭部域在靠近細胞色素 b6 與靠近細胞色素 f 的位置之間移動，把電子帶給血基質 f。在 PDB 6RQF 中，該簇與血基質 f 相距 25.2 Å（邊到邊），所以頭部在該結構中並未停靠在細胞色素 f 上。"
+     },
+     "cite": ["johnson-2025"]
+    },
+    {
+     "id": "hemef",
+     "kind": "centre",
+     "parent": "b6f",
+     "refs": ["hemef"],
+     "lab": "r",
+     "name": {
+      "en": "Heme f",
+      "zh-Hant": "血基質 f"
+     },
+     "sub": {
+      "en": "cytochrome f",
+      "zh-Hant": "細胞色素 f"
+     },
+     "text": {
+      "en": "The c-type heme of cytochrome f, bound covalently to the protein by cysteines in the lumen. It passes the electron to the Cu²⁺ of plastocyanin.",
+      "zh-Hant": "細胞色素 f 的 c 型血基質，在腔內以半胱胺酸與蛋白質共價結合。它把電子交給質體藍素的 Cu²⁺。"
+     },
+     "cite": ["johnson-2025"],
+     "cc": "#e0b080"
+    },
+    {
+     "id": "pcu",
+     "kind": "ligand",
+     "parent": "b6f",
+     "mol": "plastocyanin",
+     "at": [
+      44,
+      -64
+     ],
+     "approx": true,
+     "lab": "r",
+     "name": {
+      "en": "Plastocyanin",
+      "zh-Hant": "質體藍素"
+     },
+     "sub": {
+      "en": "Cu²⁺ → Cu⁺",
+      "zh-Hant": "Cu²⁺ → Cu⁺"
+     },
+     "text": {
+      "en": "The mobile copper protein of the lumen. Its Cu²⁺ is reduced to Cu⁺ by heme f and it carries the electron to PSI. Drawn is the copper site of spinach plastocyanin (PDB 1AG6) with its four ligands; its place at heme f is schematic.",
+      "zh-Hant": "腔內可移動的銅蛋白。它的 Cu²⁺ 被血基質 f 還原為 Cu⁺，並把電子帶往 PSI。圖中為菠菜質體藍素（PDB 1AG6）的銅位點與其四個配位基；它在血基質 f 處的位置為示意。"
+     },
+     "cite": ["johnson-2025"]
+    },
+    {
+     "id": "bp",
+     "kind": "centre",
+     "parent": "b6f",
+     "refs": ["bp"],
+     "lab": "l",
+     "name": {
+      "en": "Heme bp",
+      "zh-Hant": "血基質 bp"
+     },
+     "sub": {
+      "en": "b heme, lumen side",
+      "zh-Hant": "b 型血基質，腔側"
+     },
+     "text": {
+      "en": "The second electron from Qp first reduces heme bp, then heme bn and finally heme cn. The two b hemes are 8.2 Å apart (edge to edge, PDB 6RQF).",
+      "zh-Hant": "來自 Qp 的第二個電子先還原血基質 bp，然後是 bn，最後是血基質 cn。兩個 b 型血基質相距 8.2 Å（邊到邊，PDB 6RQF）。"
+     },
+     "cite": ["johnson-2025"],
+     "cc": "#e8a0a0"
+    },
+    {
+     "id": "bn",
+     "kind": "centre",
+     "parent": "b6f",
+     "refs": ["bn"],
+     "lab": "r",
+     "ldy": -4,
+     "name": {
+      "en": "Heme bn",
+      "zh-Hant": "血基質 bn"
+     },
+     "sub": {
+      "en": "b heme, stroma side",
+      "zh-Hant": "b 型血基質，基質側"
+     },
+     "text": {
+      "en": "The b heme nearer the stroma. It is 3.6 Å from heme cn (edge to edge, PDB 6RQF).",
+      "zh-Hant": "較靠近基質的 b 型血基質，與血基質 cn 相距 3.6 Å（邊到邊，PDB 6RQF）。"
+     },
+     "cite": ["johnson-2025"],
+     "cc": "#d08585"
+    },
+    {
+     "id": "cn",
+     "kind": "centre",
+     "parent": "b6f",
+     "refs": ["cn"],
+     "lab": "r",
+     "ldy": 5,
+     "name": {
+      "en": "Heme cn",
+      "zh-Hant": "血基質 cn"
+     },
+     "sub": {
+      "en": "c-type heme",
+      "zh-Hant": "c 型血基質"
+     },
+     "text": {
+      "en": "A c-type heme next to heme bn. Electrons wait on bn and cn until a second one has arrived, and then reduce a plastoquinone at Qn.",
+      "zh-Hant": "緊鄰血基質 bn 的 c 型血基質。電子先停在 bn 與 cn，待第二個電子到達後便還原 Qn 位點的質體醌。"
+     },
+     "cite": ["johnson-2025"],
+     "cc": "#c0a0e0"
+    },
+    {
+     "id": "qn",
+     "kind": "centre",
+     "parent": "b6f",
+     "refs": ["qn"],
+     "lab": "l",
+     "name": {
+      "en": "Plastoquinone at Qn",
+      "zh-Hant": "Qn 位點的質體醌"
+     },
+     "sub": {
+      "en": "reducing site",
+      "zh-Hant": "還原位點"
+     },
+     "text": {
+      "en": "At the plastoquinone-reducing site Qn the quinone takes the two electrons and 2 H⁺ from the stroma and becomes plastoquinol. Steps at Qp are repeated first, so one plastoquinol is regenerated for every two oxidised at Qp, which doubles the protons moved per electron (the Q-cycle). The ring is 2.9 Å from heme cn (PDB 6RQF).",
+      "zh-Hant": "在質體醌還原位點 Qn，醌接收兩個電子與來自基質的 2 個 H⁺，成為質體醇。Qp 的步驟要先重複一次，所以每在 Qp 氧化兩個質體醇便再生一個，使每個電子轉運的質子數加倍（Q 循環）。其環與血基質 cn 相距 2.9 Å（PDB 6RQF）。"
+     },
+     "cite": ["johnson-2025"]
+    },
+    {
+     "id": "pcu2",
+     "kind": "ligand",
+     "parent": "ps1",
+     "mol": "plastocyanin",
+     "at": [
+      14,
+      -28
+     ],
+     "approx": true,
+     "lab": "r",
+     "name": {
+      "en": "Plastocyanin",
+      "zh-Hant": "質體藍素"
+     },
+     "sub": {
+      "en": "Cu⁺ → Cu²⁺",
+      "zh-Hant": "Cu⁺ → Cu²⁺"
+     },
+     "text": {
+      "en": "In the last step plastocyanin gives an electron to P700⁺ and so resets the special pair. Drawn is the copper site of spinach plastocyanin (PDB 1AG6); its place at P700 is schematic.",
+      "zh-Hant": "在最後一步，質體藍素把電子交給 P700⁺，使特殊對復位。圖中為菠菜質體藍素（PDB 1AG6）的銅位點；它在 P700 處的位置為示意。"
+     },
+     "cite": ["johnson-2025"]
+    },
+    {
+     "id": "p700",
+     "kind": "centre",
+     "parent": "ps1",
+     "refs": ["p700a", "p700b"],
+     "lab": "r",
+     "name": {
+      "en": "P700",
+      "zh-Hant": "P700"
+     },
+     "sub": {
+      "en": "special pair, 700 nm",
+      "zh-Hant": "特殊對，700 nm"
+     },
+     "text": {
+      "en": "The P700 special pair of chlorophyll a molecules absorbs at 700 nm. The antenna absorbs at about 674 nm, so the funnel into P700 is deeper than the one into P680. The two rings stack 3.5 Å apart (edge to edge, PDB 5L8R). P700 gives an electron to ChlA⁺ and is re-reduced by plastocyanin.",
+      "zh-Hant": "P700 特殊對由兩個葉綠素 a 分子組成，吸收 700 nm。天線約吸收 674 nm，所以通往 P700 的能量漏斗比通往 P680 的更深。兩個環相疊，相距 3.5 Å（邊到邊，PDB 5L8R）。P700 把電子交給 ChlA⁺，再由質體藍素還原。"
+     },
+     "cite": ["johnson-2025"],
+     "cc": "#6fd08c"
+    },
+    {
+     "id": "chla",
+     "kind": "centre",
+     "parent": "ps1",
+     "refs": ["chla"],
+     "lab": "l",
+     "name": {
+      "en": "ChlA",
+      "zh-Hant": "ChlA"
+     },
+     "sub": {
+      "en": "A branch",
+      "zh-Hant": "A 分支"
+     },
+     "text": {
+      "en": "Light-driven excitation of ChlA sends an electron to Chl0A, forming the ChlA⁺/Chl0A⁻ pair; P700 then gives an electron to ChlA⁺. ChlA is 4.8 Å from P700 and 3.6 Å from Chl0A (edge to edge, PDB 5L8R).",
+      "zh-Hant": "光驅動使 ChlA 受激發，把電子送給 Chl0A，形成 ChlA⁺/Chl0A⁻ 對；P700 隨後把電子交給 ChlA⁺。ChlA 與 P700 相距 4.8 Å，與 Chl0A 相距 3.6 Å（邊到邊，PDB 5L8R）。"
+     },
+     "cite": ["johnson-2025"],
+     "cc": "#b5e05a"
+    },
+    {
+     "id": "chl0a",
+     "kind": "centre",
+     "parent": "ps1",
+     "refs": ["chl0a"],
+     "lab": "l",
+     "name": {
+      "en": "Chl0A",
+      "zh-Hant": "Chl0A"
+     },
+     "sub": {
+      "en": "primary acceptor",
+      "zh-Hant": "初級受體"
+     },
+     "text": {
+      "en": "Chl0A⁻ gives its electron to the phylloquinone Phy1A, 6.6 Å away (edge to edge, PDB 5L8R).",
+      "zh-Hant": "Chl0A⁻ 把電子交給相距 6.6 Å 的葉醌 Phy1A（邊到邊，PDB 5L8R）。"
+     },
+     "cite": ["johnson-2025"],
+     "cc": "#f2c94c"
+    },
+    {
+     "id": "phy1a",
+     "kind": "centre",
+     "parent": "ps1",
+     "refs": ["phy1a"],
+     "lab": "l",
+     "name": {
+      "en": "Phy1A",
+      "zh-Hant": "Phy1A"
+     },
+     "sub": {
+      "en": "phylloquinone",
+      "zh-Hant": "葉醌"
+     },
+     "text": {
+      "en": "Phy1A⁻ gives its electron to the Fe₄S₄ cluster Fx, 10.3 Å away (edge to edge, PDB 5L8R).",
+      "zh-Hant": "Phy1A⁻ 把電子交給相距 10.3 Å 的 Fe₄S₄ 簇 Fx（邊到邊，PDB 5L8R）。"
+     },
+     "cite": ["johnson-2025"],
+     "cc": "#6ec1ee"
+    },
+    {
+     "id": "fx",
+     "kind": "centre",
+     "parent": "ps1",
+     "refs": ["fx"],
+     "lab": "l",
+     "name": {
+      "en": "Fx",
+      "zh-Hant": "Fx"
+     },
+     "sub": {
+      "en": "Fe₄S₄",
+      "zh-Hant": "Fe₄S₄"
+     },
+     "text": {
+      "en": "The first iron-sulfur cluster, shared by the two large subunits PsaA and PsaB. It passes the electron to FA, 11.6 Å away (edge to edge, PDB 5L8R).",
+      "zh-Hant": "第一個鐵硫簇，由兩個大亞基 PsaA 與 PsaB 共用。它把電子交給相距 11.6 Å 的 FA（邊到邊，PDB 5L8R）。"
+     },
+     "cite": ["johnson-2025"]
+    },
+    {
+     "id": "fa",
+     "kind": "centre",
+     "parent": "ps1",
+     "refs": ["fa"],
+     "lab": "r",
+     "name": {
+      "en": "FA",
+      "zh-Hant": "FA"
+     },
+     "sub": {
+      "en": "Fe₄S₄",
+      "zh-Hant": "Fe₄S₄"
+     },
+     "text": {
+      "en": "An Fe₄S₄ cluster of the stromal subunit PsaC. It passes the electron to FB, 9.4 Å away (edge to edge, PDB 5L8R).",
+      "zh-Hant": "基質亞基 PsaC 上的 Fe₄S₄ 簇。它把電子交給相距 9.4 Å 的 FB（邊到邊，PDB 5L8R）。"
+     },
+     "cite": ["johnson-2025"]
+    },
+    {
+     "id": "fb",
+     "kind": "centre",
+     "parent": "ps1",
+     "refs": ["fb"],
+     "lab": "l",
+     "name": {
+      "en": "FB",
+      "zh-Hant": "FB"
+     },
+     "sub": {
+      "en": "Fe₄S₄",
+      "zh-Hant": "Fe₄S₄"
+     },
+     "text": {
+      "en": "The last Fe₄S₄ cluster, at the stromal surface of PsaC. It gives the electron to the Fe₂S₂ cluster of ferredoxin.",
+      "zh-Hant": "PsaC 在基質表面的最後一個 Fe₄S₄ 簇。它把電子交給鐵氧還蛋白的 Fe₂S₂ 簇。"
+     },
+     "cite": ["johnson-2025"]
+    },
+    {
+     "id": "fdx",
+     "kind": "ligand",
+     "parent": "ps1",
+     "mol": "ferredoxin",
+     "at": [
+      10,
+      58
+     ],
+     "approx": true,
+     "lab": "r",
+     "name": {
+      "en": "Ferredoxin",
+      "zh-Hant": "鐵氧還蛋白"
+     },
+     "sub": {
+      "en": "[2Fe–2S]",
+      "zh-Hant": "[2Fe–2S]"
+     },
+     "text": {
+      "en": "The soluble carrier in the stroma. It takes the electron from FB with its Fe₂S₂ cluster. Drawn is the [2Fe–2S] of ferredoxin I (PDB 1GAQ) with its four cysteines; its place at PsaC is schematic.",
+      "zh-Hant": "基質中的可溶性載體。它以 Fe₂S₂ 簇從 FB 接收電子。圖中為鐵氧還蛋白 I（PDB 1GAQ）的 [2Fe–2S] 與其四個半胱胺酸；它在 PsaC 處的位置為示意。"
+     },
+     "cite": ["johnson-2025"]
+    },
+    {
+     "id": "chlb",
+     "kind": "centre",
+     "parent": "ps1",
+     "refs": ["chlb"],
+     "lab": "r",
+     "name": {
+      "en": "ChlB",
+      "zh-Hant": "ChlB"
+     },
+     "sub": {
+      "en": "B branch",
+      "zh-Hant": "B 分支"
+     },
+     "text": {
+      "en": "Electron transfer is also possible down the B branch of cofactors. ChlB is 4.9 Å from P700 and 3.4 Å from Chl0B (edge to edge, PDB 5L8R). The heterodimeric reaction centre of PSI is thought to give a protective back-reaction pathway.",
+      "zh-Hant": "電子亦可沿輔因子的 B 分支傳遞。ChlB 與 P700 相距 4.9 Å，與 Chl0B 相距 3.4 Å（邊到邊，PDB 5L8R）。PSI 的異二聚體反應中心被認為提供了一條保護性的逆向反應途徑。"
+     },
+     "cite": ["johnson-2025", "rutherford-2012"],
+     "cc": "#9fd7a8"
+    },
+    {
+     "id": "chl0b",
+     "kind": "centre",
+     "parent": "ps1",
+     "refs": ["chl0b"],
+     "lab": "r",
+     "name": {
+      "en": "Chl0B",
+      "zh-Hant": "Chl0B"
+     },
+     "sub": {
+      "en": "B branch",
+      "zh-Hant": "B 分支"
+     },
+     "text": {
+      "en": "The B branch counterpart of Chl0A. It is 6.3 Å from Phy1B (edge to edge, PDB 5L8R).",
+      "zh-Hant": "Chl0A 在 B 分支的對應者，與 Phy1B 相距 6.3 Å（邊到邊，PDB 5L8R）。"
+     },
+     "cite": ["johnson-2025"],
+     "cc": "#e3d08a"
+    },
+    {
+     "id": "phy1b",
+     "kind": "centre",
+     "parent": "ps1",
+     "refs": ["phy1b"],
+     "lab": "r",
+     "name": {
+      "en": "Phy1B",
+      "zh-Hant": "Phy1B"
+     },
+     "sub": {
+      "en": "B branch",
+      "zh-Hant": "B 分支"
+     },
+     "text": {
+      "en": "The B branch phylloquinone, 10.0 Å from Fx (edge to edge, PDB 5L8R).",
+      "zh-Hant": "B 分支的葉醌，與 Fx 相距 10.0 Å（邊到邊，PDB 5L8R）。"
+     },
+     "cite": ["johnson-2025"],
+     "cc": "#9ed3ee"
     }
-   ]
+   ],
+   "zoomHints": {
+    "up": "diagram.lumen",
+    "down": "diagram.stroma",
+    "membrane": "diagram.thylakoid"
+   },
+   "note": {
+    "en": "Pictures and centre positions come from deposited structures (PDB 5XNM, 6RQF, 5L8R, 6FKF, 1AG6 and 1GAQ). Dashed items are placed schematically. Distances are edge to edge.",
+    "zh-Hant": "圖像與中心位置取自已發表的結構（PDB 5XNM、6RQF、5L8R、6FKF、1AG6 與 1GAQ）。虛線項目為示意位置。距離為邊到邊。"
+   },
+   "routes": {
+    "ps2": [
+     {
+      "id": "main",
+      "nodes": ["wat", "oec", "yz", "p680", "chld1", "pheod1", "qa", "qb", "pqo"],
+      "keys": {
+       "oec>yz": "oec>yz",
+       "yz>p680": "yz>pd1",
+       "p680>chld1": "pd1>chld1",
+       "chld1>pheod1": "chld1>pheod1",
+       "pheod1>qa": "pheod1>qa",
+       "qa>qb": "qa>qb"
+      }
+     },
+     {
+      "id": "inactive",
+      "nodes": ["p680", "chld2", "pheod2"],
+      "branch": true,
+      "keys": {
+       "p680>chld2": "pd2>chld2",
+       "chld2>pheod2": "chld2>pheod2"
+      }
+     },
+     {
+      "id": "iron",
+      "nodes": ["qa", "fe", "qb"],
+      "branch": true,
+      "keys": {
+       "qa>fe": "qa>fe",
+       "fe>qb": "fe>qb"
+      }
+     }
+    ],
+    "b6f": [
+     {
+      "id": "high",
+      "nodes": ["qh2", "risk", "hemef", "pcu"],
+      "keys": {
+       "risk>hemef": "rieske>hemef"
+      }
+     },
+     {
+      "id": "low",
+      "nodes": ["qh2", "bp", "bn", "cn", "qn"],
+      "keys": {
+       "bp>bn": "bp>bn",
+       "bn>cn": "bn>cn",
+       "cn>qn": "cn>qn"
+      }
+     }
+    ],
+    "ps1": [
+     {
+      "id": "main",
+      "nodes": ["pcu2", "p700", "chla", "chl0a", "phy1a", "fx", "fa", "fb", "fdx"],
+      "keys": {
+       "p700>chla": "p700a+p700b>chla",
+       "chla>chl0a": "chla>chl0a",
+       "chl0a>phy1a": "chl0a>phy1a",
+       "phy1a>fx": "phy1a>fx",
+       "fx>fa": "fx>fa",
+       "fa>fb": "fa>fb"
+      }
+     },
+     {
+      "id": "B",
+      "nodes": ["p700", "chlb", "chl0b", "phy1b", "fx"],
+      "branch": true,
+      "keys": {
+       "p700>chlb": "p700a+p700b>chlb",
+       "chlb>chl0b": "chlb>chl0b",
+       "chl0b>phy1b": "chl0b>phy1b",
+       "phy1b>fx": "phy1b>fx"
+      }
+     }
+    ]
+   },
+   "electrons": {
+    "ps2": {
+     "n": 2,
+     "end": {
+      "en": "Plastoquinone + 2 e⁻ + 2 H⁺ → plastoquinol (PQH₂)",
+      "zh-Hant": "質體醌 + 2 e⁻ + 2 H⁺ → 質體醇（PQH₂）"
+     }
+    }
+   }
   },
   {
    "id": "calvin-c3",
