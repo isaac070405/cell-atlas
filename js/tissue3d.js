@@ -38,7 +38,7 @@ export async function createTissueView(host, { onPick, elements }) {
   const group = new THREE.Group();
   scene.add(group);
   const ray = new THREE.Raycaster();
-  let meshes = [], picked = null;
+  let meshes = [], picked = null, patchOf = {}, focused = null, tweenId = 0;
 
   const V = (x, y, z) => new THREE.Vector3(x, y, z);
   const rng = seed => () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
@@ -357,6 +357,15 @@ export async function createTissueView(host, { onPick, elements }) {
         c.rotation.z = Math.PI / 2; c.position.set(-1.6 + k * 0.53, (k % 2 ? 0.14 : -0.14), 0); c.scale.set(1, 1, 1);
       }
       const dna = put(new THREE.TorusGeometry(0.2, 0.04, 8, 24), '#3B4F9C', 'mtdna'); dna.position.set(0.5, -0.15, 0.2); dna.rotation.set(1, 0.4, 0);
+      // Not to scale: TOM-VDAC2-PINK1 on the outer membrane, MPC dimers and the I2III2IV2 megacomplex on the inner membrane
+      for (const dx of [-0.17, 0.17]) { const t = put(new THREE.CylinderGeometry(0.11, 0.11, 0.07, 20), '#6F7FC0', 'tom'); t.position.set(-0.7 + dx, 1.02, 0); }   // two TOM core complexes
+      put(new THREE.CylinderGeometry(0.07, 0.07, 0.07, 16), '#5FA8A0', 'tom').position.set(-0.7, 1.02, 0.17);   // VDAC2
+      put(new THREE.CylinderGeometry(0.07, 0.07, 0.07, 16), '#5FA8A0', 'tom').position.set(-0.7, 1.02, -0.17);
+      ball([-0.7, 1.11, 0], 0.1, '#E48FB4', 'tom', [1.9, 0.8, 1]);   // PINK1 dimer on the cytosolic face
+      for (const dz of [-0.05, 0.05]) { const r = put(new THREE.CylinderGeometry(0.025, 0.025, 0.14, 8), dz < 0 ? '#3FA34D' : '#2FA7C9', 'mpc'); r.position.set(0.9, 0.88, dz); }   // MPC1 and MPC2
+      const mc = (p, r, color, sc) => ball(p, r, color, 'megacomplex', sc);
+      mc([0.2, -0.86, 0], 0.09, '#E08A2E', [1, 0.8, 1.4]);   // CIII dimer in the centre
+      for (const s of [-1, 1]) { mc([0.2 + s * 0.2, -0.86, 0.17], 0.09, '#4E6FB8', [1.6, 0.8, 1]); mc([0.2 + s * 0.2, -0.86, -0.17], 0.07, '#C0398B', [1.2, 0.8, 1]); }   // two CI and two CIV around it
     },
 
     nucleus() {
@@ -414,6 +423,184 @@ export async function createTissueView(host, { onPick, elements }) {
       const c = put(new THREE.BoxGeometry(0.75, 0.75, 0.75), '#1F5C5C', 'core'); c.rotation.set(0.5, 0.6, 0.2);
       const r = rng(33);
       for (let i = 0; i < 40; i++) { const v = V(r() - 0.5, r() - 0.5, r() - 0.5).normalize().multiplyScalar(0.6 + r() * 0.5); ball(v.toArray(), 0.05, '#A8D5D5', 'matrix'); }
+    },
+
+// Ribosome: coordinates of the human 80S ribosome (PDB 8QOI), thinned, with all ions and modified nucleotides, 1 unit = 100 angstrom (data/ribosome-model.json)
+    ribosome(model) {
+      const rb = model.cloud, K = 0.01, o = new THREE.Object3D();
+      const tok = (name, fallback) =>
+        getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
+
+      const c28s    = tok('--ribo-60s-28s',  '#B0563A');
+      const c5_8s   = tok('--ribo-60s-5-8s', '#C39A2E');
+      const c5s     = tok('--ribo-60s-5s',   '#D4824A');
+      const cProt60 = tok('--ribo-60s-prot', '#C99E8C');
+      const c18s    = tok('--ribo-40s-18s',  '#3B4F9C');
+      const cProt40 = tok('--ribo-40s-prot', '#8C97C4');
+
+      const dots = (pts, rad, color, part) => {
+        const im = new THREE.InstancedMesh(new THREE.SphereGeometry(rad, 8, 6), new THREE.MeshStandardMaterial({ color, roughness: 0.5 }), pts.length);
+        pts.forEach((p, k) => { o.position.set(p[0] * K, p[1] * K, p[2] * K); o.updateMatrix(); im.setMatrixAt(k, o.matrix); });
+        im.userData.part = part; im.userData.base = 1; group.add(im); meshes.push(im);
+      };
+      const shell = (u, color, part) => {   // ellipsoid on the subunit's principal axes
+        const [a, b, c] = u.axes.map(v => V(...v)), m = put(new THREE.SphereGeometry(1, 40, 28), color, part, { opacity: 0.16 });
+        m.scale.set(...u.half.map(h => h * K * 0.85)); m.position.set(...u.center.map(x => x * K)); m.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(a, b, c));
+      };
+
+      // 60S & 40S translucent shells matched to primary rRNA anchors
+      shell(rb.subunits.large, c28s, 'large');
+      shell(rb.subunits.small, c18s, 'small');
+
+      // 6 subparts reading directly from css/tokens.css
+      dots(rb.cloud['large-rrna28'], 0.026, c28s,    'rrna');
+      dots(rb.cloud['small-rrna18'], 0.026, c18s,    'rrna');
+      dots(rb.cloud['large-protein'], 0.04, cProt60, 'proteins');
+      dots(rb.cloud['small-protein'], 0.04, cProt40, 'proteins');
+      dots(rb.cloud['large-rrna5'],   0.05, c5s,     'cp');
+      dots(rb.cloud['large-rrna58'],  0.05, c5_8s,   'cp');
+
+      // A-site, P-site and E-site tRNA, mRNA, ions (Mg, K, Zn), and RNA modifications (2'-O-methyl, pseudouridine) preserved
+      tube(rb.cloud.trnaA.map(p => p.map(x => x * K)), 0.045, '#2E86C1', 'trna-a');
+      tube(rb.cloud.trnaP.map(p => p.map(x => x * K)), 0.045, '#8E44AD', 'trna-p');
+      tube(rb.cloud.trna.map(p => p.map(x => x * K)), 0.045, '#C0392B', 'trna');
+      tube(rb.cloud.mrna.map(p => p.map(x => x * K)), 0.04, '#27AE60', 'mrna');
+      dots(rb.cloud.eef1a, 0.035, '#E67E22', 'eef1a');   // translation factors, C-alpha positions
+      dots(rb.cloud.eef2,  0.035, '#16A085', 'eef2');
+      dots(rb.cloud.eif5a, 0.035, '#D4AC0D', 'eif5a');
+      dots(rb.ions.mg, 0.035, '#3FA34D', 'ions');
+      dots(rb.ions.k,  0.045, '#C2399B', 'ions');
+      dots(rb.ions.zn, 0.055, '#D62828', 'ions');
+      dots([...rb.mods.ome.large, ...rb.mods.ome.small], 0.032, '#00A6A6', 'ome');
+      dots([...rb.mods.psi.large, ...rb.mods.psi.small], 0.032, '#F28C28', 'psi');
+
+      const box = new THREE.Box3().setFromObject(group), mid = box.getCenter(V(0, 0, 0));
+      group.children.forEach(ch => ch.position.sub(mid));   // centre on the particle
+    },
+
+    // Cell death complex: Apaf-1 apoptosome with cytochrome c (PDB 3JBT) beside the p53 core domain tetramer on the BAX response element (PDB 4HJE), 1 unit = 100 angstrom (data/cell-death-model.json)
+    'cell-death'(model) {
+      const cd = model.cloud, K = 0.01, o = new THREE.Object3D();
+      const dots = (pts, rad, color, part) => {
+        const im = new THREE.InstancedMesh(new THREE.SphereGeometry(rad, 8, 6), new THREE.MeshStandardMaterial({ color, roughness: 0.5 }), pts.length);
+        pts.forEach((p, k) => { o.position.set(p[0] * K, p[1] * K, p[2] * K); o.updateMatrix(); im.setMatrixAt(k, o.matrix); });
+        im.userData.part = part; im.userData.base = 1; group.add(im); meshes.push(im);
+      };
+      dots(cd.cloud.apaf1, 0.04, '#4B6CB7', 'apaf1'); dots(cd.cloud.cytc, 0.055, '#C0392B', 'cytc'); dots(cd.cloud.p53, 0.035, '#E08A2E', 'p53');
+      tube(cd.cloud.dna1.map(p => p.map(x => x * K)), 0.05, '#2E7D32', 'dna'); tube(cd.cloud.dna2.map(p => p.map(x => x * K)), 0.05, '#7BB661', 'dna');
+      const box = new THREE.Box3().setFromObject(group), mid = box.getCenter(V(0, 0, 0));
+      group.children.forEach(ch => ch.position.sub(mid));
+    },
+
+    // Membrane proteins in bilayers (data/membrane-model.json): Calpha positions of deposited structures in the membrane frame of OPM, 1 unit = 100 angstrom.
+    // Three patches in a row: plasma membrane, mitochondrial envelope (outer and inner membrane) and nuclear envelope with a nuclear pore complex.
+    membranes(model) {   // one patch per model: model.patch is pm, mito or ne
+      const only = model.patch, D = model.cloud, K = 0.01, o = new THREE.Object3D(), rad = d => d * Math.PI / 180;
+      const tok = (name, fallback) => getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
+      const LIPID = { pm: ['#E8B04A', '#F2D27A', '#D9972B'], inner: ['#B0563A', '#E6B9A5', '#8C3A22'], outer: ['#D98A6B', '#F0D2C4', '#B8664A'], ne: [tok('--org-perinuclear', '#8C97C4'), '#DDE0F2', '#6B77AE'] };   // [heads facing the cytosolic or outer side, hydrophobic core, heads facing the other side]
+      patchOf = {};
+      const frame = (name, x) => {   // Angstrom frame of one patch: bilayer plane is x-y, membrane normal is z
+        const g = new THREE.Group(); g.position.set(0, 0, 0); group.add(g);
+        const f = new THREE.Group(); f.rotation.x = -Math.PI / 2; f.scale.setScalar(K); g.add(f);
+        return { f, name };
+      };
+      // dimmed clouds need a much lower opacity than plates: thousands of overlapping spheres add up
+      const reg = (P, mesh, part, base = 1) => { mesh.userData.part = part; mesh.userData.patch = P.name; mesh.userData.base = base; mesh.userData.dim = mesh.isInstancedMesh ? 0.03 : 0.2; P.f.add(mesh); meshes.push(mesh); patchOf[part] ??= P.name; return mesh; };
+      const mat = (color, opacity, map) => new THREE.MeshStandardMaterial({ color, roughness: 0.6, metalness: 0, transparent: true, opacity, depthWrite: false, side: THREE.DoubleSide, ...(map && { map }) });
+      // hexagonal dot lattice on lipid head layers: one dot is a cluster of head groups, 32 x 55 angstrom per cell
+      const dotTex = (() => {
+        const c = document.createElement('canvas'); c.width = 64; c.height = 111;
+        const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, 64, 111); g.fillStyle = '#c4c4c4';
+        for (const [x, y] of [[0, 0], [64, 0], [0, 111], [64, 111], [32, 55.5]]) { g.beginPath(); g.arc(x, y, 17, 0, Math.PI * 2); g.fill(); }
+        const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(1 / 32, 1 / 55.4); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
+      })();
+      const slab = (P, shape, z0, z1, color, opacity, part, map) => {
+        const g = new THREE.ExtrudeGeometry(shape, { depth: z1 - z0, bevelEnabled: false, curveSegments: 64 }); g.translate(0, 0, z0);
+        return reg(P, new THREE.Mesh(g, mat(color, opacity, map)), part, opacity);
+      };
+      // One bilayer: head layer, hydrophobic core, head layer; each protein cuts a hole where it crosses the core
+      const bilayer = (P, shape, zc, h, head, [cA, cCore, cB], part) => {
+        slab(P, shape, zc + h, zc + h + head, cA, 0.7, part, dotTex);
+        slab(P, shape, zc - h, zc + h, cCore, 0.3, part);
+        slab(P, shape, zc - h - head, zc - h, cB, 0.7, part, dotTex);
+      };
+      const holeOf = (inst, extra = 0) => {
+        const t = D.types[inst.t], c = Math.cos(rad(inst.rot)), s = Math.sin(rad(inst.rot));
+        return new THREE.Path(t.fp.map(([x, y]) => new THREE.Vector2(inst.x + x * c - y * s, inst.y + x * s + y * c)));
+      };
+      const rectShape = (w, d, holes) => {
+        const s = new THREE.Shape([new THREE.Vector2(-w / 2, -d / 2), new THREE.Vector2(w / 2, -d / 2), new THREE.Vector2(w / 2, d / 2), new THREE.Vector2(-w / 2, d / 2)]);
+        s.holes.push(...holes); return s;
+      };
+      // Instanced Calpha spheres: copies of every protein type placed in the patch
+      const cloud = (P, list, part, color, r, pts) => {
+        const im = new THREE.InstancedMesh(new THREE.SphereGeometry(r, 6, 4), new THREE.MeshStandardMaterial({ color, roughness: 0.5 }), pts.length);
+        pts.forEach((p, k) => { o.position.set(p[0], p[1], p[2]); o.updateMatrix(); im.setMatrixAt(k, o.matrix); });
+        reg(P, im, part);
+      };
+      const copies = (P, insts, zOf) => {
+        const acc = new Map();
+        for (const inst of insts) {
+          const t = D.types[inst.t], c = Math.cos(rad(inst.rot)), s = Math.sin(rad(inst.rot)), z0 = zOf(inst);
+          for (const g of t.groups) {
+            const key = `${g.part}|${g.color}|${g.r}`, a = acc.get(key) ?? { part: g.part, color: g.color, r: g.r, pts: [] };
+            for (let i = 0; i < g.pts.length; i += 3) { const x = g.pts[i], y = g.pts[i + 1]; a.pts.push([inst.x + x * c - y * s, inst.y + x * s + y * c, z0 + g.pts[i + 2]]); }
+            acc.set(key, a);
+          }
+        }
+        for (const a of acc.values()) cloud(P, null, a.part, a.color, a.r, a.pts);
+      };
+      const byPatch = Object.fromEntries(D.patches.map(p => [p.id, p]));
+
+      // Plasma membrane: one bilayer, cytosol below, extracellular space above
+      if (only === 'pm') { const pm = byPatch.pm, P = frame('pm', pm.x), h = 15.5, head = 8;
+        bilayer(P, rectShape(pm.size[0], pm.size[1], pm.inst.map(i => holeOf(i))), 0, h, head, LIPID.pm, 'pm-bilayer');
+        copies(P, pm.inst, () => 0); }
+
+      // Mitochondrial envelope: inner membrane at z 0 with the matrix below, outer membrane 132 angstrom above with the cytosol over it, intermembrane space between
+      if (only === 'mito') { const mi = byPatch.mito, P = frame('mito', mi.x), hI = 14.5, hO = 11.5, head = 8, zO = 132;
+        bilayer(P, rectShape(mi.size[0], mi.size[1], mi.inst.filter(i => i.b === 0).map(i => holeOf(i))), 0, hI, head, LIPID.inner, 'imm');
+        bilayer(P, rectShape(mi.size[0], mi.size[1], mi.inst.filter(i => i.b === 1).map(i => holeOf(i))), zO, hO, head, LIPID.outer, 'omm');
+        copies(P, mi.inst, i => i.b === 1 ? zO : 0); }
+
+      // Nuclear envelope: two membranes fused around the pore. Flat annuli outside, a hairpin of revolution (two quarter turns and a wall) around the pore wall.
+      if (only === 'ne') { const ne = D.ne, P = frame('ne', ne.x), { h, head, zON, zIN, wall, bend, rmax } = ne, rin = wall + bend;
+        const linc = D.linc, lincR = Math.max(...linc.kfirst.map(p => Math.hypot(p[0], p[1]))) + 12;
+        const ring = holes => { const s = new THREE.Shape(); s.absarc(0, 0, rmax, 0, Math.PI * 2, false); const hole = new THREE.Path(); hole.absarc(0, 0, rin, 0, Math.PI * 2, true); s.holes.push(hole, ...holes); return s; };
+        const circ = (x, y, r) => { const p = new THREE.Path(); p.absarc(x, y, r, 0, Math.PI * 2, true); return p; };
+        const at = ne.sun.map(s => [s.x, s.y, s.rot]);
+        bilayer(P, ring(at.map(([x, y]) => circ(x, y, lincR))), zON, h, head, LIPID.ne, 'onm');
+        bilayer(P, ring(at.map(([x, y]) => circ(x, y, 20))), zIN, h, head, [LIPID.ne[2], LIPID.ne[1], LIPID.ne[0]], 'inm');
+        // pore membrane: centre line of the hairpin offset by s (positive = side facing the pore channel and the cytoplasm / nucleoplasm)
+        const line = s => {
+          const pts = [], cx = wall + bend, n = 14;
+          for (let i = 0; i <= n; i++) { const a = rad(90 + 90 * i / n); pts.push(new THREE.Vector2(cx + (bend + s) * Math.cos(a), zON - bend + (bend + s) * Math.sin(a))); }
+          for (let i = 0; i <= n; i++) { const a = rad(180 + 90 * i / n); pts.push(new THREE.Vector2(cx + (bend + s) * Math.cos(a), zIN + bend + (bend + s) * Math.sin(a))); }
+          return pts;
+        };
+        const shell = (s, color, opacity) => { const g = new THREE.LatheGeometry(line(s), 96); g.rotateX(Math.PI / 2); reg(P, new THREE.Mesh(g, mat(color, opacity)), 'pore-membrane', opacity); };
+        shell(h + head, LIPID.ne[0], 0.55); shell(h, LIPID.ne[1], 0.3); shell(-h, LIPID.ne[1], 0.3); shell(-h - head, LIPID.ne[2], 0.55);
+        // nuclear pore complex: one spoke of PDB 7R5K, eight copies about the z axis
+        for (const g of D.npc.groups) {
+          const pts = [];
+          for (const a of D.npc.ops) { const c = Math.cos(rad(a)), s = Math.sin(rad(a)); for (let i = 0; i < g.pts.length; i += 3) pts.push([g.pts[i] * c - g.pts[i + 1] * s, g.pts[i] * s + g.pts[i + 1] * c, g.pts[i + 2]]); }
+          cloud(P, null, g.part, g.color, g.r, pts);
+        }
+        // SUN2-KASH1 trimers: deposited SUN domain and KASH peptide (PDB 4DXR); dotted rods and coiled coils are sketches of the parts the crystal lacks
+        const top = zON - h - head - 4, bottom = zIN + h + head + 4, sk = [], skk = [], sun = [], kash = [];
+        for (const [x, y, rot] of at) {
+          const c = Math.cos(rad(rot)), s = Math.sin(rad(rot)), put2 = (arr, lx, ly, lz) => arr.push([x + lx * c - ly * s, y + lx * s + ly * c, lz]);
+          for (let i = 0; i < linc.sun.length; i += 3) put2(sun, linc.sun[i], linc.sun[i + 1], top + linc.sun[i + 2]);
+          for (let i = 0; i < linc.kash.length; i += 3) put2(kash, linc.kash[i], linc.kash[i + 1], top + linc.kash[i + 2]);
+          for (let j = 0; j < 3; j++) {   // SUN2 coiled coil down to the inner membrane, then the transmembrane helix
+            const z0 = top + linc.nterm[j][2];
+            for (let z = z0; z > zIN - h; z -= 2.5) { const a = (z - z0) * 0.06 + j * 2.094; put2(sk, 7 * Math.cos(a), 7 * Math.sin(a), z); }
+            const kf = linc.kfirst[j];   // KASH helix up through the outer membrane
+            for (let z = top + kf[2]; z < zON + h + head; z += 2.5) put2(skk, kf[0], kf[1], z);
+          }
+        }
+        cloud(P, null, 'sun2', '#2E7D32', 2.6, sun); cloud(P, null, 'sun2', '#81C784', 2, sk);
+        cloud(P, null, 'kash', '#E65100', 2.6, kash); cloud(P, null, 'kash', '#FFB74D', 2, skk); }
     },
 
     microfilament() {   // two strands of beads twisted into a double helix
@@ -719,6 +906,7 @@ export async function createTissueView(host, { onPick, elements }) {
       }
     },
   };
+  for (const id of ['membrane-pm', 'membrane-mito', 'membrane-ne']) BUILD[id] = BUILD.membranes;   // three models, one builder
 
 
   // Atom models are data-driven: balls at 25% of the van der Waals radius, sticks between bonded atoms
@@ -743,15 +931,15 @@ export async function createTissueView(host, { onPick, elements }) {
     group.traverse(o => { o.geometry?.dispose(); o.material?.map?.dispose(); o.material?.dispose?.(); });
     if (sl.scene) for (const o of [...sl.scene.children]) if (o.userData.isClone) sl.scene.remove(o);
     renderer.clippingPlanes = []; sl.pct = 50; sl.cut3d = false;
-    group.clear(); group.rotation.set(0, 0, 0); meshes = []; picked = null;
-    if (model?.atoms) buildAtoms(model, elements); else BUILD[id]();
+    group.clear(); group.rotation.set(0, 0, 0); meshes = []; picked = null; patchOf = {}; focused = null; cancelAnimationFrame(tweenId);
+    if (model?.atoms) buildAtoms(model, elements); else BUILD[id](model);
     const box = new THREE.Box3().setFromObject(group), c = box.getCenter(V(0, 0, 0)), reach = box.getSize(V(0, 0, 0)).length() / 2;
     controls.target.copy(c);
     // distance that fits the model's height and width in the view, so tall models (the phage) are not cropped
     resize();
     const sz = box.getSize(V(0, 0, 0)), t = Math.tan(camera.fov * Math.PI / 360);
     const d = Math.max(sz.y / (2 * t), sz.x / (2 * t * camera.aspect)) * 1.3 + sz.z / 2;
-    camera.position.copy(c).add(V(0.35, 0.28, 1).normalize().multiplyScalar(d));
+    camera.position.copy(c).add(V(...(model?.cam ?? [0.35, 0.28, 1])).normalize().multiplyScalar(d));
     controls.minDistance = reach * 0.6; controls.maxDistance = reach * 6;
     controls.update(); renderer.domElement.setAttribute('aria-label', `${id} model, schematic`);
     resize(); cloneIntoSlice(); drawSlice();
@@ -764,13 +952,34 @@ export async function createTissueView(host, { onPick, elements }) {
       const on = !part || m.userData.part === part;
       m.material.emissive.set(part && on ? sel : '#000000');
       m.material.emissiveIntensity = part && on ? 0.35 : 0;
-      m.material.opacity = on ? m.userData.base : Math.min(m.userData.base, 0.2);
-      m.material.transparent = m.material.opacity < 1;
-      m.material.depthWrite = m.material.opacity >= 1;
+      m.material.opacity = on ? m.userData.base : Math.min(m.userData.base, m.userData.dim ?? 0.2);
+      const clear = m.material.opacity < 1;
+      if (m.material.transparent !== clear) { m.material.transparent = clear; m.material.needsUpdate = true; }   // opaque materials compile without an alpha channel
+      m.material.depthWrite = !clear;
     }
     draw(); drawSlice();
   }
 
+
+  // Models drawn as separate patches (membranes): selecting a part moves the camera to the patch that holds it, clearing the selection returns to the overview
+  function focus(part) {
+    const pid = part ? patchOf[part] ?? null : null;
+    if (!meshes.length || pid === focused || (!pid && !focused)) return;
+    focused = pid;
+    const box = new THREE.Box3();
+    for (const m of meshes) if (!pid || m.userData.patch === pid) box.union(new THREE.Box3().setFromObject(m));
+    const c = box.getCenter(V(0, 0, 0)), sz = box.getSize(V(0, 0, 0)), t = Math.tan(camera.fov * Math.PI / 360);
+    const d = Math.max(sz.y / (2 * t), sz.x / (2 * t * camera.aspect)) * 1.25 + sz.z / 2;
+    const dir = camera.position.clone().sub(controls.target).normalize(), p1 = c.clone().add(dir.multiplyScalar(d));
+    const p0 = camera.position.clone(), t0 = controls.target.clone(), t1 = Date.now(), reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    cancelAnimationFrame(tweenId);
+    const step = () => {
+      const k = reduce ? 1 : Math.min(1, (Date.now() - t1) / 450), e = k * k * (3 - 2 * k);
+      camera.position.lerpVectors(p0, p1, e); controls.target.lerpVectors(t0, c, e); controls.update(); draw();
+      if (k < 1) tweenId = requestAnimationFrame(step);
+    };
+    step();
+  }
 
   // ── camera views and cross-section ──
   const VIEWS = { ant: [0, 0, 1], post: [0, 0, -1], r: [-1, 0, 0], l: [1, 0, 0], sup: [0, 1, 0.02], inf: [0, -1, 0.02] };
@@ -835,5 +1044,5 @@ export async function createTissueView(host, { onPick, elements }) {
     onPick(solid ? solid.object.userData.part : null);
   });
 
-  return { show, select, resize, redraw: draw, setView, attachSlice, setAxis, setSlice, setCut3d, resetSlice, drawSlice, get selected() { return picked; } };
+  return { show, select, focus, resize, redraw: draw, setView, attachSlice, setAxis, setSlice, setCut3d, resetSlice, drawSlice, get selected() { return picked; } };
 }

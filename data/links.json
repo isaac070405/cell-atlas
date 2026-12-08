@@ -1,5 +1,5 @@
 {
-  "_schema": "Shared link keys across the five projects. Prefixes: anat, tis, cell, pdb, spec, diag, ent. Each key maps to a URL template; {id} is replaced by the part after the colon. Edges are one-way as written; the site also lists the reverse direction under 'Linked from'.",
+  "_schema": "Shared link keys across the five projects. Prefixes: anat, tis, cell, pdb, spec, diag, ent, org, sys, atom. Edges for org, sys, cell to organelle, organelle to PDB, system to organ and tissue overview to tissue are derived in js/derive.js and are not written here. Each key maps to a URL template; {id} is replaced by the part after the colon. Edges are one-way as written; the site also lists the reverse direction under 'Linked from'.",
   "targets": {
     "anat": {
       "label": "3D Anatomy Model",
@@ -27,8 +27,28 @@
       "deepLink": false
     },
     "diag": {
-      "label": "Pathway Diagrams",
-      "url": "https://isaac070405.github.io/Diagrams/pathways/?diagram={id}",
+      "label": "Metabolic Pathway Diagram",
+      "url": "./metabolic/?diagram={id}",
+      "deepLink": true
+    },
+    "nut": {
+      "label": "Cell Atlas · Nutrient fate",
+      "url": "./?view=fate",
+      "deepLink": true
+    },
+    "org": {
+      "label": "Cell Atlas · Organelle",
+      "url": "./?level=organelle&part={id}",
+      "deepLink": true
+    },
+    "sys": {
+      "label": "Cell Atlas · System",
+      "url": "./?level=system&part={id}",
+      "deepLink": true
+    },
+    "atom": {
+      "label": "Cell Atlas · Atom",
+      "url": "./?level=atom&part={id}",
       "deepLink": true
     },
     "ent": {
@@ -65,7 +85,8 @@
     {
       "from": "cell:enterocyte",
       "to": [
-        "diag:nutrient-absorption",
+        "nut:absorption",
+        "nut:signal",
         "anat:Jejunum",
         "tis:simple-columnar",
         "ent:NUT-01",
@@ -76,6 +97,7 @@
       "from": "cell:hepatocyte",
       "to": [
         "anat:Liver",
+        "nut:organ-liver",
         "ent:CVS-03",
         "ent:TOP-01",
         "spec:aldh2"
@@ -85,6 +107,7 @@
       "from": "cell:skeletal-myocyte",
       "to": [
         "anat:Vastus lateralis",
+        "nut:organ-muscle",
         "pdb:5XTD"
       ]
     },
@@ -93,6 +116,7 @@
       "to": [
         "anat:Myocardium",
         "anat:Heart",
+        "nut:organ-heart",
         "pdb:5XTD"
       ]
     },
@@ -100,7 +124,8 @@
       "from": "cell:smooth-myocyte",
       "to": [
         "anat:Taenia libera",
-        "tis:smooth-muscle"
+        "tis:smooth-muscle",
+        "nut:organ-smooth"
       ]
     },
     {
@@ -126,19 +151,19 @@
     {
       "from": "pdb:1ZOY",
       "to": [
-        "diag:electron-path"
+        "diag:etc-pathway"
       ]
     },
     {
       "from": "pdb:1BE3",
       "to": [
-        "diag:electron-path"
+        "diag:etc-pathway"
       ]
     },
     {
       "from": "pdb:1OCC",
       "to": [
-        "diag:electron-path"
+        "diag:etc-pathway"
       ]
     },
     {
@@ -173,6 +198,11 @@
     {
       "from": "pdb:1CAG",
       "to": ["tis:connective"]
-    }
+    },
+    { "from": "atom:atp", "to": ["org:mito", "atom:adp"] },
+    { "from": "atom:adp", "to": ["org:mito", "atom:atp"] },
+    { "from": "atom:nadh", "to": ["pdb:5XTD", "org:mito"] },
+    { "from": "atom:fes", "to": ["pdb:5XTD", "org:mito"] },
+    { "from": "atom:purine", "to": ["atom:xanthine", "atom:atp", "atom:adp", "atom:nadh", "atom:pyrimidine"] }
   ]
 }

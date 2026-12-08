@@ -1,0 +1,145 @@
+{
+ "_schema": "Interface text in en and zh-Hant. Diagram text lives in diagrams.json.",
+ "strings": {
+  "status.verified": {
+   "en": "Verified",
+   "zh-Hant": "已核實"
+  },
+  "status.pending": {
+   "en": "Pending check",
+   "zh-Hant": "待核實"
+  },
+  "status.nodata": {
+   "en": "Data source not found yet",
+   "zh-Hant": "未搵到數據來源"
+  },
+  "card.links": {
+   "en": "Links",
+   "zh-Hant": "連結"
+  },
+  "diagram.pick": {
+   "en": "Click a part of the diagram to read about it.",
+   "zh-Hant": "點擊圖解的部件閱讀說明。"
+  },
+  "diagram.label": {
+   "en": "Pathway diagram",
+   "zh-Hant": "途徑圖解"
+  },
+  "panel.card": {
+   "en": "Selected object",
+   "zh-Hant": "選中物件"
+  },
+  "panel.sources": {
+   "en": "Sources on this screen",
+   "zh-Hant": "本畫面來源"
+  },
+  "theme.toggle": {
+   "en": "Switch light or dark",
+   "zh-Hant": "切換淺色或深色"
+  },
+  "lang.en": {
+   "en": "EN",
+   "zh-Hant": "EN"
+  },
+  "lang.zh": {
+   "en": "繁",
+   "zh-Hant": "繁"
+  },
+  "lang.both": {
+   "en": "雙語",
+   "zh-Hant": "雙語"
+  },
+  "site.parent": {
+   "en": "Cell Atlas",
+   "zh-Hant": "細胞圖譜"
+  },
+  "site.title": {
+   "en": "Metabolic Pathway Diagram",
+   "zh-Hant": "代謝途徑圖"
+  },
+  "hud.group": {
+   "en": "Group",
+   "zh-Hant": "分組"
+  },
+  "hud.viewing": {
+   "en": "Viewing",
+   "zh-Hant": "檢視"
+  },
+  "panel.chart.d": {
+   "en": "Parts",
+   "zh-Hant": "部件"
+  },
+  "diagram.note": {
+   "en": "Textbook-style schematic of the pathway. Parts are not to scale and show no measured values.",
+   "zh-Hant": "教科書式的途徑示意圖。部件並非按比例繪製，亦不含量度數值。"
+  },
+  "diagram.zoomhint": {
+   "en": "Click a complex or a mobile carrier to zoom in.",
+   "zh-Hant": "點擊複合體或可移動載體即可放大。"
+  },
+  "diagram.zoomout": {
+   "en": "← All complexes",
+   "zh-Hant": "← 所有複合體"
+  },
+  "diagram.play": {
+   "en": "▶ Follow the electron",
+   "zh-Hant": "▶ 跟隨電子"
+  },
+  "diagram.stop": {
+   "en": "■ Stop",
+   "zh-Hant": "■ 停止"
+  },
+  "diagram.next": {
+   "en": "Next centre →",
+   "zh-Hant": "下一個中心 →"
+  },
+  "diagram.at": {
+   "en": "Electron at",
+   "zh-Hant": "電子位於"
+  },
+  "diagram.structure": {
+   "en": "Structure",
+   "zh-Hant": "結構"
+  },
+  "diagram.approx": {
+   "en": "Dashed arrows and molecules are placed schematically.",
+   "zh-Hant": "虛線箭嘴與分子為示意位置。"
+  },
+  "diagram.ims": {
+   "en": "Intermembrane space",
+   "zh-Hant": "膜間腔"
+  },
+  "diagram.matrix": {
+   "en": "Matrix",
+   "zh-Hant": "基質"
+  },
+  "diagram.membrane": {
+   "en": "Inner membrane",
+   "zh-Hant": "內膜"
+  },
+  "diagram.tint": {
+   "en": "Show subunits",
+   "zh-Hant": "顯示亞基"
+  },
+  "diagram.tintoff": {
+   "en": "Show redox centres",
+   "zh-Hant": "顯示氧化還原中心"
+  },
+  "diagram.electron": {
+   "en": "Electron",
+   "zh-Hant": "電子"
+  },
+  "diagram.lumen": {
+   "en": "Thylakoid lumen",
+   "zh-Hant": "類囊體腔"
+  },
+  "diagram.stroma": {
+   "en": "Stroma",
+   "zh-Hant": "基質"
+  },
+  "diagram.thylakoid": {
+   "en": "Thylakoid membrane",
+   "zh-Hant": "類囊體膜"
+  }
+ }
+}

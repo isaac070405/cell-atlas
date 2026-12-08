@@ -2652,8 +2652,7 @@
       "zh-Hant": "賦予核苷酸名稱嘅嘌呤鹼基，環系統係平面。"
      }
     }
-   ],
-   "link": "pdb:5XTD"
+   ]
   },
   {
    "id": "xanthine",
@@ -3360,7 +3359,6 @@
     "zh-Hant": "四個鐵原子同四個硫離子排在立方體交替嘅頂點，由四個半胱氨酸硫原子固定喺蛋白質內。Fe–S 簇沿 Complex I（PDB 5XTD）傳遞電子。呢個係理想化立方體，並非量度所得結構。"
    },
    "geometry": "radii",
-   "link": "pdb:5XTD",
    "cites": [
     "cordero-2008",
     "beinert-1997"

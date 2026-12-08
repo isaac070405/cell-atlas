@@ -821,6 +821,54 @@
       "from": "plasma membrane",
       "release": 1,
       "cite": "rasmussen-2011"
+    },
+    {
+      "id": "1HHO",
+      "name": {
+        "en": "Human oxyhemoglobin",
+        "zh-Hant": "人類氧合血紅蛋白"
+      },
+      "method": "X-ray, 2.1 Å",
+      "from": "red blood cell cytosol",
+      "release": 1,
+      "group": "transport",
+      "cite": "shaanan-1983"
+    },
+    {
+      "id": "2HHB",
+      "name": {
+        "en": "Human deoxyhemoglobin",
+        "zh-Hant": "人類去氧血紅蛋白"
+      },
+      "method": "X-ray, 1.74 Å",
+      "from": "red blood cell cytosol",
+      "release": 1,
+      "group": "transport",
+      "cite": "fermi-1984"
+    },
+    {
+      "id": "2FHA",
+      "name": {
+        "en": "Human ferritin H chain",
+        "zh-Hant": "人類鐵蛋白 H 鏈"
+      },
+      "method": "X-ray, 1.9 Å",
+      "from": "cytosol (iron storage)",
+      "release": 1,
+      "group": "transport",
+      "cite": "hempstead-1997"
+    },
+    {
+      "id": "2FFX",
+      "name": {
+        "en": "Human ferritin L chain",
+        "zh-Hant": "人類鐵蛋白 L 鏈"
+      },
+      "method": "X-ray, 1.9 Å",
+      "from": "cytosol (iron storage)",
+      "release": 1,
+      "group": "transport",
+      "cite": "wang-2006"
     }
   ]
 }

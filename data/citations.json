@@ -31,8 +31,8 @@
     "guo-2017": {
       "source": "Guo et al. (2017) Cell 170:1247–1257",
       "detail": {
-        "en": "Human respiratory chain Complex I, PDB 5XTD, EMDB EMD-6773",
-        "zh-Hant": "人類呼吸鏈 Complex I，PDB 5XTD，EMDB EMD-6773"
+        "en": "Human respiratory chain: Complex I PDB 5XTD (EMDB EMD-6773), SCI₁III₂IV₁ (3.9 Å) and megacomplex I₂III₂IV₂ (17.4 Å)",
+        "zh-Hant": "人類呼吸鏈：Complex I PDB 5XTD（EMDB EMD-6773）、SCI₁III₂IV₁（3.9 Å）及巨型複合體 I₂III₂IV₂（17.4 Å）"
       },
       "species": "Human",
       "method": "Cryo-EM, 3.7 Å",
@@ -50,6 +50,30 @@
       "method": "Cryo-EM, average 3.6 Å",
       "year": 2015,
       "url": "https://www.rcsb.org/structure/4UG0",
+      "status": "verified"
+    },
+    "holm-2023": {
+      "source": "Holm et al. (2023) Nature 617:200–207",
+      "detail": {
+        "en": "Human 80S ribosome in the codon recognition state with A-site and P-site tRNA, mRNA and eEF1A (PDB 8G60) and with eIF5A (PDB 8G61)",
+        "zh-Hant": "人類 80S 核糖體密碼子識別狀態，帶 A 位點及 P 位點 tRNA、mRNA 及 eEF1A（PDB 8G60），以及 eIF5A（PDB 8G61）"
+      },
+      "species": "Human",
+      "method": "Cryo-EM, average 2.9 Å",
+      "year": 2023,
+      "url": "https://www.rcsb.org/structure/8G60",
+      "status": "verified"
+    },
+    "wells-2020": {
+      "source": "Wells et al. (2020) PLoS Biol 18:e3000780",
+      "detail": {
+        "en": "Human 80S ribosome bound to EBP1, eEF2 and SERBP1, PDB 6Z6M",
+        "zh-Hant": "人類 80S 核糖體與 EBP1、eEF2 及 SERBP1 結合，PDB 6Z6M"
+      },
+      "species": "Human",
+      "method": "Cryo-EM, average 3.1 Å",
+      "year": 2020,
+      "url": "https://www.rcsb.org/structure/6Z6M",
       "status": "verified"
     },
     "buschmann-1981": {
@@ -669,7 +693,21 @@
       "method": "Immunofluorescence confocal microscopy",
       "url": "https://www.proteinatlas.org/humanproteome/subcellular",
       "status": "verified",
-      "note": "Read from a 13,603-gene export. The HPA version is not recorded in the file; add it when known. Licence CC BY-SA 4.0 (Thul 2017 Science; Uhlen 2015 Science)."
+      "note": "Read from a 13,658-gene export; only genes with reliability Approved are used, and only those of the Module B structures. Atlas version 26.0 (released 2026-11-11, Ensembl 109); gene links use v26.proteinatlas.org. Licence CC BY-SA 4.0 (Thul 2017 Science; Uhlen 2015 Science)."
+    },
+    "hpa-tissue": {
+      "source": "The Human Protein Atlas, tissue categories (intestine, liver, skeletal, heart and smooth muscle, adipose tissue, brain)",
+      "detail": {
+        "en": "Genes of seven tissue categories with chromosome position, protein class, molecular function, RNA tissue specificity and immunohistochemistry by tissue and cell type",
+        "zh-Hant": "七個組織類別基因的染色體位置、蛋白質類別、分子功能、RNA 組織特異性，以及按組織與細胞類型的免疫組化結果"
+      },
+      "species": "Human",
+      "cellType": "Tissues and tissue cell types",
+      "method": "RNA sequencing and immunohistochemistry",
+      "year": 2026,
+      "url": "https://v26.proteinatlas.org/humanproteome/tissue",
+      "status": "verified",
+      "note": "Atlas version 26.0, released 2026-11-11, Ensembl 109. 745 intestine genes (export file); liver (845), skeletal muscle (721), heart muscle (331), smooth muscle (21), adipose tissue (125) and brain (1,913) downloaded from www.proteinatlas.org on 2026-11-29, version 26.0, with the search tissue_category_rna:<tissue>;Tissue enriched,Group enriched,Tissue enhanced. Brown adipose tissue returned no genes. Licence CC BY-SA 4.0 (Uhlen 2015 Science)."
     },
     "uniprot-subcellular": {
       "source": "UniProtKB/Swiss-Prot, subcellular location",
@@ -683,6 +721,19 @@
       "url": "https://www.uniprot.org/",
       "status": "verified",
       "note": "Fetched from rest.uniprot.org on 2026-11-22 (release not recorded). Licence CC BY 4.0."
+    },
+    "uniprot-subunits": {
+      "source": "UniProtKB and RCSB PDB, subunit lists",
+      "detail": {
+        "en": "Polymer entities, chain counts and lengths read from each PDB entry; entry names, primary genes and protein names from UniProtKB",
+        "zh-Hant": "聚合物實體、鏈數及長度取自各 PDB 條目；條目名稱、主要基因及蛋白質名稱取自 UniProtKB"
+      },
+      "species": "n/a",
+      "cellType": "n/a",
+      "method": "Database lookup (PDB mmCIF header and UniProt REST)",
+      "url": "https://www.uniprot.org/",
+      "status": "verified",
+      "note": "Fetched from files.rcsb.org and rest.uniprot.org on 2026-12-07 (release not recorded). A merged UniProt accession is replaced by its successor (P0CW22 to P08708, P01922 to P69905, P02023 to P68871). Accessions UniProt deleted (X5BVZ3, B2XJG5 in 5XTD) have no link. Licence CC BY 4.0."
     },
     "mohandas-2008": {
       "source": "Mohandas & Gallagher (2008) Blood 112:3939–3948",
@@ -1191,6 +1242,461 @@
       "url": "https://www.uniprot.org/uniprotkb?query=xref:pdb-4UG0",
       "status": "verified",
       "note": "Fetched from rest.uniprot.org on 2026-11-28 (release not recorded). Licence CC BY 4.0. 75 proteins are listed for 4UG0. RPL41 (chain Ln, named eS32 in the current nomenclature but lettered L in the entry) is left grey because the two conventions disagree. Proteins UniProt does not link to 4UG0 also stay grey."
+    },
+    "holvec-2024": {
+      "source": "Holvec et al. (2024) Nat Struct Mol Biol 31:1251–1264",
+      "detail": {
+        "en": "Human 80S ribosome, PDB 8QOI (EMDB-18539): ions, 2′-O-methylation, pseudouridine and base modifications",
+        "zh-Hant": "人類 80S 核糖體，PDB 8QOI（EMDB-18539）：離子、2′-O-甲基化、假尿苷及鹼基修飾"
+      },
+      "species": "Human (HeLa)",
+      "method": "Cryo-EM, average 1.9 Å",
+      "year": 2024,
+      "url": "https://www.rcsb.org/structure/8QOI",
+      "status": "verified"
+    },
+    "vanden-broeck-2023": {
+      "source": "Vanden Broeck & Klinge (2023) bioRxiv 2023.03.14.532478 (preprint)",
+      "detail": {
+        "en": "Principles of human pre-60S biogenesis: 5S RNP rotation and ITS2 processing in nuclear pre-60S particles",
+        "zh-Hant": "人類 pre-60S 生物生成原理：核內 pre-60S 顆粒嘅 5S RNP 旋轉與 ITS2 加工"
+      },
+      "species": "Human",
+      "method": "Cryo-EM, 2.5–3.2 Å",
+      "year": 2023,
+      "url": "https://doi.org/10.1101/2023.03.14.532478",
+      "status": "verified"
+    },
+    "callegari-2025": {
+      "source": "Callegari et al. (2025) Science 388",
+      "detail": {
+        "en": "Structure of human PINK1 at a mitochondrial TOM-VDAC array, PDB 9EIH (EMDB-48083), import-stalled PINK1 TOM complex",
+        "zh-Hant": "人類 PINK1 在粒線體 TOM-VDAC 陣列上嘅結構，PDB 9EIH（EMDB-48083），輸入停滯嘅 PINK1 TOM 複合體"
+      },
+      "species": "Human",
+      "method": "Cryo-EM, 3.1 Å",
+      "year": 2025,
+      "url": "https://doi.org/10.1126/science.adu6445",
+      "status": "verified"
+    },
+    "sun-2025": {
+      "source": "Sun et al. (2025) Nat Commun 16:6700",
+      "detail": {
+        "en": "Structure of human mitochondrial pyruvate carrier MPC1 and MPC2 complex (PubMed 40691140)",
+        "zh-Hant": "人類粒線體丙酮酸載體 MPC1 與 MPC2 複合體嘅結構（PubMed 40691140）"
+      },
+      "species": "Human",
+      "method": "Cryo-EM",
+      "year": 2025,
+      "url": "https://doi.org/10.1038/s41467-025-61939-z",
+      "status": "verified"
+    },
+    "zhang-2017": {
+      "source": "Zhang et al. (2017) Genome Announc 5(46):e01185-17",
+      "detail": {
+        "en": "Complete mitochondrial genome of the human neuroblastoma cell line 751-NA, GenBank MF737176.1, 16,566 bp (PubMed 29146848)",
+        "zh-Hant": "人類神經母細胞瘤細胞株 751-NA 嘅完整粒線體基因組，GenBank MF737176.1，16,566 bp（PubMed 29146848）"
+      },
+      "species": "Human",
+      "cellType": "Neuroblastoma cell line 751-NA",
+      "method": "Genome sequencing",
+      "year": 2017,
+      "url": "https://doi.org/10.1128/genomeA.01185-17",
+      "status": "verified"
+    },
+    "giachin-2016": {
+      "source": "Giachin et al. (2016) Front Mol Biosci 3:43",
+      "detail": {
+        "en": "Dynamics of human mitochondrial complex I assembly: implications for neurodegenerative diseases (review); Figure 1 uses the bovine heart cryo-EM model, PDB 4UQ8",
+        "zh-Hant": "人類粒線體複合體 I 組裝嘅動態：與神經退行性疾病嘅關係（綜述）；圖 1 採用牛心冷凍電鏡模型 PDB 4UQ8"
+      },
+      "species": "Human (review); bovine model",
+      "method": "Review",
+      "year": 2016,
+      "url": "https://doi.org/10.3389/fmolb.2016.00043",
+      "status": "verified"
+    },
+    "courbon-2022": {
+      "source": "Courbon & Rubinstein (2022) Front Microbiol 13:864006",
+      "detail": {
+        "en": "CryoEM reveals the complexity and diversity of ATP synthases (review, CC BY 4.0); rotary mechanism from Bacillus PS3 structures 6N2Y, 6N30, 6N2Z, 7L1R, 7L1Q (PubMed 35783400)",
+        "zh-Hant": "冷凍電鏡揭示 ATP 合成酶嘅複雜性同多樣性（綜述，CC BY 4.0）；旋轉機制取自芽孢桿菌 PS3 結構 6N2Y、6N30、6N2Z、7L1R、7L1Q（PubMed 35783400）"
+      },
+      "species": "Bacillus PS3 (structures)",
+      "method": "Review of cryo-EM structures",
+      "year": 2022,
+      "url": "https://doi.org/10.3389/fmicb.2022.864006",
+      "status": "verified"
+    },
+    "shaanan-1983": {
+      "source": "Shaanan (1983) J Mol Biol 171:31–59",
+      "detail": {
+        "en": "Human oxyhemoglobin, PDB 1HHO (PubMed 6644819)",
+        "zh-Hant": "人類氧合血紅蛋白，PDB 1HHO（PubMed 6644819）"
+      },
+      "species": "Human",
+      "method": "X-ray, 2.1 Å",
+      "year": 1983,
+      "url": "https://doi.org/10.1016/S0022-2836(83)80313-1",
+      "status": "verified"
+    },
+    "fermi-1984": {
+      "source": "Fermi et al. (1984) J Mol Biol 175:159–174",
+      "detail": {
+        "en": "Human deoxyhemoglobin, PDB 2HHB (PubMed 6726807)",
+        "zh-Hant": "人類去氧血紅蛋白，PDB 2HHB（PubMed 6726807）"
+      },
+      "species": "Human",
+      "method": "X-ray, 1.74 Å",
+      "year": 1984,
+      "url": "https://doi.org/10.1016/0022-2836(84)90472-8",
+      "status": "verified"
+    },
+    "hempstead-1997": {
+      "source": "Hempstead et al. (1997) J Mol Biol 268:424–448",
+      "detail": {
+        "en": "Recombinant human H ferritin, PDB 2FHA (PubMed 9159481)",
+        "zh-Hant": "重組人類鐵蛋白 H 鏈，PDB 2FHA（PubMed 9159481）"
+      },
+      "species": "Human",
+      "method": "X-ray, 1.9 Å",
+      "year": 1997,
+      "url": "https://doi.org/10.1006/jmbi.1997.0970",
+      "status": "verified"
+    },
+    "wang-2006": {
+      "source": "Wang et al. (2006) Acta Crystallogr D 62:800–806",
+      "detail": {
+        "en": "Human ferritin L chain, PDB 2FFX (PubMed 16790936)",
+        "zh-Hant": "人類鐵蛋白 L 鏈，PDB 2FFX（PubMed 16790936）"
+      },
+      "species": "Human",
+      "method": "X-ray, 1.9 Å",
+      "year": 2006,
+      "url": "https://doi.org/10.1107/S0907444906018294",
+      "status": "verified"
+    },
+    "zhou-2015": {
+      "source": "Zhou et al. (2015) Genes Dev 29:2349–2361",
+      "detail": {
+        "en": "Apaf-1 apoptosome with cytochrome c and dATP, PDB 3JBT (PubMed 26543158)",
+        "zh-Hant": "Apaf-1 凋亡體與細胞色素 c 及 dATP，PDB 3JBT（PubMed 26543158）"
+      },
+      "species": "Human",
+      "method": "Cryo-EM, 3.8 Å",
+      "year": 2015,
+      "url": "https://doi.org/10.1101/gad.272278.115",
+      "status": "verified"
+    },
+    "chen-2013": {
+      "source": "Chen et al. (2013) Nucleic Acids Res 41:8368–8376",
+      "detail": {
+        "en": "p53 core domain bound to the BAX response element, PDB 4HJE (PubMed 23836939)",
+        "zh-Hant": "p53 核心結構域結合 BAX 反應元件，PDB 4HJE（PubMed 23836939）"
+      },
+      "species": "Human",
+      "method": "X-ray, 1.9 Å",
+      "year": 2013,
+      "url": "https://doi.org/10.1093/nar/gkt584",
+      "status": "verified"
+    },
+    "lomize-2012": {
+      "source": "Lomize et al. (2012) Nucleic Acids Res 40:D370–D376",
+      "detail": {
+        "en": "OPM database: spatial position of each protein in the lipid bilayer, with membrane boundaries; used to set the bilayer centre, normal and hydrophobic thickness of each protein",
+        "zh-Hant": "OPM 資料庫：每個蛋白質喺脂雙層入面嘅空間位置同膜邊界；用嚟決定各蛋白質嘅膜中心、法線同疏水層厚度"
+      },
+      "species": "Various",
+      "method": "Computed positioning (PPM 2.0)",
+      "year": 2012,
+      "url": "https://doi.org/10.1093/nar/gkr703",
+      "status": "verified"
+    },
+    "deng-2014": {
+      "source": "Deng et al. (2014) Nature 510:121–125",
+      "detail": {
+        "en": "Crystal structure of human GLUT1 (PDB 4PYP, 3.2 Å), a major facilitator superfamily fold captured inward-open",
+        "zh-Hant": "人類 GLUT1 晶體結構（PDB 4PYP，3.2 Å），主要協助轉運蛋白超家族摺疊，處於向內開放狀態"
+      },
+      "species": "Human",
+      "method": "X-ray, 3.2 Å",
+      "year": 2014,
+      "url": "https://doi.org/10.1038/nature13306",
+      "status": "verified"
+    },
+    "kanai-2013": {
+      "source": "Kanai et al. (2013) Nature 502:201–206",
+      "detail": {
+        "en": "Pig kidney Na+,K+-ATPase with bound Na+, ADP and aluminium fluoride at 2.8 Å (PDB 3WGV): three Na+ out and two K+ in per ATP hydrolysed",
+        "zh-Hant": "豬腎 Na+,K+-ATP 酶，結合 Na+、ADP 同氟化鋁，2.8 Å（PDB 3WGV）：每水解一個 ATP 泵出三個 Na+、泵入兩個 K+"
+      },
+      "species": "Pig (kidney)",
+      "method": "X-ray, 2.8 Å",
+      "year": 2013,
+      "url": "https://doi.org/10.1038/nature12578",
+      "status": "verified"
+    },
+    "han-2022": {
+      "source": "Han et al. (2022) Nature 601:274–279",
+      "detail": {
+        "en": "Cryo-EM structure of human SGLT1 (PDB 7SL8, 3.4 Å) with a nanobody; SGLTs absorb glucose and galactose in the intestine and reabsorb glucose in the kidney",
+        "zh-Hant": "人類 SGLT1 冷凍電鏡結構（PDB 7SL8，3.4 Å），附納米抗體；SGLT 負責腸道吸收葡萄糖同半乳糖，同腎臟重吸收葡萄糖"
+      },
+      "species": "Human",
+      "method": "Cryo-EM, 3.4 Å",
+      "year": 2022,
+      "url": "https://doi.org/10.1038/s41586-021-04211-w",
+      "status": "verified"
+    },
+    "wang-2020-tom": {
+      "source": "Wang et al. (2020) Cell Discov 6:67",
+      "detail": {
+        "en": "Dimeric human TOM core complex (PDB 7CK6, 3.4 Å): two Tom40 β-barrels joined by two Tom22 subunits, with Tom5, Tom6 and Tom7 around the channel",
+        "zh-Hant": "人類 TOM 核心複合體二聚體（PDB 7CK6，3.4 Å）：兩個 Tom40 β 桶由兩個 Tom22 連接，Tom5、Tom6、Tom7 圍繞通道"
+      },
+      "species": "Human",
+      "method": "Cryo-EM, 3.4 Å",
+      "year": 2020,
+      "url": "https://doi.org/10.1038/s41421-020-00198-2",
+      "status": "verified"
+    },
+    "ujwal-2008": {
+      "source": "Ujwal et al. (2008) Proc Natl Acad Sci USA 105:17742–17747",
+      "detail": {
+        "en": "Crystal structure of mouse VDAC1 at 2.3 Å (PDB 3EMN): a 19-strand β-barrel, the major pathway for metabolites across the mitochondrial outer membrane",
+        "zh-Hant": "小鼠 VDAC1 晶體結構，2.3 Å（PDB 3EMN）：19 條 β 股嘅 β 桶，係代謝物穿過粒線體外膜嘅主要通道"
+      },
+      "species": "Mouse",
+      "method": "X-ray, 2.3 Å",
+      "year": 2008,
+      "url": "https://doi.org/10.1073/pnas.0809634105",
+      "status": "verified"
+    },
+    "pinke-2020": {
+      "source": "Pinke et al. (2020) Nat Struct Mol Biol 27:1077–1085",
+      "detail": {
+        "en": "Mammalian F1Fo ATP synthase by cryo-EM (PDB 6ZPO, 4.0 Å; the paper describes ovine enzyme, the entry lists bovine subunits)",
+        "zh-Hant": "哺乳類 F1Fo ATP 合成酶冷凍電鏡結構（PDB 6ZPO，4.0 Å；論文為綿羊酶，條目列牛亞基）"
+      },
+      "species": "Sheep / cattle",
+      "method": "Cryo-EM, 4.0 Å",
+      "year": 2020,
+      "url": "https://doi.org/10.1038/s41594-020-0503-8",
+      "status": "verified"
+    },
+    "pebay-peyroula-2003": {
+      "source": "Pebay-Peyroula et al. (2003) Nature 426:39–44",
+      "detail": {
+        "en": "Bovine mitochondrial ADP/ATP carrier with carboxyatractyloside at 2.2 Å (PDB 1OKC): six transmembrane helices around a cavity open to the intermembrane space",
+        "zh-Hant": "牛粒線體 ADP/ATP 載體結合羧基蒼朮苷，2.2 Å（PDB 1OKC）：六條跨膜螺旋圍成一個向膜間隙開放嘅空腔"
+      },
+      "species": "Cattle (heart)",
+      "method": "X-ray, 2.2 Å",
+      "year": 2003,
+      "url": "https://doi.org/10.1038/nature02056",
+      "status": "verified"
+    },
+    "mosalaganti-2022": {
+      "source": "Mosalaganti et al. (2022) Science 376:eabm9506",
+      "detail": {
+        "en": "Human nuclear pore complex scaffold (PDB 7R5K constricted, 7R5J dilated) fitted into in-cell cryo-ET maps, with the fused inner and outer nuclear membranes",
+        "zh-Hant": "人類核孔複合體支架（PDB 7R5K 收縮態、7R5J 擴張態），擬合入細胞內冷凍電子斷層掃描圖，連同融合嘅內外核膜"
+      },
+      "species": "Human (HeLa cells)",
+      "method": "Cryo-ET with integrative modelling",
+      "year": 2022,
+      "url": "https://doi.org/10.1126/science.abm9506",
+      "status": "verified"
+    },
+    "sosa-2012": {
+      "source": "Sosa et al. (2012) Cell 149:1035–1047",
+      "detail": {
+        "en": "Crystal structure of the human SUN2-KASH1 complex (PDB 4DXR, 2.3 Å): a SUN2 trimer binds three KASH peptides, linking the inner and outer nuclear membranes across the perinuclear space",
+        "zh-Hant": "人類 SUN2-KASH1 複合體晶體結構（PDB 4DXR，2.3 Å）：SUN2 三聚體結合三條 KASH 肽，跨越核周間隙連接內外核膜"
+      },
+      "species": "Human",
+      "method": "X-ray, 2.3 Å",
+      "year": 2012,
+      "url": "https://doi.org/10.1016/j.cell.2012.03.046",
+      "status": "verified"
+    },
+    "ait-omar-2011": {
+      "source": "Ait-Omar et al. (2011) Diabetes",
+      "detail": {
+        "en": "GLUT2 accumulated in apical and endosomal membranes of enterocytes in morbidly obese, insulin-resistant subjects. Apical GLUT2 tripled glucose release into the lumen in fasting ob/ob mice.",
+        "zh-Hant": "病態肥胖及胰島素阻抗人類的腸上皮細胞中，GLUT2累積於頂膜及內體膜。空腹ob/ob小鼠的頂端GLUT2使腸腔葡萄糖釋放增至三倍。"
+      },
+      "species": "Human (morbidly obese subjects); mouse (ob/ob)",
+      "cellType": "Enterocytes",
+      "method": "Not stated in retrieved abstract",
+      "year": 2011,
+      "url": "https://doi.org/10.2337/db10-1740",
+      "status": "verified"
+    },
+    "gouyon-2003": {
+      "source": "Gouyon et al. (2003) The Journal of Physiology",
+      "detail": {
+        "en": "Simple-sugar meals target GLUT2 to enterocyte apical membranes, tested in GLUT2-null mice.",
+        "zh-Hant": "單糖餐會使GLUT2轉移至腸上皮細胞頂膜，研究以GLUT2基因剔除小鼠進行測試。"
+      },
+      "species": "Mouse (GLUT2-null)",
+      "cellType": "Small intestinal enterocytes",
+      "method": "Not stated in retrieved text",
+      "year": 2003,
+      "url": "https://doi.org/10.1113/jphysiol.2003.049247",
+      "status": "verified"
+    },
+    "blakemore-1995": {
+      "source": "Blakemore et al. (1995) Biochemical Journal",
+      "detail": {
+        "en": "GLUT5 is also localised to the basolateral membrane of human jejunum, challenging the view of exclusive brush-border localisation.",
+        "zh-Hant": "人類空腸中GLUT5亦定位於基底外側膜，挑戰其僅位於刷狀緣的傳統觀點。"
+      },
+      "species": "Human",
+      "cellType": "Jejunal enterocytes",
+      "method": "Not stated in retrieved abstract",
+      "year": 1995,
+      "url": "https://doi.org/10.1042/bj3090007",
+      "status": "verified"
+    },
+    "afshar-2021": {
+      "source": "Afshar et al. (2021) Frontiers in Physiology",
+      "detail": {
+        "en": "Computational model in which apical SGLT1 and basolateral GLUT2 form the main absorptive pathway. Apical GLUT2 acts mainly as an osmoregulator.",
+        "zh-Hant": "計算模型顯示頂端SGLT1與基底外側GLUT2為主要吸收途徑，頂端GLUT2主要起滲透調節作用。"
+      },
+      "species": "Not applicable (computational model)",
+      "cellType": "Modelled enterocyte",
+      "method": "Computational modelling",
+      "year": 2021,
+      "url": "https://doi.org/10.3389/fphys.2021.699152",
+      "status": "verified"
+    },
+    "jss-2011": {
+      "source": "Journal of Surgical Research (2011)",
+      "detail": {
+        "en": "Everted intestinal sleeves showed no evidence of GLUT2 translocation to the apical membrane.",
+        "zh-Hant": "翻轉腸段（everted sleeves）中未見GLUT2轉移至腸上皮細胞頂膜的證據。"
+      },
+      "species": "Not stated in retrieved text",
+      "cellType": "Enterocytes (everted intestinal sleeves)",
+      "method": "Ex vivo everted intestinal sleeve",
+      "year": 2011,
+      "url": "https://doi.org/10.1016/j.jss.2010.04.026",
+      "status": "verified",
+      "note": "Authors and title not captured in the Scite record. Add them from the DOI page before citing on screen."
+    },
+    "caco2-2003": {
+      "source": "Caco-2 study, American Journal of Physiology: Cell Physiology (2003)",
+      "detail": {
+        "en": "Title reports SGLT1 distribution in Caco-2 cells beyond the apical membrane. Abstract not read.",
+        "zh-Hant": "標題指出Caco-2細胞中SGLT1的分布不僅限於頂膜。未讀取摘要。"
+      },
+      "species": "Human (Caco-2 cell line)",
+      "cellType": "Caco-2 enterocyte-like cells",
+      "method": "Not stated in retrieved text",
+      "year": 2003,
+      "url": "https://doi.org/10.1152/ajpcell.00041.2003",
+      "status": "verified",
+      "note": "Only the title was read, so the extent of the finding is unknown. Authors not captured."
+    },
+    "chaudhry-2012": {
+      "source": "Chaudhry et al. (2012) Journal of Gastrointestinal Surgery",
+      "detail": {
+        "en": "Proposes rapid posttranslational recruitment of GLUT2 to the apical membrane when luminal glucose exceeds about 50 mM.",
+        "zh-Hant": "提出當腸腔葡萄糖濃度超過約50 mM時，GLUT2會經轉譯後機制快速募集至頂膜。"
+      },
+      "species": "Rat (anaesthetised, jejunum perfused in vivo)",
+      "cellType": "Enterocytes",
+      "method": "In vivo perfusion of isolated jejunal segments (n=6 rats per glucose concentration) with selective SGLT1 and GLUT2 inhibitors",
+      "year": 2012,
+      "url": "https://doi.org/10.1007/s11605-011-1752-y",
+      "status": "verified",
+      "note": "Full text read (PMC3265642, 2026-12-08). Apical GLUT2 recruitment is inferred from inhibitor-sensitive uptake, not imaged. The paper states it as a hypothesis (>50 mM)."
+    },
+    "tarpey-1995": {
+      "source": "Tarpey et al. (1995) Biochemical Journal",
+      "detail": {
+        "en": "Reports the cellular location of SGLT1 in ovine enterocytes and parotid acinar cells. Parotid acinar SGLT1 was reported on basolateral membranes.",
+        "zh-Hant": "報告綿羊腸上皮細胞及腮腺腺泡細胞中SGLT1的細胞定位，腮腺腺泡的SGLT1報告位於基底外側膜。"
+      },
+      "species": "Sheep (ovine)",
+      "cellType": "Enterocytes; parotid acinar cells",
+      "method": "Not stated in retrieved text",
+      "year": 1995,
+      "url": "https://doi.org/10.1042/bj3120293",
+      "status": "pending",
+      "note": "Abstract read (PMC1136258, 2026-12-08): parotid acinar SGLT1 basolateral, enterocyte SGLT1 apical, identical sequences. Full text not available. Later rat work (Am J Physiol Cell Physiol 2009, 10.1152/ajpcell.00180.2008) disputes the basolateral acinar location. Keep pending until the full text is read."
+    },
+    "castello-1995": {
+      "source": "Castelló et al. (1995) Biochemical Journal",
+      "detail": {
+        "en": "GLUT5 mRNA was highest in the upper small intestine of rats. Expression also varied with circadian rhythm, development and diabetes.",
+        "zh-Hant": "大鼠GLUT5 mRNA在上段小腸表達最高，並隨晝夜節律、發育及糖尿病而變化。"
+      },
+      "species": "Rat (male and female Wistar); rabbit for tissue distribution",
+      "cellType": "Small intestinal mucosa (not enterocyte-specific)",
+      "method": "Northern blots of intestinal mucosa RNA; Western blot of brush-border membranes for GLUT5 protein; streptozotocin diabetes model",
+      "year": 1995,
+      "url": "https://doi.org/10.1042/bj3090271",
+      "status": "verified",
+      "note": "Full text read (PDF supplied by the user, 2026-12-08). Abstract claims match the Results. Tissue is whole intestinal mucosa, not enterocyte-specific."
+    },
+    "le-gall-2007": {
+      "source": "Le Gall et al. (2007) Journal of Cellular Physiology",
+      "detail": {
+        "en": "Apical and basolateral fructose both increased GLUT5 expression. Basolateral sugar stimulated GLUT2 expression in cultured enterocytes.",
+        "zh-Hant": "頂端及基底外側果糖均可提高GLUT5表達，基底外側糖則刺激培養腸上皮細胞中GLUT2的表達。"
+      },
+      "species": "Mouse (wild-type and GLUT2-null) jejunum; human Caco-2/TC7 cells",
+      "cellType": "Cultured enterocytes",
+      "method": "Dietary sugar feeding in wild-type and GLUT2-null mice (RT-PCR); Caco-2/TC7 cells on solid or porous support with hGLUT5, hGLUT2 and hSI promoter-luciferase reporters, sugar added apically or basolaterally",
+      "year": 2007,
+      "url": "https://doi.org/10.1002/jcp.21245",
+      "status": "verified",
+      "note": "Full text read (PDF supplied by the user, 2026-12-08). Fructose raised hGLUT5 promoter activity about twofold on solid or porous support. The hGLUT2 promoter responded to basolateral glucose only; strict apical sugar did not activate it."
+    },
+    "paulussen-2023": {
+      "source": "Paulussen et al. (2023) Frontiers in Cell and Developmental Biology",
+      "detail": {
+        "en": "States that apical SGLT1 is the main glucose uptake route at low luminal glucose. Studies the β2-adrenergic receptor as an apical sugar sensor.",
+        "zh-Hant": "指出在低腸腔葡萄糖濃度下，頂端SGLT1是主要葡萄糖攝取途徑，並研究β2腎上腺素受體作為頂端糖感受器的作用。"
+      },
+      "species": "Rat (everted intestinal sacs, oral glucose test); heterologous cell lines (HEK)",
+      "cellType": "Enterocytes",
+      "method": "Receptor reporter assays in cells, STD-NMR, everted-sac glucose uptake, oral glucose test with a non-bioavailable β2-AR antagonist",
+      "year": 2023,
+      "url": "https://doi.org/10.3389/fcell.2022.1041930",
+      "status": "verified",
+      "note": "Full text read (PMC9869975, 2026-12-08). Introduction: most glucose uptake, at least at lower luminal glucose, is by apical SGLT1. Year 2023 per Scite; the DOI carries 2022."
+    },
+    "physiome-2023": {
+      "source": "Physiome (2023) Reproducibility study of glucose uptake by SGLT1 and GLUT2 in the enterocyte",
+      "detail": {
+        "en": "Reproducibility study of the enterocyte glucose uptake model for SGLT1 and GLUT2.",
+        "zh-Hant": "SGLT1與GLUT2腸上皮細胞葡萄糖攝取模型的可重現性研究。"
+      },
+      "species": "Not applicable (computational model)",
+      "cellType": "Modelled enterocyte",
+      "method": "Computational reproduction of the Afshar et al. (2021) CellML enterocyte model (OpenCOR, SED-ML, Python scripts)",
+      "year": 2023,
+      "url": "https://doi.org/10.36903/physiome.21708179",
+      "status": "verified",
+      "note": "Full text read (2026-12-08). Reproduces the main figures of Afshar et al. (2021) without changing equations or parameters. It does not add new measurements."
+    },
+    "de-vito-2024": {
+      "source": "De Vito et al. (2024) Journal of Internal Medicine 295:171–180",
+      "detail": {
+        "en": "Duodenal GLUT5 protein was 1.32-fold higher in people with ultrasound-defined NAFLD than without (31 subjects). Duodenal GLUT2 protein did not differ, which contrasts with reports of GLUT2 translocation to the apical membrane in obesity and type 2 diabetes.",
+        "zh-Hant": "有超聲波診斷NAFLD者的十二指腸GLUT5蛋白比沒有NAFLD者高1.32倍（31名受試者）；十二指腸GLUT2蛋白則沒有差異，與肥胖及2型糖尿病中GLUT2轉移至頂膜的報告相左。"
+      },
+      "species": "Human",
+      "cellType": "Duodenal mucosa",
+      "method": "Western blot of duodenal mucosa biopsy lysates (second part of duodenum) from 31 subjects, 16 male, mean age 45 years, mean BMI 30.3; NAFLD defined by ultrasonography",
+      "url": "https://doi.org/10.1111/joim.13729",
+      "status": "verified",
+      "note": "Full text read (PDF supplied by the user, 2026-12-08). Published online 2023, in print 2024 (volume 295). Small cross-sectional sample; GLUT2 shows no difference, not proven absence of one.",
+      "year": 2024
     }
   }
 }

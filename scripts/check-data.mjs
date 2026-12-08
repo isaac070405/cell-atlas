@@ -22,6 +22,8 @@ for (const c of cat.cells.filter(c => !c.schematic || c.fractions)) {
 }
 for (const s of cat.structures) for (const k of [].concat(s.cite)) if (!citations[k]) bad(`${s.id}: cite ${k} missing`);
 for (const e of links.edges) for (const k of [e.from, ...e.to]) if (!links.targets[k.split(':')[0]]) bad(`link key ${k}`);
+{ const ids = { atom: read('atoms.json').models, org: read('organelles.json').models };
+  for (const e of links.edges) for (const k of [e.from, ...e.to]) { const [p, id] = k.split(/:(.*)/); if (ids[p] && !ids[p].some(m => m.id === id)) bad(`link ${k}: no model`); } }
 
 // Organelle and atom models: citations resolve, parts unique, bond indices valid, bond length matches the covalent-radius sum
 const tis = read('tissues.json');
@@ -46,11 +48,75 @@ for (const [id, st] of Object.entries(tp)) {
   }
 }
 for (const e of links.edges) for (const k of [e.from, ...e.to]) if (k.startsWith('diag:') && !/^[a-z0-9-]+$/.test(k.slice(5))) bad(`link ${k}: bad diagram id`);
+{ const nf = read('nutrient-fate.json');   // Nutrient fate: every part has a tab, a title and references that exist
+  if (nf.REFS.length !== nf.REFDOI.length) bad(`nutrient-fate: ${nf.REFS.length} references but ${nf.REFDOI.length} DOIs`);
+  const ids = new Set(nf.D.map(d => d.id));
+  if (ids.size !== nf.D.length) bad('nutrient-fate: duplicate part id');
+  for (const d of nf.D) for (const n of d.refs ?? []) if (!(n >= 1 && n <= nf.REFS.length)) bad(`nutrient-fate ${d.id}: reference ${n} missing`);
+  for (const s of nf.SECTIONS) for (const g of s.groups) for (const id of g.ids) if (!ids.has(id)) bad(`nutrient-fate: tab ${id} has no part`);
+}
+const orgs0 = read('organelles.json');
+const i18n = read('i18n.json');
+for (const s of cat.structures) if (s.group && !i18n.strings[`section.${s.group}`]) bad(`${s.id}: no section.${s.group} string`);
+
+// Subunit lists (data/subunits.json): one entry per catalog structure, accessions well formed and unique per entity name
+{ const su = read('subunits.json');
+  if (!citations[su.cite]) bad(`subunits: cite ${su.cite} missing`);
+  for (const s of cat.structures) {
+    const rows = su.structures[s.id];
+    if (!rows?.length) { bad(`subunits: ${s.id} has no entities`); continue; }
+    for (const e of rows) {
+      if (!e.name || !e.length || !e.copies) bad(`subunits ${s.id}: entity ${e.name} lacks name, length or copies`);
+      if (e.uniprot && !/^[A-Z][0-9][A-Z0-9]{3}[0-9]$|^[A-NR-Z][0-9]([A-Z][A-Z0-9]{2}[0-9]){1,2}$/.test(e.uniprot)) bad(`subunits ${s.id}: accession ${e.uniprot}`);
+      if (e.uniprot && !e.entry) bad(`subunits ${s.id}: ${e.uniprot} has no UniProt entry name`);
+    }
+  }
+  for (const k of ['summary', 'nouniprot', 'rna']) if (!i18n.strings[`subunits.${k}`]) bad(`no subunits.${k} string`);
+  console.log(`subunits: ${Object.keys(su.structures).length} structures, ${Object.values(su.structures).reduce((n, r) => n + r.length, 0)} entities`);
+}
 const loc = read('protein-location.json');
 if (!citations[loc.cite]) bad(`protein-location: cite ${loc.cite} missing`);
 for (const [g, e] of Object.entries(loc.genes)) if (!citations[loc.citeUniprot]) bad(`protein-location: cite ${loc.citeUniprot} missing`);
 for (const [g, e] of Object.entries(loc.genes)) if (!['Enhanced', 'Supported', 'Approved', 'Uncertain', 'Experimental', 'Annotated'].includes(e.reliability) || !e.main.length && !e.additional.length) bad(`protein-location ${g}: reliability or location`);
-console.log(`protein locations: ${Object.keys(loc.genes).length}`);
+if (loc.hpaVersion !== null && !/^\d{2}$/.test(String(loc.hpaVersion))) bad(`protein-location: hpaVersion ${loc.hpaVersion} is not a two-digit Atlas version`);
+if (loc.hpaVersion === null) console.warn('protein-location: hpaVersion unset, gene links use www.proteinatlas.org');
+const atl = read('atlas-tables.json');
+for (const id of [atl.cite, atl.citeTissue]) if (!citations[id]) bad(`atlas-tables: cite ${id} missing`);
+for (const [id, names] of Object.entries(atl.organelle.map)) {
+  if (!orgs0.models.some(m => m.id === id)) bad(`atlas-tables: organelle ${id} missing`);
+  for (const n of names) if (!atl.organelle.locations[n]) bad(`atlas-tables: location ${n} missing`);
+}
+for (const t of atl.tissue) for (const c of t.cards) if (!(c.kind === 'cell' ? cat.cells : tis.tissues).some(m => m.id === c.id)) bad(`atlas-tables: ${c.kind} ${c.id} missing`);
+const rbm = read('ribosome-model.json');
+for (const id of [rbm.cite, rbm.citeTrna]) if (!citations[id]) bad(`ribosome-model: cite ${id} missing`);
+if (!orgs0.models.some(m => m.id === 'ribosome')) bad('ribosome-model: no ribosome model in organelles.json');
+const rbmSets = { ...Object.fromEntries(Object.entries(rbm.cloud).map(([k, v]) => [`cloud ${k}`, v])), ...Object.fromEntries(Object.entries(rbm.ions).map(([k, v]) => [`ions ${k}`, v])),
+  ...Object.fromEntries(Object.entries(rbm.mods).flatMap(([k, o]) => Object.entries(o).map(([u, v]) => [`mods ${k} ${u}`, v]))) };
+for (const [k, pts] of Object.entries(rbmSets)) if (!pts.length || pts.some(p => p.length !== 3 || p.some(v => !Number.isFinite(v)))) bad(`ribosome-model: ${k} has bad points`);
+for (const m of orgs0.models) for (const id of [...(m.cites ?? []), ...m.parts.flatMap(p => p.cite ?? [])]) if (!citations[id]) bad(`organelle model ${m.id}: cite ${id} missing`);
+console.log(`protein locations: ${Object.values(loc.genes).filter(e => e.used !== false).length} used, ${Object.values(loc.genes).filter(e => e.used === false).length} kept unused`);
+const cdm = read('cell-death-model.json');
+for (const id of cdm.cite) if (!citations[id]) bad(`cell-death-model: cite ${id} missing`);
+if (!orgs0.models.some(m => m.id === 'cell-death')) bad('cell-death-model: no cell-death model in organelles.json');
+for (const [k, pts] of Object.entries(cdm.cloud)) if (!pts.length || pts.some(p => p.length !== 3 || p.some(v => !Number.isFinite(v)))) bad(`cell-death-model: cloud ${k} has bad points`);
+const mm = read('membrane-model.json'), mmModels = orgs0.models.filter(m => m.patch);
+if (mmModels.map(m => m.patch).sort().join() !== 'mito,ne,pm') bad('membrane-model: need one model each for pm, mito and ne in organelles.json');
+else {
+  const finite = pts => pts.length % 3 === 0 && pts.every(Number.isFinite);
+  const partIds = new Set(mmModels.flatMap(m => m.parts.map(p => p.id)));
+  for (const m of mmModels) if (m.lazy !== 'data/membrane-model.json') bad(`membrane-model: ${m.id} lazy file`);
+  for (const [t, ty] of Object.entries(mm.types)) {
+    if (!ty.fp?.length) bad(`membrane-model: type ${t} has no footprint`);
+    for (const g of ty.groups) {
+      if (!partIds.has(g.part)) bad(`membrane-model: type ${t} part ${g.part} not in organelles.json`);
+      if (!g.pts.length || !finite(g.pts)) bad(`membrane-model: type ${t} group ${g.part} has bad points`);
+    }
+  }
+  for (const pa of mm.patches) for (const i of pa.inst) if (!mm.types[i.t]) bad(`membrane-model: patch ${pa.id} uses unknown type ${i.t}`);
+  for (const g of mm.npc.groups) if (!partIds.has(g.part) || !g.pts.length || !finite(g.pts)) bad(`membrane-model: npc group ${g.part} bad`);
+  for (const k of ['sun', 'kash']) if (!finite(mm.linc[k])) bad(`membrane-model: linc ${k} has bad points`);
+  console.log(`membrane model: ${Object.keys(mm.types).length} protein types, ${mm.patches.reduce((n, p) => n + p.inst.length, 0)} copies`);
+}
 const fam = read('bcl2-compare.json');
 if (!citations[fam.cite]) bad(`bcl2-compare: cite ${fam.cite} missing`);
 for (const m of fam.members) {

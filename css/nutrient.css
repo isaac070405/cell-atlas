@@ -1,0 +1,77 @@
+/* Nutrient fate: scoped to .nf so its own palette and IBM Plex type do not touch the rest of Cell Atlas */
+/* Layout: tab row, one columnar-enterocyte SVG per pathway pair, route cards, references */
+.nf{
+  --bg:#F4F6F5; --ink:#16222A; --ink2:#51606A; --rule:#D3D9DC;
+  --cell:#F7E3C6; --cell2:#F0DAB9; --nuc:#D9B98E; --lumen:#E3F1F6; --lamina:#F3ECE4; --box:#FFFFFF;
+  --pas:#14907D; --sec:#2F6FDB; --pri:#D9480F; --ves:#8E44AD; --enz:#707780;
+  --accent:#1F5F7A;
+  --f-body:'IBM Plex Sans',system-ui,sans-serif; --f-mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .nf{
+  --bg:#12181B; --ink:#E6ECEF; --ink2:#9AA8B1; --rule:#2C373D;
+  --cell:#4A3E2F; --cell2:#42372A; --nuc:#6B573F; --lumen:#1B2E37; --lamina:#2A2622; --box:#1E272C;
+  --pas:#3CC4AE; --sec:#6C9CFF; --pri:#FF8A5B; --ves:#C58BE0; --enz:#A3ABB4; --accent:#7CC3DE; color-scheme:dark}}
+:root[data-theme="dark"] .nf{
+  --bg:#12181B; --ink:#E6ECEF; --ink2:#9AA8B1; --rule:#2C373D;
+  --cell:#4A3E2F; --cell2:#42372A; --nuc:#6B573F; --lumen:#1B2E37; --lamina:#2A2622; --box:#1E272C;
+  --pas:#3CC4AE; --sec:#6C9CFF; --pri:#FF8A5B; --ves:#C58BE0; --enz:#A3ABB4; --accent:#7CC3DE; color-scheme:dark}
+.nf{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.55;
+  }
+.nf .wrap{max-width:1400px;margin:0 auto}
+.nf .sub,.nf .note{max-width:100ch}
+.nf h1{font-size:1.7rem;font-weight:600;margin:0 0 4px;text-wrap:balance}
+.nf .sub{color:var(--ink2);margin:0 0 20px;max-width:68ch}
+.nf .tabs{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
+.nf .secs{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:10px;border-bottom:1px solid var(--rule)}
+.nf .secs button{font-weight:600;font-size:1rem;padding:9px 18px}
+.nf .grp{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.nf .grp[hidden]{display:none}
+.nf .gl{flex:0 0 100%;color:var(--ink2);font-size:.72rem;text-transform:uppercase;letter-spacing:.07em}
+.nf .gtabs{display:flex;flex-wrap:wrap;gap:8px}
+.nf .tabs button{font:inherit;font-size:.9rem;padding:7px 14px;border:1px solid var(--rule);background:var(--box);color:var(--ink);border-radius:6px;cursor:pointer}
+.nf .tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg);font-weight:600}
+.nf .tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.nf h2{font-size:1.2rem;font-weight:600;margin:0 0 10px}
+.nf .fig{overflow-x:auto;border:1px solid var(--rule);border-radius:8px;background:var(--bg)}
+.nf .fig svg{display:block;width:100%;min-width:760px;height:auto}
+.nf .back{font:inherit;font-size:.88rem;padding:5px 12px;border:1px solid var(--rule);background:var(--box);color:var(--ink);border-radius:6px;cursor:pointer;margin-bottom:10px}
+.nf .back:hover,.nf .go:hover{border-color:var(--accent)}
+.nf .go{font:inherit;font-size:.82rem;margin-top:10px;padding:5px 12px;border:1px solid var(--accent);background:none;color:var(--accent);border-radius:6px;cursor:pointer}
+.nf .micro{border-top:1px solid var(--rule)}
+.nf .fig svg.cap{max-width:920px;margin:0 auto}
+.nf .fig svg.cap2{max-width:680px;margin:0 auto}
+.nf .hot{cursor:pointer;outline:none}
+.nf .hot .hz{animation:nf-pulse 2.8s ease-in-out infinite}
+.nf .hot:hover .hz,.nf .hot:focus-visible .hz{opacity:1;stroke-width:4}
+.nf .hot:hover .hzb,.nf .hot:focus-visible .hzb{filter:drop-shadow(0 0 5px var(--pri)) brightness(1.08)}
+.nf .hot:focus-visible text{text-decoration:underline}
+@keyframes nf-pulse{50%{opacity:.4}}
+.nf .zin{animation:nf-zin .45s ease-out}
+@keyframes nf-zin{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.nf .hot .hz,.nf .zin{animation:none}}
+.nf .fig.multi{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(560px,100%),1fr));gap:12px;border:0;border-radius:0;overflow:visible;background:none}
+.nf .fig.multi .cellcard{min-width:0;border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+.nf .fig.multi svg{min-width:0}
+.nf .fig.multi .cellcard.wide{grid-column:1/-1}
+.nf .fig.multi .keyfig{grid-column:1/-1;border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+.nf .legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 0 0;font-size:.82rem;color:var(--ink2)}
+.nf .legend span{display:inline-flex;align-items:center;gap:6px}
+.nf .legend i{width:16px;height:10px;border-radius:3px;border:2px solid;display:inline-block}
+.nf .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:20px}
+.nf .card{border-top:3px solid;padding-top:8px;min-width:0}
+.nf .card h3{margin:0 0 6px;font-size:1rem;font-weight:600}
+.nf .card dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:.88rem}
+.nf .card dt{color:var(--ink2);font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;padding-top:2px}
+.nf .card dd{margin:0;min-width:0}
+.nf code{font-family:var(--f-mono);font-size:.82em}
+.nf .note{font-size:.85rem;color:var(--ink2);margin:8px 0 0}
+.nf .refs{margin-top:36px;border-top:1px solid var(--rule);padding-top:14px;font-size:.85rem;color:var(--ink2)}
+.nf .refs h2{font-size:1rem}
+.nf .refs ol{padding-left:1.3em;margin:0}
+.nf .refs li{margin-bottom:6px}
+.nf .refs a,.nf .card a,.nf .note a{color:var(--accent)}
+.nf svg text{font-family:var(--f-body)}
+.nf .secs{display:none}
+.nf .wrap{max-width:none}
+.nf{padding:8px 16px 24px}
+

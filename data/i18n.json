@@ -61,6 +61,10 @@
       "en": "Zoom level",
       "zh-Hant": "放大層級"
     },
+    "nav.pathways": {
+      "en": "Metabolic Pathway Diagram",
+      "zh-Hant": "代謝途徑圖"
+    },
     "moduleA.title": {
       "en": "Module A: 3D cell",
       "zh-Hant": "模組 A：3D 細胞"
@@ -154,8 +158,20 @@
       "zh-Hant": "未載入數據。請揀一個有已核實數據嘅細胞。"
     },
     "panel.chart.empty.b": {
-      "en": "No subunit data loaded. Subunit lists come from UniProt in stage 4.",
-      "zh-Hant": "未載入亞基數據。亞基清單會喺第 4 階段由 UniProt 載入。"
+      "en": "No structure selected. Pick one to list its subunits from UniProt.",
+      "zh-Hant": "未揀結構。揀一個結構就會列出佢嘅 UniProt 亞基。"
+    },
+    "subunits.summary": {
+      "en": "Entities: {e}. Chains in the entry: {c}. Linked to UniProt: {u}.",
+      "zh-Hant": "實體 {e} 種，條目內 {c} 條鏈，已連結 UniProt {u} 種。"
+    },
+    "subunits.nouniprot": {
+      "en": "no UniProt entry",
+      "zh-Hant": "無 UniProt 條目"
+    },
+    "subunits.rna": {
+      "en": "nucleic acid",
+      "zh-Hant": "核酸"
     },
     "panel.card": {
       "en": "Selected object",
@@ -236,6 +252,30 @@
     "view.compare": {
       "en": "Compare",
       "zh-Hant": "並排比較"
+    },
+    "view.absorption": {
+      "en": "Absorption",
+      "zh-Hant": "吸收"
+    },
+    "view.signal": {
+      "en": "Signal regulation",
+      "zh-Hant": "訊號調節"
+    },
+    "view.fate": {
+      "en": "Nutrient fate",
+      "zh-Hant": "營養素去向"
+    },
+    "nutrient.title.absorption": {
+      "en": "Nutrient absorption in the small intestine",
+      "zh-Hant": "小腸的營養素吸收"
+    },
+    "nutrient.title.signal": {
+      "en": "Gut hormone signal regulation",
+      "zh-Hant": "腸道荷爾蒙訊號調節"
+    },
+    "nutrient.title.fate": {
+      "en": "Nutrient fate in the body",
+      "zh-Hant": "營養素在體內的去向"
     },
     "compare.title": {
       "en": "Six cell types side by side",
@@ -478,8 +518,92 @@
       "zh-Hant": "其他位置"
     },
     "card.loc.note": {
-      "en": "Human Protein Atlas: immunofluorescence in human cell lines. UniProt (where the Atlas has no entry): curated annotation. The cell compartment is where the gene product is found, not where this structure was isolated.",
-      "zh-Hant": "Human Protein Atlas 為人類細胞株免疫螢光測定；Atlas 無資料者用 UniProt 人工註解。此為基因產物所在之細胞區室，並非此結構之分離來源。"
+      "en": "Image and data credit: Human Protein Atlas (CC BY-SA 4.0); immunofluorescence in human cell lines. UniProt (where the Atlas has no entry): curated annotation. The cell compartment is where the gene product is found, not where this structure was isolated.",
+      "zh-Hant": "資料來源：Human Protein Atlas（CC BY-SA 4.0），為人類細胞株免疫螢光測定；Atlas 無資料者用 UniProt 人工註解。此為基因產物所在之細胞區室，並非此結構之分離來源。"
+    },
+    "card.info.gene": {
+      "en": "Gene",
+      "zh-Hant": "基因"
+    },
+    "card.info.chr": {
+      "en": "Chromosome: position",
+      "zh-Hant": "染色體：位置"
+    },
+    "card.info.class": {
+      "en": "Protein class",
+      "zh-Hant": "蛋白質類別"
+    },
+    "card.info.fn": {
+      "en": "Molecular function",
+      "zh-Hant": "分子功能"
+    },
+    "card.info.tissue": {
+      "en": "Tissue (IHC)",
+      "zh-Hant": "組織（免疫組化）"
+    },
+    "card.info.cell": {
+      "en": "Cell type (IHC)",
+      "zh-Hant": "細胞類型（免疫組化）"
+    },
+    "atlas.org.title": {
+      "en": "Module B genes with this location (main / additional)",
+      "zh-Hant": "Module B 中位於此處嘅基因數（主要／其他）"
+    },
+    "atlas.org.note": {
+      "en": "Counts reliability Approved Human Protein Atlas genes of the {n} in Module B (other genes are not used). Image and data credit: Human Protein Atlas (CC BY-SA 4.0). The Atlas has no rough ER class, so rough ER shows the ER class.",
+      "zh-Hant": "只計算 Module B 中 {n} 個基因內可靠度為 Approved 嘅 Human Protein Atlas 基因（其他基因不採用）。來源：Human Protein Atlas（CC BY-SA 4.0）。Atlas 沒有粗糙內質網類別，故粗糙內質網採用內質網類別。"
+    },
+    "atlas.tis.title": {
+      "en": "Expressed proteins: {c} (Human Protein Atlas)",
+      "zh-Hant": "表達的蛋白質：{c}（Human Protein Atlas）"
+    },
+    "atlas.tis.more": {
+      "en": "Show {n} more genes",
+      "zh-Hant": "顯示另外 {n} 個基因"
+    },
+    "atlas.cat.intestine": {
+      "en": "intestine",
+      "zh-Hant": "腸道"
+    },
+    "atlas.cat.liver": {
+      "en": "liver",
+      "zh-Hant": "肝臟"
+    },
+    "atlas.cat.skeletal muscle": {
+      "en": "skeletal muscle",
+      "zh-Hant": "骨骼肌"
+    },
+    "atlas.cat.heart muscle": {
+      "en": "heart muscle",
+      "zh-Hant": "心肌"
+    },
+    "atlas.cat.smooth muscle": {
+      "en": "smooth muscle",
+      "zh-Hant": "平滑肌"
+    },
+    "atlas.cat.adipose tissue": {
+      "en": "adipose tissue",
+      "zh-Hant": "脂肪組織"
+    },
+    "atlas.cat.brain": {
+      "en": "brain",
+      "zh-Hant": "腦"
+    },
+    "atlas.tis.gene": {
+      "en": "Gene",
+      "zh-Hant": "基因"
+    },
+    "atlas.tis.cells": {
+      "en": "Tissue and cell type (IHC)",
+      "zh-Hant": "組織與細胞類型（免疫組化）"
+    },
+    "atlas.tis.note": {
+      "en": "The {k} genes with the highest RNA tissue specificity score, of {n} in the {c} category. Gene names link to the Atlas. Image and data credit: Human Protein Atlas (CC BY-SA 4.0).",
+      "zh-Hant": "在{c}類別 {n} 個基因中，RNA 組織特異性分數最高的 {k} 個。基因名稱連結至 Atlas。來源：Human Protein Atlas（CC BY-SA 4.0）。"
+    },
+    "card.loc.src": {
+      "en": "Data source",
+      "zh-Hant": "資料來源"
     },
     "card.loc.summary": {
       "en": "genes with a Human Protein Atlas location",
@@ -588,10 +712,6 @@
     "card.group": {
       "en": "Group",
       "zh-Hant": "類別"
-    },
-    "model.link": {
-      "en": "Related structure",
-      "zh-Hant": "相關結構"
     },
     "card.tour.basis.literature": {
       "en": "Literature: stated in the cited paper",
@@ -724,6 +844,10 @@
     "onboard.try.pdb": {
       "en": "Complex I (5XTD)",
       "zh-Hant": "Complex I（5XTD）"
+    },
+    "section.transport": {
+      "en": "Primary transport proteins",
+      "zh-Hant": "主要運輸蛋白"
     }
   }
 }
