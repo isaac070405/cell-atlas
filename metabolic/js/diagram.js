@@ -34,7 +34,7 @@ const center = n => n.lx != null ? [n.lx, n.ly] : art(n) ? [n.ox + (art(n).u[0] 
 
 // ---- zoom views -------------------------------------------------------------------------------------------------------------------------------
 // Element colours and ball radii (angstrom) of the ball-and-stick molecules
-const EL = { C: ['#c9ced6', 0.8], N: ['#5b84f0', 0.74], O: ['#ef5350', 0.72], S: ['#f3d34a', 1.0], P: ['#f5a04a', 1.0], Fe: ['#e07a2f', 1.3], Cu: ['#d08a5a', 1.3] };
+const EL = { C: ['#c9ced6', 0.8], N: ['#5b84f0', 0.74], O: ['#ef5350', 0.72], S: ['#f3d34a', 1.0], H: ['#e6e9ef', 0.62], P: ['#f5a04a', 1.0], Fe: ['#e07a2f', 1.3], Cu: ['#d08a5a', 1.3] };
 const elDef = e => EL[e] ?? ['#aaa', 0.8];
 const gradients = () => Object.entries(EL).map(([e, [c]]) => `<radialGradient id="dg-at-${e}" cx="0.35" cy="0.3" r="0.75"><stop offset="0" stop-color="#fff" stop-opacity="0.85"/><stop offset="0.35" stop-color="${c}"/><stop offset="1" stop-color="${c}" stop-opacity="1"/></radialGradient>`).join('');
 
@@ -67,6 +67,10 @@ export function viewFor(dg, zoomId) {
   const z = zoomId && dg.nodes.find(n => n.id === zoomId);
   if (!z || !CENTRES) return whole;
   let box;
+  if (z.kind === 'carrier' && z.forms) {   // the redox forms side by side
+    const w = z.forms.length * 22 + 12, h = w / ZOOM_ASPECT;
+    return [z.x - w / 2, z.y - h / 2, w, h].map(x => +x.toFixed(1));
+  }
   if (z.kind === 'carrier') {
     const r = 11;
     box = { u0: z.x - r, u1: z.x + r, v0: z.y - r * 0.8, v1: z.y + r * 0.8 };
@@ -95,6 +99,15 @@ export function routeSteps(dg, cid) {
     out.push({ id, route: r.id, branch: !!r.branch, from: i ? r.nodes[i - 1] : null, key: i ? r.keys?.[`${r.nodes[i - 1]}>${id}`] : null });
   }
   return out;
+}
+
+// The steps of the electron animation: the first route repeats once for every electron the complex passes on (2 in complexes I and II, 4 in complex IV)
+export function electronSteps(dg, cid) {
+  const base = routeSteps(dg, cid), e = dg.electrons?.[cid], n1 = dg.routes?.[cid]?.[0]?.nodes.length ?? 0;
+  if (!e || e.n < 2 || !n1) return base.map(x => ({ ...x }));
+  const out = [];
+  for (let k = 1; k <= e.n; k++) base.slice(0, n1).forEach((x, i) => out.push({ ...x, k, total: e.n, end: k === e.n && i === n1 - 1 ? e.end : null }));
+  return out.concat(base.slice(n1).map(x => ({ ...x })));
 }
 
 function detailLayer(dg, z, selected, active) {
@@ -146,10 +159,18 @@ function detailLayer(dg, z, selected, active) {
     edges += `<g class="dg-step${st.branch ? ' dg-stepside' : ''}${kids.find(k => k.id === st.id)?.approx || kids.find(k => k.id === st.from)?.approx ? ' dg-stepapprox' : ''}" data-from="${esc(st.from)}" data-to="${esc(st.id)}"><polyline class="dg-edge dg-electron" points="${x0.toFixed(1)},${y0.toFixed(1)} ${x1.toFixed(1)},${y1.toFixed(1)}" marker-end="url(#dg-arrow-electron-z${cid})"/>${lab}</g>`;
   }
   if (carrier) {
-    const m = CENTRES.molecules[z.mol];
-    body = `<g class="dg-node dg-centre" role="button" tabindex="0" data-node="${esc(z.id)}" aria-pressed="${z.id === selected}" aria-label="${esc(lines(z.name).join(' / '))}"><rect class="dg-hit" x="-16" y="-13" width="32" height="26" rx="2"/>${molSvg({ atoms: m.atoms.map(a => ({ el: a[0], u: a[1], v: a[2], d: a[3] })), bonds: m.bonds })}</g>`
-      + `<text class="dg-dname" x="${(fs * 0).toFixed(1)}" text-anchor="middle" style="font-size:${(fs * 1.25).toFixed(2)}px"><tspan x="0" y="${(-view[3] / 2 + fs * 3).toFixed(1)}">${esc(lines(z.name).join(' / '))}</tspan>${lines(z.sub).length ? `<tspan class="dg-dsub" x="0" y="${(-view[3] / 2 + fs * 4.6).toFixed(1)}" style="font-size:${(fs * 0.9).toFixed(2)}px;opacity:1">${esc(lines(z.sub).join(' / '))}</tspan>` : ''}</text>`
-      + `<text class="dg-dsub dg-molsrc" x="0" y="${(view[3] / 2 - fs * 0.9).toFixed(1)}" text-anchor="middle" style="font-size:${(fs * 0.8).toFixed(2)}px">${esc(text('diagram.structure'))}: ${esc(m.src)}</text>`;
+    const forms = z.forms ?? [{ mol: z.mol }], gap = 22, x0 = -((forms.length - 1) * gap) / 2, one = !z.forms;
+    let ms = '', arrows = '';
+    forms.forEach((f, i) => {
+      const m = CENTRES.molecules[f.mol], ox = x0 + i * gap;
+      ms += `<g transform="translate(${ox} 0)">${molSvg({ atoms: m.atoms.map(a => ({ el: a[0], u: a[1], v: a[2], d: a[3] })), bonds: m.bonds })}`
+        + (one ? '' : `<text class="dg-dname" text-anchor="middle" style="font-size:${(fs * 1.1).toFixed(2)}px"><tspan x="0" y="9">${esc(lines(f.name).join(' / '))}</tspan><tspan class="dg-dsub" x="0" y="${(9 + fs * 1.4).toFixed(1)}" style="font-size:${(fs * 0.95).toFixed(2)}px;opacity:1">${esc(lines(f.sub).join(' / '))}</tspan></text>`) + '</g>';
+      if (i) arrows += `<g class="dg-step"><polyline class="dg-edge dg-electron" points="${(ox - gap + 8).toFixed(1)},0 ${(ox - 8).toFixed(1)},0" marker-end="url(#dg-arrow-electron-z${cid})"/><text class="dg-dist" x="${(ox - gap / 2).toFixed(1)}" y="${(-fs * 1.1).toFixed(1)}" text-anchor="middle" style="font-size:${(fs * 0.95).toFixed(2)}px">${esc(lines(z.formStep).join(' / '))}</text></g>`;
+    });
+    const m0 = CENTRES.molecules[forms[forms.length - 1].mol];
+    body = `<g class="dg-node dg-centre" role="button" tabindex="0" data-node="${esc(z.id)}" aria-pressed="${z.id === selected}" aria-label="${esc(lines(z.name).join(' / '))}"><rect class="dg-hit" x="${(x0 - 14).toFixed(1)}" y="-14" width="${(forms.length * gap + 2).toFixed(1)}" height="${(23 + fs * 3).toFixed(1)}" rx="2"/>${ms}${arrows}</g>`
+      + (one ? `<text class="dg-dname" x="0" text-anchor="middle" style="font-size:${(fs * 1.25).toFixed(2)}px"><tspan x="0" y="${(-view[3] / 2 + fs * 3).toFixed(1)}">${esc(lines(z.name).join(' / '))}</tspan>${lines(z.sub).length ? `<tspan class="dg-dsub" x="0" y="${(-view[3] / 2 + fs * 4.6).toFixed(1)}" style="font-size:${(fs * 0.9).toFixed(2)}px;opacity:1">${esc(lines(z.sub).join(' / '))}</tspan>` : ''}</text>` : '')
+      + `<text class="dg-dsub dg-molsrc" x="0" y="${(view[3] / 2 - fs * 0.9).toFixed(1)}" text-anchor="middle" style="font-size:${(fs * 0.8).toFixed(2)}px">${esc(text('diagram.structure'))}: ${esc(m0.src)}</text>`;
   }
   const mk = `<marker id="dg-arrow-electron-z${cid}" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="${(fs * 1.3).toFixed(2)}" markerHeight="${(fs * 1.3).toFixed(2)}" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" class="dg-head-electron"/></marker>`;
   // orientation: which way the intermembrane space and the matrix lie, and where the bilayer is when it is in view
@@ -217,7 +238,7 @@ export function followElectron(svg, dg, cid, { onStep, onEnd, manual = false } =
   const layer = svg.querySelector(`.dg-detail[data-detail="${cid}"]`);
   if (!layer) return () => {};
   const dot = layer.querySelector('.dg-edot');
-  const steps = routeSteps(dg, cid);
+  const steps = electronSteps(dg, cid);
   const pos = id => { const g = layer.querySelector(`.dg-centre[data-node="${CSS.escape(id)}"] .dg-hit`); return g ? [+g.getAttribute('x') + g.getAttribute('width') / 2, +g.getAttribute('y') + g.getAttribute('height') / 2] : null; };
   const edge = (a, b) => { const pl = layer.querySelector(`.dg-step[data-from="${CSS.escape(a)}"][data-to="${CSS.escape(b)}"] polyline`); return pl ? pl.getAttribute('points').split(' ').map(p => p.split(',').map(Number)) : null; };
   let i = -1, raf = 0, timer = 0, stopped = false, last = null;
@@ -228,7 +249,7 @@ export function followElectron(svg, dg, cid, { onStep, onEnd, manual = false } =
     layer.querySelector(`.dg-centre[data-node="${CSS.escape(st.id)}"]`)?.classList.add('is-on');
     onStep?.(st, k, steps.length);
     last = pos(st.id);
-    if (!manual) timer = setTimeout(next, 650);
+    if (!manual) timer = setTimeout(next, st.k > 1 ? 260 : 650);
   };
   function next() {
     if (stopped) return;
@@ -240,7 +261,7 @@ export function followElectron(svg, dg, cid, { onStep, onEnd, manual = false } =
     const path = edge(st.from, st.id);
     const a = pos(st.from), b = pos(st.id), pts = path ? [a, ...path, b] : [a, b];
     if (manual) { dot.setAttribute('cx', b[0]); dot.setAttribute('cy', b[1]); arrive(i); return; }
-    const total = pts.slice(1).reduce((s, p, j) => s + Math.hypot(p[0] - pts[j][0], p[1] - pts[j][1]), 0), D = 450 + total * 14, t0 = performance.now();
+    const total = pts.slice(1).reduce((s, p, j) => s + Math.hypot(p[0] - pts[j][0], p[1] - pts[j][1]), 0), D = (450 + total * 14) * (st.k > 1 ? 0.5 : 1), t0 = performance.now();
     const run = now => {
       if (stopped) return;
       const k = Math.min(1, (now - t0) / D);

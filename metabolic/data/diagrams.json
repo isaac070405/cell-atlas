@@ -408,11 +408,50 @@
       "zh-Hant": "泛醌"
      },
      "text": {
-      "en": "A mobile electron carrier that moves within the inner membrane. It carries electrons from complexes I and II to complex III.",
-      "zh-Hant": "在內膜內移動的電子載體，把複合體 I 與 II 的電子運到複合體 III。"
+      "en": "A mobile electron carrier that moves within the inner membrane. It carries electrons from complexes I and II to complex III. Its headgroup has three redox forms: ubiquinone, ubisemiquinone and ubiquinol. It takes up 2 electrons one by one, with 2 protons from the matrix, and ubiquinol carries them to complex III.",
+      "zh-Hant": "在內膜內移動的電子載體，把複合體 I 與 II 的電子運到複合體 III。其頭基有三種氧化還原形式：泛醌、半泛醌與泛醇。它逐個接收 2 個電子，並由基質取得 2 個質子，再由泛醇把它們帶到複合體 III。"
      },
-     "cite": ["fernandez-vizarra-2020"],
-     "mol": "quinone"
+     "cite": ["fernandez-vizarra-2020", "van-rensburg-2021"],
+     "mol": "quinone",
+     "forms": [
+      {
+       "mol": "quinone",
+       "name": {
+        "en": "Ubiquinone",
+        "zh-Hant": "泛醌"
+       },
+       "sub": {
+        "en": "Q",
+        "zh-Hant": "Q"
+       }
+      },
+      {
+       "mol": "semiquinone",
+       "name": {
+        "en": "Ubisemiquinone",
+        "zh-Hant": "半泛醌"
+       },
+       "sub": {
+        "en": "QH• (radical)",
+        "zh-Hant": "QH•（自由基）"
+       }
+      },
+      {
+       "mol": "quinol",
+       "name": {
+        "en": "Ubiquinol",
+        "zh-Hant": "泛醇"
+       },
+       "sub": {
+        "en": "QH₂",
+        "zh-Hant": "QH₂"
+       }
+      }
+     ],
+     "formStep": {
+      "en": "+ e⁻ + H⁺",
+      "zh-Hant": "+ e⁻ + H⁺"
+     }
     },
     {
      "id": "cIII",
@@ -549,10 +588,10 @@
       "zh-Hant": "黃素"
      },
      "text": {
-      "en": "Flavin mononucleotide takes the two electrons from NADH and passes them on one at a time. Flavins can be reduced in two single-electron steps through a semiquinone radical, which lets the two-electron donor feed a one-electron iron-sulfur chain. In 5XTD it is 6.7 Å (edge to edge) from the first cluster, N3.",
-      "zh-Hant": "黃素單核苷酸接收 NADH 的兩個電子，再一次傳出一個。黃素可經半醌自由基分兩個單電子步驟還原，使雙電子供體得以供應單電子的鐵硫鏈。在 5XTD 中，它與第一個鐵硫簇 N3 相距 6.7 Å（邊到邊）。"
+      "en": "Flavin mononucleotide takes the two electrons from NADH and passes them on one at a time. Flavins can be reduced in two single-electron steps through a semiquinone radical, which lets the two-electron donor feed a one-electron iron-sulfur chain. In 5XTD it is 6.7 Å (edge to edge) from the first cluster, N3. It receives 2 electrons from NADH and passes them on one by one along the iron-sulfur clusters.",
+      "zh-Hant": "黃素單核苷酸接收 NADH 的兩個電子，再一次傳出一個。黃素可經半醌自由基分兩個單電子步驟還原，使雙電子供體得以供應單電子的鐵硫鏈。在 5XTD 中，它與第一個鐵硫簇 N3 相距 6.7 Å（邊到邊）。它從 NADH 接收 2 個電子，並逐個沿鐵硫簇傳遞下去。"
      },
-     "cite": ["guo-2017", "page-1999", "sazanov-2007", "bender-2003", "grba-2020"],
+     "cite": ["guo-2017", "page-1999", "sazanov-2007", "bender-2003", "grba-2020", "van-rensburg-2021"],
      "links": ["pdb:5XTD#fmn"],
      "refs": ["fmn"],
      "lab": "r",
@@ -748,10 +787,10 @@
       "zh-Hant": "Q → QH₂"
      },
      "text": {
-      "en": "Ubiquinone is a hydrogen carrier: it takes two electrons in two single-electron steps through a semiquinone, and two protons, to become ubiquinol. Ubiquinol then moves in the membrane. PDB 5XTD holds no quinone, so no distance from N2 is given. It is drawn schematically between the conserved histidine and tyrosine of NDUFS2 that hold the headgroup by hydrogen bonds (His 59 and Tyr 108 in mature numbering, residues 92 and 141 of the PDB 5XTD file); the pose is not from the structure. Reduction to quinol happens at the interface between the hydrophilic and membrane domains.",
-      "zh-Hant": "泛醌是氫載體：它分兩個單電子步驟經半醌接收兩個電子與兩個質子，變成泛醇，再在膜內移動。PDB 5XTD 沒有泛醌，因此不給出它與 N2 的距離。圖中以示意方式畫在 NDUFS2 保守的組胺酸與酪胺酸之間，兩者以氫鍵固定頭基（成熟序列編號為 His 59 與 Tyr 108，即 PDB 5XTD 檔案的第 92 與 141 號殘基）；姿態並非取自結構。還原為泛醇發生在親水域與膜域的交界處。"
+      "en": "Ubiquinone is a hydrogen carrier: it takes two electrons in two single-electron steps through a semiquinone, and two protons, to become ubiquinol. Ubiquinol then moves in the membrane. PDB 5XTD holds no quinone, so no distance from N2 is given. It is drawn schematically between the conserved histidine and tyrosine of NDUFS2 that hold the headgroup by hydrogen bonds (His 59 and Tyr 108 in mature numbering, residues 92 and 141 of the PDB 5XTD file); the pose is not from the structure. Reduction to quinol happens at the interface between the hydrophilic and membrane domains. It receives 2 electrons one by one from the last iron-sulfur cluster, plus 2 protons from the matrix, and becomes ubiquinol (QH₂).",
+      "zh-Hant": "泛醌是氫載體：它分兩個單電子步驟經半醌接收兩個電子與兩個質子，變成泛醇，再在膜內移動。PDB 5XTD 沒有泛醌，因此不給出它與 N2 的距離。圖中以示意方式畫在 NDUFS2 保守的組胺酸與酪胺酸之間，兩者以氫鍵固定頭基（成熟序列編號為 His 59 與 Tyr 108，即 PDB 5XTD 檔案的第 92 與 141 號殘基）；姿態並非取自結構。還原為泛醇發生在親水域與膜域的交界處。它逐個從最後一個鐵硫簇接收 2 個電子，再加上來自基質的 2 個質子，成為泛醇（QH₂）。"
      },
-     "cite": ["bender-2003", "grba-2020", "beghiah-2026"],
+     "cite": ["bender-2003", "grba-2020", "beghiah-2026", "van-rensburg-2021"],
      "mol": "quinone",
      "mark": "qsite",
      "lab": "r"
@@ -796,10 +835,10 @@
       "zh-Hant": "黃素"
      },
      "text": {
-      "en": "The flavin of the flavoprotein subunit takes electrons from succinate. A flavoprotein reduced this way gives electrons on to the iron-sulfur protein. Edge to edge it is 11.0 Å from the first iron-sulfur cluster (PDB 1ZOY).",
-      "zh-Hant": "黃素蛋白次單位的黃素從琥珀酸接收電子，再傳給鐵硫蛋白。邊到邊距離：與第一個鐵硫簇相距 11.0 Å（PDB 1ZOY）。"
+      "en": "The flavin of the flavoprotein subunit takes electrons from succinate. A flavoprotein reduced this way gives electrons on to the iron-sulfur protein. Edge to edge it is 11.0 Å from the first iron-sulfur cluster (PDB 1ZOY). It accepts 2 electrons from succinate and passes them through the three iron-sulfur clusters one at a time.",
+      "zh-Hant": "黃素蛋白次單位的黃素從琥珀酸接收電子，再傳給鐵硫蛋白。邊到邊距離：與第一個鐵硫簇相距 11.0 Å（PDB 1ZOY）。它從琥珀酸接受 2 個電子，並逐個經三個鐵硫簇傳遞。"
      },
-     "cite": ["sun-2005", "bender-2003"],
+     "cite": ["sun-2005", "bender-2003", "van-rensburg-2021"],
      "refs": ["fad"],
      "lab": "l"
     },
@@ -880,10 +919,10 @@
       "zh-Hant": "Q → QH₂"
      },
      "text": {
-      "en": "Complex II reduces ubiquinone, as complex I does. Complex II does not pump protons. The ubiquinone-1 drawn here is the one bound in PDB 1ZOY, 6.9 Å from the [3Fe–4S] cluster and 6.1 Å from heme b (edge to edge).",
-      "zh-Hant": "複合體 II 與複合體 I 一樣還原泛醌。複合體 II 不泵質子。圖中的泛醌-1 是 PDB 1ZOY 中結合的那一個，與 [3Fe–4S] 簇相距 6.9 Å，與血基質 b 相距 6.1 Å（邊到邊）。"
+      "en": "Complex II reduces ubiquinone, as complex I does. Complex II does not pump protons. The ubiquinone-1 drawn here is the one bound in PDB 1ZOY, 6.9 Å from the [3Fe–4S] cluster and 6.1 Å from heme b (edge to edge). Heme b takes part in reducing ubiquinone to ubiquinol, which carries the electrons and protons on to complex III.",
+      "zh-Hant": "複合體 II 與複合體 I 一樣還原泛醌。複合體 II 不泵質子。圖中的泛醌-1 是 PDB 1ZOY 中結合的那一個，與 [3Fe–4S] 簇相距 6.9 Å，與血基質 b 相距 6.1 Å（邊到邊）。血基質 b 參與把泛醌還原為泛醇，泛醇再把電子與質子帶往複合體 III。"
      },
-     "cite": ["sun-2005", "bender-2003"],
+     "cite": ["sun-2005", "bender-2003", "van-rensburg-2021"],
      "refs": ["uq"],
      "lab": "r"
     },
@@ -1109,10 +1148,10 @@
       "zh-Hant": "銅中心"
      },
      "text": {
-      "en": "The first acceptor in complex IV, a dinuclear copper centre. Copper, as well as iron, is a redox metal in cytochrome oxidase. The copper pair is 11.7 Å from heme a (edge to edge, PDB 1OCC).",
-      "zh-Hant": "複合體 IV 的第一個電子受體，是雙核銅中心。在細胞色素氧化酶中，銅與鐵都是氧化還原金屬。銅離子對與血基質 a 相距 11.7 Å（邊到邊，PDB 1OCC）。"
+      "en": "The first acceptor in complex IV, a dinuclear copper centre. Copper, as well as iron, is a redox metal in cytochrome oxidase. The copper pair is 11.7 Å from heme a (edge to edge, PDB 1OCC). Two copper atoms (CuA) accept the electrons from cytochrome c.",
+      "zh-Hant": "複合體 IV 的第一個電子受體，是雙核銅中心。在細胞色素氧化酶中，銅與鐵都是氧化還原金屬。銅離子對與血基質 a 相距 11.7 Å（邊到邊，PDB 1OCC）。兩個銅原子（CuA）從細胞色素 c 接受電子。"
      },
-     "cite": ["michel-1998", "bender-2003", "tsukihara-1996"],
+     "cite": ["michel-1998", "bender-2003", "tsukihara-1996", "van-rensburg-2021"],
      "refs": ["cua1", "cua2"],
      "lab": "l"
     },
@@ -1172,10 +1211,10 @@
       "zh-Hant": "→ 2 H₂O"
      },
      "text": {
-      "en": "The final electron acceptor. Cytochrome oxidase reduces oxygen to water using four electrons.",
-      "zh-Hant": "最終電子受體。細胞色素氧化酶用四個電子把氧還原成水。"
+      "en": "The final electron acceptor. Cytochrome oxidase reduces oxygen to water using four electrons. Oxygen binds at the site between CuB and the iron of heme a3, accepts 4 electrons from the chain and 4 protons from the matrix, and is reduced to water.",
+      "zh-Hant": "最終電子受體。細胞色素氧化酶用四個電子把氧還原成水。氧分子結合在 CuB 與血基質 a3 的鐵之間的位點，從電子傳遞鏈接受 4 個電子、從基質接受 4 個質子，被還原為水。"
      },
-     "cite": ["shoubridge-2001", "bender-2003"],
+     "cite": ["shoubridge-2001", "bender-2003", "van-rensburg-2021"],
      "mol": "o2",
      "at": [
       -4,
@@ -1275,6 +1314,29 @@
    "note": {
     "en": "Pictures and centre positions come from deposited structures (PDB 5XTD, 1ZOY, 1BE3, 1OCC and 6ZPO, from human, pig and cow). Coenzyme Q and cytochrome c are not to scale; items drawn dashed are placed schematically. Distances are edge to edge between the closest atoms.",
     "zh-Hant": "圖像與中心位置取自已發表的結構（PDB 5XTD、1ZOY、1BE3、1OCC 及 6ZPO，來自人、豬及牛）。輔酶 Q 與細胞色素 c 未按比例；虛線項目為示意位置。距離為最接近原子之間邊到邊的距離。"
+   },
+   "electrons": {
+    "cI": {
+     "n": 2,
+     "end": {
+      "en": "Ubiquinone + 2 e⁻ + 2 H⁺ → ubiquinol (QH₂)",
+      "zh-Hant": "泛醌 + 2 e⁻ + 2 H⁺ → 泛醇（QH₂）"
+     }
+    },
+    "cII": {
+     "n": 2,
+     "end": {
+      "en": "Ubiquinone + 2 e⁻ + 2 H⁺ → ubiquinol (QH₂)",
+      "zh-Hant": "泛醌 + 2 e⁻ + 2 H⁺ → 泛醇（QH₂）"
+     }
+    },
+    "cIV": {
+     "n": 4,
+     "end": {
+      "en": "O₂ + 4 e⁻ + 4 H⁺ → 2 H₂O",
+      "zh-Hant": "O₂ + 4 e⁻ + 4 H⁺ → 2 H₂O"
+     }
+    }
    }
   },
   {
