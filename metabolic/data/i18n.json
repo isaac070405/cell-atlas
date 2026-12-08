@@ -116,6 +116,10 @@
   "diagram.membrane": {
    "en": "Inner membrane",
    "zh-Hant": "內膜"
+  },
+  "diagram.electron": {
+   "en": "Electron",
+   "zh-Hant": "電子"
   }
  }
 }

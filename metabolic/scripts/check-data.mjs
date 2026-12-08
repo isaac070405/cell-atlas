@@ -50,7 +50,8 @@ for (const d of diagrams) {
     if (!['centre', 'ligand'].includes(n.kind)) bad(`${d.id} ${n.id}: kind ${n.kind} under a complex`);
   }
   for (const n of d.nodes.filter(n => n.zoom)) if (!n.shape || !centres.complexes[n.id] || !d.routes?.[n.id]) bad(`${d.id} ${n.id}: zoom needs a shape, centres and a route`);
-  for (const n of d.nodes.filter(n => n.kind === 'carrier' && n.mol)) if (!centres.molecules[n.mol]) bad(`${d.id} ${n.id}: molecule ${n.mol} is not in centres.json`);
+  for (const n of d.nodes.filter(n => n.kind === 'carrier' && n.mol)) for (const m of [n.mol, ...(n.forms ?? []).map(f => f.mol)]) if (!centres.molecules[m]) bad(`${d.id} ${n.id}: molecule ${m} is not in centres.json`);
+  for (const [cid, e] of Object.entries(d.electrons ?? {})) { if (!d.routes?.[cid] || !(e.n >= 1)) bad(`${d.id} electrons ${cid}: needs a route and a count`); bi(e.end, `${d.id} electrons ${cid} end`); }
   for (const [cid, routes] of Object.entries(d.routes ?? {})) for (const r of routes) {
     for (const id of r.nodes) if (byId[id]?.parent !== cid) bad(`${d.id} route ${cid}/${r.id}: ${id} is not a part of ${cid}`);
     for (const [k, dk] of Object.entries(r.keys ?? {})) { if (!(dk in (centres.complexes[cid]?.dist ?? {}))) bad(`${d.id} route ${cid}/${r.id}: no distance ${dk}`); const [a, b] = k.split('>'); if (!r.nodes.includes(a) || !r.nodes.includes(b)) bad(`${d.id} route ${cid}/${r.id}: step ${k} is not on the route`); }

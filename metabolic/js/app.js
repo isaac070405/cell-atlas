@@ -152,7 +152,7 @@ function playElectron() {
   const manual = reduceMotion();
   follow = followElectron(svg, dg, state.zoom, {
     manual,
-    onStep: st => { const n = dg.nodes.find(x => x.id === st.id); status.textContent = `${text('diagram.at')}: ${text(n.name)}`; renderInfo(dg, st.id); },
+    onStep: st => { const n = dg.nodes.find(x => x.id === st.id); status.textContent = `${st.k ? `${text('diagram.electron')} ${st.k}/${st.total} · ` : ''}${text('diagram.at')}: ${text(n.name)}${st.end ? ` · ${text(st.end)}` : ''}`; renderInfo(dg, st.id); },
     onEnd: () => { follow = null; if ($('dg-play')) $('dg-play').textContent = text(reduceMotion() ? 'diagram.next' : 'diagram.play'); },
   });
   if (!manual) play.textContent = text('diagram.stop');
