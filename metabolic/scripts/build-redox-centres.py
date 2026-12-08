@@ -160,6 +160,21 @@ def main():
     atoms = opm_het('1zoy', ('UQ1',), 'G', 1201)
     els = [e for e, _ in atoms]; xyz = np.array([p for _, p in atoms]); xyz -= xyz.mean(0)
     out['molecules']['quinone'] = {**pack(els, face_on(xyz)), 'src': 'UQ1 in PDB 1ZOY'}
+    # the three redox forms of ubiquinone: hydrogens are added on the carbonyl oxygens (the oxygens with one heavy neighbour), 0.96 angstrom along the C-O bond
+    q = out['molecules']['quinone']
+    A = np.array([a[1:] for a in q['atoms']], float)
+    nb = {i: [j for b in q['bonds'] for j in b if i in b and j != i] for i in range(len(A))}
+    carbonyl = [i for i, a in enumerate(q['atoms']) if a[0] == 'O' and len(nb[i]) == 1]
+    assert len(carbonyl) == 2, carbonyl
+
+    def with_h(n):
+        atoms, bonds = [list(a) for a in q['atoms']], [list(b) for b in q['bonds']]
+        for i in carbonyl[:n]:
+            d = A[i] - A[nb[i][0]]; d /= np.linalg.norm(d)
+            atoms.append(['H', *[round(float(x), 1) for x in A[i] + 0.96 * d]]); bonds.append([i, len(atoms) - 1])
+        return {'atoms': atoms, 'bonds': bonds, 'src': 'UQ1 in PDB 1ZOY with hydrogens added on the carbonyl oxygens'}
+    out['molecules']['semiquinone'] = with_h(1)
+    out['molecules']['quinol'] = with_h(2)
     st = gemmi.read_structure(str(CIF / '1HRC.cif')); st.setup_entities()
     heme = [r for ch in st[0] for r in ch if r.name == 'HEC'][0]
     els = [a.element.name.upper() for a in heme]; xyz = np.array([[a.pos.x, a.pos.y, a.pos.z] for a in heme]); xyz -= xyz.mean(0)
