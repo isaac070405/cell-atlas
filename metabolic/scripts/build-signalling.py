@@ -16,6 +16,7 @@ Needs numpy, Pillow and gemmi. Run: python3 metabolic/scripts/build-signalling.p
 """
 import importlib.util
 import json
+import re
 import sys
 from pathlib import Path
 import numpy as np
@@ -46,6 +47,13 @@ SPECS = {
     'irk': dict(src='1IR3.cif.gz', kind='free', pdb='1IR3', parts=[('A', (46, 111, 160), 'kinase')], rot=0),
     'irs1': dict(src='1IRS.cif.gz', kind='free', pdb='1IRS', parts=[('A', (160, 110, 60), 'irs1')], rot=0),
     'pi3k': dict(src='4OVV.cif.gz', kind='free', pdb='4OVV', parts=[('A', (168, 72, 26), 'p110'), ('B', (232, 148, 74), 'p85')], rot=0),
+    # protein synthesis
+    'pol2': dict(src='5FLM.cif.gz', kind='free', pdb='5FLM', parts=[('ABCDEFGHIJKL', (92, 58, 140), 'pol2'), ('NT', (59, 79, 156), 'dna'), ('P', (232, 148, 74), 'rna')], rot=0),
+    'eif4e': dict(src='1EJ1.cif.gz', kind='free', pdb='1EJ1', parts=[('A', (92, 58, 140), 'eif4e')], rot=0),
+    'h48s': dict(src='6ZMW.cif.gz', kind='free', pdb='6ZMW', parts=[('desc:^(18S rRNA|40S|ubiquitin-40S|receptor of activated)', (232, 197, 71), 'ssu'), ('desc:eukaryotic (translation )?initiation factor|eukaryotic initiation', (130, 90, 190), 'eif'), ('desc:^mRNA', (232, 120, 60), 'mrna'), ('desc:met-trna', (190, 50, 50), 'trna')], rot=0),
+    'h80s': dict(src='4UG0.cif.gz', kind='free', pdb='4UG0', parts=[('desc:^(28S|5S|5.8S|60S|ubiquitin-60S)', (74, 144, 217), 'lsu'), ('desc:^(18S|40S|ubiquitin-40S|guanine)', (232, 197, 71), 'ssu'), ('desc:trna', (190, 50, 50), 'trna')], rot=0),
+    'trna': dict(src='1EHZ.cif.gz', kind='free', pdb='1EHZ', parts=[('A', (190, 50, 50), 'trna')], rot=0),
+    'erf1': dict(src='1DT9.cif.gz', kind='free', pdb='1DT9', parts=[('A', (92, 58, 140), 'erf1')], rot=0),
     # apoptosis
     'dd': dict(src='3EZQ.cif.gz', kind='free', pdb='3EZQ', parts=[('ACEGIKMO', (120, 150, 215), 'fas'), ('BDFHJLNP', (59, 79, 156), 'fadd')], rot=0),
     'casp8': dict(src='1QTN.cif.gz', kind='free', pdb='1QTN', parts=[('A', (59, 79, 156), 'p18'), ('B', (120, 150, 215), 'p11')], rot=0),
@@ -63,18 +71,32 @@ SPECS = {
 def load(sp, folder):
     """C-alpha positions (n, 3), group ids and colours for one picture, with z the vertical."""
     s = gemmi.read_structure(str(Path(folder) / sp['src']))
+    s.setup_entities()
+    desc = {}   # chain name -> entity description, for parts chosen as 'desc:<regex>'
+    if any(c.startswith('desc:') for c, _, _ in sp['parts']):
+        d = gemmi.cif.read(str(Path(folder) / sp['src'])).sole_block()
+        names = {e[0]: e[1].strip("'\" ") for e in d.find('_entity.', ['id', 'pdbx_description'])}
+        sub = {sc: e.name for e in s.entities for sc in e.subchains}
+        for ch in s[0]:
+            p = ch.get_polymer()
+            if len(p):
+                eid = next((e.name for e in s.entities if p.subchain_id() in e.subchains), None)
+                desc[ch.name] = names.get(eid, '')
     pts, grp, col = [], [], []
     for chains, colour, gid in sp['parts']:
+        rx = None
+        if chains.startswith('desc:'):
+            rx = re.compile(chains[5:], re.I); chains = ','.join(c for c, t in desc.items() if rx.search(t))
         lo, hi = (None, None)
         if ':' in chains:   # 'A:1-120' takes residues 1 to 120 of chain A
             chains, rng = chains.split(':')
             lo, hi = map(int, rng.split('-'))
         for ch in s[0]:
-            if ch.name in chains and ch.name != '':
+            if (ch.name in chains.split(',') if rx else ch.name in chains) and ch.name != '':
                 for r in ch:
                     if r.name in ('DUM',) or r.het_flag == 'H' or (lo is not None and not lo <= r.seqid.num <= hi):
                         continue
-                    a = r.find_atom('CA', '*')
+                    a = r.find_atom('CA', '*') or r.find_atom("C4'", '*')   # C-alpha, or C4' for nucleic acids
                     if a:
                         pts.append([a.pos.x, a.pos.y, a.pos.z]); grp.append(gid); col.append(colour)
     return np.array(pts), np.array(grp), np.array(col, float)

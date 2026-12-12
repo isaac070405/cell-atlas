@@ -1085,6 +1085,78 @@
    "year": 1990,
    "url": "https://doi.org/10.1016/0022-2836(90)90200-6",
    "status": "verified"
+  },
+  "bernecky-2016": {
+   "source": "Bernecky et al. (2016) Nature 529:551–554",
+   "detail": {
+    "en": "Cryo-EM structure (3.4 Å) of transcribing mammalian RNA polymerase II with DNA template and RNA transcript (PDB 5FLM); bovine Pol II is identical to the human enzyme except for seven residues, and upstream DNA leaves the active centre cleft at about 105° to downstream DNA",
+    "zh-Hant": "轉錄中哺乳類 RNA 聚合酶 II 與 DNA 模板及 RNA 轉錄本複合體的冷凍電鏡結構（3.4 Å，PDB 5FLM）；牛 Pol II 除七個殘基外與人類酶相同，上游 DNA 以約 105° 離開活性中心裂隙，與下游 DNA 成角"
+   },
+   "species": "Bovine",
+   "method": "Cryo-EM",
+   "year": 2016,
+   "url": "https://doi.org/10.1038/nature16482",
+   "status": "verified"
+  },
+  "marcotrigiano-1997": {
+   "source": "Marcotrigiano et al. (1997) Cell 89:951–961",
+   "detail": {
+    "en": "Crystal structure (2.2 Å) of the mRNA 5′ cap-binding protein eIF4E bound to 7-methyl-GDP (PDB 1EJ1): a cupped-hand fold of a curved eight-stranded β sheet backed by three long α helices, with the cap in a narrow slot between conserved tryptophans",
+    "zh-Hant": "mRNA 5′ 帽結合蛋白 eIF4E 與 7-甲基-GDP 複合體的晶體結構（2.2 Å，PDB 1EJ1）：彎曲的八股反平行 β 摺板與三個長 α 螺旋構成杯狀手掌形摺疊，帽結構位於保守色胺酸之間的窄槽"
+   },
+   "species": "Mouse",
+   "method": "X-ray crystallography",
+   "year": 1997,
+   "url": "https://doi.org/10.1016/s0092-8674(00)80280-9",
+   "status": "verified"
+  },
+  "brito-2020": {
+   "source": "Brito Querido et al. (2020) Science 369:1220–1227",
+   "detail": {
+    "en": "Cryo-EM structure (3.7 Å) of a reconstituted human 48S initiation complex (PDB 6ZMW): eIF4F recruits the 43S complex at the 5′ end of the mRNA, interacts with eIF3 subunits near the mRNA exit channel, and downstream mRNA may be pulled through the 40S subunit during scanning",
+    "zh-Hant": "重組人類 48S 起始複合體的冷凍電鏡結構（3.7 Å，PDB 6ZMW）：eIF4F 在 mRNA 5′ 端招募 43S 複合體，並於 mRNA 出口通道附近與 eIF3 亞基相互作用，掃描時下游 mRNA 可能被拉過 40S 亞基"
+   },
+   "species": "Human",
+   "method": "Cryo-EM",
+   "year": 2020,
+   "url": "https://doi.org/10.1126/science.aba4904",
+   "status": "verified"
+  },
+  "khatter-2015": {
+   "source": "Khatter et al. (2015) Nature 520:640–645",
+   "detail": {
+    "en": "Cryo-EM structure (3.6 Å average, 2.9 Å in the most stable regions) of the human 80S ribosome (PDB 4UG0), with rRNA, the tRNA binding sites and the remodelled subunit interface",
+    "zh-Hant": "人類 80S 核糖體的冷凍電鏡結構（平均 3.6 Å，最穩定區域 2.9 Å；PDB 4UG0），含 rRNA、tRNA 結合位點與重塑後的亞基界面"
+   },
+   "species": "Human",
+   "method": "Cryo-EM",
+   "year": 2015,
+   "url": "https://doi.org/10.1038/nature14427",
+   "status": "verified"
+  },
+  "shi-2000": {
+   "source": "Shi & Moore (2000) RNA 6:1091–1105",
+   "detail": {
+    "en": "Crystal structure (1.93 Å) of yeast phenylalanine tRNA (PDB 1EHZ), a refined version of the classic tRNA structure",
+    "zh-Hant": "酵母苯丙胺酸 tRNA 的晶體結構（1.93 Å，PDB 1EHZ），為經典 tRNA 結構的精修版本"
+   },
+   "species": "Yeast",
+   "method": "X-ray crystallography",
+   "year": 2000,
+   "url": "https://doi.org/10.1017/s1355838200000364",
+   "status": "verified"
+  },
+  "song-2000": {
+   "source": "Song et al. (2000) Cell 100:311–321",
+   "detail": {
+    "en": "Crystal structure of human eRF1 (PDB 1DT9): its shape and size resemble a tRNA, with domains 1, 2 and 3 matching the anticodon loop, acceptor stem and T stem, and the GGQ motif at the tip of domain 2 positioned to mediate peptidyl-tRNA hydrolysis",
+    "zh-Hant": "人類 eRF1 的晶體結構（PDB 1DT9）：形狀與大小類似 tRNA，結構域 1、2、3 分別對應反密碼子環、接受莖與 T 莖，結構域 2 尖端的 GGQ 模體位置適合介導肽基 tRNA 水解"
+   },
+   "species": "Human",
+   "method": "X-ray crystallography",
+   "year": 2000,
+   "url": "https://doi.org/10.1016/s0092-8674(00)80667-4",
+   "status": "verified"
   }
  }
 }
