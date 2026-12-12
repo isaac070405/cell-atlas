@@ -552,7 +552,64 @@
      "ly": 136,
      "lw": 150,
      "textColor": "var(--ink)",
-     "zoom": true
+     "zoom": true,
+     "tint": {
+      "parts": [
+       {
+        "id": "sdhd",
+        "label": {
+         "en": "SDHD",
+         "zh-Hant": "SDHD"
+        },
+        "sub": {
+         "en": "Q site, heme b",
+         "zh-Hant": "Q 位點、血基質 b"
+        },
+        "at": "left"
+       },
+       {
+        "id": "sdhc",
+        "label": {
+         "en": "SDHC",
+         "zh-Hant": "SDHC"
+        },
+        "sub": {
+         "en": "Q site, heme b",
+         "zh-Hant": "Q 位點、血基質 b"
+        },
+        "at": "left"
+       },
+       {
+        "id": "sdhb",
+        "label": {
+         "en": "SDHB",
+         "zh-Hant": "SDHB"
+        },
+        "sub": {
+         "en": "S1, S2, S3",
+         "zh-Hant": "S1、S2、S3"
+        },
+        "at": "left"
+       },
+       {
+        "id": "sdha",
+        "label": {
+         "en": "SDHA",
+         "zh-Hant": "SDHA"
+        },
+        "sub": {
+         "en": "FAD, succinate site",
+         "zh-Hant": "FAD、琥珀酸位點"
+        },
+        "at": "left"
+       }
+      ],
+      "text": {
+       "en": "The four subunits of complex II, coloured by subunit and seen from the side: SDHA (yellow) holds FAD and the succinate site in the matrix, SDHB (orange) the three iron-sulfur centres S1, S2 and S3, and SDHC (blue) and SDHD (green) form the membrane anchor with heme b and, together with SDHB, the ubiquinone site. The two electrons of succinate go from FAD through S1, S2 and S3 to ubiquinone, which takes up two protons from the matrix to become ubiquinol. Heme b is a side branch off S3 and is not on the main path. Complex II pumps no protons across the membrane.",
+       "zh-Hant": "複合體 II 的四個亞基，依亞基著色，從側面觀看：SDHA（黃）在基質中含 FAD 與琥珀酸位點，SDHB（橙）含 S1、S2、S3 三個鐵硫中心，SDHC（藍）與 SDHD（綠）組成膜錨，含血基質 b，並與 SDHB 共同構成泛醌位點。琥珀酸的兩個電子由 FAD 經 S1、S2、S3 傳給泛醌，泛醌由基質攝取兩個質子變成泛醇。血基質 b 是 S3 旁的支路，不在主路徑上。複合體 II 不跨膜泵出質子。"
+      },
+      "cite": ["fernandez-vizarra-2020"]
+     }
     },
     {
      "id": "cQ",

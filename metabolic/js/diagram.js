@@ -2,7 +2,7 @@
 // Nodes are buttons (click or Enter/Space picks one); edges are arrows. Colours for parts come from the data, lines use the tokens.
 // The Electron transport chain also holds a zoom view per complex: the redox centres are drawn as ball-and-stick molecules at their positions in the
 // structure (data/centres.json, built by scripts/build-redox-centres.py), with the edge to edge distance between neighbours and an electron that can be followed.
-import { text, html, esc, getLang } from './i18n.js?v=ff139da3';
+import { text, html, esc, getLang } from './i18n.js?v=599b12d0';
 
 const PAD = 6;
 const ZOOM_ASPECT = 1.45;   // width over height of the zoom view
@@ -303,6 +303,24 @@ function detailLayer(dg, z, selected, active) {
         + `<path class="dg-epath" d="${dpath}" marker-end="url(#dg-ep-${cid})"/><text class="dg-clab dg-ov-e" x="${f1(pts[1][0] + 4)}" y="${f1(pts[1][1] - 5)}" style="font-size:${ov.toFixed(2)}px">e⁻</text>`
         + `<path class="dg-hpath" d="M${f1(a3[0] + 14)} ${f1(dn)}L${f1(a3[0] + 14)} ${f1(a3[1] + 2)}L${f1(a3[0] + 5)} ${f1(a3[1] + 2)}" marker-end="url(#dg-hp-${cid})"/><text class="dg-clab dg-ov-h" x="${f1(a3[0] + 14)}" y="${f1(dn + tf * 1.1)}" text-anchor="middle" style="font-size:${ov.toFixed(2)}px">4 H⁺ → H₂O</text>`
         + `<path class="dg-hpath" d="M${f1(ha[0] - 32)} ${f1(dn)}L${f1(ha[0] - 32)} ${f1(up)}" marker-end="url(#dg-hp-${cid})"/><text class="dg-clab dg-ov-h" x="${f1(ha[0] - 32)}" y="${f1(dn + tf * 1.1)}" text-anchor="middle" style="font-size:${ov.toFixed(2)}px">4 H⁺</text><text class="dg-clab dg-ov-h" x="${f1(ha[0] - 32)}" y="${f1(up - tf * 0.5)}" text-anchor="middle" style="font-size:${ov.toFixed(2)}px">4 H⁺</text>`;
+      const bx = tv[0] - tx + 14;
+      sublabels += `<g class="dg-dim"><line x1="${f1(bx)}" y1="${f1(-half)}" x2="${f1(bx)}" y2="${f1(half)}" marker-start="url(#dg-dm-${cid})" marker-end="url(#dg-dm-${cid})"/><text class="dg-clab" x="${f1(bx + 4)}" y="${f1(tf * 0.3)}" style="font-size:${ov.toFixed(2)}px">${(half * 2).toFixed(0)} Å</text><defs><marker id="dg-dm-${cid}" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="${(tf * 0.9).toFixed(1)}" markerHeight="${(tf * 0.9).toFixed(1)}" orient="auto-start-reverse"><path d="M5,0 L5,10 M0,3 L5,0 L10,3" fill="none" class="dg-dimhead"/></marker></defs></g>`;
+    }
+    // overview of complex II: the electron path from succinate to ubiquinone, the side branch to heme b, the two protons taken up with the quinone and the bilayer thickness
+    if (P('sdha') && P('sdhb') && mol.has('succ') && mol.has('q2')) {
+      const f1 = n => n.toFixed(1), ov = tf * 0.78, mkr = (id, cls) => `<marker id="${id}-${cid}" viewBox="0 0 10 10" refX="7" refY="5" markerUnits="userSpaceOnUse" markerWidth="${(tf * 1.1).toFixed(1)}" markerHeight="${(tf * 1.1).toFixed(1)}" orient="auto"><path d="M0,1 L9,5 L0,9 z" class="${cls}"/></marker>`;
+      const smooth = pts => pts.reduce((d, p2, i) => {
+        if (!i) return `M${f1(p2[0])} ${f1(p2[1])}`;
+        const p0 = pts[Math.max(i - 2, 0)], p1 = pts[i - 1], p3 = pts[Math.min(i + 1, pts.length - 1)];
+        return d + `C${f1(p1[0] + (p2[0] - p0[0]) / 6)} ${f1(p1[1] + (p2[1] - p0[1]) / 6)} ${f1(p2[0] - (p3[0] - p1[0]) / 6)} ${f1(p2[1] - (p3[1] - p1[1]) / 6)} ${f1(p2[0])} ${f1(p2[1])}`;
+      }, '');
+      sublabels += `<defs>${mkr('dg-ep', 'dg-ov-e')}${mkr('dg-hp', 'dg-ov-h')}</defs>`;
+      for (const r of dg.routes?.[cid] ?? []) {
+        const ps = r.nodes.filter(id => mol.has(id)).map(id => meanOf(mol.get(id).atoms));
+        if (ps.length > 1) sublabels += `<path class="dg-epath${r.branch ? ' dg-epath-side' : ''}" d="${smooth(ps)}" marker-end="url(#dg-ep-${cid})"/>`;
+      }
+      const q = meanOf(mol.get('q2').atoms), dn = Math.max(q[1] + 24, half + 34);
+      sublabels += `<path class="dg-hpath" d="M${f1(q[0] + 4)} ${f1(dn)}L${f1(q[0] + 4)} ${f1(q[1] + 3)}" marker-end="url(#dg-hp-${cid})"/><text class="dg-clab dg-ov-h" x="${f1(q[0] + 4)}" y="${f1(dn + tf * 1.1)}" text-anchor="middle" style="font-size:${ov.toFixed(2)}px">2 H⁺</text>`;
       const bx = tv[0] - tx + 14;
       sublabels += `<g class="dg-dim"><line x1="${f1(bx)}" y1="${f1(-half)}" x2="${f1(bx)}" y2="${f1(half)}" marker-start="url(#dg-dm-${cid})" marker-end="url(#dg-dm-${cid})"/><text class="dg-clab" x="${f1(bx + 4)}" y="${f1(tf * 0.3)}" style="font-size:${ov.toFixed(2)}px">${(half * 2).toFixed(0)} Å</text><defs><marker id="dg-dm-${cid}" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="${(tf * 0.9).toFixed(1)}" markerHeight="${(tf * 0.9).toFixed(1)}" orient="auto-start-reverse"><path d="M5,0 L5,10 M0,3 L5,0 L10,3" fill="none" class="dg-dimhead"/></marker></defs></g>`;
     }

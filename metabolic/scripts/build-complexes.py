@@ -242,6 +242,16 @@ def civ_chains(opm):
     return [CIV_CHAIN.get(l[21], 'acc') for l in (Path(opm) / '1occ.pdb').read_text().splitlines() if l.startswith('ATOM') and l[12:16].strip() == 'CA' and l[21] in 'ABCDEFGHIJKLM']
 
 
+# Complex II (porcine succinate dehydrogenase, PDB 1ZOY, one monomer): SDHA (flavoprotein, FAD and the succinate site), SDHB (the three iron-sulfur centres),
+# SDHC and SDHD (the membrane anchor with heme b and the quinone site)
+CII_GROUPS = {'sdha': ((232, 197, 71), 'SDHA'), 'sdhb': ((232, 148, 74), 'SDHB'), 'sdhc': ((74, 144, 217), 'SDHC'), 'sdhd': ((126, 200, 126), 'SDHD')}
+CII_CHAIN = {'A': 'sdha', 'B': 'sdhb', 'C': 'sdhc', 'D': 'sdhd'}
+
+
+def cii_chains(opm):
+    return [CII_CHAIN[l[21]] for l in (Path(opm) / '1zoy.pdb').read_text().splitlines() if l.startswith('ATOM') and l[12:16].strip() == 'CA']
+
+
 def ci_chains(opm):
     out = []
     for l in (Path(opm) / '5xtd.pdb').read_text().splitlines():
@@ -355,6 +365,10 @@ def main():
             chains = ciii_chains(opm)
             assert len(chains) * 3 == len(pts), (len(chains), len(pts))
             subs = (chains, CIII_GROUPS)
+        if node == 'cII' and opm:
+            chains = cii_chains(opm)
+            assert len(chains) * 3 == len(pts), (len(chains), len(pts))
+            subs = (chains, CII_GROUPS)
         if node == 'cIV' and opm:
             chains = civ_chains(opm)
             assert len(chains) * 3 == len(pts), (len(chains), len(pts))

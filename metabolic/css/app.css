@@ -425,6 +425,7 @@ body.workspace .dg-svg { --hmax: 70vh; }
 .dg-sublab .dg-dsub { fill: var(--ink-soft); font-weight: 400; }
 .dg-clab { font-family: var(--font-label); font-weight: 700; fill: var(--ink); paint-order: stroke; stroke: var(--paper); stroke-width: 0.9; stroke-linejoin: round; }
 .dg-epath { fill: none; stroke: #C2308A; stroke-width: 1.1; stroke-linecap: round; }
+.dg-epath-side { stroke-dasharray: 2.4 1.6; }
 .dg-ov-e { fill: #C2308A; }
 .dg-hpath { fill: none; stroke: #2E9BD0; stroke-width: 1.2; stroke-linejoin: round; opacity: 0.85; }
 .dg-ov-h { fill: #1F7FB0; }
