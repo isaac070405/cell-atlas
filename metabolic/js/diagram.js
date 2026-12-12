@@ -2,7 +2,7 @@
 // Nodes are buttons (click or Enter/Space picks one); edges are arrows. Colours for parts come from the data, lines use the tokens.
 // The Electron transport chain also holds a zoom view per complex: the redox centres are drawn as ball-and-stick molecules at their positions in the
 // structure (data/centres.json, built by scripts/build-redox-centres.py), with the edge to edge distance between neighbours and an electron that can be followed.
-import { text, html, esc, getLang } from './i18n.js?v=0649b088';
+import { text, html, esc, getLang } from './i18n.js?v=2343b00d';
 
 const PAD = 6;
 const ZOOM_ASPECT = 1.45;   // width over height of the zoom view
@@ -236,10 +236,12 @@ function detailLayer(dg, z, selected, active) {
         + `<path class="dg-epath" d="${dpath}" marker-end="url(#dg-ep-${cid})"/><text class="dg-clab dg-ov-e" x="${f1(pts[1][0] + 5)}" y="${f1(pts[1][1] - 6)}" style="font-size:${ov.toFixed(2)}px">e⁻</text>`
         + `<text class="dg-clab dg-ov-q" text-anchor="end" x="${f1(nd1.u + 2)}" y="${f1(half + 14)}" style="font-size:${ov.toFixed(2)}px">${esc(text('diagram.qtunnel'))}</text>`;
       // proton paths: in from the matrix, across the middle of the subunit, out to the intermembrane space; the E-channel only exits
-      for (const id of ['nd5', 'nd4', 'nd2', 'ech']) {
-        const rs = (cx?.marks?.residues ?? []).filter(r => r.sub === id).sort((p, q) => q.v - p.v);   // matrix side first
+      // ND4, ND5 and ND2 each have a path of their own; ND1 and the E-channel subunits form one path, which runs from the matrix across the ND1 residues to the ND4L glutamate and out
+      for (const group of [['nd5'], ['nd4'], ['nd2'], ['nd1', 'ech']]) {
+        const all = cx?.marks?.residues ?? [];
+        const rs = group.flatMap(id => all.filter(r => r.sub === id).sort((p, q) => q.v - p.v));   // matrix side first within each subunit
         if (!rs.length) continue;
-        const top = -(half + 24), bot = id === 'ech' ? half + 5 : half + 24;
+        const top = -(half + 24), bot = group.length > 1 ? half + 12 : half + 24;
         const way = [[rs[0].u, bot], ...rs.map(r => [r.u, r.v]), [rs[rs.length - 1].u, top]];
         sublabels += `<path class="dg-hpath" d="M${way.map(q => `${f1(q[0])} ${f1(q[1])}`).join('L')}" marker-end="url(#dg-hp-${cid})"/>`
           + `<text class="dg-clab dg-ov-h" x="${f1(way[0][0])}" y="${f1(bot + tf * 1.1)}" text-anchor="middle" style="font-size:${ov.toFixed(2)}px">H⁺</text>`
