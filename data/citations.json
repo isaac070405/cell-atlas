@@ -1617,16 +1617,16 @@
     "tarpey-1995": {
       "source": "Tarpey et al. (1995) Biochemical Journal",
       "detail": {
-        "en": "Reports the cellular location of SGLT1 in ovine enterocytes and parotid acinar cells. Parotid acinar SGLT1 was reported on basolateral membranes.",
-        "zh-Hant": "報告綿羊腸上皮細胞及腮腺腺泡細胞中SGLT1的細胞定位，腮腺腺泡的SGLT1報告位於基底外側膜。"
+        "en": "Immunogold histochemistry with an anti-SGLT1 peptide antibody (residues 402-420) places SGLT1-type protein on the basal plasma membrane of ovine parotid acinar cells, with none on the apical membrane. The ovine parotid and intestinal SGLT1 sequences (664 residues) are identical; the apical enterocyte location is taken from earlier work (ref. 4 of the paper).",
+        "zh-Hant": "以抗SGLT1肽段（第402至420殘基）抗體作免疫金組織化學，顯示綿羊腮腺腺泡細胞的SGLT1型蛋白位於基底質膜，頂端膜上沒有。綿羊腮腺與腸道的SGLT1序列（664個殘基）完全相同；腸上皮細胞頂端位置引自先前研究（文內參考文獻4）。"
       },
       "species": "Sheep (ovine)",
-      "cellType": "Enterocytes; parotid acinar cells",
-      "method": "Not stated in retrieved text",
+      "cellType": "Parotid acinar cells (ovine); enterocytes (ovine, apical location from earlier work)",
+      "method": "Immunogold-silver histochemistry on Unicryl sections, Western blot of basolateral membrane vesicles, cDNA cloning and sequencing (Northern blot, PCR, lambda gt10 library)",
       "year": 1995,
       "url": "https://doi.org/10.1042/bj3120293",
-      "status": "abstract-only",
-      "note": "Abstract read (PMC1136258, 2026-12-08): parotid acinar SGLT1 basolateral, enterocyte SGLT1 apical, identical sequences. Full text not available. Later rat work (Am J Physiol Cell Physiol 2009, 10.1152/ajpcell.00180.2008) disputes the basolateral acinar location. Abstract only: species, cell type and method are not confirmed from the full text. Set verified after the full text is read."
+      "status": "verified",
+      "note": "Full text read (Biochem J 312:293-300, PDF supplied by the user, 2026-12-12): Figs 3 and 5 (immunogold), Fig 4 (Western blot), Fig 7 (sequence), Table 1. Accessions X82410 (parotid) and X82411 (small intestine). The enterocyte apical location is not tested in this paper and cites ref. 4 (Hirayama 1991). Later rat work (Am J Physiol Cell Physiol 2009, 10.1152/ajpcell.00180.2008) disputes the basolateral acinar location."
     },
     "castello-1995": {
       "source": "Castelló et al. (1995) Biochemical Journal",
