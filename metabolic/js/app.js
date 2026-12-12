@@ -1,6 +1,6 @@
 // Pathway Diagrams: one page that draws the diagrams in data/diagrams.json and shows a card and sources for the selected part.
-import { loadStrings, setLang, getLang, applyStatic, html, text, esc } from './i18n.js?v=225aae90';
-import { drawDiagram, setPose, setShapes, setCentres, glideTo, followElectron, zoomOf, viewFor } from './diagram.js?v=225aae90';
+import { loadStrings, setLang, getLang, applyStatic, html, text, esc } from './i18n.js?v=a22db872';
+import { drawDiagram, setPose, setShapes, setCentres, glideTo, followElectron, zoomOf, viewFor } from './diagram.js?v=a22db872';
 
 // Structures and cells open in the Cell Atlas, which holds the 3D models and the Mol* viewer
 const ATLAS = '../';

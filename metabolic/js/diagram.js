@@ -2,7 +2,7 @@
 // Nodes are buttons (click or Enter/Space picks one); edges are arrows. Colours for parts come from the data, lines use the tokens.
 // The Electron transport chain also holds a zoom view per complex: the redox centres are drawn as ball-and-stick molecules at their positions in the
 // structure (data/centres.json, built by scripts/build-redox-centres.py), with the edge to edge distance between neighbours and an electron that can be followed.
-import { text, html, esc, getLang } from './i18n.js?v=225aae90';
+import { text, html, esc, getLang } from './i18n.js?v=a22db872';
 
 const PAD = 6;
 const ZOOM_ASPECT = 1.45;   // width over height of the zoom view
@@ -245,7 +245,20 @@ function detailLayer(dg, z, selected, active) {
       }
       // buried charged residues of the membrane subunits (positions of the side-chain tips in 5XTD), the six most buried of each subunit
       const rc = Object.fromEntries(a.sub.parts.map(q => [q.id, q.color]));
-      sublabels += (cx?.marks?.residues ?? []).map((r, i) => `<circle cx="${f1(r.u)}" cy="${f1(r.v)}" r="0.9" fill="${rc[r.sub] ?? '#888'}" class="dg-res"/><text class="dg-clab dg-reslab" x="${f1(r.u + 1.4)}" y="${f1(r.v + (i % 2 ? -1.2 : 3.2))}" style="font-size:${(tf * 0.6).toFixed(2)}px">${esc(r.id)}</text>`).join('');
+      // each label takes the first of eight positions around its dot that clears the labels and dots already placed
+      const fsz = tf * 0.6, placed = [], dots = (cx?.marks?.residues ?? []).map(r => [r.u, r.v]);
+      const hit = (A, B) => A[0] < B[2] && A[2] > B[0] && A[1] < B[3] && A[3] > B[1];
+      const spots = [[1.5, -0.4, 'start'], [1.5, 1.1, 'start'], [-1.5, -0.4, 'end'], [-1.5, 1.1, 'end'], [0, -1.8, 'middle'], [0, 3.6, 'middle'], [1.5, -2.6, 'start'], [-1.5, 3.4, 'end']];
+      sublabels += (cx?.marks?.residues ?? []).map(r => {
+        const w = r.id.length * fsz * 0.62, h = fsz;
+        let pick = spots[0];
+        for (const sp of spots) {
+          const x = r.u + sp[0], y = r.v + sp[1] * fsz / 0.6 * 0.6, x0 = sp[2] === 'start' ? x : sp[2] === 'end' ? x - w : x - w / 2, box = [x0, y - h, x0 + w, y + h * 0.25];
+          if (!placed.some(q => hit(q, box)) && !dots.some(d => d[0] > box[0] - 0.6 && d[0] < box[2] + 0.6 && d[1] > box[1] - 0.6 && d[1] < box[3] + 0.6 && !(d[0] === r.u && d[1] === r.v))) { pick = sp; placed.push(box); break; }
+        }
+        const x = r.u + pick[0], y = r.v + pick[1] * fsz / 0.6 * 0.6;
+        return `<circle cx="${f1(r.u)}" cy="${f1(r.v)}" r="0.9" fill="${rc[r.sub] ?? '#888'}" class="dg-res"/><text class="dg-clab dg-reslab" x="${f1(x)}" y="${f1(y)}" text-anchor="${pick[2]}" style="font-size:${fsz.toFixed(2)}px">${esc(r.id)}</text>`;
+      }).join('');
       // bilayer thickness at the left, length of the membrane arm below the arm
       const bx = tv[0] - tx + 14, arm = a.sub.arm;
       sublabels += `<g class="dg-dim"><line x1="${f1(bx)}" y1="${f1(-half)}" x2="${f1(bx)}" y2="${f1(half)}" marker-start="url(#dg-dm-${cid})" marker-end="url(#dg-dm-${cid})"/><text class="dg-clab" x="${f1(bx + 4)}" y="${f1(tf * 0.3)}" style="font-size:${ov.toFixed(2)}px">${(half * 2).toFixed(0)} Å</text>`
