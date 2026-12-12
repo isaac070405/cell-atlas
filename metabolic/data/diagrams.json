@@ -1539,15 +1539,25 @@
     "en": "Apoptosis: extrinsic and intrinsic pathways",
     "zh-Hant": "細胞凋亡：外在與內在途徑"
    },
+   "group": "cell",
    "summary": {
     "en": "The extrinsic pathway starts at a death receptor, forms the DISC and activates caspase-8. The intrinsic pathway starts with cell stress, is controlled by the BCL-2 family at the mitochondrion, and releases cytochrome c to activate caspase-9. Both pathways meet at the executioner caspases.",
     "zh-Hant": "外在途徑由死亡受體開始，形成 DISC 並活化 caspase-8。內在途徑由細胞壓力開始，在線粒體受 BCL-2 家族控制，釋出細胞色素 c 以活化 caspase-9。兩條途徑在執行型 caspase 匯合。"
    },
-   "cite": ["elmore-2007", "scaffidi-1999", "kalkavan-2017"],
    "viewBox": [
-    860,
-    720
+    1000,
+    1000
    ],
+   "cite": [
+    "elmore-2007",
+    "scaffidi-1999",
+    "kalkavan-2017",
+    "zhou-2015"
+   ],
+   "note": {
+    "en": "Side views of the deposited structures; the proteins are placed schematically and the pictures are drawn at about 1 unit per angstrom, so the apoptosome is large next to the death domains. Soluble forms are drawn: BAX and BAK are not shown in the membrane.",
+    "zh-Hant": "已解析結構的側視圖；蛋白質位置為示意，圖片約以每埃 1 單位繪製，故凋亡體相對死亡結構域顯得很大。圖中為可溶形式：BAX 與 BAK 未繪於膜中。"
+   },
    "bands": [
     {
      "id": "lumen",
@@ -1562,12 +1572,12 @@
     {
      "id": "cell",
      "y": 152,
-     "h": 568
+     "h": 848
     }
    ],
    "labels": [
     {
-     "x": 840,
+     "x": 980,
      "y": 22,
      "anchor": "end",
      "text": {
@@ -1576,7 +1586,7 @@
      }
     },
     {
-     "x": 840,
+     "x": 980,
      "y": 138,
      "anchor": "end",
      "text": {
@@ -1603,8 +1613,8 @@
      }
     },
     {
-     "x": 312,
-     "y": 282,
+     "x": 190,
+     "y": 384,
      "anchor": "start",
      "text": {
       "en": "cleaves BID",
@@ -1612,8 +1622,8 @@
      }
     },
     {
-     "x": 372,
-     "y": 343,
+     "x": 378,
+     "y": 384,
      "anchor": "start",
      "text": {
       "en": "tBID",
@@ -1622,7 +1632,7 @@
     },
     {
      "x": 155,
-     "y": 470,
+     "y": 600,
      "anchor": "start",
      "text": {
       "en": "type I cells: direct",
@@ -1631,7 +1641,7 @@
     },
     {
      "x": 155,
-     "y": 486,
+     "y": 616,
      "anchor": "start",
      "text": {
       "en": "cleavage of caspase-3",
@@ -1662,7 +1672,7 @@
       ],
       [
        145,
-       190
+       178
       ]
      ]
     },
@@ -1671,11 +1681,24 @@
      "pts": [
       [
        145,
-       236
+       332
       ],
       [
        145,
-       270
+       364
+      ]
+     ]
+    },
+    {
+     "type": "ext",
+     "pts": [
+      [
+       180,
+       395
+      ],
+      [
+       306,
+       395
       ]
      ]
     },
@@ -1684,32 +1707,15 @@
      "pts": [
       [
        145,
-       316
+       460
       ],
       [
        145,
-       606
+       800
       ],
       [
-       300,
-       606
-      ]
-     ]
-    },
-    {
-     "type": "ext",
-     "pts": [
-      [
-       230,
-       293
-      ],
-      [
-       305,
-       293
-      ],
-      [
-       305,
-       330
+       386,
+       800
       ]
      ]
     },
@@ -1717,12 +1723,12 @@
      "type": "int",
      "pts": [
       [
-       360,
-       349
+       374,
+       395
       ],
       [
-       468,
-       349
+       436,
+       395
       ]
      ]
     },
@@ -1743,12 +1749,20 @@
      "type": "inhibit",
      "pts": [
       [
-       570,
+       580,
        274
       ],
       [
-       570,
-       314
+       580,
+       330
+      ],
+      [
+       520,
+       330
+      ],
+      [
+       520,
+       372
       ]
      ]
     },
@@ -1756,12 +1770,41 @@
      "type": "int",
      "pts": [
       [
-       740,
+       750,
        274
       ],
       [
-       740,
-       314
+       750,
+       330
+      ],
+      [
+       700,
+       330
+      ],
+      [
+       700,
+       366
+      ]
+     ]
+    },
+    {
+     "type": "int",
+     "pts": [
+      [
+       775,
+       274
+      ],
+      [
+       775,
+       320
+      ],
+      [
+       840,
+       320
+      ],
+      [
+       840,
+       372
       ]
      ]
     },
@@ -1769,12 +1812,12 @@
      "type": "inhibit",
      "pts": [
       [
-       650,
-       334
+       545,
+       390
       ],
       [
-       685,
-       334
+       660,
+       390
       ]
      ]
     },
@@ -1782,24 +1825,11 @@
      "type": "int",
      "pts": [
       [
-       720,
-       354
+       700,
+       452
       ],
       [
-       720,
-       386
-      ]
-     ]
-    },
-    {
-     "type": "int",
-     "pts": [
-      [
-       665,
-       426
-      ],
-      [
-       665,
+       700,
        470
       ]
      ]
@@ -1808,12 +1838,16 @@
      "type": "int",
      "pts": [
       [
-       655,
-       506
+       840,
+       452
       ],
       [
-       655,
-       526
+       840,
+       490
+      ],
+      [
+       794,
+       490
       ]
      ]
     },
@@ -1821,12 +1855,12 @@
      "type": "int",
      "pts": [
       [
-       655,
-       566
+       700,
+       510
       ],
       [
-       655,
-       586
+       700,
+       568
       ]
      ]
     },
@@ -1834,12 +1868,12 @@
      "type": "int",
      "pts": [
       [
-       560,
-       606
+       722,
+       592
       ],
       [
-       460,
-       606
+       752,
+       620
       ]
      ]
     },
@@ -1847,12 +1881,50 @@
      "type": "int",
      "pts": [
       [
-       380,
-       626
+       845,
+       916
       ],
       [
-       380,
-       660
+       845,
+       930
+      ]
+     ]
+    },
+    {
+     "type": "int",
+     "pts": [
+      [
+       750,
+       952
+      ],
+      [
+       500,
+       952
+      ],
+      [
+       500,
+       800
+      ],
+      [
+       456,
+       800
+      ]
+     ]
+    },
+    {
+     "type": "int",
+     "pts": [
+      [
+       420,
+       870
+      ],
+      [
+       420,
+       962
+      ],
+      [
+       364,
+       962
       ]
      ]
     }
@@ -1884,12 +1956,12 @@
     {
      "id": "mito",
      "kind": "region",
-     "x": 470,
-     "y": 294,
-     "w": 370,
-     "h": 160,
-     "tx": 480,
-     "ty": 446,
+     "x": 440,
+     "y": 300,
+     "w": 540,
+     "h": 230,
+     "tx": 452,
+     "ty": 518,
      "color": "#B0563A",
      "name": {
       "en": "Mitochondrion",
@@ -1903,7 +1975,9 @@
       "en": "The BCL-2 family controls the outer membrane of the mitochondrion. When it is permeabilised (MOMP), proteins from the intermembrane space such as cytochrome c and SMAC are released into the cytosol.",
       "zh-Hant": "BCL-2 家族控制線粒體外膜。外膜通透化（MOMP）後，膜間腔的蛋白質如細胞色素 c 與 SMAC 會釋入細胞質。"
      },
-     "cite": ["kalkavan-2017"]
+     "cite": [
+      "kalkavan-2017"
+     ]
     },
     {
      "id": "ligand",
@@ -1925,7 +1999,9 @@
       "en": "An extracellular signal that starts the extrinsic pathway. Death ligands such as FasL bind their receptors on the target cell.",
       "zh-Hant": "啟動外在途徑的細胞外訊號。FasL 等死亡配體與目標細胞上的受體結合。"
      },
-     "cite": ["micheau-2002"]
+     "cite": [
+      "micheau-2002"
+     ]
     },
     {
      "id": "receptor",
@@ -1947,73 +2023,98 @@
       "en": "A member of the death receptor family in the plasma membrane. When the ligand binds, it recruits the adaptor FADD.",
       "zh-Hant": "位於細胞膜的死亡受體家族成員。配體結合後，它招募接合蛋白 FADD。"
      },
-     "cite": ["micheau-2002"]
+     "cite": [
+      "micheau-2002"
+     ]
     },
     {
      "id": "fadd",
-     "kind": "box",
-     "x": 60,
-     "y": 190,
-     "w": 170,
-     "h": 46,
+     "kind": "complex",
      "color": "#3B4F9C",
      "name": {
-      "en": "FADD + procaspase-8",
-      "zh-Hant": "FADD + 前 caspase-8"
+      "en": "Fas–FADD death domains",
+      "zh-Hant": "Fas–FADD 死亡結構域"
      },
      "sub": {
-      "en": "forms the DISC",
-      "zh-Hant": "形成 DISC"
+      "en": "forms the DISC, PDB 3EZQ",
+      "zh-Hant": "形成 DISC，PDB 3EZQ"
      },
      "text": {
-      "en": "The adaptor FADD and initiator procaspase-8 are recruited to the receptor and form the death-inducing signaling complex (DISC). Procaspase-8 is activated there by cleavage.",
-      "zh-Hant": "接合蛋白 FADD 與啟動型前 caspase-8 被招募到受體，形成死亡誘導訊號複合體（DISC），前 caspase-8 在此經切割而活化。"
+      "en": "The adaptor FADD and initiator procaspase-8 are recruited to the receptor and form the death-inducing signaling complex (DISC). Procaspase-8 is activated there by cleavage. The picture is the crystal structure (2.7 Å) of the human Fas and FADD death domains (PDB 3EZQ). The entry holds 8 Fas death domains (light blue) and 8 FADD death domains (dark blue), and the paper describes a tetrameric complex of four of each. An opening of the Fas death domain exposes the FADD binding site and makes a Fas–Fas bridge, which lets the DISC assemble and cluster. The rest of the receptor and procaspase-8 are not drawn, and the picture is placed below the membrane only schematically.",
+      "zh-Hant": "接合蛋白 FADD 與啟動型前 caspase-8 被招募到受體，形成死亡誘導訊號複合體（DISC），前 caspase-8 在此經切割而活化。圖為人類 Fas 與 FADD 死亡結構域的晶體結構（2.7 Å，PDB 3EZQ）。該條目含 8 個 Fas（淺藍色）與 8 個 FADD（深藍色）死亡結構域，論文描述的是各四個組成的四聚體複合體。Fas 死亡結構域打開後露出 FADD 結合位點並形成 Fas–Fas 橋，使 DISC 得以組裝與聚集。受體其餘部分與 procaspase-8 未繪出，圖中位於膜下方的位置僅為示意。"
      },
-     "cite": ["micheau-2002", "scaffidi-1999"]
+     "shape": "dd",
+     "ox": 145,
+     "oy": 235,
+     "lx": 145,
+     "ly": 312,
+     "textColor": "var(--ink)",
+     "cite": [
+      "micheau-2002",
+      "scaffidi-1999",
+      "scott-2009"
+     ],
+     "approx": true,
+     "lw": 170
     },
     {
      "id": "casp8",
-     "kind": "box",
-     "x": 60,
-     "y": 270,
-     "w": 170,
-     "h": 46,
+     "kind": "complex",
      "color": "#3B4F9C",
      "name": {
       "en": "Caspase-8",
       "zh-Hant": "Caspase-8"
      },
      "sub": {
-      "en": "initiator caspase",
-      "zh-Hant": "啟動型 caspase"
+      "en": "initiator, PDB 1QTN",
+      "zh-Hant": "起始型，PDB 1QTN"
      },
      "text": {
-      "en": "Active caspase-8 is released from the DISC. In type I cells it cleaves caspase-3 directly. In type II cells it cleaves BID and so engages the mitochondrial branch.",
-      "zh-Hant": "活性 caspase-8 由 DISC 釋出。在 I 型細胞中它直接切割 caspase-3；在 II 型細胞中它切割 BID，從而啟動線粒體分支。"
+      "en": "Active caspase-8 is released from the DISC. In type I cells it cleaves caspase-3 directly. In type II cells it cleaves BID and so engages the mitochondrial branch. The picture is human caspase-8 with the inhibitor Ac-IETD-CHO (PDB 1QTN, 1.2 Å): one p18 (dark blue) and p11 (light blue) heterodimer, whereas the active molecule holds two dimers. The catalytic triad is Cys360, His317 and the backbone carbonyl of Arg258.",
+      "zh-Hant": "活性 caspase-8 由 DISC 釋出。在 I 型細胞中它直接切割 caspase-3；在 II 型細胞中它切割 BID，從而啟動線粒體分支。圖為人類 caspase-8 與抑制劑 Ac-IETD-CHO 複合體（PDB 1QTN，1.2 Å）：一個 p18（深藍色）與 p11（淺藍色）異源二聚體，而具活性的分子含兩個二聚體。催化三聯體為 Cys360、His317 與 Arg258 的主鏈羰基。"
      },
-     "cite": ["scaffidi-1999"]
+     "shape": "casp8",
+     "ox": 145,
+     "oy": 395,
+     "lx": 145,
+     "ly": 440,
+     "textColor": "var(--ink)",
+     "cite": [
+      "scaffidi-1999",
+      "watt-1999"
+     ],
+     "approx": true,
+     "lw": 150
     },
     {
      "id": "bid",
-     "kind": "box",
-     "x": 250,
-     "y": 330,
-     "w": 110,
-     "h": 38,
+     "kind": "complex",
      "color": "#A8481A",
      "name": {
-      "en": "BID → tBID",
-      "zh-Hant": "BID → tBID"
+      "en": "BID",
+      "zh-Hant": "BID"
      },
      "sub": {
-      "en": "",
-      "zh-Hant": ""
+      "en": "→ tBID, PDB 2BID",
+      "zh-Hant": "→ tBID，PDB 2BID"
      },
      "text": {
-      "en": "Caspase-8 cleaves BID to tBID, a BH3-only protein. This links the extrinsic pathway to the mitochondria in type II cells, and Bcl-2 or Bcl-xL can block it.",
-      "zh-Hant": "Caspase-8 把 BID 切割成 tBID（僅含 BH3 的蛋白），在 II 型細胞中把外在途徑連到線粒體，而 Bcl-2 或 Bcl-xL 可阻斷。"
+      "en": "Caspase-8 cleaves BID to tBID, a BH3-only protein. This links the extrinsic pathway to the mitochondria in type II cells, and Bcl-2 or Bcl-xL can block it. The picture is the solution structure of uncleaved human BID (PDB 2BID): eight α helices, with two central hydrophobic helices surrounded by six amphipathic ones. The overall structure is preserved after cleavage by caspase-8, but tBID itself is not drawn.",
+      "zh-Hant": "Caspase-8 把 BID 切割成 tBID（僅含 BH3 的蛋白），在 II 型細胞中把外在途徑連到線粒體，而 Bcl-2 或 Bcl-xL 可阻斷。圖為未切割人類 BID 的溶液結構（PDB 2BID）：八個 α 螺旋，兩個中央疏水螺旋被六個兩親性螺旋包圍。經 caspase-8 切割後整體結構不變，但圖中未繪 tBID 本身。"
      },
-     "cite": ["scaffidi-1999", "chipuk-2008"]
+     "shape": "bid",
+     "ox": 340,
+     "oy": 395,
+     "lx": 340,
+     "ly": 445,
+     "textColor": "var(--ink)",
+     "cite": [
+      "scaffidi-1999",
+      "chipuk-2008",
+      "chou-1999"
+     ],
+     "approx": true,
+     "lw": 100
     },
     {
      "id": "stress",
@@ -2035,7 +2136,9 @@
       "en": "Signals from inside the cell, such as DNA damage or loss of growth factors, start the intrinsic (mitochondrial) pathway.",
       "zh-Hant": "細胞內部的訊號，例如 DNA 損傷或缺乏生長因子，啟動內在（線粒體）途徑。"
      },
-     "cite": ["kalkavan-2017"]
+     "cite": [
+      "kalkavan-2017"
+     ]
     },
     {
      "id": "bh3",
@@ -2057,60 +2160,114 @@
       "en": "Sensors of stress in the BCL-2 family. They engage BAX and BAK and neutralise anti-apoptotic BCL-2 proteins, and both actions help trigger MOMP.",
       "zh-Hant": "BCL-2 家族中感應壓力的蛋白，啟動 BAX 與 BAK 並中和抗凋亡的 BCL-2 蛋白，兩者都有助觸發 MOMP。"
      },
-     "cite": ["chipuk-2008"]
+     "cite": [
+      "chipuk-2008"
+     ]
     },
     {
      "id": "bcl2",
-     "kind": "box",
-     "x": 490,
-     "y": 314,
-     "w": 160,
-     "h": 40,
+     "kind": "complex",
      "color": "#2F6B4F",
      "name": {
       "en": "BCL-2, BCL-XL, MCL-1",
       "zh-Hant": "BCL-2、BCL-XL、MCL-1"
      },
      "sub": {
-      "en": "anti-apoptotic",
-      "zh-Hant": "抗凋亡"
+      "en": "picture: BCL-XL, PDB 1MAZ",
+      "zh-Hant": "圖：BCL-XL，PDB 1MAZ"
      },
      "text": {
-      "en": "Anti-apoptotic members of the BCL-2 family. They hold back BAX and BAK and are neutralised by BH3-only proteins. Structures in the atlas: BCL-2 (1G5M), BCL-XL (1MAZ) and MCL-1 with a Bim BH3 peptide (2PQK).",
-      "zh-Hant": "BCL-2 家族的抗凋亡成員，抑制 BAX 與 BAK，並被僅含 BH3 的蛋白中和。圖譜內的結構：BCL-2（1G5M）、BCL-XL（1MAZ）及與 Bim BH3 肽結合的 MCL-1（2PQK）。"
+      "en": "Anti-apoptotic members of the BCL-2 family. They hold back BAX and BAK and are neutralised by BH3-only proteins. Structures in the atlas: BCL-2 (1G5M), BCL-XL (1MAZ) and MCL-1 with a Bim BH3 peptide (2PQK). The picture is human BCL-XL (PDB 1MAZ, 2.2 Å): two central hydrophobic helices surrounded by amphipathic helices, and BH1, BH2 and BH3 form an elongated hydrophobic cleft that may bind other family members. BCL-2 and MCL-1 are not drawn.",
+      "zh-Hant": "BCL-2 家族的抗凋亡成員，抑制 BAX 與 BAK，並被僅含 BH3 的蛋白中和。圖譜內的結構：BCL-2（1G5M）、BCL-XL（1MAZ）及與 Bim BH3 肽結合的 MCL-1（2PQK）。圖為人類 BCL-XL（PDB 1MAZ，2.2 Å）：兩個中央疏水螺旋被兩親性螺旋包圍，BH1、BH2 與 BH3 構成狹長疏水裂隙，可能結合其他家族成員。BCL-2 與 MCL-1 未繪出。"
      },
-     "cite": ["chipuk-2008"],
-     "links": ["pdb:1G5M", "pdb:1MAZ", "pdb:2PQK"]
+     "shape": "bclxl",
+     "ox": 520,
+     "oy": 390,
+     "lx": 520,
+     "ly": 432,
+     "textColor": "var(--ink)",
+     "cite": [
+      "chipuk-2008",
+      "muchmore-1996"
+     ],
+     "links": [
+      "pdb:1G5M",
+      "pdb:1MAZ",
+      "pdb:2PQK"
+     ],
+     "approx": true,
+     "lw": 150
     },
     {
-     "id": "baxbak",
-     "kind": "box",
-     "x": 685,
-     "y": 314,
-     "w": 140,
-     "h": 40,
+     "id": "bax",
+     "kind": "complex",
      "color": "#A02A2A",
      "name": {
-      "en": "BAX, BAK",
-      "zh-Hant": "BAX、BAK"
+      "en": "BAX",
+      "zh-Hant": "BAX"
      },
      "sub": {
-      "en": "pore formers",
-      "zh-Hant": "成孔蛋白"
+      "en": "pore former, PDB 1F16",
+      "zh-Hant": "成孔蛋白，PDB 1F16"
      },
      "text": {
-      "en": "Pro-apoptotic effectors that permeabilise the outer mitochondrial membrane. Structures in the atlas: BAX (1F16) and BAK (2IMS).",
-      "zh-Hant": "使線粒體外膜通透化的促凋亡效應蛋白。圖譜內的結構：BAX（1F16）及 BAK（2IMS）。"
+      "en": "A pro-apoptotic effector that permeabilises the outer mitochondrial membrane. The picture is the solution structure of BAX before it inserts into the membrane (PDB 1F16): nine α helices, with α1 to α8 like BCL-XL and the C-terminal α9 helix in the hydrophobic pocket. The orientation of α9 controls both its mitochondrial targeting and dimer formation. Structure in the atlas: BAX (1F16).",
+      "zh-Hant": "使粒線體外膜通透化的促凋亡效應蛋白。圖為 BAX 插入膜之前的溶液結構（PDB 1F16）：九個 α 螺旋，α1 至 α8 類似 BCL-XL，C 端 α9 螺旋位於疏水口袋中。α9 的方向同時控制其粒線體定位與二聚體形成。圖譜內的結構：BAX（1F16）。"
      },
-     "cite": ["chipuk-2008"],
-     "links": ["pdb:1F16", "pdb:2IMS"]
+     "shape": "bax",
+     "ox": 700,
+     "oy": 390,
+     "lx": 700,
+     "ly": 432,
+     "textColor": "var(--ink)",
+     "cite": [
+      "chipuk-2008",
+      "suzuki-2000"
+     ],
+     "links": [
+      "pdb:1F16"
+     ],
+     "approx": true,
+     "lw": 130
+    },
+    {
+     "id": "bak",
+     "kind": "complex",
+     "color": "#A02A2A",
+     "name": {
+      "en": "BAK",
+      "zh-Hant": "BAK"
+     },
+     "sub": {
+      "en": "pore former, PDB 2IMS",
+      "zh-Hant": "成孔蛋白，PDB 2IMS"
+     },
+     "text": {
+      "en": "A pro-apoptotic effector that permeabilises the outer mitochondrial membrane. The picture is the crystal structure (1.5 Å) of calpain-cleaved human BAK as a homodimer (PDB 2IMS), shown as one chain. A zinc binding site regulates its activity, its BH3 pocket is occluded and it binds a BID BH3 peptide only weakly. It still needs activation by truncated BID to release cytochrome c from isolated mitochondria. Structure in the atlas: BAK (2IMS).",
+      "zh-Hant": "使粒線體外膜通透化的促凋亡效應蛋白。圖為經 calpain 切割的人類 BAK 同源二聚體的晶體結構（1.5 Å，PDB 2IMS），只顯示一條鏈。鋅結合位點調控其活性，BH3 口袋被遮蔽，與 BID BH3 肽僅弱結合，仍需截短的 BID 活化才能使分離的粒線體釋出細胞色素 c。圖譜內的結構：BAK（2IMS）。"
+     },
+     "shape": "bak",
+     "ox": 840,
+     "oy": 390,
+     "lx": 840,
+     "ly": 432,
+     "textColor": "var(--ink)",
+     "cite": [
+      "chipuk-2008",
+      "moldoveanu-2006"
+     ],
+     "links": [
+      "pdb:2IMS"
+     ],
+     "approx": true,
+     "lw": 130
     },
     {
      "id": "momp",
      "kind": "box",
-     "x": 570,
-     "y": 386,
-     "w": 170,
+     "x": 610,
+     "y": 470,
+     "w": 180,
      "h": 40,
      "color": "#A02A2A",
      "name": {
@@ -2125,57 +2282,74 @@
       "en": "Mitochondrial outer membrane permeabilization, the point of no return of the intrinsic pathway. It releases cytochrome c and other intermembrane space proteins.",
       "zh-Hant": "線粒體外膜通透化，是內在途徑的不歸點，釋出細胞色素 c 及其他膜間腔蛋白。"
      },
-     "cite": ["kalkavan-2017", "chipuk-2008"]
+     "cite": [
+      "kalkavan-2017",
+      "chipuk-2008"
+     ]
     },
     {
      "id": "cytc",
-     "kind": "carrier",
-     "x": 655,
-     "y": 488,
-     "rx": 60,
-     "ry": 18,
+     "kind": "complex",
      "color": "#A8481A",
      "name": {
       "en": "Cytochrome c",
       "zh-Hant": "細胞色素 c"
      },
      "sub": {
-      "en": "",
-      "zh-Hant": ""
+      "en": "PDB 1HRC",
+      "zh-Hant": "PDB 1HRC"
      },
      "text": {
-      "en": "In healthy cells it shuttles electrons in the respiratory chain. Released into the cytosol, it activates Apaf-1.",
-      "zh-Hant": "在健康細胞中它在呼吸鏈中傳遞電子；釋入細胞質後，它活化 Apaf-1。"
+      "en": "In healthy cells it shuttles electrons in the respiratory chain. Released into the cytosol, it activates Apaf-1. The picture is oxidised horse heart cytochrome c (PDB 1HRC, 1.94 Å) with its heme.",
+      "zh-Hant": "在健康細胞中它在呼吸鏈中傳遞電子；釋入細胞質後，它活化 Apaf-1。圖為氧化型馬心細胞色素 c（PDB 1HRC，1.94 Å）及其血基質。"
      },
-     "cite": ["garrido-2006"]
+     "shape": "cytc",
+     "ox": 700,
+     "oy": 590,
+     "lx": 630,
+     "ly": 590,
+     "textColor": "var(--ink)",
+     "cite": [
+      "garrido-2006",
+      "bushnell-1990"
+     ],
+     "approx": true,
+     "lw": 120
     },
     {
      "id": "apopto",
-     "kind": "box",
-     "x": 560,
-     "y": 526,
-     "w": 190,
-     "h": 40,
+     "kind": "complex",
      "color": "#A8481A",
      "name": {
       "en": "Apoptosome",
       "zh-Hant": "凋亡體"
      },
      "sub": {
-      "en": "Apaf-1 + cytochrome c",
-      "zh-Hant": "Apaf-1 + 細胞色素 c"
+      "en": "Apaf-1 + cytochrome c, PDB 3JBT",
+      "zh-Hant": "Apaf-1 ＋細胞色素 c，PDB 3JBT"
      },
      "text": {
-      "en": "The Apaf-1 apoptosome is the adaptor complex that activates the initiator caspase-9.",
-      "zh-Hant": "Apaf-1 凋亡體是活化啟動型 caspase-9 的接合蛋白複合體。"
+      "en": "The Apaf-1 apoptosome is the adaptor complex that activates the initiator caspase-9. The picture is the cryo-EM structure of the intact apoptosome (PDB 3JBT, 3.8 Å) seen face on: seven Apaf-1 (orange, human) and seven cytochrome c (red, horse). Apaf-1 is an autoinhibited monomer in normal cells. On binding cytochrome c and dATP it forms a heptamer, and cytochrome c releases the autoinhibition through the WD40 repeats.",
+      "zh-Hant": "Apaf-1 凋亡體是活化啟動型 caspase-9 的接合蛋白複合體。圖為完整凋亡體的冷凍電鏡結構（PDB 3JBT，3.8 Å）正面觀：七個 Apaf-1（橙色，人類）與七個細胞色素 c（紅色，馬）。正常細胞中 Apaf-1 是自我抑制的單體；結合細胞色素 c 與 dATP 後形成七聚體，細胞色素 c 經 WD40 重複序列解除自我抑制。"
      },
-     "cite": ["bao-2007", "garrido-2006"]
+     "shape": "apop",
+     "ox": 845,
+     "oy": 730,
+     "lx": 845,
+     "ly": 896,
+     "textColor": "var(--ink)",
+     "cite": [
+      "bao-2007",
+      "garrido-2006",
+      "zhou-2015"
+     ],
+     "lw": 200
     },
     {
      "id": "casp9",
      "kind": "box",
-     "x": 560,
-     "y": 586,
+     "x": 750,
+     "y": 932,
      "w": 190,
      "h": 40,
      "color": "#A8481A",
@@ -2191,36 +2365,46 @@
       "en": "Initiator caspase of the intrinsic pathway. Once activated on the apoptosome it matures caspase-3.",
       "zh-Hant": "內在途徑的啟動型 caspase，在凋亡體上活化後使 caspase-3 成熟。"
      },
-     "cite": ["bao-2007", "garrido-2006"]
+     "cite": [
+      "bao-2007",
+      "garrido-2006"
+     ]
     },
     {
      "id": "exec",
-     "kind": "box",
-     "x": 300,
-     "y": 586,
-     "w": 160,
-     "h": 40,
+     "kind": "complex",
      "color": "#5C3A8C",
      "name": {
       "en": "Caspase-3, -6, -7",
       "zh-Hant": "Caspase-3、-6、-7"
      },
      "sub": {
-      "en": "executioner caspases",
-      "zh-Hant": "執行型 caspase"
+      "en": "picture: caspase-3, PDB 3GJQ",
+      "zh-Hant": "圖：caspase-3，PDB 3GJQ"
      },
      "text": {
-      "en": "Both pathways meet here. Executioner caspases are cleaved and activated by initiator caspases, and they cleave hundreds of cell proteins.",
-      "zh-Hant": "兩條途徑在此匯合。執行型 caspase 被啟動型 caspase 切割而活化，並切割數以百計的細胞蛋白。"
+      "en": "Both pathways meet here. Executioner caspases are cleaved and activated by initiator caspases, and they cleave hundreds of cell proteins. The picture is human caspase-3 with peptide inhibitors (PDB 3GJQ, 2.6 Å): two p17 (dark purple) and p12 (light purple) heterodimers. The inhibitors, caspase-6 and caspase-7 are not drawn.",
+      "zh-Hant": "兩條途徑在此匯合。執行型 caspase 被啟動型 caspase 切割而活化，並切割數以百計的細胞蛋白。圖為人類 caspase-3 與肽抑制劑複合體（PDB 3GJQ，2.6 Å）：兩個 p17（深紫色）與 p12（淺紫色）異源二聚體。抑制劑、caspase-6 與 caspase-7 未繪出。"
      },
-     "cite": ["scaffidi-1999", "garrido-2006"]
+     "shape": "casp3",
+     "ox": 420,
+     "oy": 800,
+     "lx": 420,
+     "ly": 850,
+     "textColor": "var(--ink)",
+     "cite": [
+      "scaffidi-1999",
+      "garrido-2006",
+      "fang-2009"
+     ],
+     "lw": 170
     },
     {
      "id": "death",
      "kind": "box",
-     "x": 240,
-     "y": 660,
-     "w": 280,
+     "x": 60,
+     "y": 940,
+     "w": 300,
      "h": 44,
      "color": "#555B66",
      "name": {
@@ -2235,10 +2419,12 @@
       "en": "Apoptosis ends with characteristic morphological changes and energy-dependent biochemical events. The cell is cleared with little damage to its surroundings.",
       "zh-Hant": "細胞凋亡以特徵性的形態改變及耗能的生化事件完結，細胞被清除，對周圍組織損害極小。"
      },
-     "cite": ["elmore-2007", "garrido-2006"]
+     "cite": [
+      "elmore-2007",
+      "garrido-2006"
+     ]
     }
-   ],
-   "group": "cell"
+   ]
   },
   {
    "id": "respiration",
@@ -3710,30 +3896,40 @@
     "en": "Adrenergic receptor signalling",
     "zh-Hant": "腎上腺素受體訊號傳遞"
    },
+   "group": "cell",
+   "cite": [
+    "bylund-2021",
+    "hoffman-2004",
+    "shenoy-2011",
+    "qi-2019"
+   ],
    "summary": {
     "en": "Norepinephrine and epinephrine bind three classes of adrenergic receptor. α1 couples to Gq/11 and raises Ca²⁺ and PKC, α2 couples to Gi/o and lowers cAMP, and β couples to Gs and raises cAMP and PKA. After activation, GRK and β-arrestin end the G protein signal and start internalisation and G protein-independent signalling.",
     "zh-Hant": "去甲腎上腺素與腎上腺素結合三類腎上腺素受體。α1 偶聯 Gq/11，使 Ca²⁺ 與 PKC 上升；α2 偶聯 Gi/o，使 cAMP 下降；β 偶聯 Gs，使 cAMP 與 PKA 上升。受體活化後，GRK 與 β-arrestin 終止 G 蛋白訊號，並啟動內吞及不依賴 G 蛋白的訊號。"
    },
-   "cite": ["bylund-2021", "hoffman-2004", "shenoy-2011"],
    "viewBox": [
-    1040,
-    540
+    1240,
+    640
    ],
+   "note": {
+    "en": "Side views of the deposited structures (α1 receptor drawn as a box). Receptors, G proteins and adenylyl cyclase sit in the membrane as the OPM database places them, the other proteins are placed schematically. The receptor is purple or orange, Gα yellow, Gβ blue and Gγ green.",
+    "zh-Hant": "已解析結構的側視圖（α1 受體以方框表示）。受體、G 蛋白與腺苷酸環化酶依 OPM 資料庫的位置置於膜中，其他蛋白質為示意位置。受體為紫色或橙色，Gα 黃色，Gβ 藍色，Gγ 綠色。"
+   },
    "bands": [
     {
      "id": "lumen",
      "y": 0,
-     "h": 110
+     "h": 154
     },
     {
      "id": "mem",
-     "y": 110,
-     "h": 42
+     "y": 154,
+     "h": 32
     },
     {
      "id": "cell",
-     "y": 152,
-     "h": 388
+     "y": 186,
+     "h": 454
     }
    ],
    "labels": [
@@ -3747,12 +3943,21 @@
      }
     },
     {
-     "x": 310,
-     "y": 136,
-     "anchor": "middle",
+     "x": 1220,
+     "y": 175,
+     "anchor": "end",
      "text": {
       "en": "Membrane",
       "zh-Hant": "細胞膜"
+     }
+    },
+    {
+     "x": 20,
+     "y": 625,
+     "anchor": "start",
+     "text": {
+      "en": "Cytoplasm",
+      "zh-Hant": "細胞質"
      }
     }
    ],
@@ -3761,20 +3966,20 @@
      "type": "lig",
      "pts": [
       [
-       400,
-       80
+       520,
+       74
       ],
       [
-       400,
-       94
+       520,
+       92
       ],
       [
-       160,
-       94
+       140,
+       92
       ],
       [
-       160,
-       108
+       140,
+       148
       ]
      ]
     },
@@ -3782,12 +3987,20 @@
      "type": "lig",
      "pts": [
       [
-       460,
-       80
+       620,
+       74
       ],
       [
-       460,
-       108
+       620,
+       112
+      ],
+      [
+       420,
+       112
+      ],
+      [
+       420,
+       140
       ]
      ]
     },
@@ -3795,20 +4008,20 @@
      "type": "lig",
      "pts": [
       [
-       640,
-       80
+       720,
+       74
       ],
       [
-       640,
-       94
+       720,
+       92
       ],
       [
-       760,
-       94
+       960,
+       92
       ],
       [
-       760,
-       108
+       960,
+       133
       ]
      ]
     },
@@ -3816,12 +4029,12 @@
      "type": "a1",
      "pts": [
       [
-       160,
-       152
-      ],
-      [
-       160,
+       140,
        190
+      ],
+      [
+       140,
+       210
       ]
      ]
     },
@@ -3829,12 +4042,12 @@
      "type": "a1",
      "pts": [
       [
-       160,
-       230
+       140,
+       346
       ],
       [
-       160,
-       260
+       140,
+       376
       ]
      ]
     },
@@ -3842,38 +4055,12 @@
      "type": "a1",
      "pts": [
       [
-       160,
-       300
+       140,
+       422
       ],
       [
-       160,
-       330
-      ]
-     ]
-    },
-    {
-     "type": "a1",
-     "pts": [
-      [
-       160,
-       370
-      ],
-      [
-       160,
-       400
-      ]
-     ]
-    },
-    {
-     "type": "a2",
-     "pts": [
-      [
-       460,
-       152
-      ],
-      [
-       460,
-       190
+       140,
+       451
       ]
      ]
     },
@@ -3881,12 +4068,12 @@
      "type": "inhibit",
      "pts": [
       [
-       460,
-       230
+       462,
+       222
       ],
       [
-       460,
-       260
+       628,
+       222
       ]
      ]
     },
@@ -3894,33 +4081,12 @@
      "type": "a2",
      "pts": [
       [
-       460,
+       400,
        300
       ],
       [
-       460,
-       330
-      ]
-     ]
-    },
-    {
-     "type": "a2",
-     "pts": [
-      [
-       560,
-       210
-      ],
-      [
-       585,
-       210
-      ],
-      [
-       585,
-       422
-      ],
-      [
-       562,
-       422
+       400,
+       346
       ]
      ]
     },
@@ -3928,12 +4094,12 @@
      "type": "b",
      "pts": [
       [
-       760,
-       152
+       918,
+       222
       ],
       [
-       760,
-       190
+       744,
+       222
       ]
      ]
     },
@@ -3941,12 +4107,12 @@
      "type": "b",
      "pts": [
       [
-       760,
-       230
+       690,
+       336
       ],
       [
-       760,
-       260
+       690,
+       378
       ]
      ]
     },
@@ -3954,55 +4120,25 @@
      "type": "b",
      "pts": [
       [
-       760,
-       300
+       690,
+       418
       ],
       [
-       760,
-       330
-      ]
-     ]
-    },
-    {
-     "type": "b",
-     "pts": [
-      [
-       760,
-       370
-      ],
-      [
-       760,
-       400
-      ]
-     ]
-    },
-    {
-     "type": "b",
-     "pts": [
-      [
-       760,
-       444
-      ],
-      [
-       760,
+       690,
        470
       ]
      ]
     },
     {
-     "type": "arr",
+     "type": "b",
      "pts": [
       [
-       860,
-       130
+       690,
+       556
       ],
       [
-       960,
-       130
-      ],
-      [
-       960,
-       190
+       690,
+       586
       ]
      ]
     },
@@ -4010,12 +4146,12 @@
      "type": "arr",
      "pts": [
       [
-       960,
-       230
+       1004,
+       215
       ],
       [
-       960,
-       270
+       1060,
+       215
       ]
      ]
     },
@@ -4023,20 +4159,46 @@
      "type": "arr",
      "pts": [
       [
-       1030,
-       210
+       1130,
+       258
       ],
       [
-       1038,
-       210
+       1130,
+       338
+      ]
+     ]
+    },
+    {
+     "type": "arr",
+     "pts": [
+      [
+       1100,
+       440
       ],
       [
-       1038,
-       372
+       1100,
+       471
+      ]
+     ]
+    },
+    {
+     "type": "arr",
+     "pts": [
+      [
+       1180,
+       440
       ],
       [
-       1032,
-       372
+       1230,
+       440
+      ],
+      [
+       1230,
+       567
+      ],
+      [
+       1214,
+       567
       ]
      ]
     }
@@ -4076,15 +4238,36 @@
       "en": "Inhibition",
       "zh-Hant": "抑制"
      }
+    },
+    {
+     "type": "sw-ga",
+     "label": {
+      "en": "Gα",
+      "zh-Hant": "Gα"
+     }
+    },
+    {
+     "type": "sw-gb",
+     "label": {
+      "en": "Gβ",
+      "zh-Hant": "Gβ"
+     }
+    },
+    {
+     "type": "sw-gg",
+     "label": {
+      "en": "Gγ",
+      "zh-Hant": "Gγ"
+     }
     }
    ],
    "nodes": [
     {
      "id": "lig",
      "kind": "box",
-     "x": 380,
-     "y": 36,
-     "w": 280,
+     "x": 470,
+     "y": 30,
+     "w": 300,
      "h": 44,
      "color": "#3B4F9C",
      "name": {
@@ -4099,125 +4282,72 @@
       "en": "The sympathetic signals. Both catecholamines bind adrenergic receptors on the surface of target cells, and the receptor subtype decides which pathway the cell uses.",
       "zh-Hant": "交感神經的訊號。兩種兒茶酚胺都結合目標細胞表面的腎上腺素受體，受體亞型決定細胞使用哪條途徑。"
      },
-     "cite": ["bylund-2021", "hoffman-2004"]
+     "cite": [
+      "bylund-2021",
+      "hoffman-2004"
+     ]
     },
     {
      "id": "ra1",
      "kind": "box",
      "x": 60,
-     "y": 108,
-     "w": 200,
-     "h": 44,
+     "y": 150,
+     "w": 160,
+     "h": 40,
      "color": "#2F6F6F",
      "name": {
       "en": "α1 receptor",
       "zh-Hant": "α1 受體"
      },
      "sub": {
-      "en": "3 subtypes, Gq/11",
-      "zh-Hant": "3 個亞型，Gq/11"
+      "en": "Gq/11, no structure drawn",
+      "zh-Hant": "偶聯 Gq/11，不繪結構"
      },
      "text": {
-      "en": "The α1 class of adrenergic receptors has three subtypes. It is a G protein-coupled receptor that couples to Gq/11.",
-      "zh-Hant": "腎上腺素受體的 α1 類有三個亞型，是偶聯 Gq/11 的 G 蛋白偶聯受體。"
+      "en": "The α1 class of adrenergic receptors has three subtypes. It is a G protein-coupled receptor that couples to Gq/11. It is drawn as a box because this diagram uses no α1 receptor structure.",
+      "zh-Hant": "腎上腺素受體的 α1 類有三個亞型，是偶聯 Gq/11 的 G 蛋白偶聯受體。此圖未使用 α1 受體的結構，故以方框表示。"
      },
-     "cite": ["bylund-2021", "hoffman-2004"]
+     "cite": [
+      "bylund-2021",
+      "hoffman-2004"
+     ]
     },
     {
-     "id": "ra2",
-     "kind": "box",
-     "x": 360,
-     "y": 108,
-     "w": 200,
-     "h": 44,
-     "color": "#5C3A8C",
-     "name": {
-      "en": "α2 receptor",
-      "zh-Hant": "α2 受體"
-     },
-     "sub": {
-      "en": "3 subtypes, Gi/o",
-      "zh-Hant": "3 個亞型，Gi/o"
-     },
-     "text": {
-      "en": "The α2 class has three subtypes and couples to Gi/o. It lowers cAMP, and its effects include blood pressure control and sedation.",
-      "zh-Hant": "α2 類有三個亞型，偶聯 Gi/o，使 cAMP 下降，作用包括調節血壓與鎮靜。"
-     },
-     "cite": ["bylund-2021", "hoffman-2004"]
-    },
-    {
-     "id": "rb",
-     "kind": "box",
-     "x": 660,
-     "y": 108,
-     "w": 200,
-     "h": 44,
-     "color": "#A8481A",
-     "name": {
-      "en": "β receptor",
-      "zh-Hant": "β 受體"
-     },
-     "sub": {
-      "en": "3 subtypes, Gs",
-      "zh-Hant": "3 個亞型，Gs"
-     },
-     "text": {
-      "en": "The β class has three subtypes (β1, β2, β3) and couples to Gs. In the heart β1 is mainly responsible for positive chronotropic and inotropic effects. The β2 receptor is the model for GPCR activation, and its structure with Gs is in the atlas (3SN6).",
-      "zh-Hant": "β 類有三個亞型（β1、β2、β3），偶聯 Gs。在心臟，β1 主要負責正性變時與變力作用。β2 受體是 GPCR 活化的模型，圖譜內有其與 Gs 的複合體結構（3SN6）。"
-     },
-     "cite": ["lohse-2003", "rasmussen-2011", "bylund-2021"],
-     "links": ["pdb:3SN6"]
-    },
-    {
-     "id": "gq",
-     "kind": "box",
-     "x": 60,
-     "y": 190,
-     "w": 200,
-     "h": 40,
+     "id": "gqplc",
+     "kind": "complex",
      "color": "#2F6F6F",
      "name": {
-      "en": "Gq/11",
-      "zh-Hant": "Gq/11"
+      "en": "Gαq–PLCβ3",
+      "zh-Hant": "Gαq–PLCβ3"
      },
      "sub": {
-      "en": "",
-      "zh-Hant": ""
+      "en": "PDB 3OHM",
+      "zh-Hant": "PDB 3OHM"
      },
      "text": {
-      "en": "The G protein of α1 receptors. It activates phospholipase C.",
-      "zh-Hant": "α1 受體的 G 蛋白，活化磷脂酶 C。"
+      "en": "Phospholipase C-β3 (teal) bound to activated Gαq (yellow), PDB 3OHM, 2.7 Å. The G protein of α1 receptors belongs to the Gq family, and its effector cleaves a membrane phospholipid into IP₃ and DAG. PLC-β3 engages Gαq through a conserved module and its active site is occluded by an intramolecular plug that is likely removed when the lipase is anchored at the membrane. A second domain of PLC-β3 speeds GTP hydrolysis by Gαq, which ends the signal. Gαq is mouse and PLC-β3 is human. The receptor and Gβγ are not part of this structure, and the picture sits near the membrane only schematically.",
+      "zh-Hant": "磷脂酶 C-β3（青綠色）與活化的 Gαq（黃色）複合體，PDB 3OHM，2.7 Å。α1 受體的 G 蛋白屬 Gq 家族，其效應酶把膜磷脂切成 IP₃ 與 DAG。PLC-β3 以一個保守模組結合 Gαq，其活性位點被分子內栓塞遮蔽，當脂酶錨定在膜上時栓塞很可能被移除。PLC-β3 的另一結構域加速 Gαq 水解 GTP，使訊號終止。Gαq 來自小鼠，PLC-β3 為人類。受體與 Gβγ 不屬此結構，圖中其靠近膜的位置僅為示意。"
      },
-     "cite": ["bylund-2021", "hoffman-2004"]
-    },
-    {
-     "id": "plc",
-     "kind": "box",
-     "x": 60,
-     "y": 260,
-     "w": 200,
-     "h": 40,
-     "color": "#2F6F6F",
-     "name": {
-      "en": "Phospholipase C",
-      "zh-Hant": "磷脂酶 C"
-     },
-     "sub": {
-      "en": "",
-      "zh-Hant": ""
-     },
-     "text": {
-      "en": "Cleaves a membrane phospholipid into IP₃ and DAG.",
-      "zh-Hant": "把膜磷脂切成 IP₃ 與 DAG。"
-     },
-     "cite": ["hoffman-2004"]
+     "shape": "gqplc",
+     "ox": 140,
+     "oy": 205,
+     "lx": 140,
+     "ly": 322,
+     "textColor": "var(--ink)",
+     "cite": [
+      "waldo-2010",
+      "hoffman-2004",
+      "bylund-2021"
+     ],
+     "approx": true,
+     "lw": 150
     },
     {
      "id": "ipdag",
      "kind": "box",
      "x": 60,
-     "y": 330,
-     "w": 200,
+     "y": 380,
+     "w": 160,
      "h": 40,
      "color": "#2F6F6F",
      "name": {
@@ -4232,14 +4362,16 @@
       "en": "IP₃ releases Ca²⁺ from internal stores, and DAG activates protein kinase C.",
       "zh-Hant": "IP₃ 使內部貯存的 Ca²⁺ 釋出，DAG 則活化蛋白激酶 C。"
      },
-     "cite": ["hoffman-2004"]
+     "cite": [
+      "hoffman-2004"
+     ]
     },
     {
      "id": "ca",
      "kind": "box",
      "x": 60,
-     "y": 400,
-     "w": 200,
+     "y": 455,
+     "w": 160,
      "h": 44,
      "color": "#2F6F6F",
      "name": {
@@ -4254,80 +4386,46 @@
       "en": "Raised intracellular Ca²⁺ and PKC are the main α1 outputs. α1 receptors are also linked to MAPK, phospholipase D, arachidonic acid release and, in some cells, PI3K and Ras.",
       "zh-Hant": "細胞內 Ca²⁺ 上升與 PKC 是 α1 的主要輸出。α1 受體亦與 MAPK、磷脂酶 D、花生四烯酸釋出相關，在某些細胞還涉及 PI3K 與 Ras。"
      },
-     "cite": ["hoffman-2004", "bylund-2021"]
+     "cite": [
+      "hoffman-2004",
+      "bylund-2021"
+     ]
     },
     {
-     "id": "gi",
-     "kind": "box",
-     "x": 360,
-     "y": 190,
-     "w": 200,
-     "h": 40,
+     "id": "ra2",
+     "kind": "complex",
      "color": "#5C3A8C",
      "name": {
-      "en": "Gi/o",
-      "zh-Hant": "Gi/o"
+      "en": "α2A receptor–Go",
+      "zh-Hant": "α2A 受體–Go"
      },
      "sub": {
-      "en": "",
-      "zh-Hant": ""
+      "en": "PDB 7EJ0",
+      "zh-Hant": "PDB 7EJ0"
      },
      "text": {
-      "en": "The G protein of α2 receptors. Its α subunit inhibits adenylyl cyclase, and its βγ subunits act on ion channels.",
-      "zh-Hant": "α2 受體的 G 蛋白，α 次單位抑制腺苷酸環化酶，βγ 次單位作用於離子通道。"
+      "en": "The human α2A receptor (purple) with norepinephrine and the Go heterotrimer (Gα yellow, Gβ blue, Gγ green), cryo-EM, PDB 7EJ0, 3.2 Å. Go belongs to the Gi/o family that α2 receptors couple to. The α2 class has three subtypes. It lowers cAMP, and its effects include blood pressure control and sedation. The scFv16 antibody fragment that holds the complex together is not drawn.",
+      "zh-Hant": "人類 α2A 受體（紫色）結合去甲腎上腺素與 Go 異源三聚體（Gα 黃色、Gβ 藍色、Gγ 綠色），冷凍電鏡，PDB 7EJ0，3.2 Å。Go 屬 α2 受體偶聯的 Gi/o 家族。α2 類有三個亞型，使 cAMP 下降，作用包括調節血壓與鎮靜。用來穩定複合體的 scFv16 抗體片段不在圖中。"
      },
-     "cite": ["bylund-2021", "hoffman-2004"]
-    },
-    {
-     "id": "ac2",
-     "kind": "box",
-     "x": 360,
-     "y": 260,
-     "w": 200,
-     "h": 40,
-     "color": "#5C3A8C",
-     "name": {
-      "en": "Adenylyl cyclase",
-      "zh-Hant": "腺苷酸環化酶"
-     },
-     "sub": {
-      "en": "inhibited",
-      "zh-Hant": "被抑制"
-     },
-     "text": {
-      "en": "The enzyme that makes cAMP from ATP. Gi/o inhibits it.",
-      "zh-Hant": "由 ATP 製造 cAMP 的酶，Gi/o 抑制它。"
-     },
-     "cite": ["hoffman-2004"]
-    },
-    {
-     "id": "camp2",
-     "kind": "box",
-     "x": 360,
-     "y": 330,
-     "w": 200,
-     "h": 40,
-     "color": "#5C3A8C",
-     "name": {
-      "en": "↓ cAMP",
-      "zh-Hant": "↓ cAMP"
-     },
-     "sub": {
-      "en": "",
-      "zh-Hant": ""
-     },
-     "text": {
-      "en": "Less adenylyl cyclase activity lowers cAMP, which opposes β receptor signalling in the same cell.",
-      "zh-Hant": "腺苷酸環化酶活性下降使 cAMP 減少，與同一細胞的 β 受體訊號相反。"
-     },
-     "cite": ["hoffman-2004"]
+     "shape": "a2ar",
+     "ox": 420,
+     "oy": 170,
+     "lx": 420,
+     "ly": 282,
+     "textColor": "var(--ink)",
+     "cite": [
+      "xu-2022",
+      "bylund-2021",
+      "hoffman-2004"
+     ],
+     "lw": 150
     },
     {
      "id": "gbg",
      "kind": "box",
-     "x": 360,
-     "y": 400,
-     "w": 200,
+     "x": 330,
+     "y": 350,
+     "w": 180,
      "h": 44,
      "color": "#5C3A8C",
      "name": {
@@ -4342,103 +4440,98 @@
       "en": "The βγ subunits released from Gi/o activate K⁺ channels and inhibit Ca²⁺ channels. In some cells they also activate PLCβ and MAPK.",
       "zh-Hant": "由 Gi/o 釋出的 βγ 次單位活化 K⁺ 通道並抑制 Ca²⁺ 通道，在某些細胞還活化 PLCβ 與 MAPK。"
      },
-     "cite": ["hoffman-2004", "bylund-2021"]
+     "cite": [
+      "hoffman-2004",
+      "bylund-2021"
+     ]
     },
     {
-     "id": "gs",
-     "kind": "box",
-     "x": 660,
-     "y": 190,
-     "w": 200,
-     "h": 40,
-     "color": "#A8481A",
+     "id": "ac",
+     "kind": "complex",
+     "color": "#4F7A5E",
      "name": {
-      "en": "Gs",
-      "zh-Hant": "Gs"
+      "en": "Adenylyl cyclase 9–Gαs",
+      "zh-Hant": "腺苷酸環化酶 9–Gαs"
      },
      "sub": {
-      "en": "",
-      "zh-Hant": ""
+      "en": "PDB 6R3Q",
+      "zh-Hant": "PDB 6R3Q"
      },
      "text": {
-      "en": "The stimulatory G protein of β receptors. It activates adenylyl cyclase.",
-      "zh-Hant": "β 受體的刺激型 G 蛋白，活化腺苷酸環化酶。"
+      "en": "Bovine membrane adenylyl cyclase 9 (green) bound to activated Gαs (yellow), cryo-EM, PDB 6R3Q, 3.4 Å. Adenylyl cyclase makes cAMP from ATP. Gs stimulates it and Gi/o inhibits it. The structure shows the membrane domain, the helical domain and the catalytic domain, and the C-terminal extension occludes both the catalytic and the allosteric site. This is the one structure of a membrane adenylyl cyclase with Gαs that the diagram uses. It is not claimed to be the isoform that α2 receptors inhibit.",
+      "zh-Hant": "牛膜結合型腺苷酸環化酶 9（綠色）與活化 Gαs（黃色）複合體，冷凍電鏡，PDB 6R3Q，3.4 Å。腺苷酸環化酶把 ATP 製成 cAMP，Gs 刺激它，Gi/o 抑制它。結構顯示膜結構域、螺旋結構域與催化結構域，C 端延伸段同時遮蔽催化位點與別構位點。圖中只用這一個與 Gαs 結合的膜型腺苷酸環化酶結構，並不表示它就是受 α2 受體抑制的同工酶。"
      },
-     "cite": ["rasmussen-2011", "bylund-2021"],
-     "links": ["pdb:3SN6"]
+     "shape": "ac9",
+     "ox": 690,
+     "oy": 170,
+     "lx": 690,
+     "ly": 312,
+     "textColor": "var(--ink)",
+     "cite": [
+      "qi-2019",
+      "hoffman-2004"
+     ],
+     "lw": 170
     },
     {
-     "id": "ac3",
-     "kind": "box",
-     "x": 660,
-     "y": 260,
-     "w": 200,
-     "h": 40,
+     "id": "camp",
+     "kind": "carrier",
+     "x": 690,
+     "y": 398,
+     "rx": 52,
+     "ry": 18,
      "color": "#A8481A",
      "name": {
-      "en": "Adenylyl cyclase",
-      "zh-Hant": "腺苷酸環化酶"
+      "en": "cAMP",
+      "zh-Hant": "cAMP"
      },
      "sub": {
-      "en": "activated",
-      "zh-Hant": "被活化"
+      "en": "↑ Gs, ↓ Gi/o",
+      "zh-Hant": "↑ Gs，↓ Gi/o"
      },
      "text": {
-      "en": "Gs stimulates adenylyl cyclase to make cAMP from ATP.",
-      "zh-Hant": "Gs 刺激腺苷酸環化酶，由 ATP 製造 cAMP。"
+      "en": "Raised cAMP is the main β second messenger. Less adenylyl cyclase activity, as with Gi/o, lowers cAMP and opposes β receptor signalling in the same cell.",
+      "zh-Hant": "cAMP 上升是 β 受體的主要第二信使。腺苷酸環化酶活性下降（如 Gi/o 的作用）使 cAMP 下降，與同一細胞中的 β 受體訊號相抗衡。"
      },
-     "cite": ["rasmussen-2011"]
-    },
-    {
-     "id": "camp3",
-     "kind": "box",
-     "x": 660,
-     "y": 330,
-     "w": 200,
-     "h": 40,
-     "color": "#A8481A",
-     "name": {
-      "en": "↑ cAMP",
-      "zh-Hant": "↑ cAMP"
-     },
-     "sub": {
-      "en": "",
-      "zh-Hant": ""
-     },
-     "text": {
-      "en": "Raised cAMP is the main β second messenger.",
-      "zh-Hant": "cAMP 上升是 β 受體的主要第二信使。"
-     },
-     "cite": ["hoffman-2004"]
+     "cite": [
+      "hoffman-2004"
+     ]
     },
     {
      "id": "pka",
-     "kind": "box",
-     "x": 660,
-     "y": 400,
-     "w": 200,
-     "h": 44,
+     "kind": "complex",
      "color": "#A8481A",
      "name": {
-      "en": "PKA / EPAC",
-      "zh-Hant": "PKA / EPAC"
+      "en": "PKA",
+      "zh-Hant": "PKA"
      },
      "sub": {
-      "en": "",
-      "zh-Hant": ""
+      "en": "catalytic subunit, PDB 1ATP",
+      "zh-Hant": "催化亞基，PDB 1ATP"
      },
      "text": {
-      "en": "cAMP activates protein kinase A and EPAC. PKA can also phosphorylate the β2 receptor itself and switch its coupling from Gs to Gi, which sends signals to MAP kinase through Gβγ, Src and Ras.",
-      "zh-Hant": "cAMP 活化蛋白激酶 A 與 EPAC。PKA 也可磷酸化 β2 受體本身，使其由偶聯 Gs 轉為偶聯 Gi，經 Gβγ、Src 與 Ras 把訊號送往 MAP 激酶。"
+      "en": "cAMP activates protein kinase A and EPAC. PKA can also phosphorylate the β2 receptor itself and switch its coupling from Gs to Gi, which sends signals to MAP kinase through Gβγ, Src and Ras. The picture is the mouse PKA catalytic subunit with MnATP and an inhibitor peptide (PDB 1ATP, 2.2 Å); EPAC is not drawn.",
+      "zh-Hant": "cAMP 活化蛋白激酶 A 與 EPAC。PKA 亦可磷酸化 β2 受體本身，使其由偶聯 Gs 轉為偶聯 Gi，經 Gβγ、Src 與 Ras 把訊號送往 MAP 激酶。圖為小鼠 PKA 催化亞基與 MnATP 及抑制肽的結構（PDB 1ATP，2.2 Å）；EPAC 未繪出。"
      },
-     "cite": ["hoffman-2004", "daaka-1997"]
+     "shape": "pka",
+     "ox": 690,
+     "oy": 500,
+     "lx": 690,
+     "ly": 544,
+     "textColor": "var(--ink)",
+     "cite": [
+      "hoffman-2004",
+      "daaka-1997",
+      "zheng-1993"
+     ],
+     "lw": 150
     },
     {
      "id": "down",
      "kind": "box",
-     "x": 660,
-     "y": 470,
-     "w": 200,
+     "x": 600,
+     "y": 590,
+     "w": 180,
      "h": 44,
      "color": "#A8481A",
      "name": {
@@ -4453,36 +4546,105 @@
       "en": "Downstream effects include gene transcription through CREB and changes in Ca²⁺ handling. In some contexts ERK/MAPK and AKT are also engaged.",
       "zh-Hant": "下游作用包括經 CREB 的基因轉錄及 Ca²⁺ 處理的改變，在某些情況下亦涉及 ERK/MAPK 與 AKT。"
      },
-     "cite": ["hoffman-2004", "lohse-2003"]
+     "cite": [
+      "hoffman-2004",
+      "lohse-2003"
+     ]
+    },
+    {
+     "id": "rb",
+     "kind": "complex",
+     "color": "#A8481A",
+     "name": {
+      "en": "β2 receptor–Gs",
+      "zh-Hant": "β2 受體–Gs"
+     },
+     "sub": {
+      "en": "PDB 3SN6",
+      "zh-Hant": "PDB 3SN6"
+     },
+     "text": {
+      "en": "The human β2 receptor (orange) with an agonist and nucleotide-free Gs (Gα yellow, Gβ blue, Gγ green), X-ray, PDB 3SN6, 3.2 Å. The β class has three subtypes (β1, β2, β3) and couples to Gs, the stimulatory G protein that activates adenylyl cyclase. In the heart β1 is mainly responsible for positive chronotropic and inotropic effects. The β2 receptor is the model for GPCR activation. Gαs and Gγ are bovine and Gβ is rat. The nanobody Nb35 and the T4 lysozyme fused to the receptor are not drawn.",
+      "zh-Hant": "人類 β2 受體（橙色）結合激動劑與無核苷酸 Gs（Gα 黃色、Gβ 藍色、Gγ 綠色），X 射線，PDB 3SN6，3.2 Å。β 類有三個亞型（β1、β2、β3），偶聯 Gs，即活化腺苷酸環化酶的刺激型 G 蛋白。在心臟，β1 主要負責正性變時與變力作用。β2 受體是 GPCR 活化的模型。Gαs 與 Gγ 來自牛，Gβ 來自大鼠。奈米抗體 Nb35 及與受體融合的 T4 溶菌酶不在圖中。"
+     },
+     "shape": "b2ar",
+     "ox": 960,
+     "oy": 170,
+     "lx": 960,
+     "ly": 290,
+     "textColor": "var(--ink)",
+     "cite": [
+      "rasmussen-2011",
+      "lohse-2003",
+      "bylund-2021"
+     ],
+     "links": [
+      "pdb:3SN6"
+     ],
+     "lw": 150
     },
     {
      "id": "grk",
-     "kind": "box",
-     "x": 890,
-     "y": 190,
-     "w": 140,
-     "h": 40,
+     "kind": "complex",
      "color": "#555B66",
      "name": {
-      "en": "GRK + β-arrestin",
-      "zh-Hant": "GRK + β-arrestin"
+      "en": "GRK2–Gβγ",
+      "zh-Hant": "GRK2–Gβγ"
      },
      "sub": {
-      "en": "after activation",
-      "zh-Hant": "活化後"
+      "en": "PDB 1OMW",
+      "zh-Hant": "PDB 1OMW"
      },
      "text": {
-      "en": "After activation the receptor is phosphorylated by a G protein-coupled receptor kinase, and β-arrestin binds it. β-arrestin blocks further G protein signalling.",
-      "zh-Hant": "受體活化後被 G 蛋白偶聯受體激酶磷酸化，β-arrestin 隨即結合，並阻斷進一步的 G 蛋白訊號。"
+      "en": "After activation the receptor is phosphorylated by a G protein-coupled receptor kinase, and β-arrestin binds it. The picture is bovine GRK2 (grey) with Gβ1γ2 (blue and green), PDB 1OMW. Its RGS homology, kinase and PH domains hold the kinase on the membrane in an orientation that allows receptor phosphorylation and inhibits both Gα and Gβγ signalling.",
+      "zh-Hant": "受體活化後被 G 蛋白偶聯受體激酶磷酸化，β-arrestin 隨之結合。圖為牛 GRK2（灰色）與 Gβ1γ2（藍色與綠色），PDB 1OMW。其 RGS 同源、激酶與 PH 結構域把激酶固定在膜上，方向既利於磷酸化受體，亦抑制 Gα 與 Gβγ 的訊號。"
      },
-     "cite": ["goodman-1996", "shenoy-2011"]
+     "shape": "grk2",
+     "ox": 1130,
+     "oy": 170,
+     "lx": 1130,
+     "ly": 278,
+     "textColor": "var(--ink)",
+     "cite": [
+      "lodowski-2003",
+      "goodman-1996"
+     ],
+     "lw": 150
+    },
+    {
+     "id": "barr",
+     "kind": "complex",
+     "color": "#555B66",
+     "name": {
+      "en": "β-arrestin-1",
+      "zh-Hant": "β-arrestin-1"
+     },
+     "sub": {
+      "en": "PDB 4JQI",
+      "zh-Hant": "PDB 4JQI"
+     },
+     "text": {
+      "en": "β-arrestin blocks further G protein signalling. The picture is active rat β-arrestin-1 bound to a phosphorylated peptide of the V2 vasopressin receptor and the antibody fragment Fab30 (PDB 4JQI, 2.6 Å), so the receptor is not the β2 receptor. The two domains rotate against each other compared with inactive β-arrestin-1. β-arrestins are not only brakes: they also promote alternate downstream signalling that does not depend on G proteins.",
+      "zh-Hant": "β-arrestin 阻止進一步的 G 蛋白訊號。圖為活化的大鼠 β-arrestin-1 與 V2 加壓素受體磷酸化肽及抗體片段 Fab30 的複合體（PDB 4JQI，2.6 Å），受體因此並非 β2 受體。與失活的 β-arrestin-1 相比，兩個結構域相對旋轉。β-arrestin 不只是煞車：它也促進不依賴 G 蛋白的其他下游訊號。"
+     },
+     "shape": "barr",
+     "ox": 1130,
+     "oy": 370,
+     "lx": 1130,
+     "ly": 420,
+     "textColor": "var(--ink)",
+     "cite": [
+      "shukla-2013",
+      "shenoy-2011",
+      "goodman-1996"
+     ]
     },
     {
      "id": "endo",
      "kind": "box",
-     "x": 890,
-     "y": 270,
-     "w": 140,
+     "x": 1050,
+     "y": 475,
+     "w": 160,
      "h": 44,
      "color": "#555B66",
      "name": {
@@ -4497,14 +4659,16 @@
       "en": "β-arrestin binds clathrin and acts as an adaptor in endocytosis of the β2 receptor, which ends the surface signal (desensitisation).",
       "zh-Hant": "β-arrestin 結合網格蛋白，作為 β2 受體內吞的接合蛋白，使表面訊號終止（脫敏）。"
      },
-     "cite": ["goodman-1996"]
+     "cite": [
+      "goodman-1996"
+     ]
     },
     {
      "id": "erk",
      "kind": "box",
-     "x": 890,
-     "y": 350,
-     "w": 140,
+     "x": 1050,
+     "y": 545,
+     "w": 160,
      "h": 44,
      "color": "#555B66",
      "name": {
@@ -4519,10 +4683,492 @@
       "en": "β-arrestins are not only brakes. They also promote alternate downstream signalling, such as MAPK, that does not depend on G proteins.",
       "zh-Hant": "β-arrestin 不只是煞車，它也促進不依賴 G 蛋白的其他下游訊號，例如 MAPK。"
      },
-     "cite": ["shenoy-2011"]
+     "cite": [
+      "shenoy-2011"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "insulin",
+   "name": {
+    "en": "Insulin receptor signalling",
+    "zh-Hant": "胰島素受體訊號傳遞"
+   },
+   "group": "cell",
+   "cite": [
+    "uchikawa-2019",
+    "saltiel-2001",
+    "taniguchi-2006"
+   ],
+   "summary": {
+    "en": "Insulin binds the extracellular part of the insulin receptor, a receptor tyrosine kinase, and its kinase domains autophosphorylate. Insulin receptor substrate proteins then recruit PI3K, whose lipid product PIP₃ brings AKT to the membrane, and insulin regulates the trafficking of the glucose transporter GLUT4. Only the PI3K–AKT branch is drawn, and the Ras–MAPK branch is left out.",
+    "zh-Hant": "胰島素結合胰島素受體（一種受體酪胺酸激酶）的胞外部分，其激酶結構域隨即自我磷酸化。胰島素受體底物蛋白再招募 PI3K，其脂質產物 PIP₃ 把 AKT 帶到膜上，胰島素亦調控葡萄糖轉運蛋白 GLUT4 的轉運。圖中只繪 PI3K–AKT 分支，不含 Ras–MAPK 分支。"
+   },
+   "viewBox": [
+    1040,
+    600
+   ],
+   "note": {
+    "en": "Side views of the deposited structures. The receptor ectodomain and GLUT4 sit as the structures place them; the kinase and the cytoplasmic proteins are placed schematically and are not at their true distances. Only the PI3K–AKT branch is drawn.",
+    "zh-Hant": "已解析結構的側視圖。受體胞外域與 GLUT4 依結構的位置繪出；激酶與細胞質蛋白為示意位置，距離並不準確。只繪 PI3K–AKT 分支。"
+   },
+   "bands": [
+    {
+     "id": "lumen",
+     "y": 0,
+     "h": 264
+    },
+    {
+     "id": "mem",
+     "y": 264,
+     "h": 32
+    },
+    {
+     "id": "cell",
+     "y": 296,
+     "h": 304
     }
    ],
-   "group": "cell"
+   "labels": [
+    {
+     "x": 20,
+     "y": 22,
+     "anchor": "start",
+     "text": {
+      "en": "Extracellular",
+      "zh-Hant": "細胞外"
+     }
+    },
+    {
+     "x": 1020,
+     "y": 285,
+     "anchor": "end",
+     "text": {
+      "en": "Membrane",
+      "zh-Hant": "細胞膜"
+     }
+    },
+    {
+     "x": 20,
+     "y": 585,
+     "anchor": "start",
+     "text": {
+      "en": "Cytoplasm",
+      "zh-Hant": "細胞質"
+     }
+    },
+    {
+     "x": 900,
+     "y": 130,
+     "anchor": "middle",
+     "text": {
+      "en": "Glucose",
+      "zh-Hant": "葡萄糖"
+     }
+    },
+    {
+     "x": 900,
+     "y": 372,
+     "anchor": "middle",
+     "text": {
+      "en": "Glucose",
+      "zh-Hant": "葡萄糖"
+     }
+    },
+    {
+     "x": 950,
+     "y": 440,
+     "anchor": "end",
+     "text": {
+      "en": "GLUT4 trafficking",
+      "zh-Hant": "GLUT4 轉運"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "type": "lig",
+     "pts": [
+      [
+       280,
+       64
+      ],
+      [
+       280,
+       108
+      ]
+     ]
+    },
+    {
+     "type": "arr",
+     "pts": [
+      [
+       280,
+       264
+      ],
+      [
+       280,
+       320
+      ]
+     ]
+    },
+    {
+     "type": "arr",
+     "pts": [
+      [
+       280,
+       416
+      ],
+      [
+       280,
+       450
+      ]
+     ]
+    },
+    {
+     "type": "arr",
+     "pts": [
+      [
+       310,
+       470
+      ],
+      [
+       470,
+       470
+      ],
+      [
+       470,
+       400
+      ],
+      [
+       528,
+       400
+      ]
+     ]
+    },
+    {
+     "type": "arr",
+     "pts": [
+      [
+       650,
+       372
+      ],
+      [
+       700,
+       338
+      ]
+     ]
+    },
+    {
+     "type": "arr",
+     "pts": [
+      [
+       730,
+       346
+      ],
+      [
+       730,
+       436
+      ]
+     ]
+    },
+    {
+     "type": "arr",
+     "pts": [
+      [
+       765,
+       470
+      ],
+      [
+       960,
+       470
+      ],
+      [
+       960,
+       290
+      ],
+      [
+       930,
+       290
+      ]
+     ]
+    },
+    {
+     "type": "int",
+     "pts": [
+      [
+       900,
+       140
+      ],
+      [
+       900,
+       238
+      ]
+     ]
+    },
+    {
+     "type": "int",
+     "pts": [
+      [
+       900,
+       322
+      ],
+      [
+       900,
+       358
+      ]
+     ]
+    }
+   ],
+   "legend": [
+    {
+     "type": "lig",
+     "label": {
+      "en": "Insulin binding",
+      "zh-Hant": "胰島素結合"
+     }
+    },
+    {
+     "type": "arr",
+     "label": {
+      "en": "Signal",
+      "zh-Hant": "訊號"
+     }
+    },
+    {
+     "type": "int",
+     "label": {
+      "en": "Glucose",
+      "zh-Hant": "葡萄糖"
+     }
+    }
+   ],
+   "nodes": [
+    {
+     "id": "ins",
+     "kind": "box",
+     "x": 180,
+     "y": 26,
+     "w": 200,
+     "h": 38,
+     "color": "#B08A12",
+     "name": {
+      "en": "Insulin",
+      "zh-Hant": "胰島素"
+     },
+     "sub": {
+      "en": "peptide hormone",
+      "zh-Hant": "肽類激素"
+     },
+     "text": {
+      "en": "The hormone that starts the pathway. Four insulins bind the T-shaped receptor dimer, at two sites on each protomer. Insulin signalling controls metabolic homeostasis, and a network of pathways activated by the insulin receptor regulates glucose and lipid metabolism.",
+      "zh-Hant": "啟動此途徑的激素。四個胰島素結合 T 形的受體二聚體，每個原體上有兩個結合位點。胰島素訊號控制代謝恆定，胰島素受體活化的訊號網絡調控葡萄糖與脂質代謝。"
+     },
+     "cite": [
+      "uchikawa-2019",
+      "saltiel-2001"
+     ]
+    },
+    {
+     "id": "ir",
+     "kind": "complex",
+     "color": "#2E6FA0",
+     "name": {
+      "en": "Insulin receptor",
+      "zh-Hant": "胰島素受體"
+     },
+     "sub": {
+      "en": "ectodomain with 4 insulins, PDB 6PXV",
+      "zh-Hant": "胞外域與 4 個胰島素，PDB 6PXV"
+     },
+     "text": {
+      "en": "The cryo-EM structure of the full-length human insulin receptor with four insulins (PDB 6PXV, 3.2 Å). The receptor is a T-shaped dimer: the two protomers are blue and light blue, and the four insulins are yellow. Insulins 1 and 1′ bind sites formed by L1 of one protomer with the α-CT and FnIII-1 of the other, and insulins 2 and 2′ bind FnIII-1 of each protomer. Both site 1 and site 2 are needed for optimal binding and activation. The membrane-proximal domains of the active dimer touch through FnIII-2. The coordinates of this entry cover the ectodomain; the helices that cross the membrane and the kinase domains are not resolved in it, so the link to the kinase below is schematic.",
+      "zh-Hant": "全長人類胰島素受體與四個胰島素的冷凍電鏡結構（PDB 6PXV，3.2 Å）。受體為 T 形二聚體：兩個原體分別為藍色與淺藍色，四個胰島素為黃色。胰島素 1 與 1′ 結合由一個原體的 L1 與另一原體的 α-CT 及 FnIII-1 形成的位點，胰島素 2 與 2′ 則結合每個原體的 FnIII-1。位點 1 與位點 2 都是最佳結合與活化所需。活化二聚體的近膜結構域以 FnIII-2 互相接觸。此圖只含胞外域；跨膜螺旋與激酶結構域在其中未能解析，故與下方激酶的連線屬示意。"
+     },
+     "shape": "ir",
+     "ox": 280,
+     "oy": 252,
+     "lx": 440,
+     "ly": 170,
+     "textColor": "var(--ink)",
+     "cite": [
+      "uchikawa-2019",
+      "saltiel-2001"
+     ],
+     "approx": true,
+     "lw": 170
+    },
+    {
+     "id": "irk",
+     "kind": "complex",
+     "color": "#2E6FA0",
+     "name": {
+      "en": "Receptor tyrosine kinase",
+      "zh-Hant": "受體酪胺酸激酶"
+     },
+     "sub": {
+      "en": "phosphorylated, PDB 1IR3",
+      "zh-Hant": "已磷酸化，PDB 1IR3"
+     },
+     "text": {
+      "en": "The kinase domain of the insulin receptor, phosphorylated and active, with a peptide substrate and an ATP analogue (PDB 1IR3, 1.9 Å). After autophosphorylation of Tyr1158, Tyr1162 and Tyr1163 the activation loop changes conformation, which opens the active site to ATP and to protein substrates. pTyr1158 is fully solvent-exposed, so downstream signalling proteins can reach it. One kinase domain is drawn and the receptor has two.",
+      "zh-Hant": "胰島素受體的激酶結構域，已磷酸化並處於活化狀態，結合肽受質與 ATP 類似物（PDB 1IR3，1.9 Å）。活化環的 Tyr1158、Tyr1162 與 Tyr1163 自我磷酸化後構象改變，使 ATP 與蛋白質受質得以進入活性位點。pTyr1158 完全暴露於溶劑，下游訊號蛋白可以接觸它。圖中只繪一個激酶結構域，受體實際有兩個。"
+     },
+     "shape": "irk",
+     "ox": 280,
+     "oy": 350,
+     "lx": 280,
+     "ly": 396,
+     "textColor": "var(--ink)",
+     "cite": [
+      "hubbard-1997"
+     ],
+     "approx": true,
+     "lw": 150
+    },
+    {
+     "id": "irs",
+     "kind": "complex",
+     "color": "#A06E3C",
+     "name": {
+      "en": "IRS-1",
+      "zh-Hant": "IRS-1"
+     },
+     "sub": {
+      "en": "PTB domain, PDB 1IRS",
+      "zh-Hant": "PTB 結構域，PDB 1IRS"
+     },
+     "text": {
+      "en": "Insulin receptor substrate-1. Its phosphotyrosine-binding (PTB) domain has a PH-like fold of about 110 residues and binds tyrosine-phosphorylated peptides. The picture is the NMR structure of the PTB domain with a phosphopeptide of the IL-4 receptor (PDB 1IRS), not with the insulin receptor. The rest of the IRS-1 protein is not drawn.",
+      "zh-Hant": "胰島素受體底物 1。其磷酸酪胺酸結合（PTB）結構域具約 110 個殘基的 PH 樣摺疊，結合酪胺酸磷酸化的肽。圖為 PTB 結構域與 IL-4 受體磷酸肽複合體的核磁共振結構（PDB 1IRS），而非與胰島素受體結合的狀態。IRS-1 蛋白的其餘部分未繪出。"
+     },
+     "shape": "irs1",
+     "ox": 280,
+     "oy": 470,
+     "lx": 280,
+     "ly": 506,
+     "textColor": "var(--ink)",
+     "cite": [
+      "zhou-1996",
+      "saltiel-2001"
+     ],
+     "approx": true,
+     "lw": 150
+    },
+    {
+     "id": "pi3k",
+     "kind": "complex",
+     "color": "#A8481A",
+     "name": {
+      "en": "PI3Kα",
+      "zh-Hant": "PI3Kα"
+     },
+     "sub": {
+      "en": "p110α–p85α, PDB 4OVV",
+      "zh-Hant": "p110α–p85α，PDB 4OVV"
+     },
+     "text": {
+      "en": "Phosphatidylinositol 3-kinase α, a heterodimer of the catalytic subunit p110α (orange) and the p85α nSH2–iSH2 fragment (light orange), with the lipid substrate diC4-PIP2 (PDB 4OVV, 3.4 Å). The lipid binds in a positively charged pocket next to the ATP site, and a second lipid site lies where the ABD, iSH2 and kinase domains meet. PI3K is a critical node of insulin signalling.",
+      "zh-Hant": "磷脂醯肌醇 3-激酶 α，由催化亞基 p110α（橙色）與 p85α 的 nSH2–iSH2 片段（淺橙色）組成的異源二聚體，結合脂質底物 diC4-PIP2（PDB 4OVV，3.4 Å）。脂質結合在 ATP 位點旁帶正電的口袋，另有第二個脂質位點位於 ABD、iSH2 與激酶結構域相接處。PI3K 是胰島素訊號的關鍵節點。"
+     },
+     "shape": "pi3k",
+     "ox": 590,
+     "oy": 400,
+     "lx": 590,
+     "ly": 466,
+     "textColor": "var(--ink)",
+     "cite": [
+      "miller-2014",
+      "taniguchi-2006"
+     ],
+     "approx": true,
+     "lw": 150
+    },
+    {
+     "id": "pip3",
+     "kind": "carrier",
+     "x": 730,
+     "y": 326,
+     "rx": 50,
+     "ry": 18,
+     "color": "#6B4A8C",
+     "name": {
+      "en": "PIP₃",
+      "zh-Hant": "PIP₃"
+     },
+     "sub": {
+      "en": "lipid messenger",
+      "zh-Hant": "脂質信使"
+     },
+     "text": {
+      "en": "The lipid product of PI3K at the inner face of the plasma membrane. PI3K phosphorylates its substrate PIP₂ (the substrate drawn in PDB 4OVV is diC4-PIP2), and the PH domain of AKT is the part that binds phospholipid.",
+      "zh-Hant": "PI3K 在質膜內側面的脂質產物。PI3K 磷酸化其底物 PIP₂（PDB 4OVV 中為 diC4-PIP2），AKT 的 PH 結構域是結合磷脂的部分。"
+     },
+     "cite": [
+      "miller-2014",
+      "wu-2010"
+     ],
+     "approx": true
+    },
+    {
+     "id": "akt",
+     "kind": "complex",
+     "color": "#2F6B4F",
+     "name": {
+      "en": "AKT1",
+      "zh-Hant": "AKT1"
+     },
+     "sub": {
+      "en": "PH + kinase, PDB 3O96",
+      "zh-Hant": "PH＋激酶，PDB 3O96"
+     },
+     "text": {
+      "en": "Human AKT1 with its PH domain (light green) and kinase domain (dark green) and an allosteric inhibitor (PDB 3O96, 2.7 Å). In this structure the PH domain appears to lock the kinase in an inactive conformation, and the kinase domain disrupts the phospholipid binding site of the PH domain. AKT is a critical node of insulin signalling downstream of PI3K.",
+      "zh-Hant": "人類 AKT1 的 PH 結構域（淺綠色）與激酶結構域（深綠色）及別構抑制劑（PDB 3O96，2.7 Å）。此結構中，PH 結構域似乎把激酶鎖在失活構象，而激酶結構域則破壞 PH 結構域的磷脂結合位點。AKT 是 PI3K 下游胰島素訊號的關鍵節點。"
+     },
+     "shape": "akt",
+     "ox": 730,
+     "oy": 470,
+     "lx": 730,
+     "ly": 516,
+     "textColor": "var(--ink)",
+     "cite": [
+      "wu-2010",
+      "taniguchi-2006"
+     ],
+     "approx": true,
+     "lw": 150
+    },
+    {
+     "id": "glut4",
+     "kind": "complex",
+     "color": "#287F7F",
+     "name": {
+      "en": "GLUT4",
+      "zh-Hant": "GLUT4"
+     },
+     "sub": {
+      "en": "PDB 7WSM",
+      "zh-Hant": "PDB 7WSM"
+     },
+     "text": {
+      "en": "Human GLUT4, the main glucose transporter of adipose and skeletal muscle, with cytochalasin B in lipid nanodiscs (cryo-EM, PDB 7WSM, 3.3 Å, inward-open). Its trafficking is regulated by insulin signalling, and reduced plasma membrane localisation is associated with diabetes. The picture is placed in the membrane as the OPM database places it.",
+      "zh-Hant": "人類 GLUT4，脂肪與骨骼肌的主要葡萄糖轉運蛋白，與細胞鬆弛素 B 在脂質奈米盤中（冷凍電鏡，PDB 7WSM，3.3 Å，向內開放）。其轉運受胰島素訊號調控，質膜定位減少與糖尿病有關。圖中依 OPM 資料庫的位置置於膜中。"
+     },
+     "shape": "glut4",
+     "ox": 900,
+     "oy": 280,
+     "lx": 825,
+     "ly": 280,
+     "textColor": "var(--ink)",
+     "cite": [
+      "yuan-2022",
+      "saltiel-2001"
+     ],
+     "lw": 120
+    }
+   ]
   },
   {
    "id": "photosynthesis-light",

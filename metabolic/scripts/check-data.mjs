@@ -4,8 +4,8 @@
 // 3. Zoom views: parts name real centres in centres.json, routes name parts of their complex and measured distances. Edge points stay inside the viewBox, and every interface string used by the page exists in en and zh-Hant.
 import { readFileSync, existsSync } from 'node:fs';
 const read = p => JSON.parse(readFileSync(new URL(`../data/${p}`, import.meta.url)));
-const { diagrams, groups } = read('diagrams.json'), { citations } = read('citations.json'), { strings } = read('i18n.json'), { shapes: shapes0 } = read('shapes.json'), centres0 = read('centres.json'), { shapes: shapes1 } = read('thylakoid-shapes.json'), centres1 = read('thylakoid-centres.json');
-const shapes = { ...shapes0, ...shapes1 }, centres = { complexes: { ...centres0.complexes, ...centres1.complexes }, molecules: { ...centres0.molecules, ...centres1.molecules } };
+const { diagrams, groups } = read('diagrams.json'), { citations } = read('citations.json'), { strings } = read('i18n.json'), { shapes: shapes0 } = read('shapes.json'), centres0 = read('centres.json'), { shapes: shapes1 } = read('thylakoid-shapes.json'), centres1 = read('thylakoid-centres.json'), { shapes: shapes2 } = read('signalling-shapes.json');
+const shapes = { ...shapes0, ...shapes1, ...shapes2 }, centres = { complexes: { ...centres0.complexes, ...centres1.complexes }, molecules: { ...centres0.molecules, ...centres1.molecules } };
 let fail = 0;
 const bad = m => { fail++; console.log('FAIL', m); };
 
