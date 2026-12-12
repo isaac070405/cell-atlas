@@ -809,6 +809,174 @@
    "url": "https://doi.org/10.1016/j.molcel.2023.04.029",
    "status": "verified",
    "note": "Full text read (16 pages, 2026-12-08): overall structure, rotational states, symmetry mismatch, proton half-channels, Tables 1 to 4 and the key resources table (PDB ids)."
+  },
+  "waldo-2010": {
+   "source": "Waldo et al. (2010) Science 330:974–980",
+   "detail": {
+    "en": "Crystal structure (2.7 Å) of phospholipase C-β3 bound to activated Gαq (PDB 3OHM): a conserved module engages activated G protein, an intramolecular plug occludes the active site until the lipase is anchored at the membrane, and a second domain speeds GTP hydrolysis by Gαq",
+    "zh-Hant": "PLC-β3 與活化 Gαq 複合體的晶體結構（2.7 Å，PDB 3OHM）：一個保守模組結合活化的 G 蛋白，分子內栓塞在脂酶錨定於膜之前遮蔽活性位點，另一結構域加速 Gαq 水解 GTP"
+   },
+   "species": "Mouse (Gαq), human (PLC-β3)",
+   "method": "X-ray crystallography",
+   "year": 2010,
+   "url": "https://doi.org/10.1126/science.1193438",
+   "status": "verified"
+  },
+  "xu-2022": {
+   "source": "Xu et al. (2022) Sci Adv 8:eabj5347",
+   "detail": {
+    "en": "Cryo-EM structures of the human α2A adrenergic receptor with the Go heterotrimer bound to norepinephrine and to three imidazoline drugs (PDB 7EJ0 holds the norepinephrine complex)",
+    "zh-Hant": "人類 α2A 腎上腺素受體與 Go 異源三聚體分別結合去甲腎上腺素及三種咪唑啉類藥物的冷凍電鏡結構（PDB 7EJ0 為去甲腎上腺素複合體）"
+   },
+   "species": "Human",
+   "method": "Cryo-EM",
+   "year": 2022,
+   "url": "https://doi.org/10.1126/sciadv.abj5347",
+   "status": "verified"
+  },
+  "qi-2019": {
+   "source": "Qi et al. (2019) Science 364:389–394",
+   "detail": {
+    "en": "Cryo-EM structure (3.4 Å) of bovine membrane adenylyl cyclase 9 bound to activated Gαs (PDB 6R3Q): membrane domain, helical domain and catalytic domain, with the C-terminal extension occluding the catalytic and allosteric sites",
+    "zh-Hant": "牛膜結合型腺苷酸環化酶 9 與活化 Gαs 複合體的冷凍電鏡結構（3.4 Å，PDB 6R3Q）：含膜結構域、螺旋結構域與催化結構域，C 端延伸段遮蔽催化位點與別構位點"
+   },
+   "species": "Bovine",
+   "method": "Cryo-EM",
+   "year": 2019,
+   "url": "https://doi.org/10.1126/science.aav0778",
+   "status": "verified"
+  },
+  "zheng-1993": {
+   "source": "Zheng et al. (1993) Acta Crystallogr D 49:362–365",
+   "detail": {
+    "en": "Crystal structure (2.2 Å) of the catalytic subunit of cAMP-dependent protein kinase with MnATP and a 20-residue inhibitor peptide (PDB 1ATP)",
+    "zh-Hant": "cAMP 依賴性蛋白激酶催化亞基與 MnATP 及 20 殘基抑制肽複合體的晶體結構（2.2 Å，PDB 1ATP）"
+   },
+   "species": "Mouse",
+   "method": "X-ray crystallography",
+   "year": 1993,
+   "url": "https://doi.org/10.1107/S0907444993000423",
+   "status": "verified"
+  },
+  "lodowski-2003": {
+   "source": "Lodowski et al. (2003) Science 300:1256–1262",
+   "detail": {
+    "en": "Crystal structure of bovine GRK2 with Gβ1γ2 (PDB 1OMW): the RGS homology, kinase and PH domains recruit the kinase to the membrane in an orientation that allows receptor phosphorylation and inhibition of both Gα and Gβγ signalling",
+    "zh-Hant": "牛 GRK2 與 Gβ1γ2 複合體的晶體結構（PDB 1OMW）：RGS 同源、激酶與 PH 三個結構域把激酶招募到膜上，方向既利於磷酸化受體，亦同時抑制 Gα 與 Gβγ 訊號"
+   },
+   "species": "Bovine",
+   "method": "X-ray crystallography",
+   "year": 2003,
+   "url": "https://doi.org/10.1126/science.1082348",
+   "status": "verified"
+  },
+  "shukla-2013": {
+   "source": "Shukla et al. (2013) Nature 497:137–141",
+   "detail": {
+    "en": "Crystal structure (2.6 Å) of active β-arrestin-1 bound to the phosphorylated C-terminal peptide of the V2 vasopressin receptor and the antibody fragment Fab30 (PDB 4JQI): the two domains rotate against each other and the lariat loop moves",
+    "zh-Hant": "活化 β-arrestin-1 與 V2 加壓素受體磷酸化 C 端肽及抗體片段 Fab30 複合體的晶體結構（2.6 Å，PDB 4JQI）：兩個結構域相對旋轉，套索環重新定向"
+   },
+   "species": "Rat (β-arrestin-1), human (V2 peptide)",
+   "method": "X-ray crystallography",
+   "year": 2013,
+   "url": "https://doi.org/10.1038/nature12120",
+   "status": "verified"
+  },
+  "uchikawa-2019": {
+   "source": "Uchikawa et al. (2019) eLife 8:e48630",
+   "detail": {
+    "en": "Cryo-EM structure (3.2 Å) of the full-length human insulin receptor with four insulins (PDB 6PXV): a T-shaped dimer, insulins at sites 1 and 2 on each protomer, and a FnIII-2 to FnIII-2 contact between the membrane-proximal domains of the active dimer",
+    "zh-Hant": "全長人類胰島素受體與四個胰島素的冷凍電鏡結構（3.2 Å，PDB 6PXV）：呈 T 形的二聚體，每個原體有位點 1 與位點 2 結合胰島素，活化二聚體的近膜結構域以 FnIII-2 互相接觸"
+   },
+   "species": "Human",
+   "method": "Cryo-EM",
+   "year": 2019,
+   "url": "https://doi.org/10.7554/eLife.48630",
+   "status": "verified"
+  },
+  "hubbard-1997": {
+   "source": "Hubbard (1997) EMBO J 16:5572–5581",
+   "detail": {
+    "en": "Crystal structure (1.9 Å) of the phosphorylated insulin receptor tyrosine kinase with a peptide substrate and an ATP analogue (PDB 1IR3): the activation loop changes conformation after phosphorylation of Tyr1158, Tyr1162 and Tyr1163",
+    "zh-Hant": "磷酸化的胰島素受體酪胺酸激酶與肽受質及 ATP 類似物複合體的晶體結構（1.9 Å，PDB 1IR3）：活化環的 Tyr1158、Tyr1162 與 Tyr1163 磷酸化後構象改變"
+   },
+   "species": "Human",
+   "method": "X-ray crystallography",
+   "year": 1997,
+   "url": "https://doi.org/10.1093/emboj/16.18.5572",
+   "status": "verified"
+  },
+  "zhou-1996": {
+   "source": "Zhou et al. (1996) Nat Struct Biol 3:388–393",
+   "detail": {
+    "en": "NMR structure of the phosphotyrosine-binding (PTB) domain of insulin receptor substrate-1 with a tyrosine-phosphorylated peptide (PDB 1IRS): a PH-like fold of about 110 residues",
+    "zh-Hant": "胰島素受體底物 1（IRS-1）磷酸酪胺酸結合（PTB）結構域與酪胺酸磷酸化肽複合體的核磁共振結構（PDB 1IRS）：約 110 個殘基的 PH 樣摺疊"
+   },
+   "species": "Human",
+   "method": "NMR",
+   "year": 1996,
+   "url": "https://doi.org/10.1038/nsb0496-388",
+   "status": "verified"
+  },
+  "miller-2014": {
+   "source": "Miller et al. (2014) Oncotarget 5:5198–5208",
+   "detail": {
+    "en": "Crystal structures of the PI3Kα heterodimer (p110α with the p85α nSH2–iSH2 fragment), free and with the lipid substrate diC4-PIP2 (PDB 4OVV, 3.4 Å): the lipid binds in a positively charged pocket next to the ATP site",
+    "zh-Hant": "PI3Kα 異源二聚體（p110α 與 p85α 的 nSH2–iSH2 片段）游離態及與脂質底物 diC4-PIP2 結合的晶體結構（PDB 4OVV，3.4 Å）：脂質結合在 ATP 位點旁帶正電的口袋"
+   },
+   "species": "Human",
+   "method": "X-ray crystallography",
+   "year": 2014,
+   "url": "https://doi.org/10.18632/oncotarget.2263",
+   "status": "verified"
+  },
+  "wu-2010": {
+   "source": "Wu et al. (2010) PLoS One 5:e12913",
+   "detail": {
+    "en": "Crystal structure (2.7 Å) of human AKT1 with its PH and kinase domains and an allosteric inhibitor (PDB 3O96): the PH domain appears to lock the kinase in an inactive conformation and the kinase domain disrupts the phospholipid binding site of the PH domain",
+    "zh-Hant": "人類 AKT1（含 PH 與激酶結構域）與別構抑制劑複合體的晶體結構（2.7 Å，PDB 3O96）：PH 結構域似乎把激酶鎖在失活構象，而激酶結構域則破壞 PH 結構域的磷脂結合位點"
+   },
+   "species": "Human",
+   "method": "X-ray crystallography",
+   "year": 2010,
+   "url": "https://doi.org/10.1371/journal.pone.0012913",
+   "status": "verified"
+  },
+  "yuan-2022": {
+   "source": "Yuan et al. (2022) Nat Commun 13:2671",
+   "detail": {
+    "en": "Cryo-EM structure (3.3 Å) of human GLUT4 bound to cytochalasin B in lipid nanodiscs (PDB 7WSM), in an inward-open conformation; GLUT4 trafficking is regulated by insulin signalling and reduced plasma membrane localisation is associated with diabetes",
+    "zh-Hant": "人類 GLUT4 與細胞鬆弛素 B 在脂質奈米盤中複合體的冷凍電鏡結構（3.3 Å，PDB 7WSM），呈向內開放構象；GLUT4 的轉運受胰島素訊號調控，質膜定位減少與糖尿病有關"
+   },
+   "species": "Human",
+   "method": "Cryo-EM",
+   "year": 2022,
+   "url": "https://doi.org/10.1038/s41467-022-30235-5",
+   "status": "verified"
+  },
+  "taniguchi-2006": {
+   "source": "Taniguchi, Emanuelli & Kahn (2006) Nat Rev Mol Cell Biol 7:85–96",
+   "detail": {
+    "en": "Review of insulin signalling as a model of critical nodes (the insulin receptor, PI3K and AKT among them): points of regulation, signal divergence and crosstalk",
+    "zh-Hant": "以胰島素訊號為例的「關鍵節點」綜述（包括胰島素受體、PI3K 與 AKT）：調控點、訊號分流與交互作用"
+   },
+   "species": "Mammals",
+   "method": "Review",
+   "year": 2006,
+   "url": "https://doi.org/10.1038/nrm1837",
+   "status": "verified"
+  },
+  "saltiel-2001": {
+   "source": "Saltiel & Kahn (2001) Nature 414:799–806",
+   "detail": {
+    "en": "Review: a network of signalling pathways activated by the insulin receptor regulates glucose and lipid metabolism, and insulin resistance in muscle, fat and liver underlies type 2 diabetes",
+    "zh-Hant": "綜述：胰島素受體活化的訊號網絡調控葡萄糖與脂質代謝，肌肉、脂肪與肝臟的胰島素抗性是第 2 型糖尿病的基礎"
+   },
+   "species": "Mammals",
+   "method": "Review",
+   "year": 2001,
+   "url": "https://doi.org/10.1038/414799a",
+   "status": "verified"
   }
  }
 }

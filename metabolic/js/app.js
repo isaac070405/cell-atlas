@@ -1,6 +1,6 @@
 // Pathway Diagrams: one page that draws the diagrams in data/diagrams.json and shows a card and sources for the selected part.
-import { loadStrings, setLang, getLang, applyStatic, html, text, esc } from './i18n.js?v=89071583';
-import { drawDiagram, setPose, setShapes, setCentres, glideTo, followElectron, zoomOf, viewFor } from './diagram.js?v=89071583';
+import { loadStrings, setLang, getLang, applyStatic, html, text, esc } from './i18n.js?v=a4829a6a';
+import { drawDiagram, setPose, setShapes, setCentres, glideTo, followElectron, zoomOf, viewFor } from './diagram.js?v=a4829a6a';
 
 // Structures and cells open in the Cell Atlas, which holds the 3D models and the Mol* viewer
 const ATLAS = '../';
@@ -21,8 +21,8 @@ try {
 } catch (err) { bootFailed(err); throw err; }
 // The complex pictures are optional: without them the chain falls back to coloured boxes
 try {
-  const [sh, ce, tsh, tce] = await Promise.all(['data/shapes.json', 'data/centres.json', 'data/thylakoid-shapes.json', 'data/thylakoid-centres.json'].map(load));
-  setShapes({ ...sh.shapes, ...tsh.shapes });
+  const [sh, ce, tsh, tce, ssh] = await Promise.all(['data/shapes.json', 'data/centres.json', 'data/thylakoid-shapes.json', 'data/thylakoid-centres.json', 'data/signalling-shapes.json'].map(load));
+  setShapes({ ...sh.shapes, ...tsh.shapes, ...ssh.shapes });
   setCentres({ complexes: { ...ce.complexes, ...tce.complexes }, molecules: { ...ce.molecules, ...tce.molecules } });
 } catch (err) { console.warn('Complex pictures unavailable', err); }
 try { setLang(await loadStrings()); } catch (err) { bootFailed(err); throw err; }

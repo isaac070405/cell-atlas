@@ -427,3 +427,7 @@ body.workspace .dg-svg { --hmax: 70vh; }
 .dg-svg.is-tint .dg-detail.is-active .dg-edge, .dg-svg.is-tint .dg-detail.is-active .dg-dname, .dg-svg.is-tint .dg-detail.is-active .dg-dist, .dg-svg.is-tint .dg-detail.is-active .dg-zhint, .dg-svg.is-tint .dg-detail.is-active .dg-ligand { opacity: 0; pointer-events: none; }
 .dg-svg.is-tint .dg-detail.is-active .dg-mol { opacity: 0.9; }
 .dg-svg.is-tint > .dg-node.is-zoomed .dg-outline { stroke: none; }
+
+/* Colour keys of the subunits in the signalling diagrams (receptor and G protein pictures) */
+.dg-key-sw-ga, .dg-key-sw-gb, .dg-key-sw-gg { width: 12px; border-top-width: 10px; border-radius: 3px; }
+.dg-key-sw-ga { border-color: #E8C547; } .dg-key-sw-gb { border-color: #4A90D9; } .dg-key-sw-gg { border-color: #7EC87E; }
