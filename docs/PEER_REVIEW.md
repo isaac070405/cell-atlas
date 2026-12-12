@@ -55,7 +55,6 @@ This checklist lets a reviewer verify the claims of Cell Atlas without trusting 
 
 ## 7. Known inconsistencies to resolve before submission
 
-- README says `data/citations.json` holds 97 citations. The file holds 137 (136 `verified`, 1 `abstract-only`) and the check script reports 90 resolved from the data files.
 - One citation is `abstract-only`; upgrade it to `verified` after reading the full text.
 - BNID 110373 asks for the Alberts MBoC edition and table number.
 
