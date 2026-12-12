@@ -638,7 +638,76 @@
      "oy": 190,
      "lx": 569,
      "ly": 168,
-     "zoom": true
+     "zoom": true,
+     "tint": {
+      "parts": [
+       {
+        "id": "c1",
+        "label": {
+         "en": "Cytochrome c1",
+         "zh-Hant": "細胞色素 c1"
+        },
+        "sub": {
+         "en": "heme c1",
+         "zh-Hant": "血基質 c1"
+        },
+        "at": "left"
+       },
+       {
+        "id": "isp",
+        "label": {
+         "en": "Rieske protein",
+         "zh-Hant": "Rieske 蛋白"
+        },
+        "sub": {
+         "en": "2Fe-2S",
+         "zh-Hant": "2Fe-2S"
+        },
+        "at": "left"
+       },
+       {
+        "id": "cytb",
+        "label": {
+         "en": "Cytochrome b",
+         "zh-Hant": "細胞色素 b"
+        },
+        "sub": {
+         "en": "heme bL, bH, Qo, Qi",
+         "zh-Hant": "血基質 bL、bH、Qo、Qi"
+        },
+        "at": "left"
+       },
+       {
+        "id": "core1",
+        "label": {
+         "en": "Core 1",
+         "zh-Hant": "核心 1"
+        },
+        "sub": {
+         "en": "no centre",
+         "zh-Hant": "無氧化還原中心"
+        },
+        "at": "left"
+       },
+       {
+        "id": "core2",
+        "label": {
+         "en": "Core 2",
+         "zh-Hant": "核心 2"
+        },
+        "sub": {
+         "en": "no centre",
+         "zh-Hant": "無氧化還原中心"
+        },
+        "at": "left"
+       }
+      ],
+      "text": {
+       "en": "The core subunits of the bc1 dimer, coloured by subunit and seen from the side so that the two monomers overlap: cytochrome b (blue) carries both b hemes and the Qo and Qi sites, cytochrome c1 (red) the heme c1 and the Rieske protein (orange) the 2Fe-2S cluster, while core 1 and core 2 lie on the matrix side with no redox centre. The electrons of ubiquinol split at the Qo site: one goes by the Rieske cluster and heme c1 to cytochrome c, the other by heme bL and heme bH to a quinone at the Qi site (the Q cycle), while two protons per ubiquinol are released into the intermembrane space and two are taken up from the matrix at Qi. The ten small subunits of each monomer are left out so that the core shows from the side.",
+       "zh-Hant": "bc1 二聚體的核心亞基，依亞基著色，從側面看兩個單體重疊：細胞色素 b（藍）帶有兩個 b 血基質以及 Qo 與 Qi 位點，細胞色素 c1（紅）帶有血基質 c1，Rieske 蛋白（橙）帶有 2Fe-2S 中心，核心 1 與核心 2 在基質側，沒有氧化還原中心。泛醇的電子在 Qo 位點分流：一個經 Rieske 中心與血基質 c1 傳給細胞色素 c，另一個經血基質 bL 與 bH 傳給 Qi 位點的醌（Q 循環）；每個泛醇有兩個質子釋放到膜間腔，兩個質子在 Qi 位點由基質攝入。每個單體的小亞基在圖中略去，以便從側面看到核心。"
+      },
+      "cite": ["fernandez-vizarra-2020"]
+     }
     },
     {
      "id": "cC",

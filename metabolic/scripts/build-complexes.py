@@ -219,6 +219,19 @@ CI_GROUPS = {
 CI_CHAIN = {'A': 'v1', 'O': 'v2', 'M': 's1', 'K': 'v3', 'Q': 's2', 'P': 's3', 'C': 's7', 'B': 's8', 'l': 'nd5', 'r': 'nd4', 'i': 'nd2', 's': 'nd1', 'j': 'ech', 'k': 'ech', 'm': 'ech'}
 
 
+# Complex III (bovine bc1, PDB 1BE3, a dimer: chains A to K and L to V in the OPM file): core 1 and core 2 (the matrix side), cytochrome b, cytochrome c1 and the
+# Rieske iron-sulfur protein of both monomers; the small subunits are left out of the subunit picture like the accessory subunits of complex I
+CIII_GROUPS = {
+    'cytb': ((74, 144, 217), 'cytochrome b'), 'c1': ((205, 80, 80), 'cytochrome c1'), 'isp': ((232, 148, 74), 'Rieske protein'),
+    'core1': ((126, 200, 126), 'core 1'), 'core2': ((232, 197, 71), 'core 2'), 'acc': ((150, 150, 158), 'small subunits'),
+}
+CIII_CHAIN = {'A': 'core1', 'L': 'core1', 'B': 'core2', 'M': 'core2', 'C': 'cytb', 'N': 'cytb', 'D': 'c1', 'O': 'c1', 'E': 'isp', 'P': 'isp'}
+
+
+def ciii_chains(opm):
+    return [CIII_CHAIN.get(l[21], 'acc') for l in (Path(opm) / '1be3.pdb').read_text().splitlines() if l.startswith('ATOM') and l[12:16].strip() == 'CA']
+
+
 def ci_chains(opm):
     out = []
     for l in (Path(opm) / '5xtd.pdb').read_text().splitlines():
@@ -328,6 +341,10 @@ def main():
             chains = ci_chains(opm)
             assert len(chains) * 3 == len(pts), (len(chains), len(pts))
             subs = (chains, CI_GROUPS)
+        if node == 'cIII' and opm:
+            chains = ciii_chains(opm)
+            assert len(chains) * 3 == len(pts), (len(chains), len(pts))
+            subs = (chains, CIII_GROUPS)
         pdb = T['pdb']
         if node == 'cV' and atps:
             q, g, view = human_atps(Path(atps) / '8h9s.cif.gz')
