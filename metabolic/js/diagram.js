@@ -2,7 +2,7 @@
 // Nodes are buttons (click or Enter/Space picks one); edges are arrows. Colours for parts come from the data, lines use the tokens.
 // The Electron transport chain also holds a zoom view per complex: the redox centres are drawn as ball-and-stick molecules at their positions in the
 // structure (data/centres.json, built by scripts/build-redox-centres.py), with the edge to edge distance between neighbours and an electron that can be followed.
-import { text, html, esc, getLang } from './i18n.js?v=89071583';
+import { text, html, esc, getLang } from './i18n.js?v=a6b3a5c4';
 
 const PAD = 6;
 const ZOOM_ASPECT = 1.45;   // width over height of the zoom view
@@ -188,7 +188,7 @@ function detailLayer(dg, z, selected, active) {
   // subunit labels of the tinted view: the membrane subunits above the arm with a tick down to them, the modules on the hydrophilic arm
   let sublabels = '';
   if (z.tint && art(z)?.sub) {
-    const tv = viewFor(dg, cid, true), tf = tv[3] / 48, a = art(z), top = a.v[0] - 7;
+    const tv = viewFor(dg, cid, true), tf = tv[3] / 48, a = art(z), top = a.v[0] - 7, left = [];
     for (const pt of z.tint.parts) {
       const c = art(z).sub.parts.find(q => q.id === pt.id);
       if (!c) continue;
@@ -196,9 +196,28 @@ function detailLayer(dg, z, selected, active) {
       if (pt.at === 'top') {
         const y = top - (pt.row ?? 0) * tf * 2.9;
         sublabels += `<line class="dg-subtick" x1="${c.u}" y1="${(y + tf * 0.6).toFixed(1)}" x2="${c.u}" y2="${(c.v - 4).toFixed(1)}"/><text class="dg-sublab" text-anchor="middle" style="font-size:${tf.toFixed(2)}px;fill:${c.color}">${lines2.map((t, i) => `<tspan x="${c.u}" y="${(y - (lines2.length - 1 - i) * tf * 1.2).toFixed(1)}"${i ? ` class="dg-dsub" style="font-size:${(tf * 0.82).toFixed(2)}px;opacity:1"` : ''}>${esc(t)}</tspan>`).join('')}</text>`;
+      } else if (pt.at === 'left') {
+        left.push({ pt, c, lines2 });
       } else {
         sublabels += `<text class="dg-sublab" text-anchor="middle" style="font-size:${tf.toFixed(2)}px;fill:#fff">${lines2.map((t, i) => `<tspan x="${c.u}" y="${(c.v - (lines2.length - 1) * tf * 0.6 + i * tf * 1.2 + tf * 0.35).toFixed(1)}"${i ? ` class="dg-dsub" style="font-size:${(tf * 0.82).toFixed(2)}px;opacity:1"` : ''}>${esc(t)}</tspan>`).join('')}</text>`;
       }
+    }
+    // subunits of the hydrophilic arm: a column left of the arm, in the order of their position so the ticks do not cross, each in its own colour and with the centres it holds
+    if (left.length) {
+      left.sort((p, q) => p.c.v - q.c.v);
+      const gap = tf * 2.6, x = a.u[0] - 16, y0 = a.v[1] - gap * left.length - 4;
+      left.forEach(({ c, lines2 }, i) => {
+        const y = y0 + i * gap;
+        sublabels += `<line class="dg-subtick" x1="${(x + 1.5).toFixed(1)}" y1="${(y - tf * 0.3).toFixed(1)}" x2="${c.u}" y2="${c.v}"/><circle class="dg-subdot" cx="${c.u}" cy="${c.v}" r="1.1" fill="${c.color}"/><text class="dg-sublab" text-anchor="end" style="font-size:${tf.toFixed(2)}px;fill:${c.color}">${lines2.map((t, k) => `<tspan x="${x.toFixed(1)}" y="${(y + k * tf * 1.15).toFixed(1)}"${k ? ` class="dg-dsub" style="font-size:${(tf * 0.82).toFixed(2)}px;opacity:1"` : ''}>${esc(t)}</tspan>`).join('')}</text>`;
+      });
+    }
+    // the redox centres and the quinone site, named where they sit in the structure
+    for (const n of kids) {
+      if (n.kind !== 'centre' && n.kind !== 'ligand') continue;
+      const m = mol.get(n.id), [, mv] = meanOf(m.atoms), sp = spanOf(m.atoms), name = lines(n.name).join(' / ');
+      if (!name) continue;
+      const lx = n.lab === 'l' ? sp.u0 - 1.8 : sp.u1 + 1.8;
+      sublabels += `<text class="dg-clab" x="${lx.toFixed(1)}" y="${(mv + tf * 0.3).toFixed(1)}" text-anchor="${n.lab === 'l' ? 'end' : 'start'}" style="font-size:${(tf * 0.78).toFixed(2)}px">${esc(name)}</text>`;
     }
     // View from the matrix (measured from the C-alpha atoms of the deposited states): the three beta sites, which hold ADP, and the direction of the central stalk
     const fv = art(z).fview;

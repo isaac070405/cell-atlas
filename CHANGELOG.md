@@ -6,6 +6,9 @@ Pull request numbers refer to https://github.com/isaac070405/cell-atlas/pull/.
 
 ## Unreleased
 
+### Changed
+- The complex I subunit view draws the hydrophilic arm subunit by subunit (NDUFV1, V2, S1, V3 in purples, NDUFS2, S3, S7, S8 in browns) with a label column that lists the centres each subunit holds, names every iron-sulfur centre, FMN, NADH and the ubiquinone site on the picture, and keeps the ubiquinone visible in that view. `metabolic/scripts/build-complexes.py` groups the 5XTD chains per subunit.
+
 ### Fixed
 - Stale duplicate lines left by a merge are removed from `metabolic/scripts/check-data.mjs` (it failed every zoom without a route, including the light reactions ATP synthase), `metabolic/js/app.js` (it showed the Show subunits button on views that always show subunits) and `metabolic/scripts/build-complexes.py` (a syntax error). `node metabolic/scripts/check-data.mjs` passes again.
 - The diagrams drew a second, unstyled copy of their markup (raw text and empty boxes) below the SVG, because `drawDiagram` in `metabolic/js/diagram.js` ended with two `<defs>` to `</svg>` blocks left by a merge.

@@ -204,12 +204,16 @@ def shape(pts, color=(128, 128, 128), name=None, subunits=None, swap=False):
 
 # Complex I subunit groups by chain id of PDB 5XTD (chain names of the RCSB entry, same in the OPM file): colours follow the membrane arm figure of the
 # antiporter-like subunits (ND5 pink, ND4 blue, ND2 yellow, ND1 orange, the E-channel subunits ND3, ND4L and ND6 green); the hydrophilic arm is split into
-# the N module (NDUFV1, NDUFV2, NDUFS1, NDUFV3) and the Q module (NDUFS2, NDUFS3, NDUFS7, NDUFS8); every other subunit is grey
+# the N module (NDUFV1, NDUFV2, NDUFS1, NDUFV3, in purples) and the Q module (NDUFS2, NDUFS3, NDUFS7, NDUFS8, in browns), one colour per subunit so a centre lies in its own; every other subunit is grey
 CI_GROUPS = {
     'nd5': ((217, 95, 168), 'ND5'), 'nd4': ((74, 144, 217), 'ND4'), 'nd2': ((232, 197, 71), 'ND2'), 'nd1': ((232, 148, 74), 'ND1'),
-    'ech': ((126, 200, 126), 'ND3 ND4L ND6'), 'nmod': ((156, 120, 205), 'N module'), 'qmod': ((196, 160, 110), 'Q module'), 'acc': ((150, 150, 158), 'accessory'),
+    'ech': ((126, 200, 126), 'ND3 ND4L ND6'), 'acc': ((150, 150, 158), 'accessory'),
+    # N module, purples (chain A holds FMN and N3, O holds N1a, M holds N1b, N4 and N5, K has no centre)
+    'v1': ((140, 100, 200), 'NDUFV1'), 'v2': ((196, 140, 226), 'NDUFV2'), 's1': ((104, 78, 170), 'NDUFS1'), 'v3': ((180, 168, 232), 'NDUFV3'),
+    # Q module, browns (chain B holds N6a and N6b, C holds N2, Q and P have no centre)
+    's2': ((190, 150, 96), 'NDUFS2'), 's3': ((226, 196, 140), 'NDUFS3'), 's7': ((160, 112, 58), 'NDUFS7'), 's8': ((214, 170, 110), 'NDUFS8'),
 }
-CI_CHAIN = {**{c: 'nmod' for c in 'AOMK'}, **{c: 'qmod' for c in 'QPCB'}, 'l': 'nd5', 'r': 'nd4', 'i': 'nd2', 's': 'nd1', 'j': 'ech', 'k': 'ech', 'm': 'ech'}
+CI_CHAIN = {'A': 'v1', 'O': 'v2', 'M': 's1', 'K': 'v3', 'Q': 's2', 'P': 's3', 'C': 's7', 'B': 's8', 'l': 'nd5', 'r': 'nd4', 'i': 'nd2', 's': 'nd1', 'j': 'ech', 'k': 'ech', 'm': 'ech'}
 
 
 def ci_chains(opm):
