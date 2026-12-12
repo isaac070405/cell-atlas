@@ -157,6 +157,10 @@
    "en": "View from the matrix",
    "zh-Hant": "由基質向上看"
   },
+  "diagram.qtunnel": {
+   "en": "Q tunnel (schematic)",
+   "zh-Hant": "Q 通道（示意）"
+  },
   "diagram.fnote1": {
    "en": "Orange: central stalk",
    "zh-Hant": "橙：中央柄"

@@ -424,6 +424,14 @@ body.workspace .dg-svg { --hmax: 70vh; }
 .dg-sublab { font-family: var(--font-label); font-weight: 700; paint-order: stroke; stroke: var(--paper); stroke-width: 0.9; stroke-linejoin: round; }
 .dg-sublab .dg-dsub { fill: var(--ink-soft); font-weight: 400; }
 .dg-clab { font-family: var(--font-label); font-weight: 700; fill: var(--ink); paint-order: stroke; stroke: var(--paper); stroke-width: 0.9; stroke-linejoin: round; }
+.dg-epath { fill: none; stroke: #C2308A; stroke-width: 1.1; stroke-linecap: round; }
+.dg-ov-e { fill: #C2308A; }
+.dg-hpath { fill: none; stroke: #2E9BD0; stroke-width: 1.2; stroke-linejoin: round; opacity: 0.85; }
+.dg-ov-h { fill: #1F7FB0; }
+.dg-ov-q { fill: #8A5A3C; }
+.dg-qtun { fill: none; stroke: #8A5A3C; stroke-width: 1.6; stroke-dasharray: 2.4 1.6; stroke-linecap: round; }
+.dg-dim line { stroke: var(--ink); stroke-width: 0.4; }
+.dg-dimhead { stroke: var(--ink); stroke-width: 0.8; }
 .dg-subtick { stroke: var(--ink-soft); stroke-width: 0.35; stroke-dasharray: 1 0.8; }
 .dg-svg.is-tint .dg-detail.is-active .dg-edge, .dg-svg.is-tint .dg-detail.is-active .dg-dname, .dg-svg.is-tint .dg-detail.is-active .dg-dist, .dg-svg.is-tint .dg-detail.is-active .dg-zhint { opacity: 0; pointer-events: none; }
 .dg-svg.is-tint .dg-detail.is-active .dg-mol { opacity: 0.9; }

@@ -199,6 +199,9 @@ def shape(pts, color=(128, 128, 128), name=None, subunits=None, swap=False):
                 if m.any() and gid != 'acc':
                     parts.append({'id': gid, 'color': '#%02X%02X%02X' % tuple(groups[gid][0]), 'u': round(float(np.median(u[m])), 1), 'v': round(float(-np.median(z[m])), 1)})
             out['sub'] = {'src': f'img/{name}-sub.png', 'parts': parts}
+            arm = np.array([g.startswith('nd') or g == 'ech' for g in chains])
+            if arm.any():
+                out['sub']['arm'] = [round(float(u[arm].min()), 1), round(float(u[arm].max()), 1)]   # length of the membrane arm along u, C-alpha atoms of ND1 to ND5
     return out
 
 

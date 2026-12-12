@@ -2,7 +2,7 @@
 // Nodes are buttons (click or Enter/Space picks one); edges are arrows. Colours for parts come from the data, lines use the tokens.
 // The Electron transport chain also holds a zoom view per complex: the redox centres are drawn as ball-and-stick molecules at their positions in the
 // structure (data/centres.json, built by scripts/build-redox-centres.py), with the edge to edge distance between neighbours and an electron that can be followed.
-import { text, html, esc, getLang } from './i18n.js?v=a6b3a5c4';
+import { text, html, esc, getLang } from './i18n.js?v=2a1dabf3';
 
 const PAD = 6;
 const ZOOM_ASPECT = 1.45;   // width over height of the zoom view
@@ -218,6 +218,36 @@ function detailLayer(dg, z, selected, active) {
       if (!name) continue;
       const lx = n.lab === 'l' ? sp.u0 - 1.8 : sp.u1 + 1.8;
       sublabels += `<text class="dg-clab" x="${lx.toFixed(1)}" y="${(mv + tf * 0.3).toFixed(1)}" text-anchor="${n.lab === 'l' ? 'end' : 'start'}" style="font-size:${(tf * 0.78).toFixed(2)}px">${esc(name)}</text>`;
+    }
+    // overview of the whole complex after the figure of Gutierrez-Fernandez et al. 2020: the electron path, the quinone tunnel, the proton paths of the membrane arm, the bilayer thickness and the arm length
+    const P = id => a.sub.parts.find(q => q.id === id), route = dg.routes?.[cid]?.[0]?.nodes ?? [];
+    const ids = [...route.filter(id => mol.has(id) && id !== 'q1'), ...(mol.has('q1') ? ['q1'] : [])];
+    if (ids.length > 2 && P('nd1')) {
+      const pts = ids.map(id => meanOf(mol.get(id).atoms)), f1 = n => n.toFixed(1);
+      // a smooth curve through the centres (Catmull-Rom as cubic Bezier)
+      let dpath = `M${f1(pts[0][0])} ${f1(pts[0][1])}`;
+      for (let i = 0; i < pts.length - 1; i++) {
+        const p0 = pts[Math.max(i - 1, 0)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(i + 2, pts.length - 1)];
+        dpath += `C${f1(p1[0] + (p2[0] - p0[0]) / 6)} ${f1(p1[1] + (p2[1] - p0[1]) / 6)} ${f1(p2[0] - (p3[0] - p1[0]) / 6)} ${f1(p2[1] - (p3[1] - p1[1]) / 6)} ${f1(p2[0])} ${f1(p2[1])}`;
+      }
+      const [qu, qv] = pts[pts.length - 1], nd1 = P('nd1'), ov = tf * 0.78;
+      sublabels += `<defs><marker id="dg-ep-${cid}" viewBox="0 0 10 10" refX="7" refY="5" markerUnits="userSpaceOnUse" markerWidth="${(tf * 1.1).toFixed(1)}" markerHeight="${(tf * 1.1).toFixed(1)}" orient="auto"><path d="M0,1 L9,5 L0,9 z" class="dg-ov-e"/></marker><marker id="dg-hp-${cid}" viewBox="0 0 10 10" refX="7" refY="5" markerUnits="userSpaceOnUse" markerWidth="${(tf * 1.1).toFixed(1)}" markerHeight="${(tf * 1.1).toFixed(1)}" orient="auto"><path d="M0,1 L9,5 L0,9 z" class="dg-ov-h"/></marker></defs>`
+        + `<path class="dg-qtun" d="M${f1(qu)} ${f1(qv)}L${f1(nd1.u + 6)} ${f1(half + 6)}"/>`
+        + `<path class="dg-epath" d="${dpath}" marker-end="url(#dg-ep-${cid})"/><text class="dg-clab dg-ov-e" x="${f1(pts[1][0] + 5)}" y="${f1(pts[1][1] - 6)}" style="font-size:${ov.toFixed(2)}px">e⁻</text>`
+        + `<text class="dg-clab dg-ov-q" text-anchor="end" x="${f1(nd1.u + 2)}" y="${f1(half + 14)}" style="font-size:${ov.toFixed(2)}px">${esc(text('diagram.qtunnel'))}</text>`;
+      // proton paths: in from the matrix, across the middle of the subunit, out to the intermembrane space; the E-channel only exits
+      for (const id of ['nd5', 'nd4', 'nd2', 'ech']) {
+        const c = P(id); if (!c) continue;
+        const rise = id === 'ech' ? half + 5 : half + 24, x0 = c.u - 5, x1 = c.u + 5;
+        sublabels += `<path class="dg-hpath" d="M${f1(x0)} ${f1(rise)}L${f1(x0)} ${f1(2)}L${f1(x1)} ${f1(2)}L${f1(x1)} ${f1(-(half + 24))}" marker-end="url(#dg-hp-${cid})"/>`
+          + `<text class="dg-clab dg-ov-h" x="${f1(x0)}" y="${f1(rise + tf * 1.1)}" text-anchor="middle" style="font-size:${ov.toFixed(2)}px">H⁺</text>`
+          + `<text class="dg-clab dg-ov-h" x="${f1(x1)}" y="${f1(-(half + 24) - tf * 0.5)}" text-anchor="middle" style="font-size:${ov.toFixed(2)}px">H⁺</text>`;
+      }
+      // bilayer thickness at the left, length of the membrane arm below the arm
+      const bx = tv[0] - tx + 14, arm = a.sub.arm;
+      sublabels += `<g class="dg-dim"><line x1="${f1(bx)}" y1="${f1(-half)}" x2="${f1(bx)}" y2="${f1(half)}" marker-start="url(#dg-dm-${cid})" marker-end="url(#dg-dm-${cid})"/><text class="dg-clab" x="${f1(bx + 4)}" y="${f1(tf * 0.3)}" style="font-size:${ov.toFixed(2)}px">${(half * 2).toFixed(0)} Å</text>`
+        + `<defs><marker id="dg-dm-${cid}" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="${(tf * 0.9).toFixed(1)}" markerHeight="${(tf * 0.9).toFixed(1)}" orient="auto-start-reverse"><path d="M5,0 L5,10 M0,3 L5,0 L10,3" fill="none" class="dg-dimhead"/></marker></defs>`
+        + (arm ? `<line x1="${f1(arm[0])}" y1="${f1(half + 38)}" x2="${f1(arm[1])}" y2="${f1(half + 38)}" marker-start="url(#dg-dm-${cid}h)" marker-end="url(#dg-dm-${cid}h)"/><text class="dg-clab" x="${f1((arm[0] + arm[1]) / 2)}" y="${f1(half + 38 + tf * 1.3)}" text-anchor="middle" style="font-size:${ov.toFixed(2)}px">${(arm[1] - arm[0]).toFixed(0)} Å</text><defs><marker id="dg-dm-${cid}h" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="${(tf * 0.9).toFixed(1)}" markerHeight="${(tf * 0.9).toFixed(1)}" orient="auto-start-reverse"><path d="M0,0 L0,10 M0,5 L10,5" fill="none" class="dg-dimhead"/></marker></defs>` : '') + '</g>';
     }
     // View from the matrix (measured from the C-alpha atoms of the deposited states): the three beta sites, which hold ADP, and the direction of the central stalk
     const fv = art(z).fview;
