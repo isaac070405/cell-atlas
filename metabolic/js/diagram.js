@@ -2,7 +2,7 @@
 // Nodes are buttons (click or Enter/Space picks one); edges are arrows. Colours for parts come from the data, lines use the tokens.
 // The Electron transport chain also holds a zoom view per complex: the redox centres are drawn as ball-and-stick molecules at their positions in the
 // structure (data/centres.json, built by scripts/build-redox-centres.py), with the edge to edge distance between neighbours and an electron that can be followed.
-import { text, html, esc, getLang } from './i18n.js?v=96fccbcd';
+import { text, html, esc, getLang } from './i18n.js?v=6f0e940c';
 
 const PAD = 6;
 const ZOOM_ASPECT = 1.45;   // width over height of the zoom view
@@ -69,7 +69,7 @@ export function viewFor(dg, zoomId, tint = false) {
   if (!z || !CENTRES) return whole;
   let box;
   if ((tint || z.tintOnly) && z.tint && art(z)) {   // the whole complex, to show its subunits
-    const a = art(z), y0 = a.v[0] - 46, y1 = a.v[1] + 12, h = y1 - y0, w = Math.max(a.u[1] - a.u[0] + 50, h * ZOOM_ASPECT);   // room above the arm for two rows of labels
+    const a = art(z), y0 = a.v[0] - 46, y1 = a.v[1] + (a.sub?.arm ? 30 : 12), h = y1 - y0, w = Math.max(a.u[1] - a.u[0] + 50, h * ZOOM_ASPECT);   // room above the arm for two rows of labels
     return [z.ox + (a.u[0] + a.u[1]) / 2 - w / 2, z.oy + y0, w, h].map(x => +x.toFixed(1));
   }
   if (z.kind === 'carrier' && z.forms) {   // the redox forms side by side
@@ -262,10 +262,10 @@ function detailLayer(dg, z, selected, active) {
         return `<circle cx="${f1(r.u)}" cy="${f1(r.v)}" r="0.9" fill="${rc[r.sub] ?? '#888'}" class="dg-res"/><text class="dg-clab dg-reslab" x="${f1(x)}" y="${f1(y)}" text-anchor="${pick[2]}" style="font-size:${fsz.toFixed(2)}px">${esc(r.id)}</text>`;
       }).join('');
       // bilayer thickness at the left, length of the membrane arm below the arm
-      const bx = tv[0] - tx + 14, arm = a.sub.arm;
+      const bx = tv[0] - tx + 14, arm = a.sub.arm, by = a.v[1] + 14;   // the length bar runs under the whole complex, with dotted lines down from the ends of the arm
       sublabels += `<g class="dg-dim"><line x1="${f1(bx)}" y1="${f1(-half)}" x2="${f1(bx)}" y2="${f1(half)}" marker-start="url(#dg-dm-${cid})" marker-end="url(#dg-dm-${cid})"/><text class="dg-clab" x="${f1(bx + 4)}" y="${f1(tf * 0.3)}" style="font-size:${ov.toFixed(2)}px">${(half * 2).toFixed(0)} Å</text>`
         + `<defs><marker id="dg-dm-${cid}" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="${(tf * 0.9).toFixed(1)}" markerHeight="${(tf * 0.9).toFixed(1)}" orient="auto-start-reverse"><path d="M5,0 L5,10 M0,3 L5,0 L10,3" fill="none" class="dg-dimhead"/></marker></defs>`
-        + (arm ? `<line x1="${f1(arm[0])}" y1="${f1(half + 38)}" x2="${f1(arm[1])}" y2="${f1(half + 38)}" marker-start="url(#dg-dm-${cid}h)" marker-end="url(#dg-dm-${cid}h)"/><text class="dg-clab" x="${f1((arm[0] + arm[1]) / 2)}" y="${f1(half + 38 + tf * 1.3)}" text-anchor="middle" style="font-size:${ov.toFixed(2)}px">${(arm[1] - arm[0]).toFixed(0)} Å</text><defs><marker id="dg-dm-${cid}h" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="${(tf * 0.9).toFixed(1)}" markerHeight="${(tf * 0.9).toFixed(1)}" orient="auto-start-reverse"><path d="M0,0 L0,10 M0,5 L10,5" fill="none" class="dg-dimhead"/></marker></defs>` : '') + '</g>';
+        + (arm ? `<line class="dg-subtick" x1="${f1(arm[0])}" y1="${f1(half + 16)}" x2="${f1(arm[0])}" y2="${f1(by)}"/><line class="dg-subtick" x1="${f1(arm[1])}" y1="${f1(half + 16)}" x2="${f1(arm[1])}" y2="${f1(by)}"/><line x1="${f1(arm[0])}" y1="${f1(by)}" x2="${f1(arm[1])}" y2="${f1(by)}" marker-start="url(#dg-dm-${cid}h)" marker-end="url(#dg-dm-${cid}h)"/><text class="dg-clab" x="${f1((arm[0] + arm[1]) / 2)}" y="${f1(by - 2)}" text-anchor="middle" style="font-size:${ov.toFixed(2)}px">${(arm[1] - arm[0]).toFixed(0)} Å</text><defs><marker id="dg-dm-${cid}h" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="${(tf * 0.9).toFixed(1)}" markerHeight="${(tf * 0.9).toFixed(1)}" orient="auto-start-reverse"><path d="M0,0 L0,10 M0,5 L10,5" fill="none" class="dg-dimhead"/></marker></defs>` : '') + '</g>';
     }
     // View from the matrix (measured from the C-alpha atoms of the deposited states): the three beta sites, which hold ADP, and the direction of the central stalk
     const fv = art(z).fview;
