@@ -7,6 +7,7 @@ Pull request numbers refer to https://github.com/isaac070405/cell-atlas/pull/.
 ## Unreleased
 
 ### Fixed
+- `tarpey-1995` is now `verified` after the full text was read; its method and cell type fields are filled in, and the enterocyte apical location is marked as taken from earlier work.
 - Stale duplicate lines left by a merge are removed from `metabolic/scripts/check-data.mjs` (it failed every zoom without a route, including the light reactions ATP synthase), `metabolic/js/app.js` (it showed the Show subunits button on views that always show subunits) and `metabolic/scripts/build-complexes.py` (a syntax error). `node metabolic/scripts/check-data.mjs` passes again.
 - The diagrams drew a second, unstyled copy of their markup (raw text and empty boxes) below the SVG, because `drawDiagram` in `metabolic/js/diagram.js` ended with two `<defs>` to `</svg>` blocks left by a merge.
 - The Metabolic Pathway Diagram page stayed blank because `diagram.js` and `app.js` held duplicate declarations (`EL`, `hints`, a `viewFor` branch, `state.tint`) left by a merge (#118).

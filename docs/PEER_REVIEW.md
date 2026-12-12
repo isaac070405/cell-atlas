@@ -15,7 +15,7 @@ This checklist lets a reviewer verify the claims of Cell Atlas without trusting 
 | Claim | Where | How to check |
 | --- | --- | --- |
 | Every number on screen has a source | Source chip on each card; `data/citations.json` | Click the chip, open `url`, compare the number, species, cell type and method with the source |
-| Citations are real | `data/citations.json` (`status`: `verified` or `abstract-only`) | Sample at least 10 ids at random; resolve each DOI or PMID; confirm title, year and the quoted value. `abstract-only` ids were read at abstract level only, so check these first |
+| Citations are real | `data/citations.json` (`status`: `verified` or `abstract-only`) | Sample at least 10 ids at random; resolve each DOI or PMID; confirm title, year and the quoted value. No id is `abstract-only` at present |
 | Volume fractions match the literature | `data/catalog.json` `cells[].fractions`, `data` citation id | Compare against the cited table (for example Blouin, Bolender & Weibel 1977, J Cell Biol 72:441, via BioNumbers BNID 110373). Textbook-compiled values carry a `note` asking for an edition and table number |
 | Nutrient section references | `data/nutrient-fate.json` (110 references) | Resolve each PMID on PubMed; confirm the claim sits in the abstract or text |
 | Organelle size ranges | `data/catalog.json` `compartments[].sizes[]` | Each entry has a `cite`; resolve it |
@@ -55,7 +55,6 @@ This checklist lets a reviewer verify the claims of Cell Atlas without trusting 
 
 ## 7. Known inconsistencies to resolve before submission
 
-- One citation is `abstract-only`; upgrade it to `verified` after reading the full text.
 - BNID 110373 asks for the Alberts MBoC edition and table number.
 
 ## Reviewer sign-off
