@@ -2,7 +2,7 @@
 // Nodes are buttons (click or Enter/Space picks one); edges are arrows. Colours for parts come from the data, lines use the tokens.
 // The Electron transport chain also holds a zoom view per complex: the redox centres are drawn as ball-and-stick molecules at their positions in the
 // structure (data/centres.json, built by scripts/build-redox-centres.py), with the edge to edge distance between neighbours and an electron that can be followed.
-import { text, html, esc, getLang } from './i18n.js?v=2343b00d';
+import { text, html, esc, getLang } from './i18n.js?v=577e0356';
 
 const PAD = 6;
 const ZOOM_ASPECT = 1.45;   // width over height of the zoom view
@@ -303,9 +303,25 @@ function detailLayer(dg, z, selected, active) {
       const a3 = meanOf(mol.get('hema3').atoms), ha = meanOf(mol.get('hema').atoms), up = -(half + 30), dn = half + 34;
       sublabels += `<defs>${mkr('dg-ep', 'dg-ov-e')}${mkr('dg-hp', 'dg-ov-h')}</defs>`
         + `<path class="dg-epath" d="${dpath}" marker-end="url(#dg-ep-${cid})"/><text class="dg-clab dg-ov-e" x="${f1(pts[1][0] + 4)}" y="${f1(pts[1][1] - 5)}" style="font-size:${ov.toFixed(2)}px">e⁻</text>`
-        + `<path class="dg-hpath" d="M${f1(a3[0] + 14)} ${f1(dn)}L${f1(a3[0] + 14)} ${f1(a3[1] + 2)}L${f1(a3[0] + 5)} ${f1(a3[1] + 2)}" marker-end="url(#dg-hp-${cid})"/><text class="dg-clab dg-ov-h" x="${f1(a3[0] + 14)}" y="${f1(dn + tf * 1.1)}" text-anchor="middle" style="font-size:${ov.toFixed(2)}px">4 H⁺ → H₂O</text>`
-        + `<path class="dg-hpath" d="M${f1(ha[0] - 32)} ${f1(dn)}L${f1(ha[0] - 32)} ${f1(up)}" marker-end="url(#dg-hp-${cid})"/><text class="dg-clab dg-ov-h" x="${f1(ha[0] - 32)}" y="${f1(dn + tf * 1.1)}" text-anchor="middle" style="font-size:${ov.toFixed(2)}px">4 H⁺</text><text class="dg-clab dg-ov-h" x="${f1(ha[0] - 32)}" y="${f1(up - tf * 0.5)}" text-anchor="middle" style="font-size:${ov.toFixed(2)}px">4 H⁺</text>`;
-      const bx = tv[0] - tx + 14;
+        + (() => {
+          // D channel: matrix entrance (Asp91) to the branch point Glu242, from which protons go to the active site for water or on to the intermembrane space (pumped); K channel: Ser255 to Tyr244 and the active site
+          const R = (cx?.marks?.residues ?? []), D = R.filter(r => r.ch === 'D').sort((p, q) => q.v - p.v), K = R.filter(r => r.ch === 'K').sort((p, q) => q.v - p.v);
+          if (!D.length || !K.length) return '';
+          const lab = (x, y, t, anc) => `<text class="dg-clab dg-ov-h" x="${f1(x)}" y="${f1(y)}" text-anchor="${anc}" style="font-size:${ov.toFixed(2)}px">${esc(t)}</text>`;
+          const br = D[D.length - 1], ky = K[K.length - 1], asn = D.filter(r => r.id[0] === 'N'), fz = (tf * 0.6).toFixed(2);
+          // the three asparagines lie close together and share one label
+          const dots = r => `<circle cx="${f1(r.u)}" cy="${f1(r.v)}" r="0.9" fill="#1F7FB0" class="dg-res"/>` + (asn.includes(r) ? '' : `<text class="dg-clab dg-reslab" x="${f1(r.u + (r.ch === 'D' ? 1.5 : -1.5))}" y="${f1(r.v + 1)}" text-anchor="${r.ch === 'D' ? 'start' : 'end'}" style="font-size:${fz}px">${esc(r.id)}</text>`);
+          const asnLab = asn.length ? `<text class="dg-clab dg-reslab" x="${f1(Math.max(...asn.map(r => r.u)) + 1.8)}" y="${f1(asn.reduce((t, r) => t + r.v, 0) / asn.length + 1)}" style="font-size:${fz}px">${esc(asn.map(r => r.id).sort((p, q) => +p.slice(1) - +q.slice(1)).join(' '))}</text>` : '';
+          const line = (w, mk) => `<path class="dg-hpath" d="M${w.map(q => `${f1(q[0])} ${f1(q[1])}`).join('L')}"${mk ? ` marker-end="url(#dg-hp-${cid})"` : ''}/>`;
+          return line([[D[0].u, dn], ...D.map(r => [r.u, r.v])], false)
+            + line([[br.u, br.v], [br.u + 18, br.v - 8], [br.u + 18, up]], true) + lab(br.u + 18, up - tf * 0.5, '4 H⁺', 'middle')
+            + line([[br.u, br.v], [a3[0] + 2, a3[1] + 2]], true)
+            + line([[K[0].u, dn], ...K.map(r => [r.u, r.v]), [a3[0] - 2, a3[1] + 3]], true)
+            + lab(D[0].u + 3, dn + tf * 1.1, esc('D'), 'middle') + lab(K[0].u - 3, dn + tf * 1.1, esc('K'), 'middle')
+            + lab(a3[0] + 22, a3[1] + 12, '4 H⁺ → H₂O', 'start')
+            + [...D, ...K].map(dots).join('') + asnLab;
+        })();
+              const bx = tv[0] - tx + 14;
       sublabels += `<g class="dg-dim"><line x1="${f1(bx)}" y1="${f1(-half)}" x2="${f1(bx)}" y2="${f1(half)}" marker-start="url(#dg-dm-${cid})" marker-end="url(#dg-dm-${cid})"/><text class="dg-clab" x="${f1(bx + 4)}" y="${f1(tf * 0.3)}" style="font-size:${ov.toFixed(2)}px">${(half * 2).toFixed(0)} Å</text><defs><marker id="dg-dm-${cid}" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="${(tf * 0.9).toFixed(1)}" markerHeight="${(tf * 0.9).toFixed(1)}" orient="auto-start-reverse"><path d="M5,0 L5,10 M0,3 L5,0 L10,3" fill="none" class="dg-dimhead"/></marker></defs></g>`;
     }
     // overview of complex II: the electron path from succinate to ubiquinone, the side branch to heme b, the two protons taken up with the quinone and the bilayer thickness
