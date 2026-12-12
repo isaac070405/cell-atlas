@@ -969,8 +969,8 @@
        }
       ],
       "text": {
-       "en": "The subunits of the human ATP synthase of PDB 8H9S (rotational state 1). The c-ring has 8 c subunits and turns as protons cross the membrane through the two half-channels of subunit a. The central stalk turns with it inside the F1 head, and the peripheral stalk holds the head still. Subunits e, f, g, A6L, 6.8PL and the inhibitor IF1 are left out of this view.",
-       "zh-Hant": "人類 ATP 合酶（PDB 8H9S，旋轉狀態 1）的各亞基。質子經 a 亞基的兩條半通道穿過膜時，由 8 個 c 亞基組成的 c 環隨之轉動；中央柄在 F1 頭部內與之同轉，周邊柄則把頭部固定不動。此視圖不顯示 e、f、g、A6L、6.8PL 亞基及抑制蛋白 IF1。"
+       "en": "The subunits of the human ATP synthase of PDB 8H9S (rotational state 1). The c-ring has 8 c subunits and turns as protons cross the membrane through the two half-channels of subunit a. The central stalk turns with it inside the F1 head, and the peripheral stalk holds the head still while ADP and phosphate are joined to ATP in the head. The blue arrows draw the proton path through subunit a from the intermembrane space to the matrix and the magenta arc the turn of the rotor; both are schematic. Subunits e, f, g, A6L, 6.8PL and the inhibitor IF1 are left out of this view.",
+       "zh-Hant": "人類 ATP 合酶（PDB 8H9S，旋轉狀態 1）的各亞基。質子經 a 亞基的兩條半通道穿過膜時，由 8 個 c 亞基組成的 c 環隨之轉動；中央柄在 F1 頭部內與之同轉，周邊柄則把頭部固定不動，ADP 與磷酸在頭部合成 ATP。藍色箭頭示意質子經 a 亞基由膜間腔流向基質，洋紅色弧線示意轉子的轉動，兩者均為示意。此視圖不顯示 e、f、g、A6L、6.8PL 亞基及抑制蛋白 IF1。"
       },
       "cite": [
        "lai-2023"
