@@ -3212,20 +3212,30 @@
     "en": "Protein synthesis: transcription and translation",
     "zh-Hant": "蛋白質合成：轉錄與轉譯"
    },
+   "group": "gene",
    "summary": {
     "en": "In the nucleus RNA polymerase II copies a gene into pre-mRNA, which is cleaved at the poly(A) signal, capped, spliced and tailed to make a mature mRNA. The mRNA leaves through a nuclear pore, and in the cytosol the ribosome reads it in three stages: initiation, elongation and termination.",
     "zh-Hant": "在細胞核中，RNA 聚合酶 II 把基因複製成前 mRNA，前 mRNA 在 poly(A) 訊號處被切開，再經加帽、剪接與加尾成為成熟 mRNA。mRNA 經核孔離開，在細胞質中由核糖體分起始、延伸與終止三個階段讀取。"
    },
-   "cite": ["hsin-2012", "proudfoot-2016", "jackson-2010"],
    "viewBox": [
-    1060,
-    640
+    1300,
+    1010
    ],
+   "cite": [
+    "hsin-2012",
+    "proudfoot-2016",
+    "jackson-2010",
+    "bernecky-2016"
+   ],
+   "note": {
+    "en": "Side views of the deposited structures at about 1 unit per angstrom, placed schematically beside the step they act in. Pol II: subunits purple, DNA blue, RNA orange. 48S and 80S: 40S gold, 60S blue, initiation factors purple, mRNA orange, tRNA red.",
+    "zh-Hant": "已解析結構的側視圖，約以每埃 1 單位繪製，並示意地放在其作用的步驟旁。Pol II：亞基紫色、DNA 藍色、RNA 橙色。48S 與 80S：40S 金色、60S 藍色、起始因子紫色、mRNA 橙色、tRNA 紅色。"
+   },
    "bands": [
     {
      "id": "cell",
      "y": 0,
-     "h": 640
+     "h": 1010
     }
    ],
    "labels": [
@@ -3239,7 +3249,7 @@
      }
     },
     {
-     "x": 1020,
+     "x": 1270,
      "y": 36,
      "anchor": "end",
      "text": {
@@ -3248,7 +3258,7 @@
      }
     },
     {
-     "x": 470,
+     "x": 460,
      "y": 36,
      "anchor": "end",
      "text": {
@@ -3331,16 +3341,16 @@
        522
       ],
       [
-       520,
+       490,
        522
       ],
       [
-       520,
-       72
+       490,
+       55
       ],
       [
-       558,
-       72
+       508,
+       55
       ]
      ]
     },
@@ -3348,12 +3358,12 @@
      "type": "tl",
      "pts": [
       [
-       690,
-       94
+       640,
+       77
       ],
       [
-       690,
-       140
+       640,
+       236
       ]
      ]
     },
@@ -3361,12 +3371,12 @@
      "type": "tl",
      "pts": [
       [
-       690,
-       184
+       640,
+       282
       ],
       [
-       690,
-       230
+       640,
+       536
       ]
      ]
     },
@@ -3374,12 +3384,12 @@
      "type": "tl",
      "pts": [
       [
-       690,
-       274
+       640,
+       582
       ],
       [
-       690,
-       320
+       640,
+       746
       ]
      ]
     },
@@ -3387,12 +3397,12 @@
      "type": "tl",
      "pts": [
       [
-       690,
-       364
+       640,
+       792
       ],
       [
-       690,
-       410
+       640,
+       836
       ]
      ]
     },
@@ -3400,12 +3410,38 @@
      "type": "tl",
      "pts": [
       [
-       690,
-       454
+       640,
+       882
       ],
       [
-       690,
-       500
+       640,
+       926
+      ]
+     ]
+    },
+    {
+     "type": "side",
+     "pts": [
+      [
+       960,
+       55
+      ],
+      [
+       772,
+       55
+      ]
+     ]
+    },
+    {
+     "type": "side",
+     "pts": [
+      [
+       860,
+       260
+      ],
+      [
+       772,
+       260
       ]
      ]
     },
@@ -3414,11 +3450,11 @@
      "pts": [
       [
        850,
-       122
+       560
       ],
       [
-       820,
-       122
+       772,
+       560
       ]
      ]
     },
@@ -3426,12 +3462,12 @@
      "type": "side",
      "pts": [
       [
-       850,
-       342
+       955,
+       770
       ],
       [
-       820,
-       342
+       772,
+       770
       ]
      ]
     },
@@ -3439,12 +3475,12 @@
      "type": "side",
      "pts": [
       [
-       850,
-       432
+       950,
+       860
       ],
       [
-       820,
-       432
+       772,
+       860
       ]
      ]
     },
@@ -3452,12 +3488,25 @@
      "type": "side",
      "pts": [
       [
-       270,
-       202
+       272,
+       162
       ],
       [
-       240,
-       202
+       242,
+       162
+      ]
+     ]
+    },
+    {
+     "type": "side",
+     "pts": [
+      [
+       272,
+       252
+      ],
+      [
+       242,
+       252
       ]
      ]
     }
@@ -3491,10 +3540,10 @@
      "kind": "region",
      "x": 20,
      "y": 20,
-     "w": 470,
-     "h": 600,
+     "w": 450,
+     "h": 970,
      "tx": 35,
-     "ty": 608,
+     "ty": 978,
      "color": "#3B4F9C",
      "name": {
       "en": "Nucleus",
@@ -3508,17 +3557,19 @@
       "en": "Transcription and RNA processing take place in the nucleus. The product is a mature mRNA.",
       "zh-Hant": "轉錄與 RNA 加工在細胞核進行，產物是成熟的 mRNA。"
      },
-     "cite": ["proudfoot-2016"]
+     "cite": [
+      "proudfoot-2016"
+     ]
     },
     {
      "id": "cytosol",
      "kind": "region",
-     "x": 500,
+     "x": 480,
      "y": 20,
-     "w": 540,
-     "h": 600,
-     "tx": 515,
-     "ty": 608,
+     "w": 800,
+     "h": 970,
+     "tx": 495,
+     "ty": 978,
      "color": "#C39A2E",
      "name": {
       "en": "Cytosol",
@@ -3532,7 +3583,9 @@
       "en": "Translation takes place on ribosomes in the cytosol (and on the rough endoplasmic reticulum for secreted and membrane proteins).",
       "zh-Hant": "轉譯在細胞質的核糖體進行（分泌蛋白與膜蛋白則在粗面內質網上）。"
      },
-     "cite": ["jackson-2010"]
+     "cite": [
+      "jackson-2010"
+     ]
     },
     {
      "id": "dna",
@@ -3554,7 +3607,10 @@
       "en": "A gene is a stretch of DNA from the promoter to the terminator. RNA polymerase reads the template strand and makes an RNA copy.",
       "zh-Hant": "基因是由啟動子至終止子的一段 DNA。RNA 聚合酶讀取模板股並製成 RNA 副本。"
      },
-     "cite": ["hsin-2012", "proudfoot-2016"]
+     "cite": [
+      "hsin-2012",
+      "proudfoot-2016"
+     ]
     },
     {
      "id": "init",
@@ -3576,7 +3632,10 @@
       "en": "RNA polymerase II and general transcription factors assemble at the promoter and start RNA synthesis. After initiation, Pol II pauses near the promoter until it receives a signal to continue.",
       "zh-Hant": "RNA 聚合酶 II 與一般轉錄因子在啟動子組裝並開始合成 RNA。起始後 Pol II 在啟動子附近暫停，直至收到繼續的訊號。"
      },
-     "cite": ["zhou-2012", "hsin-2012"]
+     "cite": [
+      "zhou-2012",
+      "hsin-2012"
+     ]
     },
     {
      "id": "elong",
@@ -3598,7 +3657,9 @@
       "en": "P-TEFb releases paused Pol II into productive elongation. The polymerase adds nucleotides along the template and makes a full-length pre-mRNA that is processed as it is made.",
       "zh-Hant": "P-TEFb 令暫停的 Pol II 進入有效延伸。聚合酶沿模板加入核苷酸，產生完整的前 mRNA，並邊合成邊加工。"
      },
-     "cite": ["zhou-2012"]
+     "cite": [
+      "zhou-2012"
+     ]
     },
     {
      "id": "term",
@@ -3620,7 +3681,9 @@
       "en": "At the end of the gene the transcript is cleaved at the poly(A) signal, which releases the messenger RNA. The remaining RNA is degraded, and this triggers Pol II to stop.",
       "zh-Hant": "在基因末端，轉錄本於 poly(A) 訊號處被切開，釋出信使 RNA。其餘 RNA 被降解，並促使 Pol II 停止。"
      },
-     "cite": ["proudfoot-2016"]
+     "cite": [
+      "proudfoot-2016"
+     ]
     },
     {
      "id": "proc",
@@ -3642,7 +3705,11 @@
       "en": "The pre-mRNA gets a 5′ cap, introns are spliced out, and a poly(A) tail is added. Splicing can be alternative, so one gene can give several mRNAs. Processing is coupled to transcription through the Pol II CTD.",
       "zh-Hant": "前 mRNA 加上 5′ 帽，內含子被剪除，並加上 poly(A) 尾。剪接可以是選擇性的，因此一個基因可產生多種 mRNA。加工透過 Pol II 的 CTD 與轉錄偶聯。"
      },
-     "cite": ["proudfoot-2016", "kornblihtt-2013", "hsin-2012"]
+     "cite": [
+      "proudfoot-2016",
+      "kornblihtt-2013",
+      "hsin-2012"
+     ]
     },
     {
      "id": "mrna",
@@ -3664,35 +3731,43 @@
       "en": "A mature eukaryotic mRNA is monocistronic: a 5′ cap, a 5′ untranslated region, one coding region and a longer 3′ untranslated region. It leaves the nucleus through a nuclear pore.",
       "zh-Hant": "成熟的真核 mRNA 為單順反子：5′ 帽、5′ 非轉譯區、一個編碼區及較長的 3′ 非轉譯區，經核孔離開細胞核。"
      },
-     "cite": ["proudfoot-2016"]
+     "cite": [
+      "proudfoot-2016"
+     ]
     },
     {
      "id": "pol2",
-     "kind": "box",
-     "x": 270,
-     "y": 180,
-     "w": 190,
-     "h": 44,
+     "kind": "complex",
      "color": "#5C3A8C",
      "name": {
       "en": "RNA polymerase II",
       "zh-Hant": "RNA 聚合酶 II"
      },
      "sub": {
-      "en": "12 subunits, Rpb1 CTD",
-      "zh-Hant": "12 個次單位，Rpb1 CTD"
+      "en": "12 subunits, PDB 5FLM",
+      "zh-Hant": "12 個亞基，PDB 5FLM"
      },
      "text": {
-      "en": "The polymerase that makes all mRNA. It has 12 polypeptides, and the largest, Rpb1, carries the C-terminal domain (CTD), whose phosphorylation state coordinates transcription and RNA processing.",
-      "zh-Hant": "製造所有 mRNA 的聚合酶，有 12 個多肽，最大的 Rpb1 帶有 C 端結構域（CTD），其磷酸化狀態協調轉錄與 RNA 加工。"
+      "en": "The polymerase that makes all mRNA. It has 12 polypeptides, and the largest, Rpb1, carries the C-terminal domain (CTD), whose phosphorylation state coordinates transcription and RNA processing. The picture is the cryo-EM structure (3.4 Å) of bovine Pol II transcribing a DNA template (blue) into an RNA transcript (orange), PDB 5FLM. Bovine Pol II is identical to the human enzyme except for seven residues. The 12 subunits are purple, and the Rpb1 CTD is not resolved in the picture.",
+      "zh-Hant": "製造所有 mRNA 的聚合酶，有 12 個多肽，最大的 Rpb1 帶有 C 端結構域（CTD），其磷酸化狀態協調轉錄與 RNA 加工。圖為牛 Pol II 把 DNA 模板（藍色）轉錄成 RNA 轉錄本（橙色）的冷凍電鏡結構（3.4 Å，PDB 5FLM）。牛 Pol II 除七個殘基外與人類酶相同。12 個亞基為紫色，圖中未見 Rpb1 的 CTD。"
      },
-     "cite": ["hsin-2012"]
+     "shape": "pol2",
+     "ox": 360,
+     "oy": 185,
+     "lx": 360,
+     "ly": 278,
+     "textColor": "var(--ink)",
+     "cite": [
+      "hsin-2012",
+      "bernecky-2016"
+     ],
+     "lw": 170
     },
     {
      "id": "c1",
      "kind": "box",
-     "x": 560,
-     "y": 50,
+     "x": 510,
+     "y": 33,
      "w": 260,
      "h": 44,
      "color": "#A8481A",
@@ -3708,13 +3783,16 @@
       "en": "The cap-binding complex eIF4F recognises the 5′ cap. The 43S complex (40S subunit, eIF2·GTP·Met-tRNAi and eIF3) then binds the mRNA at its 5′ end.",
       "zh-Hant": "帽結合複合體 eIF4F 辨認 5′ 帽，43S 複合體（40S 次單位、eIF2·GTP·Met-tRNAi 與 eIF3）隨後結合 mRNA 的 5′ 端。"
      },
-     "cite": ["pestova-2001", "jackson-2010"]
+     "cite": [
+      "pestova-2001",
+      "jackson-2010"
+     ]
     },
     {
      "id": "c2",
      "kind": "box",
-     "x": 560,
-     "y": 140,
+     "x": 510,
+     "y": 238,
      "w": 260,
      "h": 44,
      "color": "#A8481A",
@@ -3730,13 +3808,15 @@
       "en": "The bound complex scans along the 5′ untranslated region to the initiation codon, where the codon pairs with the anticodon of the initiator tRNA. This is the 48S initiation complex.",
       "zh-Hant": "結合的複合體沿 5′ 非轉譯區掃描至起始密碼子，密碼子與起始 tRNA 的反密碼子配對，形成 48S 起始複合體。"
      },
-     "cite": ["pestova-2001"]
+     "cite": [
+      "pestova-2001"
+     ]
     },
     {
      "id": "c3",
      "kind": "box",
-     "x": 560,
-     "y": 230,
+     "x": 510,
+     "y": 538,
      "w": 260,
      "h": 44,
      "color": "#2F6B4F",
@@ -3752,14 +3832,19 @@
       "en": "The 60S subunit joins with the help of eIF5B and forms the 80S ribosome, with Met-tRNAi in the P site at the start codon. The atlas has a structure of the human 80S ribosome (4UG0).",
       "zh-Hant": "60S 次單位在 eIF5B 協助下加入，形成 80S 核糖體，Met-tRNAi 位於起始密碼子的 P 位。圖譜內有人類 80S 核糖體的結構（4UG0）。"
      },
-     "cite": ["pestova-2001", "cate-2012"],
-     "links": ["pdb:4UG0"]
+     "cite": [
+      "pestova-2001",
+      "cate-2012"
+     ],
+     "links": [
+      "pdb:4UG0"
+     ]
     },
     {
      "id": "c4",
      "kind": "box",
-     "x": 560,
-     "y": 320,
+     "x": 510,
+     "y": 748,
      "w": 260,
      "h": 44,
      "color": "#A8481A",
@@ -3775,13 +3860,15 @@
       "en": "Aminoacyl-tRNAs that match the codon enter the ribosome, the ribosome forms a peptide bond, and the ribosome moves one codon along the mRNA. The cycle repeats and the polypeptide grows.",
       "zh-Hant": "與密碼子配對的氨酰 tRNA 進入核糖體，核糖體形成肽鍵並沿 mRNA 移動一個密碼子。這個循環重複，多肽鏈便延長。"
      },
-     "cite": ["dever-2012"]
+     "cite": [
+      "dever-2012"
+     ]
     },
     {
      "id": "c5",
      "kind": "box",
-     "x": 560,
-     "y": 410,
+     "x": 510,
+     "y": 838,
      "w": 260,
      "h": 44,
      "color": "#A8481A",
@@ -3797,13 +3884,15 @@
       "en": "When a stop codon reaches the ribosome, release factors release the finished polypeptide. The ribosome is then recycled.",
       "zh-Hant": "終止密碼子到達核糖體時，釋放因子把完成的多肽鏈釋出，核糖體隨後被回收。"
      },
-     "cite": ["dever-2012"]
+     "cite": [
+      "dever-2012"
+     ]
     },
     {
      "id": "c6",
      "kind": "box",
-     "x": 560,
-     "y": 500,
+     "x": 510,
+     "y": 928,
      "w": 260,
      "h": 44,
      "color": "#A8481A",
@@ -3819,76 +3908,159 @@
       "en": "The polypeptide folds into its three-dimensional structure and may be modified, then goes to its place in the cell.",
       "zh-Hant": "多肽摺疊成三維結構，可能被修飾，然後前往它在細胞內的位置。"
      },
-     "cite": ["dever-2012"]
+     "cite": [
+      "dever-2012"
+     ]
     },
     {
      "id": "eif",
-     "kind": "box",
-     "x": 850,
-     "y": 100,
-     "w": 170,
-     "h": 44,
+     "kind": "complex",
      "color": "#5C3A8C",
      "name": {
-      "en": "Initiation factors",
-      "zh-Hant": "起始因子"
+      "en": "eIF4E",
+      "zh-Hant": "eIF4E"
      },
      "sub": {
-      "en": "at least 12 eIFs",
-      "zh-Hant": "至少 12 個 eIF"
+      "en": "cap-binding, PDB 1EJ1",
+      "zh-Hant": "結合帽結構，PDB 1EJ1"
      },
      "text": {
-      "en": "Translation initiation needs at least 12 initiation factors. Protein synthesis is mainly regulated at initiation, so these factors and the pathways that control them are central targets of regulation.",
-      "zh-Hant": "轉譯起始需要至少 12 個起始因子。蛋白質合成主要在起始階段受調控，因此這些因子及控制它們的途徑是主要的調控目標。"
+      "en": "Translation initiation needs at least 12 initiation factors. Protein synthesis is mainly regulated at initiation, so these factors and the pathways that control them are central targets of regulation. The picture is mouse eIF4E, the cap-binding subunit of eIF4F, with 7-methyl-GDP (PDB 1EJ1, 2.2 Å). It resembles a cupped hand, with an eight-stranded β sheet backed by three long α helices, and the cap sits in a narrow slot. The cap analogue and the other initiation factors are not drawn.",
+      "zh-Hant": "轉譯起始需要至少 12 個起始因子。蛋白質合成主要在起始階段受調控，因此這些因子及控制它們的途徑是主要的調控目標。圖為小鼠 eIF4E（eIF4F 的結合帽亞基）與 7-甲基-GDP 的結構（PDB 1EJ1，2.2 Å）。其形如杯狀手掌，八股 β 摺板背靠三個長 α 螺旋，帽結構位於窄槽中。帽類似物與其他起始因子未繪出。"
      },
-     "cite": ["hinnebusch-2012", "jackson-2010"]
+     "shape": "eif4e",
+     "ox": 1000,
+     "oy": 55,
+     "lx": 1090,
+     "ly": 55,
+     "textColor": "var(--ink)",
+     "cite": [
+      "hinnebusch-2012",
+      "jackson-2010",
+      "marcotrigiano-1997"
+     ],
+     "lw": 130
+    },
+    {
+     "id": "p48s",
+     "kind": "complex",
+     "color": "#A8481A",
+     "name": {
+      "en": "Human 48S complex",
+      "zh-Hant": "人類 48S 複合體"
+     },
+     "sub": {
+      "en": "PDB 6ZMW",
+      "zh-Hant": "PDB 6ZMW"
+     },
+     "text": {
+      "en": "The 48S initiation complex is the 43S complex bound to the mRNA, and it scans for the start codon. The picture is the cryo-EM structure (3.7 Å) of a reconstituted human 48S (PDB 6ZMW): the 40S subunit (gold), initiation factors (purple), mRNA (orange) and the initiator tRNA (red). The cap-binding complex eIF4F contacts eIF3 near the mRNA exit channel, and downstream mRNA may be pulled through the 40S subunit during scanning.",
+      "zh-Hant": "48S 起始複合體是結合了 mRNA 的 43S 複合體，並掃描尋找起始密碼子。圖為重組人類 48S 的冷凍電鏡結構（3.7 Å，PDB 6ZMW）：40S 亞基（金色）、起始因子（紫色）、mRNA（橙色）與起始 tRNA（紅色）。結合帽複合體 eIF4F 在 mRNA 出口通道附近與 eIF3 接觸，掃描時下游 mRNA 可能被拉過 40S 亞基。"
+     },
+     "shape": "h48s",
+     "ox": 1016,
+     "oy": 260,
+     "lx": 1000,
+     "ly": 128,
+     "textColor": "var(--ink)",
+     "cite": [
+      "pestova-2001",
+      "jackson-2010",
+      "brito-2020"
+     ],
+     "lw": 200
+    },
+    {
+     "id": "ribo",
+     "kind": "complex",
+     "color": "#2F6B4F",
+     "name": {
+      "en": "Human 80S ribosome",
+      "zh-Hant": "人類 80S 核糖體"
+     },
+     "sub": {
+      "en": "PDB 4UG0",
+      "zh-Hant": "PDB 4UG0"
+     },
+     "text": {
+      "en": "The human 80S ribosome as the structure shows it (PDB 4UG0, cryo-EM, 3.6 Å): the 60S subunit (blue), the 40S subunit (gold) and a tRNA (red). The pictures of the 48S and the 80S are drawn at the same scale, about 1 unit per angstrom. Structure in the atlas: 4UG0.",
+      "zh-Hant": "結構所示的人類 80S 核糖體（PDB 4UG0，冷凍電鏡，3.6 Å）：60S 亞基（藍色）、40S 亞基（金色）與一條 tRNA（紅色）。48S 與 80S 的圖片以相同比例繪製，約每埃 1 單位。圖譜內的結構：4UG0。"
+     },
+     "shape": "h80s",
+     "ox": 1000,
+     "oy": 560,
+     "lx": 1000,
+     "ly": 416,
+     "textColor": "var(--ink)",
+     "cite": [
+      "pestova-2001",
+      "cate-2012",
+      "khatter-2015"
+     ],
+     "links": [
+      "pdb:4UG0"
+     ],
+     "lw": 200
     },
     {
      "id": "trna",
-     "kind": "box",
-     "x": 850,
-     "y": 320,
-     "w": 170,
-     "h": 44,
-     "color": "#5C3A8C",
+     "kind": "complex",
+     "color": "#A02A2A",
      "name": {
-      "en": "Aminoacyl-tRNAs",
-      "zh-Hant": "氨酰 tRNA"
+      "en": "tRNA",
+      "zh-Hant": "tRNA"
      },
      "sub": {
-      "en": "decode the codons",
-      "zh-Hant": "解讀密碼子"
+      "en": "yeast tRNAPhe, PDB 1EHZ",
+      "zh-Hant": "酵母 tRNAPhe，PDB 1EHZ"
      },
      "text": {
-      "en": "Each tRNA carries an amino acid and reads one mRNA codon with its anticodon. This is how the nucleotide sequence is translated into an amino acid sequence.",
-      "zh-Hant": "每個 tRNA 攜帶一個胺基酸，以反密碼子讀取 mRNA 的一個密碼子，核苷酸序列因此被轉譯成胺基酸序列。"
+      "en": "Each tRNA carries an amino acid and reads one mRNA codon with its anticodon. This is how the nucleotide sequence is translated into an amino acid sequence. The picture is yeast phenylalanine tRNA without its amino acid (PDB 1EHZ, 1.93 Å). It stands for the aminoacyl-tRNAs of the cell, so its species and charging differ from the human ones.",
+      "zh-Hant": "每個 tRNA 攜帶一個胺基酸，以反密碼子讀取 mRNA 的一個密碼子，核苷酸序列因此被轉譯成胺基酸序列。圖為不帶胺基酸的酵母苯丙胺酸 tRNA（PDB 1EHZ，1.93 Å），代表細胞中的胺醯 tRNA，物種與是否帶有胺基酸均與人類的不同。"
      },
-     "cite": ["dever-2012"]
+     "shape": "trna",
+     "ox": 1000,
+     "oy": 770,
+     "lx": 1100,
+     "ly": 770,
+     "textColor": "var(--ink)",
+     "cite": [
+      "dever-2012",
+      "shi-2000"
+     ],
+     "approx": true,
+     "lw": 130
     },
     {
      "id": "rf",
-     "kind": "box",
-     "x": 850,
-     "y": 410,
-     "w": 170,
-     "h": 44,
+     "kind": "complex",
      "color": "#5C3A8C",
      "name": {
-      "en": "Release factors",
-      "zh-Hant": "釋放因子"
+      "en": "Release factor eRF1",
+      "zh-Hant": "釋放因子 eRF1"
      },
      "sub": {
-      "en": "",
-      "zh-Hant": ""
+      "en": "PDB 1DT9",
+      "zh-Hant": "PDB 1DT9"
      },
      "text": {
-      "en": "Release factors recognise the stop codon and release the polypeptide from the last tRNA.",
-      "zh-Hant": "釋放因子辨認終止密碼子，把多肽鏈從最後的 tRNA 釋出。"
+      "en": "Release factors recognise the stop codon and release the polypeptide from the last tRNA. The picture is human eRF1 (PDB 1DT9). Its shape and size resemble a tRNA: domains 1, 2 and 3 match the anticodon loop, the acceptor stem and the T stem, and the GGQ motif at the tip of domain 2 is placed to mediate peptidyl-tRNA hydrolysis.",
+      "zh-Hant": "釋放因子辨認終止密碼子，把多肽鏈從最後的 tRNA 釋出。圖為人類 eRF1（PDB 1DT9）。其形狀與大小類似 tRNA：結構域 1、2、3 分別對應反密碼子環、接受莖與 T 莖，結構域 2 尖端的 GGQ 模體位置適合介導肽基 tRNA 水解。"
      },
-     "cite": ["dever-2012"]
+     "shape": "erf1",
+     "ox": 1000,
+     "oy": 860,
+     "lx": 1100,
+     "ly": 860,
+     "textColor": "var(--ink)",
+     "cite": [
+      "dever-2012",
+      "song-2000"
+     ],
+     "approx": true,
+     "lw": 130
     }
-   ],
-   "group": "gene"
+   ]
   },
   {
    "id": "adrenergic",
