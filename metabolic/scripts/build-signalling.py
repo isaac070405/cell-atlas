@@ -46,6 +46,16 @@ SPECS = {
     'irk': dict(src='1IR3.cif.gz', kind='free', pdb='1IR3', parts=[('A', (46, 111, 160), 'kinase')], rot=0),
     'irs1': dict(src='1IRS.cif.gz', kind='free', pdb='1IRS', parts=[('A', (160, 110, 60), 'irs1')], rot=0),
     'pi3k': dict(src='4OVV.cif.gz', kind='free', pdb='4OVV', parts=[('A', (168, 72, 26), 'p110'), ('B', (232, 148, 74), 'p85')], rot=0),
+    # apoptosis
+    'dd': dict(src='3EZQ.cif.gz', kind='free', pdb='3EZQ', parts=[('ACEGIKMO', (120, 150, 215), 'fas'), ('BDFHJLNP', (59, 79, 156), 'fadd')], rot=0),
+    'casp8': dict(src='1QTN.cif.gz', kind='free', pdb='1QTN', parts=[('A', (59, 79, 156), 'p18'), ('B', (120, 150, 215), 'p11')], rot=0),
+    'bid': dict(src='2BID.cif.gz', kind='free', pdb='2BID', parts=[('A', (168, 72, 26), 'bid')], rot=0),
+    'bclxl': dict(src='1MAZ.cif.gz', kind='free', pdb='1MAZ', parts=[('A', (47, 107, 79), 'bclxl')], rot=0),
+    'bax': dict(src='1F16.cif.gz', kind='free', pdb='1F16', parts=[('A', (160, 42, 42), 'bax')], rot=0),
+    'bak': dict(src='2IMS.cif.gz', kind='free', pdb='2IMS', parts=[('A', (190, 80, 80), 'bak')], rot=0),
+    'cytc': dict(src='1HRC.cif.gz', kind='free', pdb='1HRC', parts=[('A', (160, 42, 42), 'cytc')], rot=0),
+    'apop': dict(src='3JBT.cif.gz', kind='free', pdb='3JBT', parts=[('ACEGIKM', (168, 72, 26), 'apaf'), ('BDFHJLN', (160, 42, 42), 'cytc')], rot=0),
+    'casp3': dict(src='3GJQ.cif.gz', kind='free', pdb='3GJQ', parts=[('AC', (92, 58, 140), 'p17'), ('BD', (150, 120, 200), 'p12')], rot=0),
     'akt': dict(src='3O96.cif.gz', kind='free', pdb='3O96', parts=[('A:1-120', (120, 190, 150), 'pH'), ('A:121-500', (47, 107, 79), 'akt')], rot=0),
 }
 

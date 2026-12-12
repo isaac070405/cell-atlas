@@ -1539,15 +1539,25 @@
     "en": "Apoptosis: extrinsic and intrinsic pathways",
     "zh-Hant": "細胞凋亡：外在與內在途徑"
    },
+   "group": "cell",
    "summary": {
     "en": "The extrinsic pathway starts at a death receptor, forms the DISC and activates caspase-8. The intrinsic pathway starts with cell stress, is controlled by the BCL-2 family at the mitochondrion, and releases cytochrome c to activate caspase-9. Both pathways meet at the executioner caspases.",
     "zh-Hant": "外在途徑由死亡受體開始，形成 DISC 並活化 caspase-8。內在途徑由細胞壓力開始，在線粒體受 BCL-2 家族控制，釋出細胞色素 c 以活化 caspase-9。兩條途徑在執行型 caspase 匯合。"
    },
-   "cite": ["elmore-2007", "scaffidi-1999", "kalkavan-2017"],
    "viewBox": [
-    860,
-    720
+    1000,
+    1000
    ],
+   "cite": [
+    "elmore-2007",
+    "scaffidi-1999",
+    "kalkavan-2017",
+    "zhou-2015"
+   ],
+   "note": {
+    "en": "Side views of the deposited structures; the proteins are placed schematically and the pictures are drawn at about 1 unit per angstrom, so the apoptosome is large next to the death domains. Soluble forms are drawn: BAX and BAK are not shown in the membrane.",
+    "zh-Hant": "已解析結構的側視圖；蛋白質位置為示意，圖片約以每埃 1 單位繪製，故凋亡體相對死亡結構域顯得很大。圖中為可溶形式：BAX 與 BAK 未繪於膜中。"
+   },
    "bands": [
     {
      "id": "lumen",
@@ -1562,12 +1572,12 @@
     {
      "id": "cell",
      "y": 152,
-     "h": 568
+     "h": 848
     }
    ],
    "labels": [
     {
-     "x": 840,
+     "x": 980,
      "y": 22,
      "anchor": "end",
      "text": {
@@ -1576,7 +1586,7 @@
      }
     },
     {
-     "x": 840,
+     "x": 980,
      "y": 138,
      "anchor": "end",
      "text": {
@@ -1603,8 +1613,8 @@
      }
     },
     {
-     "x": 312,
-     "y": 282,
+     "x": 190,
+     "y": 384,
      "anchor": "start",
      "text": {
       "en": "cleaves BID",
@@ -1612,8 +1622,8 @@
      }
     },
     {
-     "x": 372,
-     "y": 343,
+     "x": 378,
+     "y": 384,
      "anchor": "start",
      "text": {
       "en": "tBID",
@@ -1622,7 +1632,7 @@
     },
     {
      "x": 155,
-     "y": 470,
+     "y": 600,
      "anchor": "start",
      "text": {
       "en": "type I cells: direct",
@@ -1631,7 +1641,7 @@
     },
     {
      "x": 155,
-     "y": 486,
+     "y": 616,
      "anchor": "start",
      "text": {
       "en": "cleavage of caspase-3",
@@ -1662,7 +1672,7 @@
       ],
       [
        145,
-       190
+       178
       ]
      ]
     },
@@ -1671,11 +1681,24 @@
      "pts": [
       [
        145,
-       236
+       332
       ],
       [
        145,
-       270
+       364
+      ]
+     ]
+    },
+    {
+     "type": "ext",
+     "pts": [
+      [
+       180,
+       395
+      ],
+      [
+       306,
+       395
       ]
      ]
     },
@@ -1684,32 +1707,15 @@
      "pts": [
       [
        145,
-       316
+       460
       ],
       [
        145,
-       606
+       800
       ],
       [
-       300,
-       606
-      ]
-     ]
-    },
-    {
-     "type": "ext",
-     "pts": [
-      [
-       230,
-       293
-      ],
-      [
-       305,
-       293
-      ],
-      [
-       305,
-       330
+       386,
+       800
       ]
      ]
     },
@@ -1717,12 +1723,12 @@
      "type": "int",
      "pts": [
       [
-       360,
-       349
+       374,
+       395
       ],
       [
-       468,
-       349
+       436,
+       395
       ]
      ]
     },
@@ -1743,12 +1749,20 @@
      "type": "inhibit",
      "pts": [
       [
-       570,
+       580,
        274
       ],
       [
-       570,
-       314
+       580,
+       330
+      ],
+      [
+       520,
+       330
+      ],
+      [
+       520,
+       372
       ]
      ]
     },
@@ -1756,12 +1770,41 @@
      "type": "int",
      "pts": [
       [
-       740,
+       750,
        274
       ],
       [
-       740,
-       314
+       750,
+       330
+      ],
+      [
+       700,
+       330
+      ],
+      [
+       700,
+       366
+      ]
+     ]
+    },
+    {
+     "type": "int",
+     "pts": [
+      [
+       775,
+       274
+      ],
+      [
+       775,
+       320
+      ],
+      [
+       840,
+       320
+      ],
+      [
+       840,
+       372
       ]
      ]
     },
@@ -1769,12 +1812,12 @@
      "type": "inhibit",
      "pts": [
       [
-       650,
-       334
+       545,
+       390
       ],
       [
-       685,
-       334
+       660,
+       390
       ]
      ]
     },
@@ -1782,24 +1825,11 @@
      "type": "int",
      "pts": [
       [
-       720,
-       354
+       700,
+       452
       ],
       [
-       720,
-       386
-      ]
-     ]
-    },
-    {
-     "type": "int",
-     "pts": [
-      [
-       665,
-       426
-      ],
-      [
-       665,
+       700,
        470
       ]
      ]
@@ -1808,12 +1838,16 @@
      "type": "int",
      "pts": [
       [
-       655,
-       506
+       840,
+       452
       ],
       [
-       655,
-       526
+       840,
+       490
+      ],
+      [
+       794,
+       490
       ]
      ]
     },
@@ -1821,12 +1855,12 @@
      "type": "int",
      "pts": [
       [
-       655,
-       566
+       700,
+       510
       ],
       [
-       655,
-       586
+       700,
+       568
       ]
      ]
     },
@@ -1834,12 +1868,12 @@
      "type": "int",
      "pts": [
       [
-       560,
-       606
+       722,
+       592
       ],
       [
-       460,
-       606
+       752,
+       620
       ]
      ]
     },
@@ -1847,12 +1881,50 @@
      "type": "int",
      "pts": [
       [
-       380,
-       626
+       845,
+       916
       ],
       [
-       380,
-       660
+       845,
+       930
+      ]
+     ]
+    },
+    {
+     "type": "int",
+     "pts": [
+      [
+       750,
+       952
+      ],
+      [
+       500,
+       952
+      ],
+      [
+       500,
+       800
+      ],
+      [
+       456,
+       800
+      ]
+     ]
+    },
+    {
+     "type": "int",
+     "pts": [
+      [
+       420,
+       870
+      ],
+      [
+       420,
+       962
+      ],
+      [
+       364,
+       962
       ]
      ]
     }
@@ -1884,12 +1956,12 @@
     {
      "id": "mito",
      "kind": "region",
-     "x": 470,
-     "y": 294,
-     "w": 370,
-     "h": 160,
-     "tx": 480,
-     "ty": 446,
+     "x": 440,
+     "y": 300,
+     "w": 540,
+     "h": 230,
+     "tx": 452,
+     "ty": 518,
      "color": "#B0563A",
      "name": {
       "en": "Mitochondrion",
@@ -1903,7 +1975,9 @@
       "en": "The BCL-2 family controls the outer membrane of the mitochondrion. When it is permeabilised (MOMP), proteins from the intermembrane space such as cytochrome c and SMAC are released into the cytosol.",
       "zh-Hant": "BCL-2 家族控制線粒體外膜。外膜通透化（MOMP）後，膜間腔的蛋白質如細胞色素 c 與 SMAC 會釋入細胞質。"
      },
-     "cite": ["kalkavan-2017"]
+     "cite": [
+      "kalkavan-2017"
+     ]
     },
     {
      "id": "ligand",
@@ -1925,7 +1999,9 @@
       "en": "An extracellular signal that starts the extrinsic pathway. Death ligands such as FasL bind their receptors on the target cell.",
       "zh-Hant": "啟動外在途徑的細胞外訊號。FasL 等死亡配體與目標細胞上的受體結合。"
      },
-     "cite": ["micheau-2002"]
+     "cite": [
+      "micheau-2002"
+     ]
     },
     {
      "id": "receptor",
@@ -1947,73 +2023,98 @@
       "en": "A member of the death receptor family in the plasma membrane. When the ligand binds, it recruits the adaptor FADD.",
       "zh-Hant": "位於細胞膜的死亡受體家族成員。配體結合後，它招募接合蛋白 FADD。"
      },
-     "cite": ["micheau-2002"]
+     "cite": [
+      "micheau-2002"
+     ]
     },
     {
      "id": "fadd",
-     "kind": "box",
-     "x": 60,
-     "y": 190,
-     "w": 170,
-     "h": 46,
+     "kind": "complex",
      "color": "#3B4F9C",
      "name": {
-      "en": "FADD + procaspase-8",
-      "zh-Hant": "FADD + 前 caspase-8"
+      "en": "Fas–FADD death domains",
+      "zh-Hant": "Fas–FADD 死亡結構域"
      },
      "sub": {
-      "en": "forms the DISC",
-      "zh-Hant": "形成 DISC"
+      "en": "forms the DISC, PDB 3EZQ",
+      "zh-Hant": "形成 DISC，PDB 3EZQ"
      },
      "text": {
-      "en": "The adaptor FADD and initiator procaspase-8 are recruited to the receptor and form the death-inducing signaling complex (DISC). Procaspase-8 is activated there by cleavage.",
-      "zh-Hant": "接合蛋白 FADD 與啟動型前 caspase-8 被招募到受體，形成死亡誘導訊號複合體（DISC），前 caspase-8 在此經切割而活化。"
+      "en": "The adaptor FADD and initiator procaspase-8 are recruited to the receptor and form the death-inducing signaling complex (DISC). Procaspase-8 is activated there by cleavage. The picture is the crystal structure (2.7 Å) of the human Fas and FADD death domains (PDB 3EZQ). The entry holds 8 Fas death domains (light blue) and 8 FADD death domains (dark blue), and the paper describes a tetrameric complex of four of each. An opening of the Fas death domain exposes the FADD binding site and makes a Fas–Fas bridge, which lets the DISC assemble and cluster. The rest of the receptor and procaspase-8 are not drawn, and the picture is placed below the membrane only schematically.",
+      "zh-Hant": "接合蛋白 FADD 與啟動型前 caspase-8 被招募到受體，形成死亡誘導訊號複合體（DISC），前 caspase-8 在此經切割而活化。圖為人類 Fas 與 FADD 死亡結構域的晶體結構（2.7 Å，PDB 3EZQ）。該條目含 8 個 Fas（淺藍色）與 8 個 FADD（深藍色）死亡結構域，論文描述的是各四個組成的四聚體複合體。Fas 死亡結構域打開後露出 FADD 結合位點並形成 Fas–Fas 橋，使 DISC 得以組裝與聚集。受體其餘部分與 procaspase-8 未繪出，圖中位於膜下方的位置僅為示意。"
      },
-     "cite": ["micheau-2002", "scaffidi-1999"]
+     "shape": "dd",
+     "ox": 145,
+     "oy": 235,
+     "lx": 145,
+     "ly": 312,
+     "textColor": "var(--ink)",
+     "cite": [
+      "micheau-2002",
+      "scaffidi-1999",
+      "scott-2009"
+     ],
+     "approx": true,
+     "lw": 170
     },
     {
      "id": "casp8",
-     "kind": "box",
-     "x": 60,
-     "y": 270,
-     "w": 170,
-     "h": 46,
+     "kind": "complex",
      "color": "#3B4F9C",
      "name": {
       "en": "Caspase-8",
       "zh-Hant": "Caspase-8"
      },
      "sub": {
-      "en": "initiator caspase",
-      "zh-Hant": "啟動型 caspase"
+      "en": "initiator, PDB 1QTN",
+      "zh-Hant": "起始型，PDB 1QTN"
      },
      "text": {
-      "en": "Active caspase-8 is released from the DISC. In type I cells it cleaves caspase-3 directly. In type II cells it cleaves BID and so engages the mitochondrial branch.",
-      "zh-Hant": "活性 caspase-8 由 DISC 釋出。在 I 型細胞中它直接切割 caspase-3；在 II 型細胞中它切割 BID，從而啟動線粒體分支。"
+      "en": "Active caspase-8 is released from the DISC. In type I cells it cleaves caspase-3 directly. In type II cells it cleaves BID and so engages the mitochondrial branch. The picture is human caspase-8 with the inhibitor Ac-IETD-CHO (PDB 1QTN, 1.2 Å): one p18 (dark blue) and p11 (light blue) heterodimer, whereas the active molecule holds two dimers. The catalytic triad is Cys360, His317 and the backbone carbonyl of Arg258.",
+      "zh-Hant": "活性 caspase-8 由 DISC 釋出。在 I 型細胞中它直接切割 caspase-3；在 II 型細胞中它切割 BID，從而啟動線粒體分支。圖為人類 caspase-8 與抑制劑 Ac-IETD-CHO 複合體（PDB 1QTN，1.2 Å）：一個 p18（深藍色）與 p11（淺藍色）異源二聚體，而具活性的分子含兩個二聚體。催化三聯體為 Cys360、His317 與 Arg258 的主鏈羰基。"
      },
-     "cite": ["scaffidi-1999"]
+     "shape": "casp8",
+     "ox": 145,
+     "oy": 395,
+     "lx": 145,
+     "ly": 440,
+     "textColor": "var(--ink)",
+     "cite": [
+      "scaffidi-1999",
+      "watt-1999"
+     ],
+     "approx": true,
+     "lw": 150
     },
     {
      "id": "bid",
-     "kind": "box",
-     "x": 250,
-     "y": 330,
-     "w": 110,
-     "h": 38,
+     "kind": "complex",
      "color": "#A8481A",
      "name": {
-      "en": "BID → tBID",
-      "zh-Hant": "BID → tBID"
+      "en": "BID",
+      "zh-Hant": "BID"
      },
      "sub": {
-      "en": "",
-      "zh-Hant": ""
+      "en": "→ tBID, PDB 2BID",
+      "zh-Hant": "→ tBID，PDB 2BID"
      },
      "text": {
-      "en": "Caspase-8 cleaves BID to tBID, a BH3-only protein. This links the extrinsic pathway to the mitochondria in type II cells, and Bcl-2 or Bcl-xL can block it.",
-      "zh-Hant": "Caspase-8 把 BID 切割成 tBID（僅含 BH3 的蛋白），在 II 型細胞中把外在途徑連到線粒體，而 Bcl-2 或 Bcl-xL 可阻斷。"
+      "en": "Caspase-8 cleaves BID to tBID, a BH3-only protein. This links the extrinsic pathway to the mitochondria in type II cells, and Bcl-2 or Bcl-xL can block it. The picture is the solution structure of uncleaved human BID (PDB 2BID): eight α helices, with two central hydrophobic helices surrounded by six amphipathic ones. The overall structure is preserved after cleavage by caspase-8, but tBID itself is not drawn.",
+      "zh-Hant": "Caspase-8 把 BID 切割成 tBID（僅含 BH3 的蛋白），在 II 型細胞中把外在途徑連到線粒體，而 Bcl-2 或 Bcl-xL 可阻斷。圖為未切割人類 BID 的溶液結構（PDB 2BID）：八個 α 螺旋，兩個中央疏水螺旋被六個兩親性螺旋包圍。經 caspase-8 切割後整體結構不變，但圖中未繪 tBID 本身。"
      },
-     "cite": ["scaffidi-1999", "chipuk-2008"]
+     "shape": "bid",
+     "ox": 340,
+     "oy": 395,
+     "lx": 340,
+     "ly": 445,
+     "textColor": "var(--ink)",
+     "cite": [
+      "scaffidi-1999",
+      "chipuk-2008",
+      "chou-1999"
+     ],
+     "approx": true,
+     "lw": 100
     },
     {
      "id": "stress",
@@ -2035,7 +2136,9 @@
       "en": "Signals from inside the cell, such as DNA damage or loss of growth factors, start the intrinsic (mitochondrial) pathway.",
       "zh-Hant": "細胞內部的訊號，例如 DNA 損傷或缺乏生長因子，啟動內在（線粒體）途徑。"
      },
-     "cite": ["kalkavan-2017"]
+     "cite": [
+      "kalkavan-2017"
+     ]
     },
     {
      "id": "bh3",
@@ -2057,60 +2160,114 @@
       "en": "Sensors of stress in the BCL-2 family. They engage BAX and BAK and neutralise anti-apoptotic BCL-2 proteins, and both actions help trigger MOMP.",
       "zh-Hant": "BCL-2 家族中感應壓力的蛋白，啟動 BAX 與 BAK 並中和抗凋亡的 BCL-2 蛋白，兩者都有助觸發 MOMP。"
      },
-     "cite": ["chipuk-2008"]
+     "cite": [
+      "chipuk-2008"
+     ]
     },
     {
      "id": "bcl2",
-     "kind": "box",
-     "x": 490,
-     "y": 314,
-     "w": 160,
-     "h": 40,
+     "kind": "complex",
      "color": "#2F6B4F",
      "name": {
       "en": "BCL-2, BCL-XL, MCL-1",
       "zh-Hant": "BCL-2、BCL-XL、MCL-1"
      },
      "sub": {
-      "en": "anti-apoptotic",
-      "zh-Hant": "抗凋亡"
+      "en": "picture: BCL-XL, PDB 1MAZ",
+      "zh-Hant": "圖：BCL-XL，PDB 1MAZ"
      },
      "text": {
-      "en": "Anti-apoptotic members of the BCL-2 family. They hold back BAX and BAK and are neutralised by BH3-only proteins. Structures in the atlas: BCL-2 (1G5M), BCL-XL (1MAZ) and MCL-1 with a Bim BH3 peptide (2PQK).",
-      "zh-Hant": "BCL-2 家族的抗凋亡成員，抑制 BAX 與 BAK，並被僅含 BH3 的蛋白中和。圖譜內的結構：BCL-2（1G5M）、BCL-XL（1MAZ）及與 Bim BH3 肽結合的 MCL-1（2PQK）。"
+      "en": "Anti-apoptotic members of the BCL-2 family. They hold back BAX and BAK and are neutralised by BH3-only proteins. Structures in the atlas: BCL-2 (1G5M), BCL-XL (1MAZ) and MCL-1 with a Bim BH3 peptide (2PQK). The picture is human BCL-XL (PDB 1MAZ, 2.2 Å): two central hydrophobic helices surrounded by amphipathic helices, and BH1, BH2 and BH3 form an elongated hydrophobic cleft that may bind other family members. BCL-2 and MCL-1 are not drawn.",
+      "zh-Hant": "BCL-2 家族的抗凋亡成員，抑制 BAX 與 BAK，並被僅含 BH3 的蛋白中和。圖譜內的結構：BCL-2（1G5M）、BCL-XL（1MAZ）及與 Bim BH3 肽結合的 MCL-1（2PQK）。圖為人類 BCL-XL（PDB 1MAZ，2.2 Å）：兩個中央疏水螺旋被兩親性螺旋包圍，BH1、BH2 與 BH3 構成狹長疏水裂隙，可能結合其他家族成員。BCL-2 與 MCL-1 未繪出。"
      },
-     "cite": ["chipuk-2008"],
-     "links": ["pdb:1G5M", "pdb:1MAZ", "pdb:2PQK"]
+     "shape": "bclxl",
+     "ox": 520,
+     "oy": 390,
+     "lx": 520,
+     "ly": 432,
+     "textColor": "var(--ink)",
+     "cite": [
+      "chipuk-2008",
+      "muchmore-1996"
+     ],
+     "links": [
+      "pdb:1G5M",
+      "pdb:1MAZ",
+      "pdb:2PQK"
+     ],
+     "approx": true,
+     "lw": 150
     },
     {
-     "id": "baxbak",
-     "kind": "box",
-     "x": 685,
-     "y": 314,
-     "w": 140,
-     "h": 40,
+     "id": "bax",
+     "kind": "complex",
      "color": "#A02A2A",
      "name": {
-      "en": "BAX, BAK",
-      "zh-Hant": "BAX、BAK"
+      "en": "BAX",
+      "zh-Hant": "BAX"
      },
      "sub": {
-      "en": "pore formers",
-      "zh-Hant": "成孔蛋白"
+      "en": "pore former, PDB 1F16",
+      "zh-Hant": "成孔蛋白，PDB 1F16"
      },
      "text": {
-      "en": "Pro-apoptotic effectors that permeabilise the outer mitochondrial membrane. Structures in the atlas: BAX (1F16) and BAK (2IMS).",
-      "zh-Hant": "使線粒體外膜通透化的促凋亡效應蛋白。圖譜內的結構：BAX（1F16）及 BAK（2IMS）。"
+      "en": "A pro-apoptotic effector that permeabilises the outer mitochondrial membrane. The picture is the solution structure of BAX before it inserts into the membrane (PDB 1F16): nine α helices, with α1 to α8 like BCL-XL and the C-terminal α9 helix in the hydrophobic pocket. The orientation of α9 controls both its mitochondrial targeting and dimer formation. Structure in the atlas: BAX (1F16).",
+      "zh-Hant": "使粒線體外膜通透化的促凋亡效應蛋白。圖為 BAX 插入膜之前的溶液結構（PDB 1F16）：九個 α 螺旋，α1 至 α8 類似 BCL-XL，C 端 α9 螺旋位於疏水口袋中。α9 的方向同時控制其粒線體定位與二聚體形成。圖譜內的結構：BAX（1F16）。"
      },
-     "cite": ["chipuk-2008"],
-     "links": ["pdb:1F16", "pdb:2IMS"]
+     "shape": "bax",
+     "ox": 700,
+     "oy": 390,
+     "lx": 700,
+     "ly": 432,
+     "textColor": "var(--ink)",
+     "cite": [
+      "chipuk-2008",
+      "suzuki-2000"
+     ],
+     "links": [
+      "pdb:1F16"
+     ],
+     "approx": true,
+     "lw": 130
+    },
+    {
+     "id": "bak",
+     "kind": "complex",
+     "color": "#A02A2A",
+     "name": {
+      "en": "BAK",
+      "zh-Hant": "BAK"
+     },
+     "sub": {
+      "en": "pore former, PDB 2IMS",
+      "zh-Hant": "成孔蛋白，PDB 2IMS"
+     },
+     "text": {
+      "en": "A pro-apoptotic effector that permeabilises the outer mitochondrial membrane. The picture is the crystal structure (1.5 Å) of calpain-cleaved human BAK as a homodimer (PDB 2IMS), shown as one chain. A zinc binding site regulates its activity, its BH3 pocket is occluded and it binds a BID BH3 peptide only weakly. It still needs activation by truncated BID to release cytochrome c from isolated mitochondria. Structure in the atlas: BAK (2IMS).",
+      "zh-Hant": "使粒線體外膜通透化的促凋亡效應蛋白。圖為經 calpain 切割的人類 BAK 同源二聚體的晶體結構（1.5 Å，PDB 2IMS），只顯示一條鏈。鋅結合位點調控其活性，BH3 口袋被遮蔽，與 BID BH3 肽僅弱結合，仍需截短的 BID 活化才能使分離的粒線體釋出細胞色素 c。圖譜內的結構：BAK（2IMS）。"
+     },
+     "shape": "bak",
+     "ox": 840,
+     "oy": 390,
+     "lx": 840,
+     "ly": 432,
+     "textColor": "var(--ink)",
+     "cite": [
+      "chipuk-2008",
+      "moldoveanu-2006"
+     ],
+     "links": [
+      "pdb:2IMS"
+     ],
+     "approx": true,
+     "lw": 130
     },
     {
      "id": "momp",
      "kind": "box",
-     "x": 570,
-     "y": 386,
-     "w": 170,
+     "x": 610,
+     "y": 470,
+     "w": 180,
      "h": 40,
      "color": "#A02A2A",
      "name": {
@@ -2125,57 +2282,74 @@
       "en": "Mitochondrial outer membrane permeabilization, the point of no return of the intrinsic pathway. It releases cytochrome c and other intermembrane space proteins.",
       "zh-Hant": "線粒體外膜通透化，是內在途徑的不歸點，釋出細胞色素 c 及其他膜間腔蛋白。"
      },
-     "cite": ["kalkavan-2017", "chipuk-2008"]
+     "cite": [
+      "kalkavan-2017",
+      "chipuk-2008"
+     ]
     },
     {
      "id": "cytc",
-     "kind": "carrier",
-     "x": 655,
-     "y": 488,
-     "rx": 60,
-     "ry": 18,
+     "kind": "complex",
      "color": "#A8481A",
      "name": {
       "en": "Cytochrome c",
       "zh-Hant": "細胞色素 c"
      },
      "sub": {
-      "en": "",
-      "zh-Hant": ""
+      "en": "PDB 1HRC",
+      "zh-Hant": "PDB 1HRC"
      },
      "text": {
-      "en": "In healthy cells it shuttles electrons in the respiratory chain. Released into the cytosol, it activates Apaf-1.",
-      "zh-Hant": "在健康細胞中它在呼吸鏈中傳遞電子；釋入細胞質後，它活化 Apaf-1。"
+      "en": "In healthy cells it shuttles electrons in the respiratory chain. Released into the cytosol, it activates Apaf-1. The picture is oxidised horse heart cytochrome c (PDB 1HRC, 1.94 Å) with its heme.",
+      "zh-Hant": "在健康細胞中它在呼吸鏈中傳遞電子；釋入細胞質後，它活化 Apaf-1。圖為氧化型馬心細胞色素 c（PDB 1HRC，1.94 Å）及其血基質。"
      },
-     "cite": ["garrido-2006"]
+     "shape": "cytc",
+     "ox": 700,
+     "oy": 590,
+     "lx": 630,
+     "ly": 590,
+     "textColor": "var(--ink)",
+     "cite": [
+      "garrido-2006",
+      "bushnell-1990"
+     ],
+     "approx": true,
+     "lw": 120
     },
     {
      "id": "apopto",
-     "kind": "box",
-     "x": 560,
-     "y": 526,
-     "w": 190,
-     "h": 40,
+     "kind": "complex",
      "color": "#A8481A",
      "name": {
       "en": "Apoptosome",
       "zh-Hant": "凋亡體"
      },
      "sub": {
-      "en": "Apaf-1 + cytochrome c",
-      "zh-Hant": "Apaf-1 + 細胞色素 c"
+      "en": "Apaf-1 + cytochrome c, PDB 3JBT",
+      "zh-Hant": "Apaf-1 ＋細胞色素 c，PDB 3JBT"
      },
      "text": {
-      "en": "The Apaf-1 apoptosome is the adaptor complex that activates the initiator caspase-9.",
-      "zh-Hant": "Apaf-1 凋亡體是活化啟動型 caspase-9 的接合蛋白複合體。"
+      "en": "The Apaf-1 apoptosome is the adaptor complex that activates the initiator caspase-9. The picture is the cryo-EM structure of the intact apoptosome (PDB 3JBT, 3.8 Å) seen face on: seven Apaf-1 (orange, human) and seven cytochrome c (red, horse). Apaf-1 is an autoinhibited monomer in normal cells. On binding cytochrome c and dATP it forms a heptamer, and cytochrome c releases the autoinhibition through the WD40 repeats.",
+      "zh-Hant": "Apaf-1 凋亡體是活化啟動型 caspase-9 的接合蛋白複合體。圖為完整凋亡體的冷凍電鏡結構（PDB 3JBT，3.8 Å）正面觀：七個 Apaf-1（橙色，人類）與七個細胞色素 c（紅色，馬）。正常細胞中 Apaf-1 是自我抑制的單體；結合細胞色素 c 與 dATP 後形成七聚體，細胞色素 c 經 WD40 重複序列解除自我抑制。"
      },
-     "cite": ["bao-2007", "garrido-2006"]
+     "shape": "apop",
+     "ox": 845,
+     "oy": 730,
+     "lx": 845,
+     "ly": 896,
+     "textColor": "var(--ink)",
+     "cite": [
+      "bao-2007",
+      "garrido-2006",
+      "zhou-2015"
+     ],
+     "lw": 200
     },
     {
      "id": "casp9",
      "kind": "box",
-     "x": 560,
-     "y": 586,
+     "x": 750,
+     "y": 932,
      "w": 190,
      "h": 40,
      "color": "#A8481A",
@@ -2191,36 +2365,46 @@
       "en": "Initiator caspase of the intrinsic pathway. Once activated on the apoptosome it matures caspase-3.",
       "zh-Hant": "內在途徑的啟動型 caspase，在凋亡體上活化後使 caspase-3 成熟。"
      },
-     "cite": ["bao-2007", "garrido-2006"]
+     "cite": [
+      "bao-2007",
+      "garrido-2006"
+     ]
     },
     {
      "id": "exec",
-     "kind": "box",
-     "x": 300,
-     "y": 586,
-     "w": 160,
-     "h": 40,
+     "kind": "complex",
      "color": "#5C3A8C",
      "name": {
       "en": "Caspase-3, -6, -7",
       "zh-Hant": "Caspase-3、-6、-7"
      },
      "sub": {
-      "en": "executioner caspases",
-      "zh-Hant": "執行型 caspase"
+      "en": "picture: caspase-3, PDB 3GJQ",
+      "zh-Hant": "圖：caspase-3，PDB 3GJQ"
      },
      "text": {
-      "en": "Both pathways meet here. Executioner caspases are cleaved and activated by initiator caspases, and they cleave hundreds of cell proteins.",
-      "zh-Hant": "兩條途徑在此匯合。執行型 caspase 被啟動型 caspase 切割而活化，並切割數以百計的細胞蛋白。"
+      "en": "Both pathways meet here. Executioner caspases are cleaved and activated by initiator caspases, and they cleave hundreds of cell proteins. The picture is human caspase-3 with peptide inhibitors (PDB 3GJQ, 2.6 Å): two p17 (dark purple) and p12 (light purple) heterodimers. The inhibitors, caspase-6 and caspase-7 are not drawn.",
+      "zh-Hant": "兩條途徑在此匯合。執行型 caspase 被啟動型 caspase 切割而活化，並切割數以百計的細胞蛋白。圖為人類 caspase-3 與肽抑制劑複合體（PDB 3GJQ，2.6 Å）：兩個 p17（深紫色）與 p12（淺紫色）異源二聚體。抑制劑、caspase-6 與 caspase-7 未繪出。"
      },
-     "cite": ["scaffidi-1999", "garrido-2006"]
+     "shape": "casp3",
+     "ox": 420,
+     "oy": 800,
+     "lx": 420,
+     "ly": 850,
+     "textColor": "var(--ink)",
+     "cite": [
+      "scaffidi-1999",
+      "garrido-2006",
+      "fang-2009"
+     ],
+     "lw": 170
     },
     {
      "id": "death",
      "kind": "box",
-     "x": 240,
-     "y": 660,
-     "w": 280,
+     "x": 60,
+     "y": 940,
+     "w": 300,
      "h": 44,
      "color": "#555B66",
      "name": {
@@ -2235,10 +2419,12 @@
       "en": "Apoptosis ends with characteristic morphological changes and energy-dependent biochemical events. The cell is cleared with little damage to its surroundings.",
       "zh-Hant": "細胞凋亡以特徵性的形態改變及耗能的生化事件完結，細胞被清除，對周圍組織損害極小。"
      },
-     "cite": ["elmore-2007", "garrido-2006"]
+     "cite": [
+      "elmore-2007",
+      "garrido-2006"
+     ]
     }
-   ],
-   "group": "cell"
+   ]
   },
   {
    "id": "respiration",

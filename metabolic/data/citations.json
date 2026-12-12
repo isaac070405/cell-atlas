@@ -977,6 +977,114 @@
    "year": 2001,
    "url": "https://doi.org/10.1038/414799a",
    "status": "verified"
+  },
+  "scott-2009": {
+   "source": "Scott et al. (2009) Nature 457:1019–1022",
+   "detail": {
+    "en": "Crystal structure (2.7 Å) of the human Fas–FADD death domain complex (PDB 3EZQ): a tetrameric arrangement of four FADD and four Fas death domains, in which an opening of the Fas death domain exposes the FADD binding site and makes a Fas–Fas bridge, allowing DISC assembly and clustering",
+    "zh-Hant": "人類 Fas–FADD 死亡結構域複合體的晶體結構（2.7 Å，PDB 3EZQ）：四個 FADD 與四個 Fas 死亡結構域呈四聚體排列，Fas 死亡結構域打開後露出 FADD 結合位點並形成 Fas–Fas 橋，使 DISC 得以組裝與聚集"
+   },
+   "species": "Human",
+   "method": "X-ray crystallography",
+   "year": 2009,
+   "url": "https://doi.org/10.1038/nature07606",
+   "status": "verified"
+  },
+  "watt-1999": {
+   "source": "Watt et al. (1999) Structure 7:1135–1143",
+   "detail": {
+    "en": "Crystal structure (1.2 Å) of human caspase-8 with the inhibitor Ac-IETD-CHO (PDB 1QTN): the asymmetric unit holds a p18–p11 heterodimer, the biologically important molecule has two dimers, and the catalytic triad is Cys360, His317 and the Arg258 backbone carbonyl",
+    "zh-Hant": "人類 caspase-8 與抑制劑 Ac-IETD-CHO 複合體的晶體結構（1.2 Å，PDB 1QTN）：不對稱單位含一個 p18–p11 異源二聚體，具生物功能的分子含兩個二聚體，催化三聯體為 Cys360、His317 與 Arg258 主鏈羰基"
+   },
+   "species": "Human",
+   "method": "X-ray crystallography",
+   "year": 1999,
+   "url": "https://doi.org/10.1016/s0969-2126(99)80180-4",
+   "status": "verified"
+  },
+  "chou-1999": {
+   "source": "Chou et al. (1999) Cell 96:615–624",
+   "detail": {
+    "en": "Solution structure of human BID (PDB 2BID): eight α helices, two central hydrophobic helices surrounded by six amphipathic ones, a fold that resembles pore-forming bacterial toxins and BCL-XL; the overall structure is preserved after cleavage by caspase-8",
+    "zh-Hant": "人類 BID 的溶液結構（PDB 2BID）：八個 α 螺旋，兩個中央疏水螺旋被六個兩親性螺旋包圍，摺疊類似成孔細菌毒素與 BCL-XL；經 caspase-8 切割後整體結構不變"
+   },
+   "species": "Human",
+   "method": "NMR",
+   "year": 1999,
+   "url": "https://doi.org/10.1016/s0092-8674(00)80572-3",
+   "status": "verified"
+  },
+  "suzuki-2000": {
+   "source": "Suzuki, Youle & Tjandra (2000) Cell 103:645–654",
+   "detail": {
+    "en": "Solution structure of human BAX (PDB 1F16): nine α helices, with α1 to α8 resembling BCL-XL and the C-terminal α9 helix in the hydrophobic pocket, so that the orientation of α9 controls mitochondrial targeting and dimer formation",
+    "zh-Hant": "人類 BAX 的溶液結構（PDB 1F16）：九個 α 螺旋，α1 至 α8 類似 BCL-XL，C 端 α9 螺旋位於疏水口袋中，其方向同時控制粒線體定位與二聚體形成"
+   },
+   "species": "Human",
+   "method": "NMR",
+   "year": 2000,
+   "url": "https://doi.org/10.1016/s0092-8674(00)00167-7",
+   "status": "verified"
+  },
+  "moldoveanu-2006": {
+   "source": "Moldoveanu et al. (2006) Mol Cell 24:677–688",
+   "detail": {
+    "en": "Crystal structure (1.5 Å) of calpain-cleaved human BAK as a homodimer (PDB 2IMS): a zinc binding site regulates its activity, the BH3 pocket is occluded, and activation by truncated BID is still needed to release cytochrome c from isolated mitochondria",
+    "zh-Hant": "經 calpain 切割的人類 BAK 同源二聚體的晶體結構（1.5 Å，PDB 2IMS）：鋅結合位點調控其活性，BH3 口袋被遮蔽，仍需截短的 BID 活化才能使分離的粒線體釋出細胞色素 c"
+   },
+   "species": "Human",
+   "method": "X-ray crystallography",
+   "year": 2006,
+   "url": "https://doi.org/10.1016/j.molcel.2006.10.014",
+   "status": "verified"
+  },
+  "muchmore-1996": {
+   "source": "Muchmore et al. (1996) Nature 381:335–341",
+   "detail": {
+    "en": "Crystal and solution structures of human BCL-XL (PDB 1MAZ, 2.2 Å): two central hydrophobic helices surrounded by amphipathic helices, a flexible 60-residue loop, and BH1, BH2 and BH3 forming an elongated hydrophobic cleft that may bind other family members",
+    "zh-Hant": "人類 BCL-XL 的晶體與溶液結構（PDB 1MAZ，2.2 Å）：兩個中央疏水螺旋被兩親性螺旋包圍，含一段柔性的 60 殘基環，BH1、BH2 與 BH3 構成狹長疏水裂隙，可能結合其他家族成員"
+   },
+   "species": "Human",
+   "method": "X-ray crystallography and NMR",
+   "year": 1996,
+   "url": "https://doi.org/10.1038/381335a0",
+   "status": "verified"
+  },
+  "zhou-2015": {
+   "source": "Zhou et al. (2015) Genes Dev 29:2349–2361",
+   "detail": {
+    "en": "Cryo-EM structure (3.8 Å) of the intact apoptosome (PDB 3JBT): Apaf-1 oligomerises into a heptamer on binding cytochrome c and dATP, cytochrome c relieves autoinhibition through the WD40 repeats, and the complex recruits and activates caspases",
+    "zh-Hant": "完整凋亡體的冷凍電鏡結構（3.8 Å，PDB 3JBT）：Apaf-1 結合細胞色素 c 與 dATP 後寡聚成七聚體，細胞色素 c 經 WD40 重複序列解除自我抑制，複合體招募並活化 caspase"
+   },
+   "species": "Human (Apaf-1), horse (cytochrome c)",
+   "method": "Cryo-EM",
+   "year": 2015,
+   "url": "https://doi.org/10.1101/gad.272278.115",
+   "status": "verified"
+  },
+  "fang-2009": {
+   "source": "Fang et al. (2009) Apoptosis 14:741–752",
+   "detail": {
+    "en": "Crystal structures (1.9 to 2.6 Å) of human caspase-3 with peptide inhibitors (PDB 3GJQ), showing how the S4 pocket binds diverse P4 residues",
+    "zh-Hant": "人類 caspase-3 與肽抑制劑複合體的晶體結構（1.9 至 2.6 Å，PDB 3GJQ），顯示 S4 口袋如何結合不同的 P4 殘基"
+   },
+   "species": "Human",
+   "method": "X-ray crystallography",
+   "year": 2009,
+   "url": "https://doi.org/10.1007/s10495-009-0333-y",
+   "status": "verified"
+  },
+  "bushnell-1990": {
+   "source": "Bushnell, Louie & Brayer (1990) J Mol Biol 214:585–595",
+   "detail": {
+    "en": "Crystal structure (1.94 Å) of oxidised horse heart cytochrome c (PDB 1HRC), with its heme geometry, secondary structure and conserved internal water",
+    "zh-Hant": "氧化型馬心細胞色素 c 的晶體結構（1.94 Å，PDB 1HRC），含血基質幾何、二級結構與保守的內部水分子"
+   },
+   "species": "Horse",
+   "method": "X-ray crystallography",
+   "year": 1990,
+   "url": "https://doi.org/10.1016/0022-2836(90)90200-6",
+   "status": "verified"
   }
  }
 }
