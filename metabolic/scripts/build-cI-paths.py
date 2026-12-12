@@ -8,8 +8,7 @@ Tunnel: the heavy atoms of every protein chain go on a 1 angstrom grid; a cell i
 (a probe of about 1.3 angstrom). The path is the shortest one through open cells from the cell nearest to the hydrogen-bond pair His/Tyr of NDUFS2 (the
 quinone head site of build-redox-centres.py) to open space inside the bilayer (|z| < 12 and 7 angstrom or more from any atom). It is a geometric cavity
 search of the deposited structure (no quinone is modelled in 5XTD), so it shows where the cavity runs and not the bound pose of a quinone.
-Residues: Lys, Glu, Asp and His whose side-chain tip lies within 12 angstrom of the bilayer centre and has at least BURIED heavy atoms within 8 angstrom, in
-ND1, ND2, ND4, ND5 and the E-channel subunits (ND3, ND4L, ND6); the six most buried of each subunit are kept. Numbers are those of the 5XTD file.
+Residues: the 13 of CURATED (named in the 2020 paper and carried onto 5XTD by map-nqo-residues.py), at the side-chain tip. Numbers are those of the 5XTD file.
 """
 import heapq
 import importlib.util
@@ -25,7 +24,18 @@ spec = importlib.util.spec_from_file_location('complexes', ROOT / 'metabolic' / 
 cx = importlib.util.module_from_spec(spec); spec.loader.exec_module(cx)
 
 CLEAR = float(sys.argv[2]) if len(sys.argv) > 2 else 3.0
-BURIED = 70
+# residues of the proton paths: those named in Gutierrez-Fernandez et al. 2020 (T. thermophilus, 4HEA) and carried onto 5XTD by sequence alignment
+# (scripts/map-nqo-residues.py); the value is the name in the paper. Listed from the matrix side to the intermembrane side by position in the bilayer.
+CURATED = {
+    'nd1': ['E143', 'E192'],
+    'ech': ['E70'],
+    'nd2': ['K105', 'K135'],
+    'nd4': ['E123', 'K206', 'K237', 'E378'],
+    'nd5': ['E145', 'K223', 'H248', 'K392'],
+}
+TTH = {('nd1', 'E143'): 'Nqo8 E163', ('nd1', 'E192'): 'Nqo8 E213', ('ech', 'E70'): 'Nqo11 E67', ('nd2', 'K105'): 'Nqo14 K186', ('nd2', 'K135'): 'Nqo14 K216',
+       ('nd4', 'E123'): 'Nqo13 E123', ('nd4', 'K206'): 'Nqo13 K204', ('nd4', 'K237'): 'Nqo13 K235', ('nd4', 'E378'): 'Nqo13 E377',
+       ('nd5', 'E145'): 'Nqo12 E132', ('nd5', 'K223'): 'Nqo12 K216', ('nd5', 'H248'): 'Nqo12 H241', ('nd5', 'K392'): 'Nqo12 K385'}
 SUB = {'s': 'nd1', 'i': 'nd2', 'r': 'nd4', 'l': 'nd5', 'j': 'ech', 'k': 'ech', 'm': 'ech'}
 TIP = {'LYS': ('NZ',), 'GLU': ('OE1', 'OE2'), 'ASP': ('OD1', 'OD2'), 'HIS': ('NE2', 'ND1')}
 ONE = {'LYS': 'K', 'GLU': 'E', 'ASP': 'D', 'HIS': 'H'}
@@ -94,23 +104,22 @@ def main():
     u, dep, z = project(sm)
     tunnel = [[round(float(a), 1), round(float(-c), 1), round(float(b), 1)] for a, b, c in zip(u, dep, z)]
 
-    res = []
+    res_all = []
     for ch, num, name, tipnames in ((a[0], a[1], a[2], TIP.get(a[2])) for a in atoms if a[3] == 'CA' and a[0] in SUB and a[2] in TIP):
         tips = [a[4] for a in atoms if a[0] == ch and a[1] == num and a[3] in tipnames]
         if not tips:
             continue
         tip = np.mean(tips, axis=0)
-        if abs(tip[2]) > 15:
-            continue
         n = len(tree.query_ball_point(tip, 8.0))
-        if n >= BURIED:
+        if True:
             uu, dd, zz = project(tip)
-            res.append({'id': f'{ONE[name]}{num}', 'sub': SUB[ch], 'u': round(float(uu[0]), 1), 'v': round(float(-zz[0]), 1), 'd': round(float(dd[0]), 1), 'n': n})
-    keep = []
-    for s in ('nd1', 'ech', 'nd2', 'nd4', 'nd5'):   # the six most buried inside the bilayer (|z| < 12) of each subunit, which sit on the central polar axis
-        keep += sorted([r for r in res if r['sub'] == s and abs(r['v']) < 12], key=lambda r: -r['n'])[:6]
-    res = keep
-    for s in ('nd1', 'ech', 'nd2', 'nd4', 'nd5'):
+            res_all.append({'id': f'{ONE[name]}{num}', 'sub': SUB[ch], 'u': round(float(uu[0]), 1), 'v': round(float(-zz[0]), 1), 'd': round(float(dd[0]), 1), 'n': n})
+    byid = {(r['sub'], r['id']): r for r in res_all}
+    res = []
+    for sub, ids in CURATED.items():
+        for rid in ids:
+            res.append({**byid[(sub, rid)], 'tth': TTH[(sub, rid)]})
+    for s in CURATED:
         print(s, [r['id'] for r in res if r['sub'] == s])
     out = json.loads((ROOT / 'metabolic' / 'data' / 'centres.json').read_text(encoding='utf-8'))
     out['complexes']['cI']['marks']['tunnel'] = tunnel

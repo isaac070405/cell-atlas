@@ -2,7 +2,7 @@
 // Nodes are buttons (click or Enter/Space picks one); edges are arrows. Colours for parts come from the data, lines use the tokens.
 // The Electron transport chain also holds a zoom view per complex: the redox centres are drawn as ball-and-stick molecules at their positions in the
 // structure (data/centres.json, built by scripts/build-redox-centres.py), with the edge to edge distance between neighbours and an electron that can be followed.
-import { text, html, esc, getLang } from './i18n.js?v=a22db872';
+import { text, html, esc, getLang } from './i18n.js?v=96fccbcd';
 
 const PAD = 6;
 const ZOOM_ASPECT = 1.45;   // width over height of the zoom view
@@ -237,13 +237,15 @@ function detailLayer(dg, z, selected, active) {
         + `<text class="dg-clab dg-ov-q" text-anchor="end" x="${f1(nd1.u + 2)}" y="${f1(half + 14)}" style="font-size:${ov.toFixed(2)}px">${esc(text('diagram.qtunnel'))}</text>`;
       // proton paths: in from the matrix, across the middle of the subunit, out to the intermembrane space; the E-channel only exits
       for (const id of ['nd5', 'nd4', 'nd2', 'ech']) {
-        const c = P(id); if (!c) continue;
-        const rs = (cx?.marks?.residues ?? []).filter(r => r.sub === id), cu = rs.length ? rs.reduce((t, r) => t + r.u, 0) / rs.length : c.u, rise = id === 'ech' ? half + 5 : half + 24, x0 = cu - 5, x1 = cu + 5;   // centred on the buried residues of the subunit
-        sublabels += `<path class="dg-hpath" d="M${f1(x0)} ${f1(rise)}L${f1(x0)} ${f1(2)}L${f1(x1)} ${f1(2)}L${f1(x1)} ${f1(-(half + 24))}" marker-end="url(#dg-hp-${cid})"/>`
-          + `<text class="dg-clab dg-ov-h" x="${f1(x0)}" y="${f1(rise + tf * 1.1)}" text-anchor="middle" style="font-size:${ov.toFixed(2)}px">H⁺</text>`
-          + `<text class="dg-clab dg-ov-h" x="${f1(x1)}" y="${f1(-(half + 24) - tf * 0.5)}" text-anchor="middle" style="font-size:${ov.toFixed(2)}px">H⁺</text>`;
+        const rs = (cx?.marks?.residues ?? []).filter(r => r.sub === id).sort((p, q) => q.v - p.v);   // matrix side first
+        if (!rs.length) continue;
+        const top = -(half + 24), bot = id === 'ech' ? half + 5 : half + 24;
+        const way = [[rs[0].u, bot], ...rs.map(r => [r.u, r.v]), [rs[rs.length - 1].u, top]];
+        sublabels += `<path class="dg-hpath" d="M${way.map(q => `${f1(q[0])} ${f1(q[1])}`).join('L')}" marker-end="url(#dg-hp-${cid})"/>`
+          + `<text class="dg-clab dg-ov-h" x="${f1(way[0][0])}" y="${f1(bot + tf * 1.1)}" text-anchor="middle" style="font-size:${ov.toFixed(2)}px">H⁺</text>`
+          + `<text class="dg-clab dg-ov-h" x="${f1(way[way.length - 1][0])}" y="${f1(top - tf * 0.5)}" text-anchor="middle" style="font-size:${ov.toFixed(2)}px">H⁺</text>`;
       }
-      // buried charged residues of the membrane subunits (positions of the side-chain tips in 5XTD), the six most buried of each subunit
+      // the proton path residues of the membrane subunits named by Gutierrez-Fernandez et al. 2020 (positions of the side-chain tips in 5XTD)
       const rc = Object.fromEntries(a.sub.parts.map(q => [q.id, q.color]));
       // each label takes the first of eight positions around its dot that clears the labels and dots already placed
       const fsz = tf * 0.6, placed = [], dots = (cx?.marks?.residues ?? []).map(r => [r.u, r.v]);
