@@ -432,6 +432,8 @@ body.workspace .dg-svg { --hmax: 70vh; }
 .dg-qtun { fill: none; stroke: #8A5A3C; stroke-width: 1.6; stroke-dasharray: 2.4 1.6; stroke-linecap: round; }
 .dg-dim line { stroke: var(--ink); stroke-width: 0.4; }
 .dg-dimhead { stroke: var(--ink); stroke-width: 0.8; }
+.dg-res { stroke: var(--paper); stroke-width: 0.3; }
+.dg-reslab { stroke-width: 0.6; }
 .dg-subtick { stroke: var(--ink-soft); stroke-width: 0.35; stroke-dasharray: 1 0.8; }
 .dg-svg.is-tint .dg-detail.is-active .dg-edge, .dg-svg.is-tint .dg-detail.is-active .dg-dname, .dg-svg.is-tint .dg-detail.is-active .dg-dist, .dg-svg.is-tint .dg-detail.is-active .dg-zhint { opacity: 0; pointer-events: none; }
 .dg-svg.is-tint .dg-detail.is-active .dg-mol { opacity: 0.9; }
