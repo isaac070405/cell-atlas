@@ -232,6 +232,16 @@ def ciii_chains(opm):
     return [CIII_CHAIN.get(l[21], 'acc') for l in (Path(opm) / '1be3.pdb').read_text().splitlines() if l.startswith('ATOM') and l[12:16].strip() == 'CA']
 
 
+# Complex IV (bovine cytochrome c oxidase, PDB 1OCC; the model keeps chains A to M, one monomer): the three subunits encoded by mitochondrial DNA, COX1 with
+# heme a, heme a3 and CuB, COX2 with CuA and COX3; the ten nuclear-encoded subunits are left out of the subunit picture
+CIV_GROUPS = {'cox1': ((74, 144, 217), 'COX1'), 'cox2': ((126, 200, 126), 'COX2'), 'cox3': ((232, 197, 71), 'COX3'), 'acc': ((150, 150, 158), 'nuclear-encoded subunits')}
+CIV_CHAIN = {'A': 'cox1', 'B': 'cox2', 'C': 'cox3'}
+
+
+def civ_chains(opm):
+    return [CIV_CHAIN.get(l[21], 'acc') for l in (Path(opm) / '1occ.pdb').read_text().splitlines() if l.startswith('ATOM') and l[12:16].strip() == 'CA' and l[21] in 'ABCDEFGHIJKLM']
+
+
 def ci_chains(opm):
     out = []
     for l in (Path(opm) / '5xtd.pdb').read_text().splitlines():
@@ -345,6 +355,10 @@ def main():
             chains = ciii_chains(opm)
             assert len(chains) * 3 == len(pts), (len(chains), len(pts))
             subs = (chains, CIII_GROUPS)
+        if node == 'cIV' and opm:
+            chains = civ_chains(opm)
+            assert len(chains) * 3 == len(pts), (len(chains), len(pts))
+            subs = (chains, CIV_GROUPS)
         pdb = T['pdb']
         if node == 'cV' and atps:
             q, g, view = human_atps(Path(atps) / '8h9s.cif.gz')

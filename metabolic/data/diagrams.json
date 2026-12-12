@@ -755,7 +755,52 @@
      "lx": 757,
      "ly": 168,
      "lw": 92,
-     "zoom": true
+     "zoom": true,
+     "tint": {
+      "parts": [
+       {
+        "id": "cox2",
+        "label": {
+         "en": "COX2",
+         "zh-Hant": "COX2"
+        },
+        "sub": {
+         "en": "CuA",
+         "zh-Hant": "CuA"
+        },
+        "at": "left"
+       },
+       {
+        "id": "cox1",
+        "label": {
+         "en": "COX1",
+         "zh-Hant": "COX1"
+        },
+        "sub": {
+         "en": "heme a, heme a3, CuB",
+         "zh-Hant": "血基質 a、血基質 a3、CuB"
+        },
+        "at": "left"
+       },
+       {
+        "id": "cox3",
+        "label": {
+         "en": "COX3",
+         "zh-Hant": "COX3"
+        },
+        "sub": {
+         "en": "no centre",
+         "zh-Hant": "無氧化還原中心"
+        },
+        "at": "left"
+       }
+      ],
+      "text": {
+       "en": "The three subunits of cytochrome c oxidase that are encoded by mitochondrial DNA, seen from the side: COX2 (green) holds the CuA centre in its domain in the intermembrane space, COX1 (blue) holds heme a and the heme a3 and CuB pair of the active site in the bilayer, and COX3 (yellow) has no redox centre. Cytochrome c gives electrons one at a time to CuA, then they pass to heme a and to the heme a3 and CuB site, where O₂ is reduced to water. Four protons per O₂ are taken from the matrix to make water and four more are pumped into the intermembrane space; the arrows show these as two schematic paths, since the proton channels of COX1 are not drawn. The ten nuclear-encoded subunits are left out so that the core shows from the side.",
+       "zh-Hant": "細胞色素 c 氧化酶由線粒體 DNA 編碼的三個亞基，從側面觀看：COX2（綠）在膜間腔一側的結構域含 CuA 中心，COX1（藍）在脂雙層內含血基質 a 以及活性位點的血基質 a3 與 CuB，COX3（黃）沒有氧化還原中心。細胞色素 c 逐個把電子交給 CuA，再傳到血基質 a 以及血基質 a3 與 CuB 位點，在該處把 O₂ 還原成水。每個 O₂ 由基質取四個質子生成水，另外泵出四個質子到膜間腔；圖中以兩條示意路徑表示，COX1 的質子通道並未畫出。十個由核基因編碼的亞基在圖中略去，以便從側面看到核心。"
+      },
+      "cite": ["fernandez-vizarra-2020"]
+     }
     },
     {
      "id": "cV",
