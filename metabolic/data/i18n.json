@@ -161,6 +161,14 @@
    "en": "Q tunnel (cavity in 5XTD)",
    "zh-Hant": "Q 通道（5XTD 中的空腔）"
   },
+  "diagram.rotation": {
+   "en": "rotation",
+   "zh-Hant": "轉動"
+  },
+  "diagram.atpmade": {
+   "en": "ADP + Pi → ATP",
+   "zh-Hant": "ADP + Pi → ATP"
+  },
   "diagram.fnote1": {
    "en": "Orange: central stalk",
    "zh-Hant": "橙：中央柄"
