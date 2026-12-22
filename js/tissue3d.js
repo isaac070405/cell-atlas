@@ -397,6 +397,30 @@ export async function createTissueView(host, { onPick, elements }) {
       }
     },
 
+    // Tubular network with three-way junctions: the srs (gyroid) net, a periodic lattice where every node joins three tubes
+    'er-smooth'() {
+      const a = 1.7, base = [[1, 1, 1], [3, 7, 5], [7, 5, 3], [5, 3, 7], [5, 5, 5], [7, 3, 1], [3, 1, 7], [1, 7, 3]];
+      const nodes = [];
+      for (let i = -2; i < 2; i++) for (let j = -2; j < 2; j++) for (let k = -2; k < 2; k++)
+        for (const b of base) { const p = V(i + b[0] / 8, j + b[1] / 8, k + b[2] / 8).multiplyScalar(a); if (p.length() < 2.15) nodes.push(p); }
+      const edge = a * Math.SQRT2 / 4, links = nodes.map(() => 0);
+      const seg = (p, q, r, color, part, o) => {
+        const d = q.clone().sub(p), m = put(new THREE.CylinderGeometry(r, r, d.length(), 16, 1, true), color, part, o);
+        m.position.copy(p).addScaledVector(d, 0.5); m.quaternion.setFromUnitVectors(V(0, 1, 0), d.normalize());
+      };
+      nodes.forEach((p, i) => nodes.forEach((q, j) => {
+        if (j <= i || Math.abs(p.distanceTo(q) - edge) > 0.01) return;
+        links[i]++; links[j]++;
+        seg(p, q, 0.05, '#CFE8DC', 'lumen');
+        seg(p, q, 0.12, '#3E8E6E', 'tubule', { opacity: 0.55 });
+      }));
+      nodes.forEach((p, i) => {
+        if (!links[i]) return;
+        const three = links[i] === 3;
+        ball(p.toArray(), three ? 0.15 : 0.12, three ? '#D9A441' : '#3E8E6E', three ? 'junction' : 'tubule', [1, 1, 1], { opacity: 0.7 });
+      });
+    },
+
     golgi() {
       const cols = ['#E3C36A', '#D4AC45', '#C39A2E', '#A98121', '#8F6D14'], part = ['cis', 'medial', 'medial', 'medial', 'trans'];
       cols.forEach((c, k) => {   // curved stack of flattened discs, widest in the middle

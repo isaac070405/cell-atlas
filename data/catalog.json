@@ -619,8 +619,52 @@
       "id": "plant-mesophyll",
       "kind": "plant",
       "name": {
-        "en": "Plant mesophyll cell",
-        "zh-Hant": "植物葉肉細胞"
+        "en": "Plant palisade mesophyll cell",
+        "zh-Hant": "植物柵欄葉肉細胞"
+      },
+      "shapeCite": "harwood-2020",
+      "size": {
+        "en": "Chickpea: volume 8079 ± 2889 µm³, surface 2533 ± 635 µm². Long unlobed capsule",
+        "zh-Hant": "鷹嘴豆：體積 8079 ± 2889 µm³，表面積 2533 ± 635 µm²。長形、無裂片嘅膠囊狀"
+      },
+      "release": 1,
+      "species": {
+        "en": "Spinach leaf",
+        "zh-Hant": "菠菜葉"
+      },
+      "basis": "cell",
+      "data": "winter-1994",
+      "fractions": [
+        {
+          "org": "vacuole",
+          "value": 79
+        },
+        {
+          "org": "chloro-stroma",
+          "value": 9.5
+        },
+        {
+          "org": "cytosol",
+          "value": 3.4,
+          "approx": true
+        },
+        {
+          "org": "mito",
+          "value": 0.5
+        }
+      ]
+    },
+    {
+      "id": "plant-spongy",
+      "kind": "plant",
+      "name": {
+        "en": "Plant spongy mesophyll cell",
+        "zh-Hant": "植物海綿葉肉細胞"
+      },
+      "shapeCite": "harwood-2020",
+      "size": {
+        "en": "Chickpea: volume 5616 ± 1444 µm³, surface 1961 ± 471 µm². Lobed",
+        "zh-Hant": "鷹嘴豆：體積 5616 ± 1444 µm³，表面積 1961 ± 471 µm²。有裂片"
       },
       "release": 1,
       "species": {
