@@ -416,6 +416,7 @@ function render(s) {
   if (compare && s.cmp === 'bcl2') ids.add(bcl2.cite);
   else if (compare) columnCells(s.muscle).forEach(c => c.data && ids.add(c.data));
   if (A && cell?.data) ids.add(cell.data);
+  if (A && !compare && cell?.shapeCite) ids.add(cell.shapeCite);
   if (B && pdb?.cite) [].concat(pdb.cite).forEach(id => ids.add(id));
   if (B && pdb && subunits.structures[pdb.id]?.length) ids.add(subunits.cite);
   if (B && pdb) Object.values(ploc.genes).filter(e => hasStructure(e, pdb.id) || (point && ploc.genes[point.subunit] === e)).forEach(e => ids.add(e.source === 'uniprot' ? ploc.citeUniprot : ploc.cite));

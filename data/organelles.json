@@ -263,6 +263,60 @@
    ]
   },
   {
+   "id": "er-smooth",
+   "compartment": "er-smooth",
+   "name": {
+    "en": "Smooth ER",
+    "zh-Hant": "滑面內質網"
+   },
+   "summary": {
+    "en": "Network of ribosome-free tubules joined at three-way junctions. Makes lipids and stores calcium.",
+    "zh-Hant": "冇核糖體嘅小管網絡，以三向交匯點相連。合成脂質同儲存鈣。"
+   },
+   "cites": [
+    "alageshan-2024",
+    "schroeder-2019"
+   ],
+   "parts": [
+    {
+     "id": "tubule",
+     "color": "#3E8E6E",
+     "name": {
+      "en": "Tubules",
+      "zh-Hant": "小管"
+     },
+     "text": {
+      "en": "Membrane tubes. In COS-7 cells peripheral ER tubules are 96 ± 17 nm across. The lattice drawn here is schematic.",
+      "zh-Hant": "膜小管。COS-7 細胞周邊內質網小管直徑 96 ± 17 nm。此處嘅格子排列屬示意。"
+     }
+    },
+    {
+     "id": "junction",
+     "color": "#D9A441",
+     "name": {
+      "en": "Three-way junctions",
+      "zh-Hant": "三向交匯點"
+     },
+     "text": {
+      "en": "Three tubules meet at each junction. Each has a small flat triangle of membrane, as in the cubic Y-junction phase of an ER membrane model (preprint).",
+      "zh-Hant": "每個交匯點有三條小管相接。每個交匯點有一塊扁平三角形膜，依照一個內質網膜模型嘅立方 Y 形交匯相（預印本）。"
+     }
+    },
+    {
+     "id": "lumen",
+     "color": "#CFE8DC",
+     "name": {
+      "en": "Lumen",
+      "zh-Hant": "內腔"
+     },
+     "text": {
+      "en": "One continuous space inside the whole network.",
+      "zh-Hant": "整個網絡內部係一個連續空間。"
+     }
+    }
+   ]
+  },
+  {
    "id": "ribosome",
    "name": {
     "en": "Ribosome (80S)",

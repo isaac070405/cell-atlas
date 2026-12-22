@@ -397,6 +397,34 @@ export async function createTissueView(host, { onPick, elements }) {
       }
     },
 
+    // Tubular network with three-way junctions: the srs (gyroid) net, a periodic lattice where every node joins three tubes
+    'er-smooth'() {
+      const a = 1.7, base = [[1, 1, 1], [3, 7, 5], [7, 5, 3], [5, 3, 7], [5, 5, 5], [7, 3, 1], [3, 1, 7], [1, 7, 3]];
+      const nodes = [];
+      for (let i = -2; i < 2; i++) for (let j = -2; j < 2; j++) for (let k = -2; k < 2; k++)
+        for (const b of base) { const p = V(i + b[0] / 8, j + b[1] / 8, k + b[2] / 8).multiplyScalar(a); if (p.length() < 2.15) nodes.push(p); }
+      const edge = a * Math.SQRT2 / 4, links = nodes.map(() => []);
+      const seg = (p, q, r, color, part, o) => {
+        const d = q.clone().sub(p), m = put(new THREE.CylinderGeometry(r, r, d.length(), 16, 1, true), color, part, o);
+        m.position.copy(p).addScaledVector(d, 0.5); m.quaternion.setFromUnitVectors(V(0, 1, 0), d.normalize());
+      };
+      nodes.forEach((p, i) => nodes.forEach((q, j) => {
+        if (j <= i || Math.abs(p.distanceTo(q) - edge) > 0.01) return;
+        links[i].push(q.clone().sub(p).normalize()); links[j].push(p.clone().sub(q).normalize());
+        seg(p, q, 0.028, '#CFE8DC', 'lumen');
+        seg(p, q, 0.065, '#3E8E6E', 'tubule', { opacity: 0.55 });
+      }));
+      // As in Alageshan et al. (2024), fig. 12: each Y-junction is a small flat triangular patch of membrane between its three tubules
+      nodes.forEach((p, i) => {
+        const n = links[i].length;
+        if (!n) return;
+        if (n < 3) return void ball(p.toArray(), 0.07, '#3E8E6E', 'tubule');
+        const g = new THREE.BufferGeometry().setFromPoints(links[i].map(d => p.clone().addScaledVector(d, 0.27)));
+        g.computeVertexNormals();
+        put(g, '#D9A441', 'junction');
+      });
+    },
+
     golgi() {
       const cols = ['#E3C36A', '#D4AC45', '#C39A2E', '#A98121', '#8F6D14'], part = ['cis', 'medial', 'medial', 'medial', 'trans'];
       cols.forEach((c, k) => {   // curved stack of flattened discs, widest in the middle

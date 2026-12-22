@@ -66,15 +66,28 @@ export async function createCellView(host, {
     meshes = [];
   }
 
+  // Unit sphere, or for a shaped cell the outline itself at scale s
+  function shell(radius, s, w, h) {
+    const g = new THREE.SphereGeometry(1, w, h);
+    if (!radius) return g;
+    const pos = g.attributes.position;
+    for (let i = 0; i < pos.count; i++) {
+      const u = [pos.getX(i), pos.getY(i), pos.getZ(i)], R = radius(u) * s;
+      pos.setXYZ(i, u[0] * R, u[1] * R, u[2] * R);
+    }
+    g.computeVertexNormals();
+    return g;
+  }
+
   function show(m, orgColours = {}) {
     model = m; colors = orgColours; picked = null;
     clear();
     const [a, b, c] = m.axes;
     // Cell membrane
     membrane = new THREE.Mesh(
-      new THREE.SphereGeometry(1, 48, 32),
+      shell(m.radius, 1, 96, 64),
       new THREE.MeshStandardMaterial({ color: membraneColor, transparent: true, opacity: 0.16, side: THREE.DoubleSide, depthWrite: false, clippingPlanes: [plane] }));
-    membrane.scale.set(a, b, c);
+    if (!m.radius) membrane.scale.set(a, b, c);
     group.add(membrane);
 
     const up = new THREE.Vector3(0, 1, 0);
@@ -83,13 +96,14 @@ export async function createCellView(host, {
         transparent: it.kind === 'bulk', opacity: it.kind === 'bulk' ? 0.55 : 1 });
       let mesh;
       if (it.kind === 'bulk') {
-        mesh = new THREE.Mesh(new THREE.SphereGeometry(1, 40, 28), mat);
-        mesh.scale.set(...it.scale);
+        mesh = new THREE.Mesh(shell(it.radius, it.s, 80, 56), mat);
+        if (!it.radius) mesh.scale.set(...it.scale);
         mesh.renderOrder = -1;
       } else {
         mesh = new THREE.Mesh(it.len > 1e-6 ? new THREE.CapsuleGeometry(it.r, it.len, 6, 14) : new THREE.SphereGeometry(it.r, 20, 14), mat);
         mesh.quaternion.setFromUnitVectors(up, new THREE.Vector3(...it.dir).normalize());
         mesh.position.set(...it.center);
+        if (it.flat) mesh.scale.y = it.flat;
       }
       mesh.userData.org = it.org;
       mesh.userData.base = mat.opacity;
@@ -140,11 +154,11 @@ export async function createCellView(host, {
     const flat = {}, mk = color => new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide, clippingPlanes: [cut] });
     const add = (geom, color, order, place) => { const mesh = new THREE.Mesh(geom, flat[color + order] ??= mk(color)); mesh.renderOrder = order; place(mesh); sliceScene.add(mesh); };
     const [a, b, c] = model.axes, up = new THREE.Vector3(0, 1, 0);
-    add(new THREE.SphereGeometry(1, 40, 28), membraneColor, -3, m => m.scale.set(a, b, c));
+    add(shell(model.radius, 1, 96, 64), membraneColor, -3, m => { if (!model.radius) m.scale.set(a, b, c); });
     for (const it of model.items) {
-      if (it.kind === 'bulk') add(new THREE.SphereGeometry(1, 32, 24), token(it.org), -2, m => m.scale.set(...it.scale));
+      if (it.kind === 'bulk') add(shell(it.radius, it.s, 80, 56), token(it.org), -2, m => { if (!it.radius) m.scale.set(...it.scale); });
       else add(it.len > 1e-6 ? new THREE.CapsuleGeometry(it.r, it.len, 6, 12) : new THREE.SphereGeometry(it.r, 16, 12), token(it.org), 0, m => {
-        m.quaternion.setFromUnitVectors(up, new THREE.Vector3(...it.dir).normalize()); m.position.set(...it.center); });
+        m.quaternion.setFromUnitVectors(up, new THREE.Vector3(...it.dir).normalize()); m.position.set(...it.center); if (it.flat) m.scale.y = it.flat; });
     }
     const half = Math.max(b, c) * 1.15;
     sliceCam.left = -half * (w / h); sliceCam.right = half * (w / h); sliceCam.top = half; sliceCam.bottom = -half;
