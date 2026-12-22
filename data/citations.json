@@ -144,15 +144,15 @@
     "alageshan-2024": {
       "source": "Alageshan, Hatwalne & Pandit (2024) arXiv:2404.04611 (preprint, not peer reviewed)",
       "detail": {
-        "en": "A membrane model of the ER gives periodic phases, among them tubules with junctions, which resemble smooth ER",
-        "zh-Hant": "內質網膜模型得出多種週期性相，其中帶交匯點嘅小管類似滑面內質網"
+        "en": "A membrane model of the ER gives periodic phases; the tubule phases correspond to smooth ER, including a cubic lattice of three-way Y-junctions with a flat triangular patch at each",
+        "zh-Hant": "內質網膜模型得出多種週期性相；小管相對應滑面內質網，包括三向 Y 形交匯點組成嘅立方格子，每個交匯點有一塊扁平三角形膜"
       },
       "species": "n/a",
       "cellType": "n/a",
       "method": "Numerical energy minimisation of triangulated surfaces",
       "year": 2024,
       "url": "https://arxiv.org/abs/2404.04611",
-      "status": "abstract-only"
+      "status": "verified"
     },
     "winter-1994": {
       "source": "Winter, Robinson & Heldt (1994) Planta 193:530–535",
