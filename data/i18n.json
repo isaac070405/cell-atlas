@@ -113,6 +113,10 @@
       "en": "Schematic drawn from textbook figures. Shapes and positions are illustrative; no measured values.",
       "zh-Hant": "根據教科書圖示繪製嘅示意圖。形狀同位置僅供說明，並無量度數值。"
     },
+    "realcell.note": {
+      "en": "Real cell: meshes built from the OpenOrganelle jrc_jurkat-1 segmentation (CC BY 4.0). Colours are chosen for reading, and the automatic segmentation can miss or mislabel structures. Drag to rotate, scroll to zoom, click a structure.",
+      "zh-Hant": "真實細胞：網格由 OpenOrganelle jrc_jurkat-1 分割數據建立（CC BY 4.0）。顏色為方便辨認而選，自動分割可能遺漏或誤認結構。拖曳旋轉，滾輪縮放，點選結構。"
+    },
     "tissue.source": {
       "en": "Textbook-style schematic. No measured values on this screen.",
       "zh-Hant": "教科書式示意圖。呢個畫面冇量度數值。"
@@ -188,6 +192,10 @@
     "status.verified": {
       "en": "Verified",
       "zh-Hant": "已核實"
+    },
+    "status.abstract-only": {
+      "en": "Abstract only",
+      "zh-Hant": "只核對摘要"
     },
     "status.pending": {
       "en": "Pending check",

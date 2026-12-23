@@ -6,6 +6,9 @@ Pull request numbers refer to https://github.com/isaac070405/cell-atlas/pull/.
 
 ## Unreleased
 
+### Changed
+- The general eukaryotic cell is now a cutaway of one real human Jurkat T cell, built from the OpenOrganelle `jrc_jurkat-1` FIB-SEM segmentation (Heinrich et al. 2021, CC BY 4.0) by `scripts/build-real-cell.py`. It replaces the hand-drawn schematic. Peroxisomes, actin and intermediate filaments are not in the data and are no longer drawn.
+
 ### Fixed
 - `tarpey-1995` is now `verified` after the full text was read; its method and cell type fields are filled in, and the enterocyte apical location is marked as taken from earlier work.
 - Stale duplicate lines left by a merge are removed from `metabolic/scripts/check-data.mjs` (it failed every zoom without a route, including the light reactions ATP synthase), `metabolic/js/app.js` (it showed the Show subunits button on views that always show subunits) and `metabolic/scripts/build-complexes.py` (a syntax error). `node metabolic/scripts/check-data.mjs` passes again.

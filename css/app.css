@@ -188,6 +188,9 @@ body, .stage, .viewport { grid-template-columns: minmax(0, 1fr); }
 .cell3d-wrap { display: flex; flex-direction: column; gap: var(--s3); min-width: 0; }
 .cell3d { position: relative; height: clamp(300px, 52vh, 560px); border: 1px solid var(--rule); background: color-mix(in srgb, var(--paper) 70%, transparent); touch-action: none; }
 .cell3d canvas { display: block; width: 100%; height: 100%; }
+.cell3d.realcell { height: clamp(420px, 68vh, 760px); background: #0D141A; overflow: hidden; }
+.cell3d-main.is-real { grid-template-columns: minmax(0, 1fr); }
+.realcell-tip { position: absolute; transform: translate(12px, -50%); padding: 4px 10px; border-radius: 999px; background: #E9EFF0; color: #12191E; font: 600 13px/1.4 var(--font-label); white-space: nowrap; pointer-events: none; }
 .cell3d-bar { display: flex; align-items: center; gap: var(--s4); flex-wrap: wrap; }
 .cut { display: flex; align-items: center; gap: var(--s3); font: 12px/1 var(--font-label); color: var(--ink-soft); }
 .cut input { width: min(240px, 50vw); accent-color: var(--select); }
