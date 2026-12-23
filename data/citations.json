@@ -1,6 +1,7 @@
 {
   "_schema": "Shared citation registry for the Human Biology platform. Every number on screen points to one id here. status: verified | pending.",
   "citations": {
+    "heinrich-2021": {"source": "Heinrich et al. (2021) Nature 599:141–146", "detail": {"en": "Whole-cell organelle segmentation in volume electron microscopy. OpenOrganelle dataset jrc_jurkat-1, CC BY 4.0.", "zh-Hant": "體積電子顯微鏡的全細胞胞器分割。OpenOrganelle 數據集 jrc_jurkat-1，CC BY 4.0。"}, "species": "Human", "cellType": "Jurkat T lymphocyte", "method": "FIB-SEM with deep-learning segmentation", "year": 2021, "url": "https://doi.org/10.1038/s41586-021-03977-3", "status": "abstract-only", "note": "PMID 34616042. Abstract and metadata checked in PubMed (2026-12-23); full text not read. Volumes and ribosome count are computed by scripts/build-real-cell.py."},
     "bnid-110373": {
       "source": "BioNumbers BNID 110373",
       "detail": {

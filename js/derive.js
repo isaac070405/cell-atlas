@@ -6,7 +6,7 @@
 //   sys:ID  -> anat:ID    the organ shares a model key with the system
 //   tis:ID  -> tis:CHILD  the tissue overview is the model whose id equals the category of the others
 // Schematic cell part ids that differ from the organelle model id; the other part ids match the model id
-const PART_TO_MODEL = { envelope: 'nucleus', chromatin: 'nucleus', nucleolus: 'nucleus', lysosome: 'lyso', centriole: 'centrosome' };
+const PART_TO_MODEL = { er: ['er-rough', 'er-smooth'], envelope: 'nucleus', chromatin: 'nucleus', nucleolus: 'nucleus', lysosome: 'lyso', centriole: 'centrosome' };
 
 export function deriveEdges({ catalog, anatomy, tissues, organelles }) {
   const out = new Map();
@@ -19,8 +19,7 @@ export function deriveEdges({ catalog, anatomy, tissues, organelles }) {
   for (const c of catalog.cells) {   // prokaryotes and viruses draw no organelle, so their parts (envelope, ribosome) are not matched
     if (!['animal', 'plant', 'fungal', 'protist'].includes(c.kind)) continue;
     for (const p of tissues.cellModels.find(m => m.id === c.id)?.parts ?? []) {
-      const id = PART_TO_MODEL[p.id] ?? p.id;
-      if (modelIds.has(id)) add(`cell:${c.id}`, `org:${id}`);
+      for (const id of [PART_TO_MODEL[p.id] ?? p.id].flat()) if (modelIds.has(id)) add(`cell:${c.id}`, `org:${id}`);
     }
   }
 

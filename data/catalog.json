@@ -333,13 +333,13 @@
       "kind": "animal",
       "schematic": true,
       "name": {
-        "en": "General eukaryotic cell",
-        "zh-Hant": "一般真核細胞"
+        "en": "Animal cell: Jurkat T lymphocyte",
+        "zh-Hant": "動物細胞：Jurkat T 淋巴細胞"
       },
       "release": 2,
       "species": {
-        "en": "Generalised animal cell, textbook schematic",
-        "zh-Hant": "一般動物細胞，教科書示意圖"
+        "en": "Human Jurkat T lymphocyte (cell line from T-cell leukaemia), FIB-SEM",
+        "zh-Hant": "人類 Jurkat T 淋巴細胞（源自 T 細胞白血病的細胞系），FIB-SEM"
       },
       "basis": "cell"
     },

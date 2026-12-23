@@ -216,6 +216,21 @@ async function syncTissue(t, sel) {
     $('tissue3d').hidden = true; $('tissue-note').innerHTML = html('cell3d.nowebgl');
   }
 }
+// The Jurkat T lymphocyte (id eukaryote-general) is a real segmented cell (js/realcell.js), not a drawn model
+let rview = null, rviewInit = null;
+async function syncReal(t, sel) {
+  try {
+    rview ??= await (rviewInit ??= import('./realcell.js').then(m => m.createRealCell($('realcell'), {
+      base: t.real,
+      label: id => { const p = t.parts.find(x => x.id === id); return p ? p.name[getLang() === 'zh-Hant' ? 'zh-Hant' : 'en'] : id; },
+      onPick: part => setState({ selection: part === getState().selection ? null : part }),
+    })));
+    rview.select(t.parts.some(p => p.id === sel) ? sel : null);
+  } catch (err) {
+    console.warn('Real cell view unavailable', err);
+    $('realcell').hidden = true; $('tissue-note').innerHTML = html('cell3d.nowebgl');
+  }
+}
 // Directional terminology shown beside the model (nervous tissue: afferent and efferent)
 function renderDirections(sm) {
   const d = sm?.directions, el = $('tissue-dir');
@@ -361,11 +376,14 @@ function render(s) {
   const sm = modelOf(s, cell);
   // Tissue level with no tissue picked: hide the three empty panels
   document.body.classList.toggle('bare', (P && !sm) || nutrient);
-  $('tissue-note').innerHTML = html(O ? 'organelle.note' : M ? 'atom.note' : 'tissue.note');
+  $('tissue-note').innerHTML = html(O ? 'organelle.note' : M ? 'atom.note' : sm?.real ? 'realcell.note' : 'tissue.note');
+  $('realcell').hidden = !sm?.real;
+  $('tissue3d').hidden = !!sm?.real;
+  $('tissue-main').classList.toggle('is-real', !!sm?.real);
   $('vp-tissue').hidden = !sm;
   renderDirections(sm);
   renderTissueTools(T && !!sm);
-  if (sm) syncTissue(sm, s.selection);
+  if (sm?.real) syncReal(sm, s.selection); else if (sm) syncTissue(sm, s.selection);
   $('vp-queue').hidden = compare || nutrient;
   const showLegend = A && !nutrient && !(compare && s.cmp === 'bcl2');   // the cell colours mean nothing in the Bcl-2 table
   $('kind-legend').hidden = !showLegend;
@@ -424,7 +442,7 @@ function render(s) {
   if (A && !compare && cell && atlasTable(cell, 'cell')) ids.add(atlas.citeTissue);
   if (O || M) (sm ? modelCites(sm, s.level) : []).forEach(id => ids.add(id));
   if (sm && !s.selection && ((s.level === 'organelle' && atlas.organelle.map[sm.id]) || (T && atlasTable(sm)))) ids.add(T ? atlas.citeTissue : atlas.cite);
-  const partCites = sm && !(O || M) ? sm.parts?.find(p => p.id === s.selection)?.cite ?? [] : [];
+  const partCites = sm && !(O || M) ? sm.parts?.find(p => p.id === s.selection)?.cite ?? sm.cite ?? [] : [];
   $('sources-body').innerHTML = partCites.length ? partCites.map(id => source(citations[id])).join('') : sm && !(O || M) ? `<li class="muted" style="list-style:none;margin-left:-1.4em">${html('tissue.source')}</li>${T && !s.selection && atlasTable(sm) ? source(citations[atlas.citeTissue]) : ''}` : ids.size
     ? [...ids].map(id => source(citations[id])).join('')
     : `<li class="muted" style="list-style:none;margin-left:-1.4em">${html('status.nodata')}</li>`;
