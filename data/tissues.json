@@ -2321,12 +2321,12 @@
   {
    "id": "eukaryote-general",
    "name": {
-    "en": "General eukaryotic cell",
-    "zh-Hant": "一般真核細胞"
+    "en": "Animal cell: Jurkat T lymphocyte",
+    "zh-Hant": "動物細胞：Jurkat T 淋巴細胞"
    },
    "summary": {
-    "en": "One real human Jurkat T cell, cut open. Shapes and positions come from focused ion beam scanning electron microscopy (FIB-SEM). Cell volume 607 µm³, nucleus 290 µm³ (computed here from the segmentation). Peroxisomes, actin and intermediate filaments were not segmented, so they are absent.",
-    "zh-Hant": "一個切開的真實人類 Jurkat T 細胞。形狀和位置來自聚焦離子束掃描電子顯微鏡（FIB-SEM）。細胞體積 607 µm³，細胞核 290 µm³（本站由分割數據計算）。過氧化物酶體、肌動蛋白絲和中間絲未被分割，因此沒有顯示。"
+    "en": "Cell type: human Jurkat T lymphocyte, a cell line from T-cell leukaemia, cut open. It is one example of a eukaryotic animal cell, with an unusually large nucleus; it has no cell wall or chloroplasts. Shapes and positions come from focused ion beam scanning electron microscopy (FIB-SEM). Cell volume 607 µm³, nucleus 290 µm³ (computed here from the segmentation). Peroxisomes, actin and intermediate filaments were not segmented, so they are absent.",
+    "zh-Hant": "細胞類型：人類 Jurkat T 淋巴細胞（源自 T 細胞白血病的細胞系），已切開。它只是真核動物細胞的一個例子，細胞核特別大；沒有細胞壁和葉綠體。形狀和位置來自聚焦離子束掃描電子顯微鏡（FIB-SEM）。細胞體積 607 µm³，細胞核 290 µm³（本站由分割數據計算）。過氧化物酶體、肌動蛋白絲和中間絲未被分割，因此沒有顯示。"
    },
    "parts": [
     {

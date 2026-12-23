@@ -216,7 +216,7 @@ async function syncTissue(t, sel) {
     $('tissue3d').hidden = true; $('tissue-note').innerHTML = html('cell3d.nowebgl');
   }
 }
-// The general eukaryotic cell is a real segmented cell (js/realcell.js), not a drawn model
+// The Jurkat T lymphocyte (id eukaryote-general) is a real segmented cell (js/realcell.js), not a drawn model
 let rview = null, rviewInit = null;
 async function syncReal(t, sel) {
   try {
