@@ -26,10 +26,10 @@ function bootFailed(err) {
 let data;
 try {
   data = await Promise.all([
-    load('data/catalog.json'), load('data/citations.json'), load('data/links.json'), load('data/tour-points.json'), load('data/anatomy.json'), load('data/tissues.json'), load('data/organelles.json'), load('data/atoms.json'), load('data/protein-location.json'), load('data/atlas-tables.json'), load('data/ribosome-model.json'), load('data/cell-death-model.json'), load('data/bcl2-compare.json'), load('data/subunits.json'),
+    load('data/catalog.json'), load('data/citations.json'), load('data/links.json'), load('data/tour-points.json'), load('data/tissues.json'), load('data/organelles.json'), load('data/atoms.json'), load('data/protein-location.json'), load('data/atlas-tables.json'), load('data/ribosome-model.json'), load('data/cell-death-model.json'), load('data/bcl2-compare.json'), load('data/subunits.json'),
   ]);
 } catch (err) { bootFailed(err); throw err; }
-const [catalog, { citations }, links, tours, anatomy, tissues, organelles, atoms, ploc, atlas, ribosome, cellDeath, bcl2, subunits] = data;
+const [catalog, { citations }, links, tours, tissues, organelles, atoms, ploc, atlas, ribosome, cellDeath, bcl2, subunits] = data;
 organelles.models.find(m => m.id === 'ribosome').cloud = ribosome;
 organelles.models.find(m => m.id === 'cell-death').cloud = cellDeath;
 // Genes the Atlas grades below Approved stay in the file with `used: false` and are not shown
@@ -57,11 +57,8 @@ $('theme-btn').addEventListener('click', () => {
 
 // Language
 try { setLang(await loadStrings()); } catch (err) { bootFailed(err); throw err; }
-// the embedded 3D Anatomy Model follows the language switch (anatomy/zh-hant.js reads it)
-const sendLang = () => { const f = $('vp-anatomy'); if (f && f.contentWindow) f.contentWindow.postMessage({ type: 'lang', lang: getLang() }, location.origin); };
 document.querySelectorAll('[data-lang-set]').forEach(b => b.addEventListener('click', () => {
   setLang(b.dataset.langSet);
-  sendLang();
   render(getState());
 }));
 
@@ -125,14 +122,12 @@ $('vp-compare').addEventListener('click', e => {
 });
 // Card and compare chips that point inside this site change state instead of reloading
 document.addEventListener('click', e => {
-  const a = e.target.closest('a[data-pdb], a[data-cell], a[data-anat], a[data-tissue], a[data-org], a[data-sys], a[data-atom], a[data-view-go]');
+  const a = e.target.closest('a[data-pdb], a[data-cell], a[data-tissue], a[data-org], a[data-atom], a[data-view-go]');
   if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
   e.preventDefault();
   if (a.dataset.viewGo) return setState({ level: 'cell', view: nutViewOf(a.dataset.viewGo), nutPage: ['absorption', 'signal', 'fate'].includes(a.dataset.viewGo) ? null : a.dataset.viewGo });
-  if (a.dataset.anat) return setState({ level: 'organ', anat: a.dataset.anat });
   if (a.dataset.org) return setState({ level: 'organelle', anat: a.dataset.org, selection: null });
   if (a.dataset.atom) return setState({ level: 'atom', anat: a.dataset.atom, selection: null });
-  if (a.dataset.sys) return setState({ level: 'system', anat: a.dataset.sys });
   if (a.dataset.tissue) return setState({ level: 'tissue', anat: a.dataset.tissue, selection: a.dataset.sel || null });
   setState(a.dataset.pdb ? { pdb: a.dataset.pdb } : { cell: a.dataset.cell, pdb: null });
 });
@@ -175,26 +170,8 @@ async function sync3d(cell, selection) {
   }
 }
 
-// System and organ levels: the picker sets s.anat; the model shows only that system or organ.
 // Tissue level: the picker sets s.anat to a tissue id and s.selection to a part of it; js/tissue3d.js draws it.
-const partsFor = level => level === 'system' ? anatomy.systems : level === 'organ' ? anatomy.organs : level === 'tissue' ? tissues.tissues : level === 'organelle' ? organelles.models : level === 'atom' ? atoms.models : [];
-let modelReady = false, lastShow = null;
-addEventListener('message', e => {
-  if (e.origin === location.origin && e.data?.type === 'embed-ready') { modelReady = true; sendLang(); if (lastShow) $('vp-anatomy').contentWindow.postMessage(lastShow, location.origin); }
-});
-$('vp-anatomy').addEventListener('load', () => { modelReady = false; });
-function showInModel(s) {
-  const part = partsFor(s.level).find(p => p.id === s.anat);
-  // Body level: the whole body with every original panel. System or organ with nothing picked: the whole body, panels hidden.
-  const msg = s.level === 'body' ? { type: 'show', systems: null, match: null, mode: 'body' }
-    : !part ? { type: 'show', systems: null, match: null, mode: 'system' }
-    : s.level === 'system' ? { type: 'show', systems: part.keys, match: null, mode: 'system' }
-    : { type: 'show', systems: part.keys, match: part.match, mode: 'organ', frame: part.frame ?? null };
-  if (JSON.stringify(msg) === JSON.stringify(lastShow)) return;
-  lastShow = msg;
-  if (modelReady) $('vp-anatomy').contentWindow.postMessage(msg, location.origin);
-}
-
+const partsFor = level => level === 'tissue' ? tissues.tissues : level === 'organelle' ? organelles.models : level === 'atom' ? atoms.models : [];
 // Tissue view: schematic models drawn in js/tissue3d.js from textbook-style figures. No measured values.
 const tissueOf = s => ['tissue', 'organelle', 'atom'].includes(s.level) ? partsFor(s.level).find(t => t.id === s.anat) ?? null : null;
 // Schematic cells (no volume data, e.g. the bacterial cell) use the same viewer, parts list and card as tissues
@@ -341,7 +318,6 @@ function render(s) {
   const cell = catalog.cells.find(c => c.id === s.cell);
   const pdb = catalog.structures.find(p => p.id === s.pdb);
   const A = lv.module === 'A';
-  const C = lv.module === 'C';
   const T = lv.module === 'T';
   const O = lv.module === 'O';
   const M = lv.module === 'M';
@@ -354,24 +330,17 @@ function render(s) {
   if (cell && lv.id === 'cell') document.documentElement.dataset.kind = cell.kind ?? 'animal'; else delete document.documentElement.dataset.kind;
   $('ro-cell').innerHTML = cell ? html(cell.name) : '–';
   $('ro-scale').textContent = lv.unit;
-  $('ro-view').innerHTML = P ? (tissueOf(s) ? html(tissueOf(s).name) : html('hud.nothing')) : C ? (partsFor(s.level).find(p => p.id === s.anat) ? html(partsFor(s.level).find(p => p.id === s.anat).name) : html('hud.anatomy')) : !A && pdb ? `PDB ${esc(pdb.id)}` : compare ? html('view.compare') : cell && A ? html(cell.name) : html('hud.nothing');
+  $('ro-view').innerHTML = P ? (tissueOf(s) ? html(tissueOf(s).name) : html('hud.nothing')) : !A && pdb ? `PDB ${esc(pdb.id)}` : compare ? html('view.compare') : cell && A ? html(cell.name) : html('hud.nothing');
 
   // Viewport: queue or comparison for module A, queue for module B
-  $('vp-title').innerHTML = html(nutrient ? `nutrient.title.${s.view}` : compare ? (s.cmp === 'bcl2' ? 'compare.bcl2.title' : 'compare.title') : A ? 'moduleA.title' : C ? 'moduleC.title' : T ? 'moduleT.title' : O ? 'moduleO.title' : M ? 'moduleM.title' : 'moduleB.title');
+  $('vp-title').innerHTML = html(nutrient ? `nutrient.title.${s.view}` : compare ? (s.cmp === 'bcl2' ? 'compare.bcl2.title' : 'compare.title') : A ? 'moduleA.title' : T ? 'moduleT.title' : O ? 'moduleO.title' : M ? 'moduleM.title' : 'moduleB.title');
   $('vp-switch').hidden = !A;
   $('vp-switch').querySelectorAll('button').forEach(b => b.setAttribute('aria-checked', b.dataset.view === (nutrient ? s.view : compare ? 'compare' : 'cells')));
   const points = B && pdb ? tours.structures[pdb.id]?.points ?? [] : [];
   const point = points.find(p => p.id === s.tour);
   const showMol = B && !!pdb;
-  $('vp-empty').hidden = compare || nutrient || showMol || C;
+  $('vp-empty').hidden = compare || nutrient || showMol;
   $('onboard-try').hidden = !(A && !s.cell && !compare && !nutrient);
-  document.body.classList.toggle('level-c', C);
-  const fr = $('vp-anatomy');
-  fr.hidden = !C;
-  if (C) {
-    if (!fr.getAttribute('src')) fr.src = 'anatomy/index.html';
-    showInModel(s);
-  }
   $('vp-mol').hidden = !showMol;
   const sm = modelOf(s, cell);
   // Tissue level with no tissue picked: hide the three empty panels
@@ -397,7 +366,7 @@ function render(s) {
   const show3d = A && !compare && !nutrient && !cell?.schematic && !!cell?.fractions?.length;
   $('vp-cell').hidden = !show3d;
   if (show3d) sync3d(cell, s.selection);
-  document.querySelector('.schematic').hidden = compare || nutrient || showMol || C || P || !!sm;
+  document.querySelector('.schematic').hidden = compare || nutrient || showMol || P || !!sm;
   if (showMol) {
     $('tour-bar').innerHTML = [{ id: '', label: { en: text('tour.whole') } }, ...points].map(p =>
       `<li><button data-tour="${esc(p.id)}" aria-pressed="${(p.id || null) === (s.tour || null) || (!p.id && !point)}">${p.id ? html(p.label) : html('tour.whole')}</button></li>`).join('');
@@ -408,8 +377,8 @@ function render(s) {
   if (compare) {
     $('vp-compare').innerHTML = renderCompare(s);
   } else {
-    $('vp-empty').innerHTML = html(A ? 'moduleA.empty' : C ? 'moduleC.empty' : T ? 'moduleT.empty' : O ? 'moduleO.empty' : M ? 'moduleM.empty' : 'moduleB.empty');
-    $('vp-queue').innerHTML = T ? tissueQueue(s) : C || P ? partsFor(s.level).map(p => `<li><button data-kind="part" data-id="${p.id}" aria-pressed="${p.id === s.anat}"><span>${html(p.name)}</span></button></li>`).join('') : (A ? catalog.cells : catalog.structures).map((item, i, all) => {
+    $('vp-empty').innerHTML = html(A ? 'moduleA.empty' : T ? 'moduleT.empty' : O ? 'moduleO.empty' : M ? 'moduleM.empty' : 'moduleB.empty');
+    $('vp-queue').innerHTML = T ? tissueQueue(s) : P ? partsFor(s.level).map(p => `<li><button data-kind="part" data-id="${p.id}" aria-pressed="${p.id === s.anat}"><span>${html(p.name)}</span></button></li>`).join('') : (A ? catalog.cells : catalog.structures).map((item, i, all) => {
       const kind = A ? 'cell' : 'pdb';
       const on = A ? item.id === s.cell : item.id === s.pdb;
       const head = !A && item.group && item.group !== all[i - 1]?.group ? `<li class="queue-group"><h3>${html('section.' + item.group)}</h3></li>` : '';   // a structure with a group opens a titled section
@@ -419,15 +388,14 @@ function render(s) {
   }
 
   // Panel 1: volume fractions of the selected cell
-  $('chart-title').innerHTML = html(M ? 'panel.chart.m' : sm ? 'panel.chart.t' : A ? 'panel.chart.a' : C ? 'panel.chart.c' : T ? 'panel.chart.t' : 'panel.chart.b');
+  $('chart-title').innerHTML = html(M ? 'panel.chart.m' : sm ? 'panel.chart.t' : A ? 'panel.chart.a' : T ? 'panel.chart.t' : 'panel.chart.b');
   const chart = sm ? tissueParts(sm, s.selection) : A && cell ? renderChart(cell) : B && pdb ? subunitList(pdb.id) : '';
-  $('chart-body').innerHTML = chart || `<p class="muted">${html(C ? 'panel.chart.empty.c' : T ? 'panel.chart.empty.t' : O ? 'panel.chart.empty.o' : M ? 'panel.chart.empty.m' : !A ? 'panel.chart.empty.b' : compare ? 'chart.select' : 'panel.chart.empty')}</p>`;
+  $('chart-body').innerHTML = chart || `<p class="muted">${html(T ? 'panel.chart.empty.t' : O ? 'panel.chart.empty.o' : M ? 'panel.chart.empty.m' : !A ? 'panel.chart.empty.b' : compare ? 'chart.select' : 'panel.chart.empty')}</p>`;
 
   // Panel 2: selected object card
-  const item = C || P ? null : A ? cell : pdb;
-  const cpart = C ? partsFor(s.level).find(p => p.id === s.anat) : null;
+  const item = P ? null : A ? cell : pdb;
   $('card-body').innerHTML = sm ? (O || M ? modelCard(sm, s.selection, s.level) : tissueCard(sm, s.selection)) : (A && cell && s.selection ? orgCard(cell, s.selection) : '') + (point ? tourCard(point) : '') +
-    (item ? card(item, A ? 'cell' : 'pdb') : C && cpart ? `<p><strong>${html(cpart.name)}</strong></p>${linkBlock(`${s.level === 'system' ? 'sys' : 'anat'}:${cpart.id}`)}` : `<p class="muted">${html('panel.card.empty')}</p>`);
+    (item ? card(item, A ? 'cell' : 'pdb') : `<p class="muted">${html('panel.card.empty')}</p>`);
 
   // Panel 3: every source behind a number on screen
   const ids = new Set();
@@ -462,11 +430,6 @@ function linkChip(k) {
   }
   if (p === 'org' && organelles.models.some(m => m.id === id)) return `<a class="chip" href="?level=organelle&part=${encodeURIComponent(id)}" data-org="${esc(id)}">${esc(k)}</a>`;
   if (p === 'atom' && atoms.models.some(m => m.id === id)) return `<a class="chip" href="?level=atom&part=${encodeURIComponent(id)}" data-atom="${esc(id)}">${esc(k)}</a>`;
-  if (p === 'sys' && anatomy.systems.some(m => m.id === id)) return `<a class="chip" href="?level=system&part=${encodeURIComponent(id)}" data-sys="${esc(id)}">${esc(k)}</a>`;
-  if (p === 'anat') {   // organs and systems built into the in-site 3D Anatomy Model open at the Organ level
-    const organ = anatomy.organs.find(o => o.id === id.toLowerCase());
-    if (organ) return `<a class="chip" href="?level=organ&part=${organ.id}" data-anat="${organ.id}">${esc(k)}</a>`;
-  }
   const t = links.targets[p];
   const url = t?.deepLink && t.url ? t.url.replace('{id}', encodeURIComponent(id)) : null;
   return url

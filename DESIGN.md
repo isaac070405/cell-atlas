@@ -1,6 +1,6 @@
 ---
 name: Cell Atlas
-description: A sourced scale chain from body to atom, set like a lab notebook.
+description: A sourced scale chain from tissue to atom, set like a lab notebook.
 colors:
   paper: "#ECE9DF"
   paper-raised: "#F5F3EC"
@@ -143,7 +143,7 @@ components:
 
 The page reads like a bench notebook: warm specimen paper, ink-black serif text, and monospace marginalia for every label, unit and source. Structure is drawn with hairline rules, not boxes. Two stain colours do all the work: methylene blue (#24489A) for structure, links and the active level, and eosin (#B8336A) for the single selection highlight.
 
-The scale ruler is the one bold element, a ruled 2 m to 0.6 Å axis whose selected band fills solid blue. Everything else stays quiet so that a number and its source chip are the loudest content in any panel. English and Traditional Chinese share one type system, with Chinese set one step smaller and softer beneath English in bilingual mode.
+The scale ruler is the one bold element, a ruled 2 mm to 0.6 Å axis whose selected band fills solid blue. Everything else stays quiet so that a number and its source chip are the loudest content in any panel. English and Traditional Chinese share one type system, with Chinese set one step smaller and softer beneath English in bilingual mode.
 
 The system rejects a glossy sci-fi dashboard (neon glow, glassmorphism, dark HUD chrome), cartoon biology (mascots, bubbly gradients, decorative icons) and generic SaaS cards (large radii, drop shadows, pastel headers).
 

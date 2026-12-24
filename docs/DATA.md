@@ -61,9 +61,9 @@ Coordinates for the three membrane models (`membrane-pm`, `membrane-mito`, `memb
 
 `organelles.json` holds 15 schematic organelle models (mitochondrion, nucleus, rough ER, Golgi apparatus, lysosome, peroxisome, microfilament, intermediate filament, microtubule, centrosome). Each has clickable parts whose sizes and function text point to a compartment in `catalog.json`. `atoms.json` holds 10 ball-and-stick models and the element radii table (Cordero 2008 covalent, Bondi 1964 van der Waals). Computed conformers (ETKDG, MMFF94) are marked as such and are not experimental structures.
 
-## `anatomy.json` and `tissues.json`
+## `tissues.json`
 
-`anatomy.json` classifies the 3D Anatomy Model levels: `systems[]` with the model's system `keys` (`null` shows the whole body) and `match` patterns tested against part labels. `tissues.json` holds 27 schematic tissue models (epithelial, connective, blood, white, brown and beige adipocytes, fibroblast, osteocyte, muscular, nervous, neuroglia and neurons) and the `cellModels` for the general eukaryotic cell (17 parts: plasma membrane, cytoplasm, nuclear membrane, chromatin, nucleolus, rough and smooth ER, Golgi apparatus, mitochondrion, lysosome, vacuole, centrioles, ribosomes, glycogen and the three cytoskeletal fibres), E. coli and bacteriophage T4. They carry no measured values and follow textbook figures.
+`tissues.json` holds 27 schematic tissue models (epithelial, connective, blood, white, brown and beige adipocytes, fibroblast, osteocyte, muscular, nervous, neuroglia and neurons) and the `cellModels` for the general eukaryotic cell (17 parts: plasma membrane, cytoplasm, nuclear membrane, chromatin, nucleolus, rough and smooth ER, Golgi apparatus, mitochondrion, lysosome, vacuole, centrioles, ribosomes, glycogen and the three cytoskeletal fibres), E. coli and bacteriophage T4. They carry no measured values and follow textbook figures.
 
 ## Pathway diagrams
 
