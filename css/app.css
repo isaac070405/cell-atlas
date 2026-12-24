@@ -323,3 +323,7 @@ body.bare .panels { display: none; }
 .compare-bcl2 .bar-track { height: 10px; }
 #vp-compare:has(.compare-bcl2) .compare-lede { font-size: 15.5px; max-width: 90ch; }
 #vp-compare:has(.compare-bcl2) .compare-foot { font-size: 14px; max-width: 90ch; }
+
+/* Pointer to the separate 3D Anatomy Model site for body, system and organ levels */
+.anat-note { margin: 0; display: flex; flex-wrap: wrap; gap: var(--s2) var(--s5); align-items: center; padding: var(--s3) var(--s5); border-bottom: 1px solid var(--rule); font-size: 14px; color: var(--ink-soft); }
+.anat-note a { color: var(--stain); }

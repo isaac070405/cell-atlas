@@ -9,6 +9,9 @@ Pull request numbers refer to https://github.com/isaac070405/cell-atlas/pull/.
 ### Removed
 - Body, system and organ levels, and the embedded 3D Anatomy Model view. Tissue is now the highest level. Those levels live in the separate 3D Anatomy Model site, which `anat:` chips open.
 
+### Added
+- A note under the scale ruler links to the 3D Anatomy Model for the body, organ systems and organs.
+
 ### Changed
 - The general eukaryotic cell is renamed "Animal cell: Jurkat T lymphocyte" and is now a cutaway of one real human Jurkat T cell, built from the OpenOrganelle `jrc_jurkat-1` FIB-SEM segmentation (Heinrich et al. 2021, CC BY 4.0) by `scripts/build-real-cell.py`. It replaces the hand-drawn schematic. Peroxisomes, actin and intermediate filaments are not in the data and are no longer drawn.
 

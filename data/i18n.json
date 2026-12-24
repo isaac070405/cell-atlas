@@ -45,6 +45,14 @@
       "en": "Atom",
       "zh-Hant": "原子"
     },
+    "note.anatomy": {
+      "en": "Looking for the body, organ systems or organs in 3D?",
+      "zh-Hant": "想瀏覽人體、器官系統或器官的 3D 模型？"
+    },
+    "note.anatomy.link": {
+      "en": "Open the 3D Anatomy Model ↗",
+      "zh-Hant": "前往 3D 解剖模型 ↗"
+    },
     "nav.label": {
       "en": "Zoom level",
       "zh-Hant": "放大層級"
