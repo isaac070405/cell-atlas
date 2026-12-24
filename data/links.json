@@ -1,10 +1,10 @@
 {
-  "_schema": "Shared link keys across the five projects. Prefixes: anat, tis, cell, pdb, spec, diag, ent, org, sys, atom. Edges for org, sys, cell to organelle, organelle to PDB, system to organ and tissue overview to tissue are derived in js/derive.js and are not written here. Each key maps to a URL template; {id} is replaced by the part after the colon. Edges are one-way as written; the site also lists the reverse direction under 'Linked from'.",
+  "_schema": "Shared link keys across the five projects. Prefixes: anat, tis, cell, pdb, spec, diag, ent, org, atom. Edges for cell to organelle, organelle to PDB and tissue overview to tissue are derived in js/derive.js and are not written here. Each key maps to a URL template; {id} is replaced by the part after the colon. Edges are one-way as written; the site also lists the reverse direction under 'Linked from'.",
   "targets": {
     "anat": {
       "label": "3D Anatomy Model",
-      "url": "https://isaac070405.github.io/3D-Anaotmy-Model/?part={id}",
-      "deepLink": false
+      "url": "https://isaac070405.github.io/3D-Anatomy-Model/",
+      "deepLink": true
     },
     "tis": {
       "label": "Tissue",
@@ -39,11 +39,6 @@
     "org": {
       "label": "Cell Atlas · Organelle",
       "url": "./?level=organelle&part={id}",
-      "deepLink": true
-    },
-    "sys": {
-      "label": "Cell Atlas · System",
-      "url": "./?level=system&part={id}",
       "deepLink": true
     },
     "atom": {
